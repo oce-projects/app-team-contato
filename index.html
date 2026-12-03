@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 188a67b5)
+  Guscio app Team Contato - V1.4.2 (build cf387d86)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.93.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.94.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '188a67b5', blocco: 'V6.93.0' };
+window.TC_APP = { versione: '1.4.2', build: 'cf387d86', blocco: 'V6.94.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6747,6 +6747,18 @@ html.tc-guscio body{margin:0}
 #tcag .vps-tab td{border-bottom:0;padding:2px 8px}
 #tcag .vps-tab td:last-child{width:100%}
 }
+#tcag .gac-campo{width:100%;min-height:44px;font:16px var(--sans);box-sizing:border-box}
+#tcag .gac-err{display:block;font-size:13px;color:var(--rosso);overflow-wrap:anywhere}
+#tcag .gac-rosso{color:var(--rosso);border-color:var(--rosso)}
+#tcag .gac-tab td{overflow-wrap:anywhere}
+@media (max-width:479px){#tcag .gac-tab thead{display:none}
+#tcag .gac-tab,
+#tcag .gac-tab tbody,
+#tcag .gac-tab tr,
+#tcag .gac-tab td{display:block;width:100%}
+#tcag .gac-tab tr{padding:8px 0;border-bottom:1px solid var(--bordo)}
+#tcag .gac-tab td{border-bottom:0;padding:2px 8px}
+}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6782,7 +6794,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.93.0';
+  var VERSIONE = 'V6.94.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -7422,7 +7434,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -7678,7 +7690,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(s === 'richieste') caricaRichieste();
     else if(s === 'immobili') caricaImmobili();
     else if(s === 'documenti') caricaAlbero(true);
-    else if(s === 'admin') { if(S.adm === 'moduli') caricaAlbero(true); else if(S.adm === 'avvisi') caricaAvvisi(true); else if(S.adm === 'bp') bpAdmCarica(true); else if(S.adm === 'studio') stuaApri(true); else if(S.adm === 'strumenti') struApri(true); else if(S.adm === 'precompila') preAdmApri(true); else if(S.adm === 'vps') vpsApri(true); else caricaAdm(S.adm); }       // V6.8.5: «Moduli compilabili» riprova l'albero (e la scelta)
+    else if(s === 'admin') { if(S.adm === 'moduli') caricaAlbero(true); else if(S.adm === 'avvisi') caricaAvvisi(true); else if(S.adm === 'bp') bpAdmCarica(true); else if(S.adm === 'studio') stuaApri(true); else if(S.adm === 'strumenti') struApri(true); else if(S.adm === 'precompila') preAdmApri(true); else if(S.adm === 'vps') vpsApri(true); else if(S.adm === 'utenti') caricaAccessiNativi(true); else caricaAdm(S.adm); }       // V6.8.5: «Moduli compilabili» riprova l'albero (e la scelta)
     else if(s === 'impostazioni') caricaImp();
     else if(s === 'campagne') caricaCamp();
     else if(s === 'diana') dgRiprova();
@@ -7844,6 +7856,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'precompila'){ preAdmApri(false); }
     else if(sec === 'admin' && S.adm === 'bp'){ bpAdmCarica(false); }       // V6.14.0: Business plan has its own state (BPA), ADM.bp does not exist
     else if(sec === 'admin' && S.adm === 'vps'){ vpsApri(false); }
+    else if(sec === 'admin' && S.adm === 'utenti'){ if(GAC.stato === 'idle') caricaAccessiNativi(false); }       // V6.94.0: «Gestione accessi» has its own state (GAC), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -21825,6 +21838,118 @@ function altroGuida(){
       caricaAvvisi(true);
     });
   }
+/* =========================================================
+   GESTIONE ACCESSI  (solo admin: azioni 'accessi-elenco', 'accessi-aggiungi', 'accessi-modifica')
+   =========================================================
+   Scheda «Gestione accessi» in Amministrazione (id 'utenti'), separata da «Accessi Portale» (id 'accessi').
+   Lo script controlla ruolo e ACCESSI_NATIVI a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli. */
+var GAC = { stato:'idle', dati:[], errore:'', esito:null, cambia:null, spenta:false };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso)
+var GAC_NC = { da_creare:'Da creare', attivo:'Attivo', disattivato:'Disattivato', errore:'Errore' };
+function caricaAccessiNativi(forza){
+  if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+  if(!forza && GAC.stato === 'ok') return Promise.resolve();
+  GAC.stato = 'carico';
+  return chiama('accessi-elenco', {}).then(function(j){
+    GAC.dati = j.utenti || []; GAC.stato = 'ok'; GAC.errore = ''; GAC.spenta = false;
+  }).catch(function(e){
+    if(e && e.status === 401){ GAC.stato = 'uscito'; return; }           // sessione scaduta: chiama() gestisce il resto
+    GAC.spenta = !!(e && e.status === 503);
+    GAC.stato = 'errore'; GAC.errore = (e && e.message) || 'Errore';
+  }).then(function(){
+    if(GAC.stato === 'uscito') return;
+    if(S.sec === 'admin' && S.adm === 'utenti') renderCorrente();
+  });
+}
+function gacListaHTML(){
+  if(GAC.spenta) return H`<div class="card"><p class="mut">Gestione accessi spenta: si accende con ACCESSI_NATIVI.</p></div>`;
+  if(GAC.stato === 'errore') return erroreBox('gli accessi', GAC.errore);
+  if(GAC.stato === 'carico' && !GAC.dati.length) return skel(2);
+  if(!GAC.dati.length) return vuoto('Nessun accesso.');
+  var io = String((U && U.email) || '').toLowerCase();
+  return H`<div class="sec-h">Accessi</div><table class="camp-tab gac-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Email</th><th scope="col">Ruolo</th><th scope="col">Attivo</th><th scope="col">Nextcloud</th><th scope="col">Azione</th></tr></thead><tbody>${GAC.dati.map(function(u){
+    var sei = String(u.email || '').toLowerCase() === io;
+    var nc = GAC_NC[u.nextcloudStato] || GAC_NC.da_creare;
+    return H`<tr><td>${u.nome}</td><td>${u.email}</td><td>${u.ruolo}</td><td>${u.attivo ? 'Sì' : 'No'}</td><td>${nc}${u.nextcloudErrore ? H`<span class="gac-err">${u.nextcloudErrore}</span>` : ''}</td><td>${sei ? H`<span class="mut">Sei tu</span>` : H`<button class="btn sec sm" type="button" data-act="gac-attivo-chiedi" data-e="${u.email}">${u.attivo ? 'Disattiva' : 'Riattiva'}</button>`}</td></tr>`;
+  })}</tbody></table>`;
+}
+function renderAccessiNativi(box){
+  if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+  if(GAC.stato === 'idle') caricaAccessiNativi(false);
+  var lista = box.querySelector('#tcag-gac-lista');
+  // il modulo si disegna una sola volta: un nuovo disegno dell'elenco non cancella quello che l'admin sta scrivendo
+  if(!lista){
+    put(box, H`<div class="narrow">
+      <div class="card">
+        <p class="mut">Solo indirizzi @remax.it. L’account Nextcloud si crea da solo: arriva un’email per scegliere la password.</p>
+        <p><label for="tcag-gac-email"><b>Email</b></label><br><input id="tcag-gac-email" type="email" maxlength="254" autocomplete="off" class="gac-campo"></p>
+        <p><label for="tcag-gac-nome"><b>Nome</b></label><br><input id="tcag-gac-nome" type="text" maxlength="80" class="gac-campo"></p>
+        <p><label for="tcag-gac-ruolo"><b>Ruolo</b></label><br><select id="tcag-gac-ruolo" class="gac-campo"><option value="agente" selected>Agente</option><option value="segreteria">Segreteria</option><option value="admin">Admin</option></select></p>
+        <p><button class="btn pri t16" type="button" data-act="gac-aggiungi">Aggiungi</button></p>
+        <div id="tcag-gac-lista"></div>
+      </div>
+    </div>`);
+    lista = box.querySelector('#tcag-gac-lista');
+  }
+  // 503 (ACCESSI_NATIVI spento): il modulo resta disegnato ma disabilitato
+  var spenta = GAC.spenta;
+  $$('#tcag-gac-email, #tcag-gac-nome, #tcag-gac-ruolo, [data-act="gac-aggiungi"]', box).forEach(function(e){ e.disabled = spenta; });
+  put(lista, H`${GAC.esito ? H`<p role="status" class="mut">${GAC.esito.testo}</p>` : ''}${gacListaHTML()}`);
+}
+function gacAggiungi(btn){
+  if(!(U && U.ruolo === 'admin')) return;
+  var email = (g('tcag-gac-email').value || '').trim(), nome = (g('tcag-gac-nome').value || '').trim(), ruolo = g('tcag-gac-ruolo').value;
+  if(!email){ toast('Scrivi l’email'); return; }
+  if(btn) btn.disabled = true;
+  chiama('accessi-aggiungi', { email: email, nome: nome, ruolo: ruolo }).then(function(){
+    g('tcag-gac-email').value = ''; g('tcag-gac-nome').value = '';
+    GAC.esito = { ok:true, testo:'Accesso aggiunto.' };
+    if(btn) btn.disabled = false;
+    toast('Accesso aggiunto.');
+    var campo = g('tcag-gac-email'); if(campo) campo.focus();
+    caricaAccessiNativi(true);
+  }).catch(function(e){
+    if(btn) btn.disabled = false;
+    if(e && e.status === 401) return;
+    GAC.esito = { ok:false, testo:'Non aggiunto. ' + ((e && e.message) || 'Riprova tra poco.') };
+    if(S.sec === 'admin' && S.adm === 'utenti') renderCorrente();
+  });
+}
+function gacAttivoChiedi(email){
+  if(!(U && U.ruolo === 'admin')) return;
+  GAC.esito = null;
+  var u = GAC.dati.filter(function(x){ return x.email === email; })[0];
+  if(!u) return;
+  GAC.cambia = { email: email, attivo: !u.attivo };
+  var nome = u.nome || u.email;
+  if(u.attivo){
+    apriFoglio(H`<h2>Disattivare l’accesso di ${nome}?</h2>
+      <p>Esce subito da tutti i dispositivi. L’account Nextcloud viene disattivato: i file restano.</p>
+      <div class="sheet-btns"><button class="btn sec t16 gac-rosso" type="button" data-act="gac-attivo" data-e="${email}">Sì, disattiva</button><button class="btn sec t16" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Disattiva l’accesso');
+  } else {
+    apriFoglio(H`<h2>Riattivare l’accesso di ${nome}?</h2>
+      <p>Potrà entrare di nuovo con Google o con il codice.</p>
+      <div class="sheet-btns"><button class="btn pri t16" type="button" data-act="gac-attivo" data-e="${email}">Sì, riattiva</button><button class="btn sec t16" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Riattiva l’accesso');
+  }
+}
+function gacAttivo(email, btn){
+  if(!(U && U.ruolo === 'admin') || !GAC.cambia || GAC.cambia.email !== email) return;
+  GAC.esito = null;
+  var attivoNuovo = GAC.cambia.attivo;
+  if(btn) btn.disabled = true;
+  chiama('accessi-modifica', { email: email, attivo: attivoNuovo }).then(function(){
+    GAC.cambia = null;
+    closeModals();
+    toast(attivoNuovo ? 'Accesso riattivato.' : 'Accesso disattivato.');
+    caricaAccessiNativi(true);
+  }).catch(function(e){
+    if(btn) btn.disabled = false;
+    if(e && e.status === 401) return;
+    GAC.cambia = null;
+    closeModals();
+    toast((e && e.message) || 'Riprova tra poco.');
+    caricaAccessiNativi(true);
+  });
+}
 /* BUSINESS PLAN (admin only): switch, all practices, read-only practice. The gate re-checks the admin role on every /ai/admin/* call. */
   var BPA = { imp:'idle', lista:ris(), aperta:'', vista:ris(), filtro:'' };   // filtro = email of the selected owner, '' = Tutti
   function bpAdmCarica(forza){
@@ -23126,7 +23251,7 @@ function stucAzione(a, el){
     dgRiquadro('adm-diana', 'admin');                 // V6.7.2: Gestione Diana Assistant (solo admin)
     var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
-    if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
+    if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
     put(g('adm-tabs'), schede.map(function(t){
       return H`<button class="chip" type="button" data-act="adm" data-t="${t[0]}" aria-pressed="${String(S.adm === t[0])}">${t[1]}</button>`;
     }));
@@ -23137,6 +23262,7 @@ function stucAzione(a, el){
     if(S.adm === 'precompila'){ renderPrecompilaAdmin(b); return; }
     if(S.adm === 'studio'){ renderStudioAdmin(b); return; }
     if(S.adm === 'bp'){ renderBpAdmin(b); return; }       // V6.14.0
+    if(S.adm === 'utenti'){ renderAccessiNativi(b); return; }                                  // V6.94.0
     if(S.adm === 'avvisi'){ renderAvvisi(b); return; }                                         // V6.8.5: scheda dell'admin (04e9d)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
@@ -23519,6 +23645,9 @@ function stucAzione(a, el){
       case 'avv-invia': avvisiInvia(el); break;
       case 'avv-ritira-chiedi': avvisiRitiraChiedi(Number(el.getAttribute('data-r'))); break;
       case 'avv-ritira': avvisiRitira(Number(el.getAttribute('data-r')), el); break;
+      case 'gac-aggiungi': if(U && U.ruolo === 'admin') gacAggiungi(el); break;
+      case 'gac-attivo-chiedi': if(U && U.ruolo === 'admin') gacAttivoChiedi(el.getAttribute('data-e')); break;
+      case 'gac-attivo': if(U && U.ruolo === 'admin') gacAttivo(el.getAttribute('data-e'), el); break;
       case 'bpa-apri': if(U && U.ruolo === 'admin') bpaApri(el.getAttribute('data-id')); break;
       case 'bpa-chiudi': if(U && U.ruolo === 'admin') bpaChiudi(); break;
       case 'bpa-riprova': if(U && U.ruolo === 'admin') bpaRiprova(); break;
