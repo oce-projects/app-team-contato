@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build cf387d86)
+  Guscio app Team Contato - V1.4.2 (build ea3bfcb6)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.94.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.95.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'cf387d86', blocco: 'V6.94.0' };
+window.TC_APP = { versione: '1.4.2', build: 'ea3bfcb6', blocco: 'V6.95.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -327,8 +327,14 @@ html.tc-guscio body{margin:0}
         <div class="wrap">
           <div class="sec-head"><div><div class="sub">Solo segreteria e admin</div><h1 class="sec-t" id="tcag-t-adm">Amministrazione</h1></div></div>
           <div id="tcag-adm-diana" hidden></div>
-          <div class="chips adm-tabs" id="tcag-adm-tabs" style="margin-bottom:14px" role="group"></div>
-          <div id="tcag-adm-body"></div>
+          <div class="adm-lay">
+            <button class="adm-apri" type="button" id="tcag-adm-apri" data-act="adm-apri" aria-expanded="false" aria-controls="tcag-adm-tabs" hidden></button>
+            <nav class="adm-menu" id="tcag-adm-tabs" aria-label="Amministrazione"></nav>
+            <div class="adm-contenuto">
+              <h2 class="adm-titolo" id="tcag-adm-titolo"></h2>
+              <div id="tcag-adm-body"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -410,6 +416,7 @@ html.tc-guscio body{margin:0}
   --br-serif:'Playfair Display',Georgia,serif;
   --br-sans:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
   --mini-foto:#7d8ba3;
+  --adm-attiva:rgba(10,42,94,.07);
   
   width:100%; max-width:1440px; margin:0 auto; color:var(--testo);
   font:15px/1.55 var(--sans); -webkit-text-size-adjust:100%;}
@@ -6750,6 +6757,33 @@ html.tc-guscio body{margin:0}
 #tcag .gac-campo{width:100%;min-height:44px;font:16px var(--sans);box-sizing:border-box}
 #tcag .gac-err{display:block;font-size:13px;color:var(--rosso);overflow-wrap:anywhere}
 #tcag .gac-rosso{color:var(--rosso);border-color:var(--rosso)}
+#tcag .adm-lay{display:block}
+#tcag .adm-menu{display:flex;flex-direction:column;background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:8px;margin-bottom:16px}
+#tcag .adm-gruppo{margin-top:12px}
+#tcag .adm-gruppo:first-child{margin-top:0}
+#tcag .adm-gruppo-t{font:700 12px/1.3 var(--sans);text-transform:uppercase!important;letter-spacing:.12em!important;color:var(--tenue);margin:8px 12px 6px}
+#tcag .adm-gruppo ul{display:flex;flex-direction:column;gap:2px}
+#tcag .adm-voce{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 12px 10px 15px;font:500 16px/1.3 var(--sans);color:var(--testo);text-align:left;overflow-wrap:anywhere;border-radius:0 var(--raggio) var(--raggio) 0;border-left:3px solid transparent;cursor:pointer;transition:background-color 180ms}
+#tcag .adm-voce:hover{background:var(--adm-attiva)}
+#tcag .adm-voce[aria-current=page]{background:var(--adm-attiva);border-left-color:var(--nv);color:var(--nv);font-weight:600}
+#tcag .adm-voce:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .adm-conta{min-width:24px;height:24px;padding:0 8px;border-radius:999px;background:var(--nv);color:var(--bianco);font:700 12px/24px var(--sans);text-align:center}
+#tcag .adm-titolo{font:600 34px/1.12 var(--serif);letter-spacing:-.02em;color:var(--nv);margin:0 0 24px}
+#tcag .adm-contenuto{min-width:0;max-width:100%}
+#tcag .adm-contenuto .btn{max-width:100%;white-space:normal}
+#tcag .adm-apri{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:0 16px;margin-bottom:16px;background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);font:600 16px var(--sans);color:var(--nv);text-align:left;cursor:pointer}
+#tcag .adm-apri svg{transition:transform 180ms}
+#tcag .adm-apri.aperto svg{transform:rotate(180deg)}
+#tcag .adm-apri:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+@media (max-width:1023px){#tcag .adm-titolo{font-size:28px;margin:16px 0}
+#tcag .adm-lay{padding-bottom:calc(var(--barra-bassa-h) + 16px)}
+}
+@media (min-width:1024px){#tcag .adm-lay{display:grid;grid-template-columns:248px minmax(0,1fr);gap:32px;align-items:start}
+#tcag .adm-menu{position:sticky;top:calc(var(--barra-h) + 16px);max-height:calc(100vh - var(--barra-h) - 32px);overflow:auto;background:none;border:0;border-right:1px solid var(--bordo);border-radius:0;box-shadow:none;padding:0 16px 0 0;margin:0}
+#tcag .adm-gruppo{margin-top:24px}
+#tcag .adm-gruppo:first-child{margin-top:0}
+#tcag .adm-gruppo-t{margin:0 0 8px 12px}
+}
 #tcag .gac-tab td{overflow-wrap:anywhere}
 @media (max-width:479px){#tcag .gac-tab thead{display:none}
 #tcag .gac-tab,
@@ -6794,7 +6828,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.94.0';
+  var VERSIONE = 'V6.95.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -23247,14 +23281,46 @@ function stucAzione(a, el){
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
      ========================================================= */
   var EVENTI_LOG = { aperta:'ha aperto la richiesta', stato:'ha cambiato lo stato di', nota:'ha aggiornato la nota di', contatto:'ha registrato un contatto su', assegnata:'ha assegnato', creata:'ha creato' };
+  /* V6.95.0: menu a sinistra a gruppi (Oscar: «si fa fatica a gestire tutte le impostazioni»). La lista `schede` di renderAdmin dice chi vede cosa;
+     ADM_GRUPPI dice dove sta ogni voce nel menu. Diana Assistant apre la Gestione Diana (#diana/personalita), che gia' ha Indietro verso Amministrazione. */
+  var ADM_GRUPPI = [
+    ['Lavoro di ogni giorno', [['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
+    ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi']]],
+    ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan']]],
+    ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
+    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS']]]
+  ];
+  var admMenuAperto = false, admVoceVista = '';
+  // pura: le voci visibili per ruolo (dalla lista schede e, per Diana, dal ruolo admin), nei gruppi dell'ordine di ADM_GRUPPI
+  function admVoci(schede, da){
+    var viste = {}, admin = !!(U && U.ruolo === 'admin'), corrente = '';
+    schede.forEach(function(s){ viste[s[0]] = true; });
+    if(admVoceVista !== S.adm){ admMenuAperto = false; admVoceVista = S.adm; }      // scelta una voce, il menu del telefono si chiude
+    var gruppi = ADM_GRUPPI.map(function(gr){
+      return { t: gr[0], voci: gr[1].filter(function(v){ return v[0] === 'diana' ? admin : !!viste[v[0]]; }) };
+    }).filter(function(gr){ return gr.voci.length; });
+    gruppi.forEach(function(gr){ gr.voci.forEach(function(v){ if(v[0] === S.adm) corrente = v[1]; }); });
+    put(g('adm-tabs'), gruppi.map(function(gr){
+      return H`<div class="adm-gruppo"><h3 class="adm-gruppo-t">${gr.t}</h3><ul>${gr.voci.map(function(v){
+        var att = raw(S.adm === v[0] ? 'aria-current="page"' : '');
+        if(v[0] === 'diana') return H`<li><button class="adm-voce" type="button" data-act="diana-vai" data-h="diana/personalita" data-da="admin" ${att}>${v[1]}</button></li>`;
+        return H`<li><button class="adm-voce" type="button" data-act="adm" data-t="${v[0]}" ${att}>${v[1]}${v[0] === 'assegna' && da ? H`<span class="adm-conta">${da}</span>` : ''}</button></li>`;
+      })}</ul></div>`;
+    }));
+    g('adm-titolo').textContent = corrente;
+    var btn = g('adm-apri');
+    btn.hidden = !isPhone();
+    btn.setAttribute('aria-expanded', String(admMenuAperto));
+    btn.classList.toggle('aperto', admMenuAperto);
+    put(btn, H`<span>Menu: ${corrente}</span>${ic('down', 16)}`);
+    g('adm-tabs').hidden = isPhone() && !admMenuAperto;
+  }
   function renderAdmin(){
-    dgRiquadro('adm-diana', 'admin');                 // V6.7.2: Gestione Diana Assistant (solo admin)
+    /* V6.95.0: il riquadro Diana non sta piu' sopra le schede (la voce Diana Assistant e' nel menu) */                 // V6.7.2: Gestione Diana Assistant (solo admin)
     var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
     if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
-    put(g('adm-tabs'), schede.map(function(t){
-      return H`<button class="chip" type="button" data-act="adm" data-t="${t[0]}" aria-pressed="${String(S.adm === t[0])}">${t[1]}</button>`;
-    }));
+    admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
     if(S.adm === 'moduli'){ renderModuliComp(b); return; }
     if(S.adm === 'strumenti'){ renderStruAdmin(b); return; }
@@ -23640,6 +23706,7 @@ function stucAzione(a, el){
       case 'camp-agg': caricaCamp(); break;
       case 'acct': apriAccount(el); break;
       case 'adm': closePops(); S.adm = el.getAttribute('data-t'); go('admin/' + S.adm); break;
+      case 'adm-apri': admMenuAperto = !admMenuAperto; renderCorrente(); break;                 // V6.95.0: menu del telefono
       case 'disc': disconnettiChiedi(el.getAttribute('data-e')); break;                    // V6.8.2
       case 'mc-salva': mcSalva(); break;                                                   // V6.8.5: Salva i moduli compilabili (solo admin)
       case 'avv-invia': avvisiInvia(el); break;
