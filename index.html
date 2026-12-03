@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build ea3bfcb6)
+  Guscio app Team Contato - V1.4.2 (build c703b785)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.95.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'ea3bfcb6', blocco: 'V6.95.0' };
+window.TC_APP = { versione: '1.4.2', build: 'c703b785', blocco: 'V6.95.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -326,7 +326,6 @@ html.tc-guscio body{margin:0}
       <section id="tcag-s-admin" class="sec" hidden aria-labelledby="tcag-t-adm">
         <div class="wrap">
           <div class="sec-head"><div><div class="sub">Solo segreteria e admin</div><h1 class="sec-t" id="tcag-t-adm">Amministrazione</h1></div></div>
-          <div id="tcag-adm-diana" hidden></div>
           <div class="adm-lay">
             <button class="adm-apri" type="button" id="tcag-adm-apri" data-act="adm-apri" aria-expanded="false" aria-controls="tcag-adm-tabs" hidden></button>
             <nav class="adm-menu" id="tcag-adm-tabs" aria-label="Amministrazione"></nav>
@@ -23290,8 +23289,20 @@ function stucAzione(a, el){
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS']]]
   ];
-  var admMenuAperto = false, admVoceVista = '';
-  // pura: le voci visibili per ruolo (dalla lista schede e, per Diana, dal ruolo admin), nei gruppi dell'ordine di ADM_GRUPPI
+  var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
+  function admStretto(){ return !!(window.matchMedia && window.matchMedia(ADM_STRETTO).matches); }      // V6.95.0: menu del telefono e del tablet sotto 1024 px (isPhone() arriva solo a 899 px)
+  function admMenuMostra(){
+    var btn = g('adm-apri'), nav = g('adm-tabs'); if(!btn || !nav) return;
+    var stretto = admStretto();
+    btn.hidden = !stretto;
+    btn.setAttribute('aria-expanded', String(admMenuAperto));
+    btn.classList.toggle('aperto', admMenuAperto);
+    nav.classList.toggle('aperto', admMenuAperto);
+    nav.hidden = stretto && !admMenuAperto;
+  }
+  if(window.matchMedia){ var admMq = window.matchMedia(ADM_STRETTO), admMqCambio = function(){ if(S.sec === 'admin') admMenuMostra(); };
+    if(admMq.addEventListener) admMq.addEventListener('change', admMqCambio); else if(admMq.addListener) admMq.addListener(admMqCambio); }      // girando il telefono o cambiando la finestra, il menu si riallinea
+  // disegna il menu: le voci visibili per ruolo (dalla lista schede e, per Diana, dal ruolo admin) nei gruppi di ADM_GRUPPI, il titolo e il pulsante del telefono
   function admVoci(schede, da){
     var viste = {}, admin = !!(U && U.ruolo === 'admin'), corrente = '';
     schede.forEach(function(s){ viste[s[0]] = true; });
@@ -23309,14 +23320,12 @@ function stucAzione(a, el){
     }));
     g('adm-titolo').textContent = corrente;
     var btn = g('adm-apri');
-    btn.hidden = !isPhone();
-    btn.setAttribute('aria-expanded', String(admMenuAperto));
-    btn.classList.toggle('aperto', admMenuAperto);
     put(btn, H`<span>Menu: ${corrente}</span>${ic('down', 16)}`);
-    g('adm-tabs').hidden = isPhone() && !admMenuAperto;
+    admMenuMostra();
+    if(admFocus){ admFocus = false; var nav = g('adm-tabs'), f = admStretto() ? btn : (nav && nav.querySelector('[aria-current="page"]')); if(f && f.focus) f.focus(); }
   }
   function renderAdmin(){
-    /* V6.95.0: il riquadro Diana non sta piu' sopra le schede (la voce Diana Assistant e' nel menu) */                 // V6.7.2: Gestione Diana Assistant (solo admin)
+    /* V6.95.0: il riquadro Diana non sta piu' sopra le schede (la voce Diana Assistant e' nel menu) */
     var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
     if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
@@ -23705,8 +23714,8 @@ function stucAzione(a, el){
       case 'cookie-pref': cookiePref(); break;
       case 'camp-agg': caricaCamp(); break;
       case 'acct': apriAccount(el); break;
-      case 'adm': closePops(); S.adm = el.getAttribute('data-t'); go('admin/' + S.adm); break;
-      case 'adm-apri': admMenuAperto = !admMenuAperto; renderCorrente(); break;                 // V6.95.0: menu del telefono
+      case 'adm': closePops(); admMenuAperto = false; admFocus = true; S.adm = el.getAttribute('data-t'); go('admin/' + S.adm); admMenuMostra(); break;      // V6.95.0: scelta una voce il menu si chiude; admVoci rimette il focus (pulsante sul telefono, voce attiva sul computer)
+      case 'adm-apri': admMenuAperto = !admMenuAperto; admMenuMostra(); break;                 // V6.95.0: apre e chiude solo il menu, senza ridisegnare la scheda (un modulo a meta' non si perde)
       case 'disc': disconnettiChiedi(el.getAttribute('data-e')); break;                    // V6.8.2
       case 'mc-salva': mcSalva(); break;                                                   // V6.8.5: Salva i moduli compilabili (solo admin)
       case 'avv-invia': avvisiInvia(el); break;
