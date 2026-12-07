@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build c703b785)
+  Guscio app Team Contato - V1.4.2 (build 9c3dbf8b)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.95.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.96.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'c703b785', blocco: 'V6.95.0' };
+window.TC_APP = { versione: '1.4.2', build: '9c3dbf8b', blocco: 'V6.96.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6792,6 +6792,11 @@ html.tc-guscio body{margin:0}
 #tcag .gac-tab tr{padding:8px 0;border-bottom:1px solid var(--bordo)}
 #tcag .gac-tab td{border-bottom:0;padding:2px 8px}
 }
+#tcag .gac-az{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#tcag .gac-az .btn{min-height:44px;font-size:15px;padding:0 16px;white-space:normal;text-align:left}
+@media (max-width:479px){#tcag .gac-az{flex-direction:column;align-items:stretch}
+#tcag .gac-az .btn{width:100%;justify-content:flex-start}
+}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6827,7 +6832,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.95.0';
+  var VERSIONE = 'V6.96.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -21874,7 +21879,7 @@ function altroGuida(){
 /* =========================================================
    GESTIONE ACCESSI  (solo admin: azioni 'accessi-elenco', 'accessi-aggiungi', 'accessi-modifica')
    =========================================================
-   Scheda «Gestione accessi» in Amministrazione (id 'utenti'), separata da «Accessi Portale» (id 'accessi').
+   Scheda «Gestione accessi» in Amministrazione (id 'utenti'). V6.96.0: con gli accessi accesi e' l'unica voce «Accessi» del menu; «Accessi Portale» (id 'accessi') resta per la segreteria e per il 503.
    Lo script controlla ruolo e ACCESSI_NATIVI a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli. */
 var GAC = { stato:'idle', dati:[], errore:'', esito:null, cambia:null, spenta:false };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso)
 var GAC_NC = { da_creare:'Da creare', attivo:'Attivo', disattivato:'Disattivato', errore:'Errore' };
@@ -21890,7 +21895,7 @@ function caricaAccessiNativi(forza){
     GAC.stato = 'errore'; GAC.errore = (e && e.message) || 'Errore';
   }).then(function(){
     if(GAC.stato === 'uscito') return;
-    if(S.sec === 'admin' && S.adm === 'utenti') renderCorrente();
+    if(S.sec === 'admin') admDopoAccessi();      // V6.96.0: ridisegna il menu (una o due voci); la scheda solo se e' quella degli accessi
   });
 }
 function gacListaHTML(){
@@ -21902,7 +21907,7 @@ function gacListaHTML(){
   return H`<div class="sec-h">Accessi</div><table class="camp-tab gac-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Email</th><th scope="col">Ruolo</th><th scope="col">Attivo</th><th scope="col">Nextcloud</th><th scope="col">Azione</th></tr></thead><tbody>${GAC.dati.map(function(u){
     var sei = String(u.email || '').toLowerCase() === io;
     var nc = GAC_NC[u.nextcloudStato] || GAC_NC.da_creare;
-    return H`<tr><td>${u.nome}</td><td>${u.email}</td><td>${u.ruolo}</td><td>${u.attivo ? 'Sì' : 'No'}</td><td>${nc}${u.nextcloudErrore ? H`<span class="gac-err">${u.nextcloudErrore}</span>` : ''}</td><td>${sei ? H`<span class="mut">Sei tu</span>` : H`<button class="btn sec sm" type="button" data-act="gac-attivo-chiedi" data-e="${u.email}">${u.attivo ? 'Disattiva' : 'Riattiva'}</button>`}</td></tr>`;
+    return H`<tr><td>${u.nome}</td><td>${u.email}</td><td>${u.ruolo}</td><td>${u.attivo ? 'Sì' : 'No'}</td><td>${nc}${u.nextcloudErrore ? H`<span class="gac-err">${u.nextcloudErrore}</span>` : ''}</td><td><div class="gac-az">${sei ? H`<span class="mut">Sei tu</span>` : H`<button class="btn sec sm" type="button" data-act="gac-attivo-chiedi" data-e="${u.email}">${u.attivo ? 'Disattiva' : 'Riattiva'}</button>${u.attivo ? H`<button class="btn sec t16" type="button" data-act="disc" data-e="${u.email}">Disconnetti tutti i dispositivi</button>` : ''}`}</div></td></tr>`;
   })}</tbody></table>`;
 }
 function renderAccessiNativi(box){
@@ -23302,13 +23307,16 @@ function stucAzione(a, el){
   }
   if(window.matchMedia){ var admMq = window.matchMedia(ADM_STRETTO), admMqCambio = function(){ if(S.sec === 'admin') admMenuMostra(); };
     if(admMq.addEventListener) admMq.addEventListener('change', admMqCambio); else if(admMq.addListener) admMq.addListener(admMqCambio); }      // girando il telefono o cambiando la finestra, il menu si riallinea
+  // V6.96.0: con la Gestione accessi accesa (GAC caricato, non 503) l'admin vede una sola voce «Accessi», che apre 'utenti'; anche mentre si ricarica (stato 'carico' con dati gia' arrivati), cosi' il menu non torna a due voci
+  function admAccessiUnica(){ return !!(U && U.ruolo === 'admin' && typeof GAC !== 'undefined' && !GAC.spenta && (GAC.stato === 'ok' || (GAC.stato === 'carico' && GAC.dati && GAC.dati.length > 0))); }
   // disegna il menu: le voci visibili per ruolo (dalla lista schede e, per Diana, dal ruolo admin) nei gruppi di ADM_GRUPPI, il titolo e il pulsante del telefono
   function admVoci(schede, da){
     var viste = {}, admin = !!(U && U.ruolo === 'admin'), corrente = '';
     schede.forEach(function(s){ viste[s[0]] = true; });
     if(admVoceVista !== S.adm){ admMenuAperto = false; admVoceVista = S.adm; }      // scelta una voce, il menu del telefono si chiude
+    var unica = admAccessiUnica();
     var gruppi = ADM_GRUPPI.map(function(gr){
-      return { t: gr[0], voci: gr[1].filter(function(v){ return v[0] === 'diana' ? admin : !!viste[v[0]]; }) };
+      return { t: gr[0], voci: gr[1].filter(function(v){ if(unica && v[0] === 'utenti') return false; return v[0] === 'diana' ? admin : !!viste[v[0]]; }).map(function(v){ return unica && v[0] === 'accessi' ? ['utenti', 'Accessi'] : v; }) };
     }).filter(function(gr){ return gr.voci.length; });
     gruppi.forEach(function(gr){ gr.voci.forEach(function(v){ if(v[0] === S.adm) corrente = v[1]; }); });
     put(g('adm-tabs'), gruppi.map(function(gr){
@@ -23325,10 +23333,12 @@ function stucAzione(a, el){
     if(admFocus){ admFocus = false; var nav = g('adm-tabs'), f = admStretto() ? btn : (nav && nav.querySelector('[aria-current="page"]')); if(f && f.focus) f.focus(); }
   }
   function renderAdmin(){
+    if(U && U.ruolo === 'admin' && GAC.stato === 'idle') caricaAccessiNativi(false);      // V6.96.0: lo stato di GAC decide se il menu ha una voce sola
     /* V6.95.0: il riquadro Diana non sta piu' sopra le schede (la voce Diana Assistant e' nel menu) */
     var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
     if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
+    if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
     if(S.adm === 'moduli'){ renderModuliComp(b); return; }
@@ -23351,9 +23361,9 @@ function stucAzione(a, el){
       }) : vuoto('Nessuna richiesta da assegnare.');
     } else if(S.adm === 'accessi'){
       var admin = !!(U && U.ruolo === 'admin');          // V6.8.2: solo l'admin vede «Disconnetti tutti i dispositivi» (lo script lo controlla comunque)
-      h = H`<div class="card"><p class="mut" style="margin-top:0">${admin ? 'Gli agenti si modificano nel foglio. Qui puoi solo disconnetterne i dispositivi (o bloccarli se hanno perso il telefono).' : 'Sola lettura. Si modifica nel foglio.'}</p>${R.dati.map(function(a){
+      h = H`<div class="card"><p class="mut" style="margin-top:0">${admin ? 'Gli agenti si modificano nel foglio. Qui puoi solo disconnetterne i dispositivi.' : 'Sola lettura.'}</p>${R.dati.map(function(a){
         return H`<div class="acc-ag"><div class="lrow"><span class="g"><b>${a.email}</b><br><span class="mut">${a.nome || ''}</span></span><span class="pill ${a.ruolo === 'admin' ? 's-rich' : a.ruolo === 'segreteria' ? 's-app' : 's-corso'}">${a.ruolo}</span>${a.attivo ? '' : H`<span class="pill s-chiusa">non attivo</span>`}<span class="mut">${a.ultimoAccesso ? fmt(a.ultimoAccesso) : 'mai entrato'}</span></div>${admin ? H`<div class="acc-az"><button class="btn sec t16" type="button" data-act="disc" data-e="${a.email}">Disconnetti tutti i dispositivi</button></div>` : ''}</div>`;
-      })}${linkPer('Foglio Accessi Portale') ? H`<p style="margin-bottom:0"><button class="btn sec sm" type="button" data-act="link" data-l="Foglio Accessi Portale">${ic('ext', 14)}Apri il foglio</button></p>` : ''}</div>`;
+      })}${admin && linkPer('Foglio Accessi Portale') ? H`<p style="margin-bottom:0"><button class="btn sec sm" type="button" data-act="link" data-l="Foglio Accessi Portale">${ic('ext', 14)}Apri il foglio</button></p>` : ''}</div>`;
     } else if(S.adm === 'problemi'){
       h = problemiHTML(R.dati);
     } else {
@@ -23362,6 +23372,13 @@ function stucAzione(a, el){
       })}</div>` : vuoto('Nessun evento registrato.');
     }
     put(b, H`${staleBar(R)}<div class="narrow" style="max-width:900px">${h}</div>`);
+  }
+  // V6.96.0: GAC appena caricato. Sulle schede accessi si ridisegna tutto; sulle altre solo il menu (chi sta scrivendo non perde il testo)
+  function admDopoAccessi(){
+    if(S.sec !== 'admin') return;
+    if(S.adm === 'accessi' || S.adm === 'utenti'){ renderCorrente(); return; }
+    var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
+    admVoci(admSchede().map(function(id){ return [id, id]; }), da);
   }
   function assegnaRichiesta(id, email, btn){
     if(!email){ toast('Scegli un agente'); return; }
@@ -23382,7 +23399,7 @@ function stucAzione(a, el){
      alza il numero di versione delle sessioni di quell'agente: tutte le sue sessioni, anche quelle da 12 ore, danno 401 alla prossima chiamata. */
   var discEmail = '';
   function discNome(email){
-    var l = (ADM.accessi && ADM.accessi.dati) || [], k;
+    var l = ((ADM.accessi && ADM.accessi.dati) || []).concat(GAC.dati || []), k;
     for(k = 0; k < l.length; k++) if(String(l[k].email).toLowerCase() === String(email).toLowerCase()) return l[k].nome || l[k].email;
     return email;
   }
@@ -23391,24 +23408,22 @@ function stucAzione(a, el){
     if(!email || !(U && U.ruolo === 'admin')) return;
     discEmail = email;
     var nome = discNome(email), io = discSonoIo(email);
-    /* V6.8.2 (revisione): «Disconnetti» da solo NON basta per un telefono perso: chi ha il telefono ha ancora l'account Google e rientra con «Accedi con Google». Per questo c'e' anche «Disconnetti e blocca» (l'agente passa a «non attivo»). Un admin non blocca se stesso. */
+    /* V6.96.0: c'e' solo «Sì, disconnetti». Per bloccare un telefono perso si usa «Disattiva» in Accessi (accessi nativi) o il foglio (Gestione accessi spenta, 503). */
     apriFoglio(H`<h2>Disconnettere i dispositivi di ${nome}?</h2>
       <p><b>Disconnetti:</b> chiude tutti i suoi accessi. ${nome} può rientrare subito con Google.</p>
-      ${io ? H`<p><b>Sei tu.</b> Uscirai anche da qui.</p>` : H`<p><b>Telefono perso o rubato?</b> Usa «Disconnetti e blocca». ${nome} non rientra, nemmeno con Google, finché non rimetti Attivo = SI nel foglio.</p><p>Riattivalo solo dopo che ha tolto il telefono dal suo account Google.</p>`}
-      <div class="sheet-btns"><button class="btn ${io ? 'pri' : 'sec'} t16" type="button" data-act="disc-ok" data-e="${email}">Sì, disconnetti</button>${io ? '' : H`<button class="btn pri t16" type="button" data-act="disc-blocca" data-e="${email}">Disconnetti e blocca</button>`}<button class="btn sec t16" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Disconnetti i dispositivi');
+      ${io ? H`<p><b>Sei tu.</b> Uscirai anche da qui.</p>` : admAccessiUnica() ? H`<p><b>Telefono perso o rubato?</b> Dopo usa «Disattiva» in Accessi: ${nome} non potrà più entrare.</p>` : H`<p><b>Telefono perso o rubato?</b> Metti Attivo = NO nel foglio: ${nome} non potrà più entrare.</p>`}
+      <div class="sheet-btns"><button class="btn pri t16" type="button" data-act="disc-ok" data-e="${email}">Sì, disconnetti</button><button class="btn sec t16" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Disconnetti i dispositivi');
   }
-  function disconnettiOk(email, btn, blocca){
+  function disconnettiOk(email, btn){
     if(!email || email !== discEmail || !(U && U.ruolo === 'admin')) return;
     var nome = discNome(email), io = discSonoIo(email);
-    if(io) blocca = false;
     if(btn) btn.disabled = true;
-    chiama('dispositivi-disconnetti', blocca ? { email: email, blocca: true } : { email: email }).then(function(j){
+    chiama('dispositivi-disconnetti', { email: email }).then(function(j){
       closeModals();
       if(io){ esci('Hai disconnesso tutti i tuoi dispositivi. Accedi di nuovo con Google.'); return; }
       // le notifiche del telefono perso: il cancello AI le toglie solo se e' aggiornato (1.7.1); se non lo e' lo diciamo, e la frase resta piu' a lungo
       var pushNo = !!(j && (j.cancello === 'non-aggiornato' || j.cancello === 'non-raggiunto'));
-      toast((blocca ? 'Fatto. ' + nome + ' è bloccato: per riattivarlo metti Attivo = SI nel foglio.' : 'Fatto. ' + nome + ' dovrà accedere di nuovo.') + (pushNo ? ' Le notifiche del telefono non sono state tolte (cancello AI da aggiornare).' : ''));
-      if(blocca) caricaAdm('accessi');
+      toast('Fatto. ' + nome + ' dovrà accedere di nuovo.' + (pushNo ? ' Le notifiche del telefono non sono state tolte (cancello AI da aggiornare).' : ''));
     }).catch(function(e){
       if(btn) btn.disabled = false;
       if(e.status !== 401){ closeModals(); toast(e.message); }
@@ -23745,8 +23760,7 @@ function stucAzione(a, el){
       case 'bp-elimina-chiedi': bpEliminaChiedi(); break;
       case 'bp-elimina': bpElimina(); break;
       case 'bp-riprova': bpRiprova(); break;
-      case 'disc-ok': disconnettiOk(el.getAttribute('data-e'), el, false); break;
-      case 'disc-blocca': disconnettiOk(el.getAttribute('data-e'), el, true); break;                    // V6.8.2 (revisione): telefono perso
+      case 'disc-ok': disconnettiOk(el.getAttribute('data-e'), el); break;
       case 'refresh': closePops(); ricaricaTutto(); break;
       case 'logout': closePops(); esci(''); break;
       case 'close-modal': closeModals(); break;
