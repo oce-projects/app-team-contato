@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build b5de6bc5)
+  Guscio app Team Contato - V1.4.2 (build 3ac640f6)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.97.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.98.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'b5de6bc5', blocco: 'V6.97.0' };
+window.TC_APP = { versione: '1.4.2', build: '3ac640f6', blocco: 'V6.98.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6803,6 +6803,15 @@ html.tc-guscio body{margin:0}
 #tcag .int-riga .g{min-width:0;overflow-wrap:anywhere}
 #tcag .int-codice{display:block;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--tenue);overflow-wrap:anywhere}
 #tcag .int-stato{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#tcag .agt-nota{margin:4px 0 12px;font-size:14px;color:var(--tenue)}
+#tcag .agt-conferma{margin:12px 0;padding:12px 16px;border-left:4px solid var(--oro);background:var(--bianco)}
+#tcag .agt-tab td{overflow-wrap:anywhere;padding-top:12px;padding-bottom:12px}
+#tcag .agt-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--testo)}
+#tcag .agt-stato{font-weight:600;color:var(--testo)}
+#tcag .agt-acc{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:999px;vertical-align:middle}
+#tcag .agt-acc-ok{background:var(--verde)}
+#tcag .agt-acc-spento{background:var(--tenue)}
+#tcag .agt-acc-nessuno{background:var(--rosso)}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6838,7 +6847,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.97.0';
+  var VERSIONE = 'V6.98.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -7478,7 +7487,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -7902,6 +7911,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'vps'){ vpsApri(false); }
     else if(sec === 'admin' && S.adm === 'utenti'){ if(GAC.stato === 'idle') caricaAccessiNativi(false); }       // V6.94.0: «Gestione accessi» has its own state (GAC), not ADM
     else if(sec === 'admin' && S.adm === 'interruttori'){ if(INT.stato === 'idle' || INT.stato === 'uscito' || (INT.stato === 'ok' && Date.now() - INT.agg > 60000)) caricaInterruttori(true); }       // V6.97.0: ricarica se la scheda si apre dopo 60 s dall'ultimo caricamento o dopo una sessione scaduta
+    else if(sec === 'admin' && S.adm === 'agenti'){ if(AGT.stato === 'idle' || AGT.stato === 'uscito') caricaAgenti(true); }       // V6.98.0: Agenti has its own state (AGT), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -23350,6 +23360,163 @@ function stucAzione(a, el){
     }
     put(lista, interruttoriListaHTML());
   }
+  /* =========================================================
+     AGENTI  (V6.98.0, solo admin)
+     =========================================================
+     Scheda «Agenti» in Amministrazione, gruppo «Persone e accessi» (id 'agenti').
+     Azioni 'agenti-elenco' e 'agenti-salva' della piattaforma: anagrafica degli agenti e codice Gestim.
+     Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
+     Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
+  var AGT = { stato:'idle', dati:[], errore:'', esito:null, chiede:null, modifica:'', spenta:false, giro:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); spenta = 503 (ACCESSI_NATIVI spento); giro = cambia quando l'admin apre un altro agente nel modulo
+  var AGT_CAMPI = [['nome', 'Nome'], ['email', 'Email'], ['sigla', 'Sigla'], ['telefono', 'Telefono'], ['patentino', 'Patentino'], ['codiceGestim', 'Codice Gestim']];
+  function caricaAgenti(forza){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!forza && AGT.stato === 'ok') return Promise.resolve();
+    AGT.stato = 'carico';
+    return chiama('agenti-elenco', {}).then(function(j){
+      AGT.dati = j.agenti || []; AGT.stato = 'ok'; AGT.errore = ''; AGT.spenta = false;
+    }).catch(function(e){
+      if(e && e.status === 401){ AGT.stato = 'uscito'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      AGT.spenta = !!(e && e.status === 503);
+      AGT.stato = 'errore'; AGT.errore = (e && e.message) || 'Errore';
+    }).then(function(){
+      if(AGT.stato === 'uscito') return;
+      if(S.sec === 'admin' && S.adm === 'agenti') renderCorrente();
+    });
+  }
+  // campo vuoto nella tabella: un trattino grigio, la riga resta uguale per tutti
+  function agtVuoto(v){ return v ? v : H`<span class="mut">—</span>`; }
+  function agentiListaHTML(){
+    if(AGT.stato === 'errore') return H`<div class="card"><p role="alert">${AGT.errore}</p><p><button class="btn sec t16" type="button" data-agt-riprova="1">Riprova</button></p></div>`;
+    if(AGT.stato === 'carico' && !AGT.dati.length) return H`<p class="mut">Caricamento…</p>`;
+    if(!AGT.dati.length) return H`<p class="mut">Nessun agente.</p>`;
+    return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Sigla</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
+      var cls = a.accesso === 'attivo' ? 'ok' : a.accesso === 'disattivato' ? 'spento' : 'nessuno';
+      var testo = a.accesso === 'attivo' ? 'Attivo' : a.accesso === 'disattivato' ? 'Disattivato' : 'Nessuno';
+      return H`<tr><td>${agtVuoto(a.nome)}</td><td class="agt-mono">${a.codice}</td><td class="agt-mono">${agtVuoto(a.sigla)}</td><td>${agtVuoto(a.telefono)}</td><td class="agt-mono">${agtVuoto(a.codiceGestim)}</td><td><span class="agt-stato"><span class="agt-acc agt-acc-${cls}" aria-hidden="true"></span>${testo}</span></td><td><div class="gac-az"><button class="btn sec t16" type="button" data-agt-modifica="${a.codice}">Modifica</button></div></td></tr>`;
+    })}</tbody></table>`;
+  }
+  // il modulo si disegna una volta sola: i campi restano com'erano quando l'elenco si aggiorna
+  function agentiModuloHTML(){
+    return H`<h2 id="tcag-agt-titolo">Nuovo agente</h2>
+      <p><label for="tcag-agt-nome"><b>Nome</b></label><br><input id="tcag-agt-nome" type="text" maxlength="80" autocomplete="off" class="gac-campo"></p>
+      <p><label for="tcag-agt-email"><b>Email</b></label><br><input id="tcag-agt-email" type="email" maxlength="254" autocomplete="off" class="gac-campo"></p>
+      <p class="mut agt-nota">Deve essere già in Accessi.</p>
+      <p><label for="tcag-agt-codice"><b>Codice</b></label><br><input id="tcag-agt-codice" type="text" maxlength="20" autocomplete="off" class="gac-campo"></p>
+      <p class="mut agt-nota" id="tcag-agt-codice-nota" hidden>Il codice non si cambia.</p>
+      <p><label for="tcag-agt-sigla"><b>Sigla</b></label><br><input id="tcag-agt-sigla" type="text" maxlength="6" autocomplete="off" class="gac-campo"></p>
+      <p class="mut agt-nota">I contatti sugli immobili con questa sigla arrivano a questo agente.</p>
+      <p><label for="tcag-agt-telefono"><b>Telefono</b></label><br><input id="tcag-agt-telefono" type="text" maxlength="30" autocomplete="off" class="gac-campo"></p>
+      <p><label for="tcag-agt-patentino"><b>Patentino</b></label><br><input id="tcag-agt-patentino" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
+      <p><label for="tcag-agt-gestim"><b>Codice Gestim</b></label><br><input id="tcag-agt-gestim" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
+      <p class="mut agt-nota">Il codice di questo agente in Gestim.</p>
+      <p><button class="btn pri t16" type="button" id="tcag-agt-salva">Salva</button> <button class="btn sec t16" type="button" id="tcag-agt-nuovo">Nuovo agente</button></p>`;
+  }
+  function agentiDatiModulo(box){
+    function v(n){ var c = box.querySelector('#tcag-agt-' + n); return c ? String(c.value || '').trim() : ''; }
+    return { codice: v('codice'), email: v('email'), nome: v('nome'), sigla: v('sigla').toUpperCase(), telefono: v('telefono'), patentino: v('patentino'), codiceGestim: v('gestim'), crea: !AGT.modifica };
+  }
+  // in modifica: vero se nessun campo e' cambiato rispetto all'agente in elenco
+  function agtSenzaModifiche(d){
+    var vecchio = AGT.dati.filter(function(x){ return x.codice === d.codice; })[0];
+    if(!vecchio) return false;
+    return AGT_CAMPI.every(function(c){ return String(d[c[0]] || '') === String(vecchio[c[0]] || ''); });
+  }
+  // prima di salvare: niente chiamate al server, solo la richiesta di conferma
+  function agentiChiedi(dati){
+    AGT.esito = null; AGT.chiede = null;
+    if(!dati.codice){ AGT.esito = { ok: false, testo: 'Scrivi il codice.' }; return; }
+    if(!dati.nome){ AGT.esito = { ok: false, testo: 'Scrivi il nome.' }; return; }
+    if(!dati.crea && agtSenzaModifiche(dati)){ AGT.esito = { ok: true, testo: 'Nessuna modifica.' }; return; }
+    AGT.chiede = dati;
+  }
+  // in modifica: i campi cambiati rispetto all'agente in elenco. Agente nuovo: il riepilogo di tutti i campi compilati, codice incluso
+  function agentiCambiati(d){
+    if(d.crea) return [['codice', 'Codice']].concat(AGT_CAMPI).filter(function(c){ return String(d[c[0]] || '') !== ''; }).map(function(c){
+      return H`<p class="mut">${c[1]}: ${d[c[0]]}</p>`;
+    });
+    var vecchio = AGT.dati.filter(function(x){ return x.codice === d.codice; })[0];
+    if(!vecchio) return [];
+    return AGT_CAMPI.filter(function(c){ return String(d[c[0]] || '') !== String(vecchio[c[0]] || ''); }).map(function(c){
+      return H`<p class="mut">${c[1]}: ${d[c[0]] || '—'}</p>`;
+    });
+  }
+  function agentiConfermaHTML(){
+    if(!AGT.chiede) return raw('');
+    return H`<div class="agt-conferma"><p><b>Salvare questo agente?</b></p>${agentiCambiati(AGT.chiede)}<p><button class="btn pri t16" type="button" id="tcag-agt-si">Sì, salva</button> <button class="btn sec t16" type="button" id="tcag-agt-no">No</button></p></div>`;
+  }
+  function agentiSalva(dati){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    AGT.chiede = null;
+    var giro = AGT.giro;
+    return chiama('agenti-salva', dati).then(function(){
+      AGT.esito = { ok: true, testo: 'Agente salvato.' };
+      // dopo il salvataggio il modulo resta sull'agente salvato: un secondo «Salva» e' una modifica (crea false), non una creazione doppia
+      // se nel frattempo l'admin ha aperto un altro agente o un modulo nuovo, il modulo resta com'e'
+      if(AGT.giro === giro) AGT.modifica = dati.codice;
+      toast('Agente salvato.');
+      return caricaAgenti(true);
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      AGT.esito = { ok: false, testo: (e && e.message) || 'Riprova tra poco.' };
+      if(S.sec === 'admin' && S.adm === 'agenti') renderCorrente();
+    });
+  }
+  function agentiEsitoHTML(){
+    if(!AGT.esito) return raw('');
+    if(AGT.esito.ok) return H`<p role="status" class="mut">${AGT.esito.testo}</p>`;
+    return H`<p role="alert">${AGT.esito.testo}</p>`;
+  }
+  function agtCampo(box, nome){ return box.querySelector('#tcag-agt-' + nome); }
+  function agtNomeDi(codice){
+    var a = AGT.dati.filter(function(x){ return x.codice === codice; })[0];
+    return a && a.nome ? a.nome : codice;
+  }
+  // riempie il modulo con l'agente scelto: il codice non si cambia piu'
+  function agentiModifica(box, codice){
+    var a = AGT.dati.filter(function(x){ return x.codice === codice; })[0];
+    if(!a) return;
+    var campi = { codice: a.codice, email: a.email, nome: a.nome, sigla: a.sigla, telefono: a.telefono, patentino: a.patentino, gestim: a.codiceGestim };
+    Object.keys(campi).forEach(function(n){ var c = agtCampo(box, n); if(c) c.value = campi[n] || ''; });
+    var cod = agtCampo(box, 'codice'); if(cod) cod.readOnly = true;
+    AGT.modifica = codice; AGT.esito = null; AGT.chiede = null; AGT.giro++;
+  }
+  // svuota il modulo per un agente nuovo
+  function agentiNuovoModulo(box){
+    ['codice', 'email', 'nome', 'sigla', 'telefono', 'patentino', 'gestim'].forEach(function(n){ var c = agtCampo(box, n); if(c) c.value = ''; });
+    var cod = agtCampo(box, 'codice'); if(cod) cod.readOnly = false;
+    AGT.modifica = ''; AGT.esito = null; AGT.chiede = null; AGT.giro++;
+  }
+  function renderAgentiAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(AGT.stato === 'idle') caricaAgenti(false);
+    var lista = box.querySelector('#tcag-agt-lista');
+    // il modulo si disegna una sola volta: un nuovo disegno dell'elenco non cancella quello che l'admin sta scrivendo
+    if(!lista){
+      put(box, H`<div class="narrow"><div class="card">${agentiModuloHTML()}<div id="tcag-agt-conferma"></div><div id="tcag-agt-esito"></div></div><div id="tcag-agt-lista"></div></div>`);
+      agtCampo(box, 'salva').addEventListener('click', function(){ agentiChiedi(agentiDatiModulo(box)); renderAgentiAdmin(box); });
+      agtCampo(box, 'nuovo').addEventListener('click', function(){ agentiNuovoModulo(box); renderAgentiAdmin(box); });
+      agtCampo(box, 'conferma').addEventListener('click', function(ev){
+        if(ev.target.id === 'tcag-agt-si' && AGT.chiede) agentiSalva(AGT.chiede);
+        else if(ev.target.id === 'tcag-agt-no'){ AGT.chiede = null; renderAgentiAdmin(box); }
+      });
+      lista = agtCampo(box, 'lista');
+      lista.addEventListener('click', function(ev){
+        var c = ev.target.getAttribute && ev.target.getAttribute('data-agt-modifica');
+        if(c){ agentiModifica(box, c); renderAgentiAdmin(box); }
+        else if(ev.target.getAttribute && ev.target.getAttribute('data-agt-riprova') === '1') caricaAgenti(true);
+      });
+    }
+    // 503 (ACCESSI_NATIVI spento): il modulo resta disegnato ma disabilitato
+    var spenta = AGT.spenta;
+    ['codice', 'email', 'nome', 'sigla', 'telefono', 'patentino', 'gestim', 'salva', 'nuovo'].forEach(function(n){ var c = agtCampo(box, n); if(c) c.disabled = spenta; });
+    var cod = agtCampo(box, 'codice'); if(cod) cod.readOnly = !!AGT.modifica;
+    var nota = agtCampo(box, 'codice-nota'); if(nota) nota.hidden = !AGT.modifica;
+    var tit = agtCampo(box, 'titolo'); if(tit) tit.textContent = AGT.modifica ? 'Modifica: ' + agtNomeDi(AGT.modifica) : 'Nuovo agente';
+    put(agtCampo(box, 'conferma'), agentiConfermaHTML());
+    put(agtCampo(box, 'esito'), agentiEsitoHTML());
+    put(lista, agentiListaHTML());
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -23359,7 +23526,7 @@ function stucAzione(a, el){
      ADM_GRUPPI dice dove sta ogni voce nel menu. Diana Assistant apre la Gestione Diana (#diana/personalita), che gia' ha Indietro verso Amministrazione. */
   var ADM_GRUPPI = [
     ['Lavoro di ogni giorno', [['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
-    ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi']]],
+    ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma']]]
@@ -23409,6 +23576,7 @@ function stucAzione(a, el){
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
     if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
     if(U && U.ruolo === 'admin') schede.push(['interruttori', 'Interruttori della piattaforma']);      // V6.97.0: Sistema > Interruttori della piattaforma (04e9k), admin only
+    if(U && U.ruolo === 'admin') schede.push(['agenti', 'Agenti']);      // V6.98.0: Persone e accessi > Agenti (04e9l), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -23421,6 +23589,7 @@ function stucAzione(a, el){
     if(S.adm === 'utenti'){ renderAccessiNativi(b); return; }                                  // V6.94.0
     if(S.adm === 'avvisi'){ renderAvvisi(b); return; }                                         // V6.8.5: scheda dell'admin (04e9d)
     if(S.adm === 'interruttori'){ renderInterruttoriAdmin(b); return; }                         // V6.97.0
+    if(S.adm === 'agenti'){ renderAgentiAdmin(b); return; }                                   // V6.98.0
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
