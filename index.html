@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 9c3dbf8b)
+  Guscio app Team Contato - V1.4.2 (build b5de6bc5)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.96.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.97.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '9c3dbf8b', blocco: 'V6.96.0' };
+window.TC_APP = { versione: '1.4.2', build: 'b5de6bc5', blocco: 'V6.97.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6797,6 +6797,12 @@ html.tc-guscio body{margin:0}
 @media (max-width:479px){#tcag .gac-az{flex-direction:column;align-items:stretch}
 #tcag .gac-az .btn{width:100%;justify-content:flex-start}
 }
+#tcag .int-avviso{font-weight:600;margin:0 0 8px;border-left:4px solid var(--oro);padding:12px 16px;color:var(--testo)}
+#tcag .int-riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--bordo)}
+#tcag .int-riga:last-child{border-bottom:0}
+#tcag .int-riga .g{min-width:0;overflow-wrap:anywhere}
+#tcag .int-codice{display:block;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--tenue);overflow-wrap:anywhere}
+#tcag .int-stato{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6832,7 +6838,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.96.0';
+  var VERSIONE = 'V6.97.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -7472,7 +7478,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -7728,7 +7734,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(s === 'richieste') caricaRichieste();
     else if(s === 'immobili') caricaImmobili();
     else if(s === 'documenti') caricaAlbero(true);
-    else if(s === 'admin') { if(S.adm === 'moduli') caricaAlbero(true); else if(S.adm === 'avvisi') caricaAvvisi(true); else if(S.adm === 'bp') bpAdmCarica(true); else if(S.adm === 'studio') stuaApri(true); else if(S.adm === 'strumenti') struApri(true); else if(S.adm === 'precompila') preAdmApri(true); else if(S.adm === 'vps') vpsApri(true); else if(S.adm === 'utenti') caricaAccessiNativi(true); else caricaAdm(S.adm); }       // V6.8.5: «Moduli compilabili» riprova l'albero (e la scelta)
+    else if(s === 'admin') { if(S.adm === 'moduli') caricaAlbero(true); else if(S.adm === 'avvisi') caricaAvvisi(true); else if(S.adm === 'bp') bpAdmCarica(true); else if(S.adm === 'studio') stuaApri(true); else if(S.adm === 'strumenti') struApri(true); else if(S.adm === 'precompila') preAdmApri(true); else if(S.adm === 'vps') vpsApri(true); else if(S.adm === 'utenti') caricaAccessiNativi(true); else if(S.adm === 'interruttori') caricaInterruttori(true); else caricaAdm(S.adm); }       // V6.8.5: «Moduli compilabili» riprova l'albero (e la scelta)
     else if(s === 'impostazioni') caricaImp();
     else if(s === 'campagne') caricaCamp();
     else if(s === 'diana') dgRiprova();
@@ -7895,6 +7901,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'bp'){ bpAdmCarica(false); }       // V6.14.0: Business plan has its own state (BPA), ADM.bp does not exist
     else if(sec === 'admin' && S.adm === 'vps'){ vpsApri(false); }
     else if(sec === 'admin' && S.adm === 'utenti'){ if(GAC.stato === 'idle') caricaAccessiNativi(false); }       // V6.94.0: «Gestione accessi» has its own state (GAC), not ADM
+    else if(sec === 'admin' && S.adm === 'interruttori'){ if(INT.stato === 'idle' || INT.stato === 'uscito' || (INT.stato === 'ok' && Date.now() - INT.agg > 60000)) caricaInterruttori(true); }       // V6.97.0: ricarica se la scheda si apre dopo 60 s dall'ultimo caricamento o dopo una sessione scaduta
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -23280,6 +23287,69 @@ function stucAzione(a, el){
       case 'vps-riprova': VPS.errore = null; renderCorrente(); vpsApri(true); break;
     }
   }
+  /* =========================================================
+     INTERRUTTORI DELLA PIATTAFORMA  (V6.97.0, sola lettura, solo admin)
+     =========================================================
+     ADMINISTRATION > PLATFORM SWITCHES (V6.97.0): admin only, read only, action 'sistema-interruttori'.
+     Scheda «Interruttori della piattaforma» in Amministrazione, sezione Sistema. Lo script controlla il ruolo a ogni chiamata:
+     qui si nasconde solo la scheda agli altri ruoli. Gli interruttori si cambiano sulla VPS: questa pagina non scrive niente. */
+  var INT = { stato:'idle', gruppi:[], errore:'', q:'', agg:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg = ora dell'ultimo caricamento riuscito (ms)
+  function caricaInterruttori(forza){
+    // admin only: the page state lives in INT
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!forza && INT.stato === 'ok') return Promise.resolve();
+    INT.stato = 'carico';
+    return chiama('sistema-interruttori', {}).then(function(j){
+      INT.gruppi = j.gruppi || []; INT.stato = 'ok'; INT.errore = ''; INT.agg = Date.now();
+    }).catch(function(e){
+      if(e && e.status === 401){ INT.stato = 'uscito'; return; }         // sessione scaduta: chiama() ha gia' chiamato esci(); niente ridisegno, niente nuova richiesta
+      INT.stato = 'errore'; INT.errore = (e && e.message) || 'Errore';
+    }).then(function(){
+      if(INT.stato === 'uscito') return;
+      if(S.sec === 'admin' && S.adm === 'interruttori') renderCorrente();
+    });
+  }
+  // gruppi filtrati dalla casella Cerca: q vuoto = tutto; restano solo i gruppi con almeno una voce. Non tocca l'elenco di partenza.
+  function interruttoriFiltra(gruppi, q){
+    q = String(q || '').trim().toLowerCase();
+    if(!q) return gruppi.map(function(gr){ return { gruppo: gr.gruppo, voci: gr.voci.slice() }; });
+    return gruppi.map(function(gr){
+      return { gruppo: gr.gruppo, voci: gr.voci.filter(function(v){
+        return [v.etichetta, v.frase, v.nome, gr.gruppo].some(function(t){ return String(t || '').toLowerCase().indexOf(q) >= 0; });
+      }) };
+    }).filter(function(gr){ return gr.voci.length; });
+  }
+  function interruttoriListaHTML(){
+    if(INT.stato === 'errore') return H`<div class="card"><p role="alert">${INT.errore}</p></div>`;
+    if(INT.stato === 'carico' && !INT.gruppi.length) return H`<p class="mut">Caricamento…</p>`;
+    var gruppi = interruttoriFiltra(INT.gruppi, INT.q), cerco = String(INT.q || '').trim();
+    if(!gruppi.length) return H`<p class="mut">Nessun valore trovato.</p>`;
+    var conta = gruppi.reduce(function(n, gr){ return n + gr.voci.length; }, 0);
+    return H`<p class="mut">${conta} valori${cerco ? ' trovati' : ''}</p>${gruppi.map(function(gr){
+      return H`<div class="sec-h">${gr.gruppo}</div><div class="card">${gr.voci.map(function(v){
+        var classe = v.stato === 'Acceso' ? 's-app' : (v.stato === 'Spento' || v.stato === 'Vuoto') ? 's-chiusa' : 's-corso';
+        return H`<div class="lrow int-riga"><span class="g"><b>${v.etichetta}</b><br><span class="mut">${v.frase}</span><br><span class="int-codice">${v.nome}</span></span><span class="pill ${classe} int-stato">${v.stato}</span></div>`;
+      })}</div>`;
+    })}`;
+  }
+  function renderInterruttoriAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(INT.stato === 'idle') caricaInterruttori(false);
+    var lista = box.querySelector('#tcag-int-lista');
+    // the search box is drawn once: a redraw from a background tick must not wipe what the admin is typing
+    if(!lista){
+      put(box, H`<div class="narrow"><div class="card"><p class="int-avviso">Si cambiano sulla VPS, nel file .env. Da qui si leggono soltanto.</p><p><label for="tcag-int-cerca"><b>Cerca</b></label><br><input id="tcag-int-cerca" type="search" class="gac-campo" autocomplete="off"></p></div><div id="tcag-int-lista"></div></div>`);
+      var cerca = box.querySelector('#tcag-int-cerca');
+      cerca.value = INT.q;
+      cerca.addEventListener('input', function(){
+        INT.q = this.value;
+        var l = box.querySelector('#tcag-int-lista');
+        if(l) put(l, interruttoriListaHTML());
+      });
+      lista = box.querySelector('#tcag-int-lista');
+    }
+    put(lista, interruttoriListaHTML());
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -23292,7 +23362,7 @@ function stucAzione(a, el){
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
-    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS']]]
+    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
   function admStretto(){ return !!(window.matchMedia && window.matchMedia(ADM_STRETTO).matches); }      // V6.95.0: menu del telefono e del tablet sotto 1024 px (isPhone() arriva solo a 899 px)
@@ -23338,6 +23408,7 @@ function stucAzione(a, el){
     var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
     if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
+    if(U && U.ruolo === 'admin') schede.push(['interruttori', 'Interruttori della piattaforma']);      // V6.97.0: Sistema > Interruttori della piattaforma (04e9k), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -23349,6 +23420,7 @@ function stucAzione(a, el){
     if(S.adm === 'bp'){ renderBpAdmin(b); return; }       // V6.14.0
     if(S.adm === 'utenti'){ renderAccessiNativi(b); return; }                                  // V6.94.0
     if(S.adm === 'avvisi'){ renderAvvisi(b); return; }                                         // V6.8.5: scheda dell'admin (04e9d)
+    if(S.adm === 'interruttori'){ renderInterruttoriAdmin(b); return; }                         // V6.97.0
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
