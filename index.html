@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 3ac640f6)
+  Guscio app Team Contato - V1.4.2 (build 108e08e3)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.98.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.99.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '3ac640f6', blocco: 'V6.98.0' };
+window.TC_APP = { versione: '1.4.2', build: '108e08e3', blocco: 'V6.99.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6812,6 +6812,23 @@ html.tc-guscio body{margin:0}
 #tcag .agt-acc-ok{background:var(--verde)}
 #tcag .agt-acc-spento{background:var(--tenue)}
 #tcag .agt-acc-nessuno{background:var(--rosso)}
+#tcag .ss-pannello{margin:16px 0}
+#tcag .ss-pannello h2{margin:0 0 12px}
+#tcag .ss-passo{margin:0 0 4px;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.22em;color:var(--oro-t)}
+#tcag .ss-avviso{margin:12px 0;padding:12px 16px;border-left:4px solid var(--rosso);background:var(--avorio);font-weight:600;color:var(--testo);overflow-wrap:anywhere}
+#tcag .ss-elenco{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+#tcag .ss-riga{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#tcag .ss-campo{min-height:44px;max-width:100%;border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px;font:16px var(--sans);background:var(--bianco);color:var(--testo)}
+#tcag .ss-casella{display:flex;gap:8px;align-items:center;min-height:44px;overflow-wrap:anywhere}
+#tcag .ss-casella input{width:20px;height:20px;flex:none}
+#tcag .ss-az{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#tcag .ss-az .btn{white-space:normal}
+#tcag .ss-esito{display:grid;gap:8px;padding:12px 16px;border-left:4px solid var(--verde);background:var(--bianco)}
+#tcag .ss-esito.no{border-left-color:var(--rosso)}
+@media (max-width:479px){#tcag .ss-az{flex-direction:column;align-items:stretch}
+#tcag .ss-az .btn{width:100%}
+}
+#tcag .stru-extra{margin-top:24px}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6847,7 +6864,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.98.0';
+  var VERSIONE = 'V6.99.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -22468,7 +22485,7 @@ function stuaAzione(a, el){
     c = g('stru-ct-salva'); if(c) c.disabled = !ctSporco() || !!pr || CT.salvando;
   }
   /* =========================================================
-     ADMINISTRATION > TOOLS AND SWITCHES (V6.23.0): admin only.
+     ADMINISTRATION > TOOLS AND SWITCHES (V6.23.0): admin only; V6.99.0: «Chiudi tutte le sessioni» (04e9m).
      The gate re-checks the admin role on every /ai/admin/* call.
      ========================================================= */
   var STRU = { bozza: null, salvando: false, msg: null };
@@ -22537,10 +22554,11 @@ function stuaAzione(a, el){
 
   function renderStruAdmin(box){
     if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    ssCaricaElenco(false);
     var a = document.activeElement;
     if(a && box.contains(a) && a.tagName === 'INPUT' && (a.id || '').indexOf('tcag-stru-') === 0) return;
     if(!GD.imp.ok){
-      put(box, H`<div class="narrow adm-largo">${GD.imp.stato === 'err' ? H`<div class="err" role="alert">${ic('warn', 18)}<span>Non riesco a caricare le impostazioni.${GD.imp.err ? ' ' + GD.imp.err : ''}</span><button class="btn sec sm" type="button" data-act="stru-riprova">Riprova</button></div>` : skel(2)}</div>`);
+      put(box, H`<div class="narrow adm-largo">${GD.imp.stato === 'err' ? H`<div class="err" role="alert">${ic('warn', 18)}<span>Non riesco a caricare le impostazioni.${GD.imp.err ? ' ' + GD.imp.err : ''}</span><button class="btn sec sm" type="button" data-act="stru-riprova">Riprova</button></div>` : skel(2)}<div class="stru-lista stru-extra">${ssChiudiSchedaHTML()}</div></div>`);
       return;
     }
     var B = struBozza(), S0 = struSalvato(), sl = dgSenzaLimite(), pr = struProblemi(B, sl), sp = struSporco();
@@ -22564,7 +22582,7 @@ function stuaAzione(a, el){
       <p class="dg-aiuto" id="tcag-stru-pr" role="status" ${pr ? '' : 'hidden'}>${pr}</p>
       <div class="dg-az dg-fondo"><span class="dg-sporco" id="tcag-stru-s" ${sp ? '' : 'hidden'}>Non salvato</span><button class="btn pri big" type="button" id="tcag-stru-salva" data-act="stru-salva" ${sp && !pr && !STRU.salvando ? '' : 'disabled'}>${STRU.salvando ? 'Salvo…' : 'Salva'}</button></div>
       ${STRU.msg ? H`<p class="dg-msg ${STRU.msg.t}" id="tcag-stru-esito" role="${STRU.msg.t === 'err' ? 'alert' : 'status'}">${ic(STRU.msg.t === 'err' ? 'warn' : 'check', 18)}<span>${STRU.msg.testo}</span></p>` : ''}
-      ${ctScheda()}
+      <div class="stru-lista stru-extra">${ctScheda()}${ssChiudiSchedaHTML()}</div>
     </div>`);
   }
 
@@ -22621,6 +22639,7 @@ function stuaAzione(a, el){
   function struAzione(a, el){
     if(!(U && U.ruolo === 'admin')) return;
     if(a.indexOf('stru-ct-') === 0){ ctAzione(a, el); return; }
+    if(a.indexOf('stru-ss-') === 0){ ssAzione(a, el); return; }      // V6.99.0: close all sessions (04e9m)
     switch(a){
       case 'stru-sw': {
         var k = el.getAttribute('data-k'), B = struBozza();
@@ -23361,7 +23380,7 @@ function stucAzione(a, el){
     put(lista, interruttoriListaHTML());
   }
   /* =========================================================
-     AGENTI  (V6.98.0, solo admin)
+     AGENTI  (V6.98.0, solo admin; V6.99.0: Agente uscito e Trasferisci immobili, 04e9m)
      =========================================================
      Scheda «Agenti» in Amministrazione, gruppo «Persone e accessi» (id 'agenti').
      Azioni 'agenti-elenco' e 'agenti-salva' della piattaforma: anagrafica degli agenti e codice Gestim.
@@ -23386,6 +23405,17 @@ function stucAzione(a, el){
   }
   // campo vuoto nella tabella: un trattino grigio, la riga resta uguale per tutti
   function agtVuoto(v){ return v ? v : H`<span class="mut">—</span>`; }
+  function agtDi(codice){ return AGT.dati.filter(function(x){ return x.codice === codice; })[0]; }
+  // V6.99.0: staff tools on each row (04e9m); when a tool is off the button says «Non disponibile» and has no data attribute
+  function agtStaffBottoni(a){
+    var uscito = ssDisponibile('agente-uscito')
+      ? H`<button class="btn sec t16" type="button" data-agt-uscito="${a.codice}">Agente uscito</button>`
+      : H`<button class="btn sec t16" type="button" disabled aria-label="Agente uscito: non disponibile">Non disponibile</button>`;
+    var trasf = ssDisponibile('trasferisci-immobili')
+      ? H`<button class="btn sec t16" type="button" data-agt-trasferisci="${a.codice}">Trasferisci immobili</button>`
+      : H`<button class="btn sec t16" type="button" disabled aria-label="Trasferisci immobili: non disponibile">Non disponibile</button>`;
+    return H`${uscito}${trasf}`;
+  }
   function agentiListaHTML(){
     if(AGT.stato === 'errore') return H`<div class="card"><p role="alert">${AGT.errore}</p><p><button class="btn sec t16" type="button" data-agt-riprova="1">Riprova</button></p></div>`;
     if(AGT.stato === 'carico' && !AGT.dati.length) return H`<p class="mut">Caricamento…</p>`;
@@ -23393,7 +23423,7 @@ function stucAzione(a, el){
     return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Sigla</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
       var cls = a.accesso === 'attivo' ? 'ok' : a.accesso === 'disattivato' ? 'spento' : 'nessuno';
       var testo = a.accesso === 'attivo' ? 'Attivo' : a.accesso === 'disattivato' ? 'Disattivato' : 'Nessuno';
-      return H`<tr><td>${agtVuoto(a.nome)}</td><td class="agt-mono">${a.codice}</td><td class="agt-mono">${agtVuoto(a.sigla)}</td><td>${agtVuoto(a.telefono)}</td><td class="agt-mono">${agtVuoto(a.codiceGestim)}</td><td><span class="agt-stato"><span class="agt-acc agt-acc-${cls}" aria-hidden="true"></span>${testo}</span></td><td><div class="gac-az"><button class="btn sec t16" type="button" data-agt-modifica="${a.codice}">Modifica</button></div></td></tr>`;
+      return H`<tr><td>${agtVuoto(a.nome)}</td><td class="agt-mono">${a.codice}</td><td class="agt-mono">${agtVuoto(a.sigla)}</td><td>${agtVuoto(a.telefono)}</td><td class="agt-mono">${agtVuoto(a.codiceGestim)}</td><td><span class="agt-stato"><span class="agt-acc agt-acc-${cls}" aria-hidden="true"></span>${testo}</span></td><td><div class="gac-az"><button class="btn sec t16" type="button" data-agt-modifica="${a.codice}">Modifica</button>${agtStaffBottoni(a)}</div></td></tr>`;
     })}</tbody></table>`;
   }
   // il modulo si disegna una volta sola: i campi restano com'erano quando l'elenco si aggiorna
@@ -23493,17 +23523,22 @@ function stucAzione(a, el){
     var lista = box.querySelector('#tcag-agt-lista');
     // il modulo si disegna una sola volta: un nuovo disegno dell'elenco non cancella quello che l'admin sta scrivendo
     if(!lista){
-      put(box, H`<div class="narrow"><div class="card">${agentiModuloHTML()}<div id="tcag-agt-conferma"></div><div id="tcag-agt-esito"></div></div><div id="tcag-agt-lista"></div></div>`);
+      put(box, H`<div class="narrow"><div class="card">${agentiModuloHTML()}<div id="tcag-agt-conferma"></div><div id="tcag-agt-esito"></div></div><div id="tcag-agt-ss"></div><div id="tcag-agt-lista"></div></div>`);
       agtCampo(box, 'salva').addEventListener('click', function(){ agentiChiedi(agentiDatiModulo(box)); renderAgentiAdmin(box); });
       agtCampo(box, 'nuovo').addEventListener('click', function(){ agentiNuovoModulo(box); renderAgentiAdmin(box); });
       agtCampo(box, 'conferma').addEventListener('click', function(ev){
         if(ev.target.id === 'tcag-agt-si' && AGT.chiede) agentiSalva(AGT.chiede);
         else if(ev.target.id === 'tcag-agt-no'){ AGT.chiede = null; renderAgentiAdmin(box); }
       });
+      agtCampo(box, 'ss').addEventListener('click', function(ev){ ssClicAgenti(ev, agtCampo(box, 'ss')); });
       lista = agtCampo(box, 'lista');
       lista.addEventListener('click', function(ev){
         var c = ev.target.getAttribute && ev.target.getAttribute('data-agt-modifica');
+        var u = ev.target.getAttribute && ev.target.getAttribute('data-agt-uscito');
+        var t = ev.target.getAttribute && ev.target.getAttribute('data-agt-trasferisci');
         if(c){ agentiModifica(box, c); renderAgentiAdmin(box); }
+        else if(u){ var au = agtDi(u); if(au) ssApriUscito(au.email || '', au.nome || au.codice); }
+        else if(t){ var at = agtDi(t); if(at) ssApriTrasferisci(at.sigla || '', at.nome || at.codice); }
         else if(ev.target.getAttribute && ev.target.getAttribute('data-agt-riprova') === '1') caricaAgenti(true);
       });
     }
@@ -23516,6 +23551,306 @@ function stucAzione(a, el){
     put(agtCampo(box, 'conferma'), agentiConfermaHTML());
     put(agtCampo(box, 'esito'), agentiEsitoHTML());
     put(lista, agentiListaHTML());
+    ssDisegnaAgenti(agtCampo(box, 'ss'));
+  }
+  /* =========================================================
+     STRUMENTI DELLO STAFF  (V6.99.0, solo admin)
+     =========================================================
+     Tre strumenti: agente uscito e trasferisci immobili (scheda Agenti, gruppo «Persone e accessi»)
+     e chiudi tutte le sessioni (riquadro in «Strumenti e interruttori», gruppo «Sistema»).
+     Rotte della piattaforma: GET /strumenti-staff (quali strumenti sono accesi) e
+     POST /strumenti-staff/{nome} con un passo alla volta: dati, anteprima, esegui.
+     Ogni passo manda il gettone di sessione nell'intestazione Authorization.
+     Nessuna azione cambia dati senza una conferma della pagina; il server controlla di nuovo tutto.
+     Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
+  var SS_NOMI = ['agente-uscito', 'trasferisci-immobili', 'chiudi-sessioni'];
+  var SS = { stato:'idle', attivi:{}, giro:0, ag:null, cs:{ fase:0, aperte:null, esito:null, lavoro:false } };      // stato: idle, carico, ok, spento (503 o area nativa spenta), errore
+  // area nativa accesa: stesso criterio di Salute VPS (indirizzo di prova e sessione nativa)
+  function ssNativa(){ return !!(suIndirizzoProva(location.hostname) && sessione && sessione.s); }
+  function ssDisponibile(nome){ return ssNativa() && SS.stato === 'ok' && SS.attivi[nome] === true; }
+  function ssRidisegna(){
+    SS.giro++;
+    if(S.sec === 'admin' && (S.adm === 'agenti' || S.adm === 'strumenti')) renderCorrente();
+  }
+  function ssVivo(ag){ return SS.ag === ag; }
+  // numero con la sua unita': «1 immobile», «2 immobili»
+  function ssNum(n, singolare, plurale){ return n + ' ' + (n === 1 ? singolare : plurale); }
+  function ssAvvisi(lista){ return (lista || []).map(function(t){ return H`<p class="ss-avviso" role="alert">${t}</p>`; }); }
+
+  // quali strumenti sono accesi: GET /strumenti-staff
+  function ssCaricaElenco(forza){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!ssNativa()){ SS.stato = 'spento'; return Promise.resolve(); }
+    if(!forza && SS.stato !== 'idle') return Promise.resolve();
+    SS.stato = 'carico';
+    return fetch(location.origin + '/strumenti-staff', { method:'GET', headers:{ 'Authorization':'Bearer ' + sessione.s }, cache:'no-store' }).then(function(risp){
+      return risp.json().catch(function(){ return null; }).then(function(j){
+        if(risp.status === 200 && j && j.ok === true && Array.isArray(j.strumenti)){
+          SS.attivi = {};
+          SS_NOMI.forEach(function(n){ SS.attivi[n] = false; });
+          j.strumenti.forEach(function(s){ SS.attivi[s.nome] = s.attivo === true; });
+          SS.stato = 'ok';
+        } else SS.stato = risp.status === 503 ? 'spento' : 'errore';
+      });
+    }, function(){ SS.stato = 'errore'; }).then(ssRidisegna);
+  }
+
+  // una chiamata a un passo di uno strumento: POST /strumenti-staff/{nome}, con un tempo massimo di 30 s
+  function ssChiama(nome, corpo){
+    if(!ssNativa()){ var no = new Error('Non disponibile'); no.nonDisponibile = true; return Promise.reject(no); }
+    var ctl = window.AbortController ? new window.AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 30000) : 0;
+    var opzioni = { method:'POST', headers:{ 'Authorization':'Bearer ' + sessione.s, 'Content-Type':'application/json' }, body: JSON.stringify(corpo), cache:'no-store' };
+    if(ctl) opzioni.signal = ctl.signal;
+    return fetch(location.origin + '/strumenti-staff/' + nome, opzioni).then(function(risp){
+      return risp.json().catch(function(){ return null; }).then(function(j){
+        clearTimeout(timer);
+        if(risp.status === 200 && j && typeof j === 'object') return j;
+        if(risp.status === 503){ var e503 = new Error('Non disponibile'); e503.nonDisponibile = true; e503.status = 503; throw e503; }
+        if(j && typeof j.error === 'string' && j.error){ var ej = new Error(j.error); ej.status = risp.status; throw ej; }
+        var en = new Error('Non disponibile'); en.nonDisponibile = true; en.status = risp.status; throw en;
+      });
+    }, function(){
+      clearTimeout(timer);
+      var er = new Error('Il server non risponde. Riprova tra poco.'); er.status = 0; throw er;
+    });
+  }
+
+  // un errore diventa un testo per la pagina; «Non disponibile» spegne lo strumento per questa sessione
+  function ssErrore(ag, e, nome){
+    ag.fase = 'errore';
+    ag.errore = (e && e.message) || 'Non disponibile';
+    if(e && e.nonDisponibile && nome) SS.attivi[nome] = false;
+  }
+
+  /* ---------- agente uscito ---------- */
+  function ssApriUscito(email, nome){
+    if(!ssDisponibile('agente-uscito')) return Promise.resolve();
+    var ag = { tipo:'uscito', email: String(email || ''), sigla:'', nome: String(nome || ''), fase:'carico', dati:null, anteprima:null, scelte:null, esito:null, errore:'' };
+    SS.ag = ag; ssRidisegna();
+    return ssChiama('agente-uscito', { passo:'dati' }).then(function(j){
+      ag.dati = j;
+      return ssChiama('agente-uscito', { passo:'anteprima', email: ag.email });
+    }).then(function(j){
+      if(!ssVivo(ag)) return;
+      ag.anteprima = j; ag.fase = 'anteprima';
+    }, function(e){
+      if(ssVivo(ag)) ssErrore(ag, e, 'agente-uscito');
+    }).then(ssRidisegna);
+  }
+  // le scelte della pagina: a chi va ogni richiesta, se togliere l'accesso, se gli immobili restano a lui
+  function ssLeggiUscito(el){
+    var ass = {};
+    Array.prototype.slice.call(el.querySelectorAll('select[data-ss-ric]')).forEach(function(s){
+      var id = s.getAttribute('data-ss-ric');
+      if(s.value) ass[id] = s.value;
+    });
+    var dis = el.querySelector('input[data-ss-campo="disattiva"]');
+    var imm = el.querySelector('input[data-ss-campo="immobili"]');
+    return { assegnazioni: ass, disattiva: !!(dis && dis.checked), confermaImmobili: !!(imm && imm.checked) };
+  }
+  function ssEseguiUscito(scelte){
+    var ag = SS.ag;
+    if(!(ag && ag.tipo === 'uscito' && ag.fase === 'anteprima' && ag.anteprima && ag.anteprima.ok === true)) return Promise.resolve();
+    var ass = scelte.assegnazioni || {};
+    var ric = Array.isArray(ag.anteprima.richieste) ? ag.anteprima.richieste : [];
+    if(ric.some(function(r){ return !ass[r.id]; })){ ag.errore = 'Scegli a chi va ogni richiesta.'; ssRidisegna(); return Promise.resolve(); }
+    if(ag.anteprima.immobili && ag.anteprima.immobili.n > 0 && scelte.confermaImmobili !== true){ ag.errore = 'Conferma che gli immobili restano a lui.'; ssRidisegna(); return Promise.resolve(); }
+    ag.errore = ''; ag.fase = 'lavoro'; ssRidisegna();
+    return ssChiama('agente-uscito', { passo:'esegui', email: ag.email, assegnazioni: ass, disattiva: scelte.disattiva === true, confermaImmobili: scelte.confermaImmobili === true }).then(function(j){
+      ag.fase = 'esito';
+      ag.esito = { ok: j.ok === true, testo: j.messaggio || '', errori: j.errori || [], avvisi: j.avvisi || [] };
+      if(j.ok === true) caricaAgenti(true);
+    }, function(e){
+      if(ssVivo(ag)) ssErrore(ag, e, 'agente-uscito');
+    }).then(ssRidisegna);
+  }
+
+  /* ---------- trasferisci immobili ---------- */
+  function ssApriTrasferisci(sigla, nome){
+    if(!ssDisponibile('trasferisci-immobili')) return Promise.resolve();
+    var s = String(sigla || '').trim().toUpperCase();
+    var ag = { tipo:'trasferisci', email:'', sigla: s, nome: String(nome || ''), fase:'carico', dati:null, anteprima:null, scelte:null, esito:null, errore:'' };
+    SS.ag = ag;
+    if(!s){ ag.fase = 'errore'; ag.errore = 'Questo agente non ha la sigla.'; ssRidisegna(); return Promise.resolve(); }
+    ssRidisegna();
+    return ssChiama('trasferisci-immobili', { passo:'dati' }).then(function(j){
+      if(!ssVivo(ag)) return;
+      ag.dati = j; ag.fase = 'scelta';
+    }, function(e){
+      if(ssVivo(ag)) ssErrore(ag, e, 'trasferisci-immobili');
+    }).then(ssRidisegna);
+  }
+  function ssLeggiTrasferisci(el){
+    var codici = Array.prototype.slice.call(el.querySelectorAll('input[data-ss-cod]')).filter(function(i){ return i.checked; }).map(function(i){ return i.getAttribute('data-ss-cod'); });
+    var dest = el.querySelector('select[data-ss-campo="dest"]');
+    var sposta = el.querySelector('input[data-ss-campo="sposta"]');
+    return { codici: codici, sigla: dest ? dest.value : '', spostaRichieste: !!(sposta && sposta.checked) };
+  }
+  function ssAnteprimaTrasferisci(scelte){
+    var ag = SS.ag;
+    if(!(ag && ag.tipo === 'trasferisci' && ag.fase === 'scelta')) return Promise.resolve();
+    var codici = Array.isArray(scelte.codici) ? scelte.codici : [];
+    var sigla = String(scelte.sigla || '');
+    if(!codici.length){ ag.errore = 'Scegli almeno un immobile.'; ssRidisegna(); return Promise.resolve(); }
+    if(!sigla){ ag.errore = 'Scegli chi riceve gli immobili.'; ssRidisegna(); return Promise.resolve(); }
+    ag.scelte = { codici: codici.slice(), sigla: sigla, spostaRichieste: scelte.spostaRichieste === true };
+    ag.errore = ''; ag.fase = 'carico'; ssRidisegna();
+    return ssChiama('trasferisci-immobili', { passo:'anteprima', codici: ag.scelte.codici, sigla: ag.scelte.sigla, spostaRichieste: ag.scelte.spostaRichieste }).then(function(j){
+      if(!ssVivo(ag)) return;
+      ag.anteprima = j; ag.fase = 'anteprima';
+    }, function(e){
+      if(ssVivo(ag)) ssErrore(ag, e, 'trasferisci-immobili');
+    }).then(ssRidisegna);
+  }
+  // esegue quello che l'admin ha visto nell'anteprima (SS.ag.scelte), non quello che c'e' ora nella pagina
+  function ssEseguiTrasferisci(){
+    var ag = SS.ag;
+    if(!(ag && ag.tipo === 'trasferisci' && ag.fase === 'anteprima' && ag.anteprima && ag.anteprima.ok === true && ag.scelte)) return Promise.resolve();
+    var sc = ag.scelte;
+    ag.errore = ''; ag.fase = 'lavoro'; ssRidisegna();
+    return ssChiama('trasferisci-immobili', { passo:'esegui', codici: sc.codici, sigla: sc.sigla, spostaRichieste: sc.spostaRichieste }).then(function(j){
+      ag.fase = 'esito';
+      ag.esito = { ok: j.ok === true, testo: j.messaggio || '', errori: j.errori || [], avvisi: j.avvisi || [] };
+      if(j.ok === true) caricaAgenti(true);
+    }, function(e){
+      if(ssVivo(ag)) ssErrore(ag, e, 'trasferisci-immobili');
+    }).then(ssRidisegna);
+  }
+
+  function ssAnnulla(){ SS.ag = null; ssRidisegna(); }
+
+  /* ---------- disegno del pannello ---------- */
+  function ssDestinatari(ag){
+    var d = ag.dati && Array.isArray(ag.dati.destinatari) ? ag.dati.destinatari : [];
+    return d.filter(function(x){ return x && x.email !== ag.email; });
+  }
+  function ssSelectRichiesta(r, dest){
+    return H`<div class="ss-riga"><span>${r.id}: ${r.tipo}</span><select class="ss-campo" data-ss-ric="${r.id}" aria-label="A chi va la richiesta ${r.id}"><option value="">A chi va?</option>${dest.map(function(d){ return H`<option value="${d.email}">${d.nome}</option>`; })}</select></div>`;
+  }
+  function ssPasso(ag){
+    var t = ag.fase === 'anteprima' ? 'Passo 1 di 3 · Anteprima' : ag.fase === 'lavoro' ? 'Passo 2 di 3 · Conferma' : ag.fase === 'esito' ? 'Passo 3 di 3 · Esito' : '';
+    return t ? H`<p class="ss-passo">${t}</p>` : raw('');
+  }
+  function ssCorpoUscito(ag){
+    var a = ag.anteprima || {};
+    if(!a.ok) return H`${ssAvvisi(a.errori)}<div class="ss-az"><button class="btn sec t16" type="button" data-ss="annulla">Chiudi</button></div>`;
+    var im = a.immobili || { n: 0, codici: [] };
+    var codici = Array.isArray(im.codici) ? im.codici : [];
+    var ric = Array.isArray(a.richieste) ? a.richieste : [];
+    var dest = ssDestinatari(ag);
+    return H`<p>${ssNum(im.n || 0, 'immobile', 'immobili')} a suo nome.</p>${codici.length ? H`<ul class="ss-elenco">${codici.map(function(c){ return H`<li>${c}</li>`; })}</ul>` : ''}<p>${ssNum(a.richiesteConImmobile || 0, 'richiesta aperta sui suoi immobili', 'richieste aperte sui suoi immobili')}: restano lì.</p><p>${ssNum(ric.length, 'richiesta aperta da passare ad altri.', 'richieste aperte da passare ad altri.')}</p>${ric.map(function(r){ return ssSelectRichiesta(r, dest); })}${ssAvvisi(a.avvisi)}<label class="ss-casella"><input type="checkbox" data-ss-campo="disattiva" checked> Togli l'accesso al portale</label>${(im.n || 0) > 0 ? H`<label class="ss-casella"><input type="checkbox" data-ss-campo="immobili"> Gli immobili restano a lui</label><p class="mut">Prima puoi usare «Trasferisci immobili».</p>` : ''}${ag.errore ? H`<p class="ss-avviso" role="alert">${ag.errore}</p>` : ''}<div class="ss-az"><button class="btn pri t16" type="button" data-ss="uscito-si">Sì, conferma</button><button class="btn sec t16" type="button" data-ss="annulla">Annulla</button></div>`;
+  }
+  function ssCorpoScelta(ag){
+    var imm = ag.dati && Array.isArray(ag.dati.immobili) ? ag.dati.immobili.filter(function(i){ return String(i.sigla).toUpperCase() === ag.sigla; }) : [];
+    var agenti = ag.dati && Array.isArray(ag.dati.agenti) ? ag.dati.agenti.filter(function(a){ return a.destinazione === true && a.sigla !== ag.sigla; }) : [];
+    if(!imm.length) return H`<p>Nessun immobile a suo nome.</p><div class="ss-az"><button class="btn sec t16" type="button" data-ss="annulla">Chiudi</button></div>`;
+    return H`${imm.map(function(i){ return H`<label class="ss-casella"><input type="checkbox" data-ss-cod="${i.codice}" checked> ${i.codice} — ${i.titolo} (${i.stato})</label>`; })}<label>Chi riceve gli immobili<select class="ss-campo" data-ss-campo="dest"><option value="">Scegli…</option>${agenti.map(function(a){ return H`<option value="${a.sigla}">${a.nome}</option>`; })}</select></label><label class="ss-casella"><input type="checkbox" data-ss-campo="sposta" checked> Sposta anche le richieste aperte</label>${ag.errore ? H`<p class="ss-avviso" role="alert">${ag.errore}</p>` : ''}<div class="ss-az"><button class="btn pri t16" type="button" data-ss="tras-anteprima">Vedi anteprima</button><button class="btn sec t16" type="button" data-ss="annulla">Annulla</button></div>`;
+  }
+  function ssCorpoTrasAnteprima(ag){
+    var a = ag.anteprima || {};
+    var avvisi = ssAvvisi(a.avvisi);
+    if(!a.ok) return H`${avvisi}${ssAvvisi(a.errori)}<div class="ss-az"><button class="btn sec t16" type="button" data-ss="tras-indietro">Indietro</button><button class="btn sec t16" type="button" data-ss="annulla">Annulla</button></div>`;
+    var imm = Array.isArray(a.immobili) ? a.immobili : [];
+    var gia = Array.isArray(a.gia) ? a.gia : [];
+    var sp = a.richieste && Array.isArray(a.richieste.spostate) ? a.richieste.spostate : [];
+    var nome = a.dest ? a.dest.nome : '';
+    return H`${avvisi}<p>${imm.length} ${imm.length === 1 ? 'immobile va' : 'immobili vanno'} a ${nome}.</p><ul class="ss-elenco">${imm.map(function(i){ return H`<li>${i.codice} — ${i.titolo}</li>`; })}</ul>${gia.length ? H`<p>${ssNum(gia.length, 'immobile è già suo.', 'immobili sono già suoi.')}</p>` : ''}${a.spostaRichieste ? H`<p>${ssNum(sp.length, 'richiesta aperta passa', 'richieste aperte passano')} con gli immobili.</p>` : ''}${ag.errore ? H`<p class="ss-avviso" role="alert">${ag.errore}</p>` : ''}<div class="ss-az"><button class="btn pri t16" type="button" data-ss="tras-si">Sì, trasferisci</button><button class="btn sec t16" type="button" data-ss="tras-indietro">Indietro</button><button class="btn sec t16" type="button" data-ss="annulla">Annulla</button></div>`;
+  }
+  // esito di un passo: il testo del server com'e', gli errori e gli avvisi in evidenza
+  function ssEsitoHTML(e){
+    var ok = e.ok === true;
+    return H`<div class="ss-esito ${ok ? '' : 'no'}">${ok ? H`<p role="status">${e.testo}</p>` : H`${ssAvvisi(e.errori)}<p>${e.testo}</p>`}${ssAvvisi(e.avvisi)}<div class="ss-az"><button class="btn sec t16" type="button" data-ss="annulla">Chiudi</button></div></div>`;
+  }
+  function ssCorpo(ag){
+    if(ag.fase === 'carico' || ag.fase === 'lavoro') return H`<p class="mut">Attendi…</p>`;
+    if(ag.fase === 'errore') return H`<p class="ss-avviso" role="alert">${ag.errore}</p><div class="ss-az"><button class="btn sec t16" type="button" data-ss="annulla">Chiudi</button></div>`;
+    if(ag.fase === 'esito') return ssEsitoHTML(ag.esito || { ok:false, testo:'', errori:[], avvisi:[] });
+    if(ag.tipo === 'uscito') return ag.fase === 'anteprima' ? ssCorpoUscito(ag) : raw('');
+    if(ag.fase === 'scelta') return ssCorpoScelta(ag);
+    return ag.fase === 'anteprima' ? ssCorpoTrasAnteprima(ag) : raw('');
+  }
+  function ssPannelloHTML(){
+    var ag = SS.ag;
+    if(!ag) return raw('');
+    var titolo = ag.tipo === 'uscito' ? 'Agente uscito: ' + ag.nome : 'Trasferisci immobili: ' + ag.nome;
+    return H`<section class="card ss-pannello" aria-labelledby="tcag-ss-titolo">${ssPasso(ag)}<h2 id="tcag-ss-titolo" tabindex="-1">${titolo}</h2>${ssCorpo(ag)}</section>`;
+  }
+  // la pagina Agenti chiama questa funzione a ogni disegno: si riscrive solo se lo stato e' cambiato
+  function ssDisegnaAgenti(el){
+    if(!el) return;
+    ssCaricaElenco(false);
+    if(el.ssGiro === SS.giro) return;
+    el.ssGiro = SS.giro;
+    put(el, ssPannelloHTML());
+    if(SS.ag && el.querySelector){ var h = el.querySelector('#tcag-ss-titolo'); if(h && h.focus) h.focus(); }
+  }
+  // i pulsanti del pannello (data-ss) della pagina Agenti
+  function ssClicAgenti(ev, el){
+    var t = ev && ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-ss') : null;
+    switch(t){
+      case 'uscito-si': return ssEseguiUscito(ssLeggiUscito(el));
+      case 'tras-anteprima': return ssAnteprimaTrasferisci(ssLeggiTrasferisci(el));
+      case 'tras-si': return ssEseguiTrasferisci();
+      case 'tras-indietro': if(SS.ag){ SS.ag.fase = 'scelta'; SS.ag.errore = ''; ssRidisegna(); } return undefined;
+      case 'annulla': ssAnnulla(); return undefined;
+      default: return undefined;
+    }
+  }
+
+  /* ---------- chiudi tutte le sessioni (riquadro in Strumenti e interruttori) ---------- */
+  function ssCsBlocco(){
+    var cs = SS.cs;
+    if(!ssDisponibile('chiudi-sessioni')) return H`<div class="ss-az"><button class="btn sec t16" type="button" disabled aria-disabled="true">Non disponibile</button></div>`;
+    if(cs.lavoro) return H`<p class="mut">Attendi…</p>`;
+    var esito = !cs.esito ? raw('') : cs.esito.ok ? H`<p role="status">${cs.esito.testo}</p>` : H`<p class="ss-avviso" role="alert">${cs.esito.testo}</p>`;
+    if(cs.fase === 1) return H`${cs.aperte != null ? H`<p>${ssNum(cs.aperte, 'sessione aperta ora.', 'sessioni aperte ora.')}</p>` : ''}<p class="ss-avviso" role="alert">Tutti, compreso te, dovranno accedere di nuovo.</p><div class="ss-az"><button class="btn pri t16" type="button" data-act="stru-ss-cs-si1">Sì, continua</button><button class="btn sec t16" type="button" data-act="stru-ss-cs-no">Annulla</button></div>${esito}`;
+    if(cs.fase === 2) return H`<p><b>Ultima conferma: chiudo tutte le sessioni?</b></p><div class="ss-az"><button class="btn pri t16" type="button" data-act="stru-ss-cs-si2">Sì, chiudi tutte</button><button class="btn sec t16" type="button" data-act="stru-ss-cs-no">Annulla</button></div>${esito}`;
+    return H`<div class="ss-az"><button class="btn sec t16" type="button" data-act="stru-ss-cs-apri">Chiudi tutte le sessioni</button></div>${esito}`;
+  }
+  function ssChiudiSchedaHTML(){
+    if(!(U && U.ruolo === 'admin')) return raw('');
+    var pronto = ssDisponibile('chiudi-sessioni');
+    return H`<section class="card stru-riga" id="tcag-ss-cs" aria-labelledby="tcag-ss-cs-h"><div class="stru-testa"><span class="stru-ico" aria-hidden="true">${ic('logout', 28)}</span><h2 id="tcag-ss-cs-h">Chiudi tutte le sessioni</h2><span class="pill ${pronto ? 's-app' : 's-nuova'}" id="tcag-ss-cs-st">${pronto ? 'Disponibile' : 'Non disponibile'}</span></div><div class="stru-corpo"><p class="mut">Tutti escono dall'Area Agenti.</p>${ssCsBlocco()}</div></section>`;
+  }
+  // POST {passo:'anteprima'}: quante sessioni sono aperte ora. Non chiude niente.
+  function ssCsApri(){
+    if(!ssDisponibile('chiudi-sessioni')) return Promise.resolve();
+    SS.cs.fase = 1; SS.cs.aperte = null; SS.cs.esito = null; ssRidisegna();
+    return ssChiama('chiudi-sessioni', { passo:'anteprima' }).then(function(j){
+      SS.cs.aperte = j.aperte;
+    }, function(e){
+      SS.cs.fase = 0; SS.cs.esito = { ok:false, testo: e.message || 'Non disponibile' };
+      if(e.nonDisponibile) SS.attivi['chiudi-sessioni'] = false;
+    }).then(ssRidisegna);
+  }
+  function ssCsConferma1(){
+    if(SS.cs.fase === 1){ SS.cs.fase = 2; ssRidisegna(); }
+  }
+  // POST {passo:'esegui', conferma:true}: solo dalla seconda conferma, e una volta sola alla volta
+  function ssCsEsegui(){
+    var cs = SS.cs;
+    if(cs.fase !== 2 || cs.lavoro) return Promise.resolve();
+    cs.lavoro = true; cs.esito = null; ssRidisegna();
+    return ssChiama('chiudi-sessioni', { passo:'esegui', conferma:true }).then(function(j){
+      cs.esito = j.ok === true ? { ok:true, testo: (j.messaggio || '') + ' Sessioni chiuse: ' + j.chiuse + '.' } : { ok:false, testo: j.error || 'Non riuscito.' };
+    }, function(e){
+      cs.esito = { ok:false, testo: e.message || 'Non riuscito.' };
+      if(e.nonDisponibile) SS.attivi['chiudi-sessioni'] = false;
+    }).then(function(){ cs.lavoro = false; cs.fase = 0; ssRidisegna(); });
+  }
+  function ssCsAnnulla(){ SS.cs.fase = 0; ssRidisegna(); }
+
+  // le azioni del riquadro (data-act stru-ss-*), passate qui da struAzione (04e9h)
+  function ssAzione(a, el){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    switch(a){
+      case 'stru-ss-cs-apri': return ssCsApri();
+      case 'stru-ss-cs-si1': ssCsConferma1(); break;
+      case 'stru-ss-cs-si2': return ssCsEsegui();
+      case 'stru-ss-cs-no': ssCsAnnulla(); break;
+    }
+    return Promise.resolve();
   }
 
   /* =========================================================
