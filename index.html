@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 108e08e3)
+  Guscio app Team Contato - V1.4.2 (build ae89c1c2)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.99.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.100.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '108e08e3', blocco: 'V6.99.0' };
+window.TC_APP = { versione: '1.4.2', build: 'ae89c1c2', blocco: 'V6.100.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6829,6 +6829,24 @@ html.tc-guscio body{margin:0}
 #tcag .ss-az .btn{width:100%}
 }
 #tcag .stru-extra{margin-top:24px}
+#tcag .ann-conta{margin:0 0 8px;font-weight:600;color:var(--testo)}
+#tcag .ann-foglio{margin:0 0 12px;padding:12px 16px;border-left:4px solid var(--oro-s);background:var(--avorio);color:var(--testo);font-weight:600}
+#tcag .ann-filtri{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#tcag .ann-filtri .gac-campo{flex:1 1 200px;min-width:0;max-width:100%}
+#tcag .ann-casella{display:flex;gap:8px;align-items:center;min-height:44px}
+#tcag .ann-casella input{width:20px;height:20px;flex:none}
+#tcag .ann-scelte{display:flex;flex-wrap:wrap;gap:8px}
+#tcag .ann-int{min-height:44px}
+#tcag .ann-int[aria-pressed=true]{background:var(--nv);border-color:var(--nv);color:var(--bianco)}
+#tcag .ann-nota summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--nv);font-weight:600}
+#tcag .ann-nota textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;height:auto;min-height:88px;margin:8px 0;padding:8px 12px;font:16px var(--sans)}
+#tcag .ann-avviso{margin:4px 0 0;color:var(--rosso);font-weight:600;overflow-wrap:anywhere}
+#tcag .ann-pagine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+#tcag .ann-conferma{margin:0 0 16px}
+#tcag .ann-tab td{overflow-wrap:anywhere;padding-top:12px;padding-bottom:12px}
+@media (max-width:479px){#tcag .ann-tab{display:block;overflow-x:auto;max-width:100%}
+#tcag .ann-filtri .gac-campo{flex-basis:100%}
+}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6864,7 +6882,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.99.0';
+  var VERSIONE = 'V6.100.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -7504,7 +7522,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -23852,6 +23870,139 @@ function stucAzione(a, el){
     }
     return Promise.resolve();
   }
+  /* =========================================================
+     ANNUNCI  (V6.100.0, solo admin)
+     =========================================================
+     Scheda «Annunci» in Amministrazione, gruppo «Annunci e sito» (id 'annunci').
+     Azioni 'annunci-elenco' e 'annunci-salva' della piattaforma: elenco degli annunci, in evidenza, prezzo riservato e nota interna.
+     Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
+     Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
+  var ANN = { stato:'idle', dati:[], errore:'', spenta:false, totale:0, pagina:1, perPagina:50, inEvidenza:0, sitoMostra:6, foglio:false, testo:'', solo:false, chiede:null, esito:null, bozze:{}, seq:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); spenta = 503 (ACCESSI_NATIVI spento)
+  var ANN_STATI = {'PUBBLICATO':'Pubblicato','DA PUBBLICARE':'Da pubblicare','ARCHIVIATO':'Archiviato'};
+  var ANN_DOMANDE = {inEvidenza:['Togliere questo annuncio da in evidenza?','Mettere in evidenza questo annuncio?'], prezzoRiservato:['Mostrare il prezzo di questo annuncio?','Nascondere il prezzo di questo annuncio?']};
+  function caricaAnnunci(forza, pagina){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!forza && ANN.stato === 'ok') return Promise.resolve();
+    var pag = pagina || ANN.pagina; var mio = ++ANN.seq;
+    ANN.stato = 'carico';
+    return chiama('annunci-elenco', {testo: ANN.testo, soloEvidenza: ANN.solo, pagina: pag}).then(function(j){
+      if(mio !== ANN.seq) return;      // ne e' partita un'altra dopo: questa risposta e' vecchia
+      ANN.dati = j.annunci || []; ANN.totale = j.totale || 0; ANN.pagina = j.pagina || pag; ANN.perPagina = j.perPagina || 50;
+      ANN.inEvidenza = j.inEvidenza || 0; ANN.sitoMostra = j.sitoMostra || 6; ANN.foglio = j.foglioComanda === true;
+      ANN.stato = 'ok'; ANN.errore = ''; ANN.spenta = false;
+    }).catch(function(e){
+      if(mio !== ANN.seq) return;      // risposta vecchia: non tocca la pagina ne' l'elenco
+      if(e && e.status === 401){ ANN.stato = 'uscito'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      ANN.spenta = !!(e && e.status === 503);
+      ANN.stato = 'errore'; ANN.errore = (e && e.message) || 'Errore';
+    }).then(function(){
+      if(mio !== ANN.seq || ANN.stato === 'uscito') return;
+      if(S.sec === 'admin' && S.adm === 'annunci') renderCorrente();
+    });
+  }
+  function annDi(codice){ return ANN.dati.filter(function(x){ return x.codice === codice; })[0]; }
+  // con il server spento o il foglio che comanda gli interruttori restano visibili ma non si toccano
+  function annDis(){ return ANN.spenta || ANN.foglio ? raw(' disabled') : ''; }
+  function annunciTestataHTML(){
+    if(ANN.stato !== 'ok') return raw('');
+    var n = ANN.inEvidenza;
+    var fuori = n - ANN.sitoMostra;
+    return H`<p class="ann-conta" role="status">In evidenza: ${n} ${n === 1 ? 'annuncio' : 'annunci'}. Il sito ne mostra ${ANN.sitoMostra}.</p>${n > ANN.sitoMostra ? H`<p class="ann-conta">${fuori === 1 ? 'Un annuncio in evidenza non si vede sul sito.' : fuori + ' annunci in evidenza non si vedono sul sito.'}</p>` : ''}${ANN.foglio ? H`<div class="ann-foglio"><p>Oggi comanda il foglio Immobili.</p><p>Qui puoi solo guardare.</p></div>` : ''}`;
+  }
+  function annunciFiltriHTML(){
+    return H`<div class="ann-filtri"><label for="tcag-ann-testo"><b>Cerca</b></label><input id="tcag-ann-testo" type="search" maxlength="80" autocomplete="off" class="gac-campo" placeholder="Cerca codice, titolo o zona"><label class="ann-casella"><input id="tcag-ann-solo" type="checkbox"> Solo in evidenza</label><button class="btn pri t16" type="button" id="tcag-ann-cerca">Cerca</button></div>`;
+  }
+  function annunciRigaHTML(a){
+    var bozza = Object.prototype.hasOwnProperty.call(ANN.bozze, a.codice) ? ANN.bozze[a.codice] : null;
+    return H`<tr><td class="agt-mono">${a.codice}</td><td>${a.titolo}${a.avvisi ? H`<p class="ann-avviso">${a.avvisi}</p>` : ''}</td><td>${a.zona || '—'}</td><td>${a.agente || '—'}</td><td>${ANN_STATI[a.stato] || a.stato}</td><td><div class="ann-scelte"><button class="btn sec t16 ann-int" type="button" aria-pressed="${a.inEvidenza ? 'true' : 'false'}" data-ann-evidenza="${a.codice}"${annDis()}>In evidenza</button><button class="btn sec t16 ann-int" type="button" aria-pressed="${a.prezzoRiservato ? 'true' : 'false'}" data-ann-prezzo="${a.codice}"${annDis()}>Prezzo riservato</button></div></td><td><details class="ann-nota"${bozza !== null ? raw(' open') : ''}><summary>Nota interna</summary><textarea class="gac-campo" maxlength="2000" rows="3" aria-label="Nota interna di ${a.codice}" data-ann-bozza="${a.codice}"${annDis()}>${bozza !== null ? bozza : (a.noteInterne || '')}</textarea><p class="mut">Solo per l'agenzia. Il sito non la mostra.</p><button class="btn sec t16" type="button" data-ann-nota="${a.codice}"${annDis()}>Salva nota</button></details></td></tr>`;
+  }
+  function annunciPagineHTML(){
+    var pagine = Math.max(1, Math.ceil(ANN.totale / ANN.perPagina));
+    return H`<div class="ann-pagine"><button class="btn sec t16" type="button" data-ann-pagina="${ANN.pagina - 1}" ${ANN.pagina <= 1 ? raw('disabled') : ''}>Indietro</button><span>Pagina ${ANN.pagina} di ${pagine} (${ANN.totale} annunci)</span><button class="btn sec t16" type="button" data-ann-pagina="${ANN.pagina + 1}" ${ANN.pagina >= pagine ? raw('disabled') : ''}>Avanti</button></div>`;
+  }
+  function annunciListaHTML(){
+    if(ANN.stato === 'errore') return H`<div class="card"><p role="alert">${ANN.errore}</p><p><button class="btn sec t16" type="button" data-ann-riprova="1">Riprova</button></p></div>`;
+    if(ANN.stato === 'carico' && !ANN.dati.length) return H`<p class="mut">Caricamento…</p>`;
+    if(!ANN.dati.length) return H`<p class="mut">Nessun annuncio.</p>`;
+    return H`<table class="camp-tab gac-tab ann-tab"><thead><tr><th scope="col">Codice</th><th scope="col">Titolo</th><th scope="col">Zona</th><th scope="col">Agente</th><th scope="col">Stato</th><th scope="col">Sito</th><th scope="col">Nota interna</th></tr></thead><tbody>${ANN.dati.map(annunciRigaHTML)}</tbody></table>${ANN.totale > ANN.perPagina ? annunciPagineHTML() : ''}`;
+  }
+  // prima di salvare: niente chiamate al server, solo la richiesta di conferma
+  function annunciChiedi(codice, campo, valore){
+    ANN.esito = null;
+    var a = annDi(codice);
+    if(!a) return;
+    var domanda = campo === 'noteInterne' ? 'Salvare la nota interna?' : ANN_DOMANDE[campo][valore ? 1 : 0];
+    ANN.chiede = { codice: codice, titolo: a.titolo || '', campo: campo, valore: valore, domanda: domanda };
+  }
+  function annunciConfermaHTML(){
+    if(!ANN.chiede) return raw('');
+    var c = ANN.chiede;
+    return H`<div class="card ann-conferma"><p><b>${c.domanda}</b></p><p class="mut">${c.codice} · ${c.titolo}</p><p><button class="btn pri t16" type="button" id="tcag-ann-si">Sì, salva</button> <button class="btn sec t16" type="button" id="tcag-ann-no">No</button></p></div>`;
+  }
+  function annunciSalva(){
+    var c = ANN.chiede;
+    if(!(U && U.ruolo === 'admin') || !c) return Promise.resolve();
+    ANN.chiede = null;
+    var dati = { codice: c.codice }; dati[c.campo] = c.valore;
+    return chiama('annunci-salva', dati).then(function(){
+      ANN.esito = { ok: true, testo: 'Annuncio salvato.' };
+      toast('Annuncio salvato.');
+      if(c.campo === 'noteInterne') delete ANN.bozze[c.codice];
+      return caricaAnnunci(true);
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      ANN.esito = { ok: false, testo: (e && e.message) || 'Riprova tra poco.' };      // il testo del server com'e' (anche il 409)
+      if(S.sec === 'admin' && S.adm === 'annunci') renderCorrente();
+    });
+  }
+  function annunciEsitoHTML(){
+    if(!ANN.esito) return raw('');
+    if(ANN.esito.ok) return H`<p role="status" class="ss-esito">${ANN.esito.testo}</p>`;
+    return H`<p role="alert" class="ss-esito no">${ANN.esito.testo}</p>`;
+  }
+  function renderAnnunciAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(ANN.stato === 'idle') caricaAnnunci(false);
+    // il disegno della scheda si fa una volta sola: i filtri e la conferma restano com'erano quando l'elenco si aggiorna
+    if(!box.querySelector('#tcag-ann-lista')){
+      put(box, H`<div class="narrow"><div id="tcag-ann-testata"></div><div class="card">${annunciFiltriHTML()}</div><div id="tcag-ann-conferma"></div><div id="tcag-ann-esito"></div><div id="tcag-ann-lista"></div></div>`);
+      box.querySelector('#tcag-ann-cerca').addEventListener('click', function(){
+        ANN.testo = String(box.querySelector('#tcag-ann-testo').value || '').trim();
+        ANN.solo = !!box.querySelector('#tcag-ann-solo').checked;
+        ANN.pagina = 1;
+        caricaAnnunci(true);
+      });
+      box.querySelector('#tcag-ann-conferma').addEventListener('click', function(ev){
+        if(ev.target.id === 'tcag-ann-si'){ annunciSalva(); renderAnnunciAdmin(box); }
+        else if(ev.target.id === 'tcag-ann-no'){ ANN.chiede = null; renderAnnunciAdmin(box); }
+      });
+      box.querySelector('#tcag-ann-lista').addEventListener('click', function(ev){
+        var el = ev.target;
+        var cod = el.getAttribute && el.getAttribute('data-ann-evidenza');
+        var prz = el.getAttribute && el.getAttribute('data-ann-prezzo');
+        var nota = el.getAttribute && el.getAttribute('data-ann-nota');
+        var pag = el.getAttribute && el.getAttribute('data-ann-pagina');
+        var riprova = el.getAttribute && el.getAttribute('data-ann-riprova');
+        if(cod){ var r1 = annDi(cod); if(r1) annunciChiedi(cod, 'inEvidenza', !r1.inEvidenza); renderAnnunciAdmin(box); }
+        else if(prz){ var r2 = annDi(prz); if(r2) annunciChiedi(prz, 'prezzoRiservato', !r2.prezzoRiservato); renderAnnunciAdmin(box); }
+        else if(nota){ var t = el.parentNode && el.parentNode.querySelector('textarea'); ANN.bozze[nota] = String(t ? t.value : ''); annunciChiedi(nota, 'noteInterne', String(t ? t.value : '').trim()); renderAnnunciAdmin(box); }
+        else if(pag){ caricaAnnunci(true, Number(pag)); }
+        else if(riprova === '1') caricaAnnunci(true);
+      });
+      box.querySelector('#tcag-ann-lista').addEventListener('input', function(ev){
+        var el = ev.target; var c = el && el.getAttribute && el.getAttribute('data-ann-bozza');
+        if(c) ANN.bozze[c] = String(el.value == null ? '' : el.value);
+      });
+      // i filtri restano scritti quando si torna nella scheda (il disegno si fa una volta sola)
+      box.querySelector('#tcag-ann-testo').value = ANN.testo;
+      box.querySelector('#tcag-ann-solo').checked = ANN.solo;
+    }
+    put(box.querySelector('#tcag-ann-testata'), annunciTestataHTML());
+    put(box.querySelector('#tcag-ann-conferma'), annunciConfermaHTML());
+    put(box.querySelector('#tcag-ann-esito'), annunciEsitoHTML());
+    put(box.querySelector('#tcag-ann-lista'), annunciListaHTML());
+    ['tcag-ann-testo', 'tcag-ann-solo', 'tcag-ann-cerca'].forEach(function(id){ var c = box.querySelector('#' + id); if(c) c.disabled = ANN.spenta; });
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -23863,6 +24014,7 @@ function stucAzione(a, el){
     ['Lavoro di ogni giorno', [['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan']]],
+    ['Annunci e sito', [['annunci', 'Annunci']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma']]]
   ];
@@ -23912,6 +24064,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
     if(U && U.ruolo === 'admin') schede.push(['interruttori', 'Interruttori della piattaforma']);      // V6.97.0: Sistema > Interruttori della piattaforma (04e9k), admin only
     if(U && U.ruolo === 'admin') schede.push(['agenti', 'Agenti']);      // V6.98.0: Persone e accessi > Agenti (04e9l), admin only
+    if(U && U.ruolo === 'admin') schede.push(['annunci', 'Annunci']);      // V6.100.0: Annunci e sito > Annunci (04e9n), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -23925,6 +24078,7 @@ function stucAzione(a, el){
     if(S.adm === 'avvisi'){ renderAvvisi(b); return; }                                         // V6.8.5: scheda dell'admin (04e9d)
     if(S.adm === 'interruttori'){ renderInterruttoriAdmin(b); return; }                         // V6.97.0
     if(S.adm === 'agenti'){ renderAgentiAdmin(b); return; }                                   // V6.98.0
+    if(S.adm === 'annunci'){ renderAnnunciAdmin(b); return; }                                 // V6.100.0
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
