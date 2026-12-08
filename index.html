@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 20dfd94c)
+  Guscio app Team Contato - V1.4.2 (build 2adeabe2)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.102.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.103.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '20dfd94c', blocco: 'V6.102.0' };
+window.TC_APP = { versione: '1.4.2', build: '2adeabe2', blocco: 'V6.103.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6889,6 +6889,21 @@ html.tc-guscio body{margin:0}
 #tcag .gst-int{min-height:44px}
 @media (max-width:479px){#tcag .gst-et{display:inline}
 }
+#tcag .cmp-salva{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;max-width:100%}
+#tcag .cmp-salva label{flex:1 1 100%;font-size:13px}
+#tcag .cmp-salva input{height:44px;border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px;width:100%;max-width:100%;box-sizing:border-box;flex:1 1 220px}
+#tcag .cmp-salva input:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .cmp-salva .btn,
+#tcag .cmp-az .btn,
+#tcag .cmp-testa .btn{min-height:44px}
+#tcag .cmp-err{color:var(--rosso);flex:1 1 100%;margin:0}
+#tcag .cmp-riga{flex-wrap:wrap}
+#tcag .cmp-nm{min-width:0;overflow-wrap:anywhere}
+#tcag .cmp-az{flex-wrap:wrap;gap:8px}
+#tcag .cmp-togli{color:var(--rosso);border-color:var(--rosso)}
+#tcag .cmp-testa{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#tcag .cmp-stampa{position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
+#tcag .cmp-titolo{font:600 34px/1.15 var(--serif);letter-spacing:-0.02em;margin:12px 0 8px}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6924,7 +6939,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.102.0';
+  var VERSIONE = 'V6.103.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -9001,11 +9016,13 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
           H`${comp ? H`<button class="btn pri sm" type="button" data-act="compila" data-id="${v.id}">Compila</button>` : ''}${viewKind(v) ? H`<button class="btn sec sm" type="button" data-act="visualizza" data-id="${v.id}">Visualizza</button>` : ''}<button class="btn sec sm" type="button" data-act="scarica" data-id="${v.id}">${ic('download', 14)}Scarica</button>`}</div></div>`;
   }
   function renderDocumenti(){
+    if(!CMP.provato) cmpControlla(false);
     var main = g('doc-main'), grid = g('doc-grid'), cc = contCompilazione();
     var comp = S.sub === 'compila' && DOC.compile;
     var vc = viewContainer(), vedi = S.sub === 'vedi' && !!DOC.view;     // V6.10.0: the in-app viewer takes the place of the list
+    var cmp = S.sub === 'compilati';
     grid.classList.toggle('compiling', !!comp || vedi);
-    g('doc-tools').hidden = !!comp || vedi;
+    g('doc-tools').hidden = !!comp || vedi || cmp;
     main.hidden = !!comp || vedi; cc.hidden = !comp; vc.hidden = !vedi;
     if(comp){
       if(!cc.getAttribute('data-id') || cc.getAttribute('data-id') !== DOC.compile.chiave) avviaCompilazione(cc);
@@ -9013,6 +9030,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     }
     // V6.10.0: the viewer draws itself once per document (data-id check inside viewRender)
     if(vedi){ viewRender(vc); return; }
+    if(cmp){ renderCompilati(main); return; }
     var qEl = g('doc-q'); if(qEl !== document.activeElement) qEl.value = DOC.q;
     put(g('doc-chips'), [['tutto', 'Tutto'], ['fill', 'Solo moduli da compilare'], ['saved', 'Salvati sul dispositivo']].map(function(c){
       return H`<button class="chip" type="button" data-act="doc-f" data-k="${c[0]}" aria-pressed="${String(DOC.f === c[0])}">${c[1]}</button>`;
@@ -9045,6 +9063,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     put(main, H`${staleBar(DOC.albero)}${DOC.compile ? H`<div class="avviso">Modulo in compilazione: <b>${DOC.compile.titolo}</b> <button class="btn sec sm" type="button" data-act="comp-riprendi">Riprendi</button> <button class="btn sec sm" type="button" data-act="comp-chiudi">Chiudi</button></div>` : ''}${crumb}${righe}
       <div class="doc-foot"><span>${ic('device', 14)} Sul dispositivo: ${nsalv} file (massimo ${DB_MAX}, i più vecchi escono per primi).</span>
         <label class="btn sec sm" style="cursor:pointer">${ic('upload', 14)}Apri PDF dal telefono<input type="file" accept="application/pdf,.pdf" data-act="open-local"></label>
+        ${CMP.attivo ? H`<button class="btn sec sm" type="button" data-act="cmp-elenco">${ic('file', 14)}I miei documenti compilati</button>` : ''}
         <button class="btn sec sm" type="button" data-act="retry">${ic('clock', 14)}Aggiorna l’elenco</button></div>`);
   }
   function scaricaNodo(id){
@@ -9090,9 +9109,10 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
         <span class="pre-btn-w" id="tcag-pre-btn"></span>
         <button class="btn pri sm dl-main" type="button" id="tcag-comp-salva" data-act="salva-comp" disabled>${ic('download', 14)}Scarica compilato</button></div>
       <div class="avviso" id="tcag-cv-avviso" hidden style="margin-top:12px"></div>
+      <div class="cmp-box" id="tcag-cmp-box-comp"></div>
       <div class="cv-foglio" id="tcag-cv-foglio"><div class="cv-vuoto" id="tcag-cv-vuoto"><span id="tcag-cv-txt">Carico il modulo…</span><div class="cv-prog"><i id="tcag-cv-bar"></i></div></div>
         <div class="cv-tela" id="tcag-cv-tela" hidden><canvas id="tcag-cv-canvas"></canvas><div class="cv-campi" id="tcag-cv-campi"></div></div></div>
-      <p class="legal">Il cliente firma due volte: una per accettare e una, separata, per approvare le clausole ai sensi degli artt. 1341-1342 c.c. (durata, compenso, esclusiva, penale, foro). Le firme restano a penna: una firma tracciata sullo schermo non basta per una proposta di acquisto. Il PDF compilato resta sul tuo dispositivo: la pagina non lo salva da nessuna parte e non lo manda a nessuno.</p>`;
+      <p class="legal">Il cliente firma due volte: una per accettare e una, separata, per approvare le clausole ai sensi degli artt. 1341-1342 c.c. (durata, compenso, esclusiva, penale, foro). Le firme restano a penna: una firma tracciata sullo schermo non basta per una proposta di acquisto. Il PDF compilato resta sul tuo dispositivo.${CMP.attivo ? ' Con «Salva sulla VPS» resta anche sulla VPS per 60 giorni, poi si cancella da solo.' : ''}</p>`;
   }
   function cvMsg(testo){
     var a = g('cv-avviso'); if(!a) return;
@@ -9110,7 +9130,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     DOC.pdf = null; DOC.byte = null; DOC.vals = {}; DOC.pagina = 1;
     main.setAttribute('data-id', DOC.compile.chiave);
     put(main, compHTML());
-    preReset(); preBtn();                           // V6.8: Precompila con AI: nuovo modulo = pannello e letture azzerati
+    preReset(); preBtn(); cmpMonta(); cmpControlla(false);                           // V6.8: Precompila con AI: nuovo modulo = pannello e letture azzerati
     var v = DOC.compile, sorgente;
     if(v.locale) sorgente = v.locale.arrayBuffer().then(function(b){ return b; });
     else sorgente = ottieniFile(v.nodo, function(pc){
@@ -9256,11 +9276,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     });
     cvFuocoRimetti(strato, fuoco);                    // V6.8.4: il fuoco (e il cursore) tornano sul campo che li aveva
   }
-  function salvaCompilato(){
-    if(!DOC.byte) return;
-    var btn = g('comp-salva'), prima = btn.innerHTML;
-    btn.textContent = 'Preparo…'; btn.disabled = true;
-    window.PDFLib.PDFDocument.load(DOC.byte.slice(0)).then(function(pdf){
+  function pdfCompilato(){
+    if(!DOC.byte || !window.PDFLib) return Promise.reject(new Error("Il modulo non e' ancora pronto."));
+    return window.PDFLib.PDFDocument.load(DOC.byte.slice(0)).then(function(pdf){
       var form = pdf.getForm();
       Object.keys(DOC.vals).forEach(function(nome){
         try {
@@ -9270,7 +9288,13 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
         } catch(e){ /* campo assente o di tipo diverso: si salta */ }
       });
       return pdf.save();
-    }).then(function(out){
+    });
+  }
+  function salvaCompilato(){
+    if(!DOC.byte) return;
+    var btn = g('comp-salva'), prima = btn.innerHTML;
+    btn.textContent = 'Preparo…'; btn.disabled = true;
+    pdfCompilato().then(function(out){
       scaricaBlob(new Blob([out], { type:'application/pdf' }), DOC.nomeFile + '-compilato.pdf');
       btn.innerHTML = prima; btn.disabled = false;
     }).catch(function(e){
@@ -9539,7 +9563,10 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(a && a.selectionStart !== undefined && fk){ try { sel = [a.selectionStart, a.selectionEnd]; } catch(e){} }
     g('pre-h').textContent = 'Precompila con AI';
     var passi = H`<ol class="pre-passi" aria-label="Passi"><li class="${m.passo === 'fonti' ? 'on' : ''}"><b>1</b> Documenti</li><li class="${m.passo === 'rev' ? 'on' : ''}"><b>2</b> Controlla</li></ol>`;
+    var cmpCampo = g('cmp-nome-pre'), cmpNome = cmpCampo ? cmpCampo.value : null;
     put(b, H`${passi}${m.passo === 'rev' ? preRevHTML() : preFontiHTML()}`);
+    cmpMonta();
+    if(cmpNome !== null){ cmpCampo = g('cmp-nome-pre'); if(cmpCampo) cmpCampo.value = cmpNome; }
     b.scrollTop = top;
     if(fk){
       var n = b.querySelector('[data-f="' + fk.replace(/"/g, '') + '"]');
@@ -9961,7 +9988,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
         })}</ul></details>` : ''}
       <p class="note-s">${tot ? gialli + ' da controllare. ' : ''}Mai riempiti: contratto, prezzo, clausole, firme, accettazione, ritiro, luogo e data, caselle da spuntare.</p>
       <div class="pre-az pre-az-fisso"><button class="btn sec" type="button" data-act="pre-fonti">${ic('arrow-left', 14)}Cambia i documenti</button>
-        <button class="btn pri big" type="button" id="tcag-pre-applica" data-act="pre-applica" data-f="applica" ${n ? '' : 'disabled'}>Applica al modulo (${n})</button></div>`;
+        <button class="btn pri big" type="button" id="tcag-pre-applica" data-act="pre-applica" data-f="applica" ${n ? '' : 'disabled'}>Applica al modulo (${n})</button></div>
+      <div class="cmp-box" id="tcag-cmp-box-pre"></div>`;
   }
   function preAggApplica(){
     var m = PRE.m, b = g('pre-applica'); if(!m || !b) return;
@@ -11237,6 +11265,180 @@ function findClose(){
   if(c) findSciogli(c);
   if(f && f.el && f.el.parentNode) f.el.parentNode.removeChild(f.el);
   VW.find = null;
+}
+/* DOCUMENTI COMPILATI (V6.103.0)
+   Saved copies on the VPS, 60 days, own documents only.
+   Riquadro «Salva sulla VPS» nel compilatore e in Precompila, vista «I miei documenti compilati» (#documenti/compilati),
+   e per l'admin lo spazio usato per agente. Il PDF viaggia in base64 nel JSON di POST /agenti/azione. */
+var CMP = { attivo:false, provato:false, stato:'idle', voci:[], errore:'', salva:false, riep:null, riepErr:'', riepCarico:false, riprova:0 };
+
+function cmpNomeProposto(titolo, quando){
+  var base = String(titolo || '').split(/\s+/).filter(Boolean).join(' ') || 'Modulo';
+  return base.slice(0, 69) + ' ' + F_DATA.format(quando);
+}
+function cmpPeso(n){
+  n = Number(n) || 0;
+  if(n < 1024 * 1024) return Math.max(1, Math.round(n / 1024)) + ' kB';
+  return (n / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+}
+function cmpB64(byte){
+  var testo = '';
+  for(var i = 0; i < byte.length; i += 32768) testo += String.fromCharCode.apply(null, byte.subarray(i, i + 32768));
+  return btoa(testo);
+}
+function cmpDaB64(testo){
+  var bin = atob(testo), out = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function cmpControlla(forza){
+  if(CMP.stato === 'carico' || (CMP.provato && !forza && !(CMP.riprova && Date.now() >= CMP.riprova))) return Promise.resolve();
+  CMP.stato = 'carico';
+  return chiama('compilati-elenco', {}).then(function(j){
+    CMP.attivo = true; CMP.voci = j.documenti || []; CMP.stato = 'ok'; CMP.errore = ''; CMP.riprova = 0;
+  }).catch(function(e){
+    if(e && e.status === 401){ CMP.stato = 'uscito'; return; }
+    if(!CMP.attivo){ CMP.stato = 'spento'; CMP.riprova = (e && (e.status === 503 || e.status === 403 || e.status === 404)) ? 0 : Date.now() + 60000; }
+    else { CMP.stato = 'errore'; CMP.errore = (e && e.message) || 'Operazione non riuscita.'; }
+  }).then(function(){
+    CMP.provato = true;
+    if(CMP.stato !== 'uscito'){
+      cmpMonta();
+      if(S.sec === 'documenti' && S.sub !== 'compila' && S.sub !== 'vedi') renderDocumenti();
+    }
+  });
+}
+function cmpSalvaHTML(dove){
+  if(!CMP.attivo || !DOC.compile) return '';
+  return H`<div class="cmp-salva"><label for="tcag-cmp-nome-${dove}">Nome del documento</label><input id="tcag-cmp-nome-${dove}" type="text" maxlength="80" autocomplete="off" value="${cmpNomeProposto(DOC.compile.titolo, new Date())}"><button class="btn pri" type="button" data-act="cmp-salva" data-da="${dove}">${ic('upload', 18)}Salva sulla VPS</button><p class="cmp-err" id="tcag-cmp-err-${dove}" role="alert" hidden></p><p class="mut cmp-nota">Resta sulla VPS 60 giorni, poi si cancella da solo.</p></div>`;
+}
+function cmpMonta(){
+  ['comp', 'pre'].forEach(function(dove){
+    var b = g('cmp-box-' + dove);
+    if(b && !(b.querySelector && b.querySelector('input'))) put(b, cmpSalvaHTML(dove));
+  });
+}
+function cmpErrore(dove, testo){
+  var p = g('cmp-err-' + dove);
+  if(p){ p.textContent = testo; p.hidden = !testo; }
+  else if(testo) toast(testo);
+}
+function cmpSalvaDa(dove){
+  if(!CMP.attivo || !DOC.compile || CMP.salva) return Promise.resolve();
+  var modulo = DOC.compile.titolo;
+  var campo = g('cmp-nome-' + dove), nome = String((campo && campo.value) || '').split(/\s+/).filter(Boolean).join(' ');
+  if(!nome || nome.length > 80){
+    cmpErrore(dove, 'Il nome serve (al massimo 80 caratteri).');
+    return Promise.resolve();
+  }
+  if(!window.confirm('Salvare «' + nome + '» sulla VPS? Si cancella da solo dopo 60 giorni.')) return Promise.resolve();
+  if(dove === 'pre' && PRE.m && preUsate(PRE.m) > 0) preApplica();
+  cmpErrore(dove, '');
+  CMP.salva = true;
+  return pdfCompilato().then(function(byte){
+    if(byte.length > 10 * 1024 * 1024){
+      cmpErrore(dove, "Il file e' troppo grande (al massimo 10 MB).");
+      return;
+    }
+    return chiama('compilati-salva', { nome: nome, modulo: modulo, pdf: cmpB64(byte) }).then(function(){
+      toast('Salvato sulla VPS: ' + nome);
+      CMP.provato = false;
+      CMP.riep = null; CMP.riepErr = '';
+    });
+  }).catch(function(e){
+    if(!(e && e.status === 401)) cmpErrore(dove, (e && e.message) || 'Non riesco a salvare il documento.');
+  }).then(function(){ CMP.salva = false; });
+}
+function cmpRigaHTML(v){
+  var creato = dt(v.creato), scade = dt(v.scade);
+  return H`<div class="frow cmp-riga"><div class="nm cmp-nm"><b>${v.nome}</b><small>Salvato il ${creato ? F_DATA.format(creato) : 'data sconosciuta'} · Si cancella il ${scade ? F_DATA.format(scade) : 'data sconosciuta'} · ${cmpPeso(v.byte)}</small></div><div class="acts cmp-az"><button class="btn sec" type="button" data-act="cmp-apri" data-id="${v.id}">Apri</button><button class="btn sec" type="button" data-act="cmp-stampa" data-id="${v.id}">Stampa</button><button class="btn sec cmp-togli" type="button" data-act="cmp-togli" data-id="${v.id}">Togli</button></div></div>`;
+}
+function cmpListaHTML(){
+  var corpo;
+  if(CMP.stato === 'spento') corpo = H`<p class="mut">Salvare sulla VPS non è attivo.</p>`;
+  else if(CMP.stato === 'errore') corpo = H`<div class="card"><p role="alert">${CMP.errore}</p></div>`;
+  else if(CMP.stato === 'idle' || CMP.stato === 'carico') corpo = H`<p class="mut">Caricamento…</p>`;
+  else if(CMP.voci.length) corpo = H`<div class="card rows">${CMP.voci.map(cmpRigaHTML)}</div>`;
+  else corpo = H`<p class="mut">Nessun documento salvato.</p>`;
+  return H`<div class="narrow cmp-pagina"><button class="btn sec cmp-indietro" type="button" data-act="cmp-indietro">${ic('arrow-left', 14)}Documenti</button><h2 class="cmp-titolo">I miei documenti compilati</h2><p class="mut">Restano qui 60 giorni, poi si cancellano da soli. L'originale firmato va su MAXimizer.</p>${corpo}${U && U.ruolo === 'admin' && CMP.attivo ? cmpRiepilogoHTML() : ''}</div>`;
+}
+function cmpRiepilogo(){
+  if(!(U && U.ruolo === 'admin') || CMP.riepCarico) return;
+  CMP.riepCarico = true;
+  chiama('compilati-riepilogo', {}).then(function(j){
+    CMP.riep = j.agenti || [];
+    CMP.riepErr = '';
+  }).catch(function(e){
+    if(e && e.status === 401) CMP.riepErr = 'Sessione scaduta: accedi di nuovo.';
+    else CMP.riepErr = (e && e.message) || 'Operazione non riuscita.';
+  }).then(function(){
+    CMP.riepCarico = false;
+    if(S.sec === 'documenti' && S.sub === 'compilati') renderDocumenti();
+  });
+}
+function cmpRiepilogoHTML(){
+  var corpo;
+  if(CMP.riepErr) corpo = H`<p role="alert">${CMP.riepErr}</p>`;
+  else if(CMP.riep === null) corpo = H`<p class="mut">Caricamento…</p>`;
+  else if(!CMP.riep.length) corpo = H`<p class="mut">Nessun documento salvato dagli agenti.</p>`;
+  else corpo = CMP.riep.map(function(a){
+    return H`<div class="lrow"><span class="g">${a.email}</span><span>${a.documenti} ${a.documenti === 1 ? 'documento' : 'documenti'} · ${cmpPeso(a.byte)}</span></div>`;
+  });
+  return H`<div class="sec-h">Spazio usato per agente</div><div class="card">${corpo}</div>`;
+}
+function renderCompilati(box){
+  if(!CMP.provato) cmpControlla(false);
+  put(box, cmpListaHTML());
+  if(U && U.ruolo === 'admin' && CMP.attivo && CMP.riep === null && !CMP.riepErr) cmpRiepilogo();
+}
+function cmpScarica(id){
+  return chiama('compilati-scarica', { id: id }).then(function(j){
+    return { nome: j.nome, blob: new Blob([cmpDaB64(j.pdf)], { type: 'application/pdf' }) };
+  });
+}
+function cmpApri(id){
+  return cmpScarica(id).then(function(x){
+    var u = URL.createObjectURL(x.blob), w = null;
+    try { w = window.open(u, '_blank'); } catch(e){ w = null; }
+    if(w) setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
+    else {
+      scaricaBlob(x.blob, x.nome + '.pdf');
+      URL.revokeObjectURL(u);
+    }
+  }).catch(function(e){
+    if(!(e && e.status === 401)) toast((e && e.message) || 'Operazione non riuscita.');
+  });
+}
+function cmpStampa(id){
+  return cmpScarica(id).then(function(x){
+    var f = document.createElement('iframe');
+    f.className = 'cmp-stampa';
+    f.setAttribute('aria-hidden', 'true');
+    f.onload = function(){
+      try { f.contentWindow.focus(); f.contentWindow.print(); }
+      catch(e){ toast('Non riesco a stampare: usa «Apri» e stampa da lì.'); }
+    };
+    var u = URL.createObjectURL(x.blob);
+    f.src = u;
+    var radice = (document.getElementById && document.getElementById('tcag')) || document.body;
+    radice.appendChild(f);
+    setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); URL.revokeObjectURL(u); }, 60000);
+  }).catch(function(e){
+    if(!(e && e.status === 401)) toast((e && e.message) || 'Operazione non riuscita.');
+  });
+}
+function cmpTogli(id){
+  var v = CMP.voci.filter(function(x){ return String(x.id) === String(id); })[0];
+  if(!v) return Promise.resolve();
+  if(!window.confirm('Togliere «' + v.nome + '»? Non si può tornare indietro.')) return Promise.resolve();
+  return chiama('compilati-togli', { id: id }).then(function(){
+    CMP.voci = CMP.voci.filter(function(x){ return String(x.id) !== String(id); });
+    toast('Tolto: ' + v.nome);
+    CMP.riep = null; CMP.riepErr = '';
+    renderDocumenti();
+  }).catch(function(e){
+    if(!(e && e.status === 401)) toast((e && e.message) || 'Operazione non riuscita.');
+  });
 }
   /* =========================================================
      SCHEDA RICHIESTA (come MyClass)  —  CONTRATTO-V6.1 par. 8.3, 8.5, 8.6, 6 + CONTRATTO-V6.2 par. 8.2-8.4
@@ -24853,6 +25055,12 @@ function stucAzione(a, el){
         if(DOC.pdf){ DOC.pagina = Math.max(1, Math.min(DOC.pdf.numPages, DOC.pagina + (+el.getAttribute('data-d')))); disegna(); }
         break;
       case 'salva-comp': salvaCompilato(); break;
+      case 'cmp-salva': cmpSalvaDa(el.getAttribute('data-da') === 'pre' ? 'pre' : 'comp'); break;      // V6.103.0: documenti compilati (04e1e)
+      case 'cmp-elenco': go('documenti/compilati'); break;
+      case 'cmp-indietro': go('documenti'); break;
+      case 'cmp-apri': cmpApri(Number(el.getAttribute('data-id'))); break;
+      case 'cmp-stampa': cmpStampa(Number(el.getAttribute('data-id'))); break;
+      case 'cmp-togli': cmpTogli(Number(el.getAttribute('data-id'))); break;
       case 'res-req': closeModals(); go('richieste/' + id); break;
       case 'res-imm': closeModals(); S.im = { f:'tutti', q: el.getAttribute('data-c'), n:0 }; go('immobili'); break;
       case 'res-doc': closeModals(); DOC.q = el.getAttribute('data-q'); DOC.path = []; DOC.f = 'tutto'; go('documenti'); break;
