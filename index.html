@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build ae89c1c2)
+  Guscio app Team Contato - V1.4.2 (build b3e110b9)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.100.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.101.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'ae89c1c2', blocco: 'V6.100.0' };
+window.TC_APP = { versione: '1.4.2', build: 'b3e110b9', blocco: 'V6.101.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6847,6 +6847,35 @@ html.tc-guscio body{margin:0}
 @media (max-width:479px){#tcag .ann-tab{display:block;overflow-x:auto;max-width:100%}
 #tcag .ann-filtri .gac-campo{flex-basis:100%}
 }
+#tcag .cnt-sez + .cnt-sez{margin-top:24px}
+#tcag .cnt-sez .ss-passo{margin:0 0 4px}
+#tcag .cnt-lista{margin:8px 0 0}
+#tcag .cnt-riga{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bordo);min-width:0}
+#tcag .cnt-riga:last-child{border-bottom:0}
+#tcag .cnt-testo{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+#tcag .cnt-nome{display:block;font:600 16px/1.3 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .cnt-sec{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:15px/1.55 var(--sans);color:var(--tenue);overflow-wrap:anywhere}
+#tcag .cnt-rapido{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--nv);color:var(--bianco);font:700 12px/1.4 var(--sans)}
+#tcag .cnt-azioni{display:flex;flex-wrap:wrap;gap:8px}
+#tcag .cnt-azioni .btn{min-height:44px}
+#tcag .cnt-ico{width:44px;height:44px;min-height:44px;padding:0;justify-content:center}
+#tcag .cnt-togli{color:var(--rosso);border-color:var(--rosso)}
+#tcag .cnt-largo{width:100%;margin-top:12px;min-height:44px}
+#tcag .cnt-modifica{margin:12px 0;padding:16px;border-left:4px solid var(--oro);background:var(--avorio);min-width:0}
+#tcag .cnt-campo{display:grid;gap:4px;margin:0 0 12px;min-width:0}
+#tcag .cnt-campo label{font:600 13px/1.3 var(--sans);color:var(--testo)}
+#tcag .cnt-campo .gac-campo{max-width:100%;box-sizing:border-box}
+#tcag .cnt-area{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:132px;margin:0;padding:8px 12px;font:16px/1.55 var(--sans)}
+#tcag .cnt-limite{margin:0;font-size:13px;color:var(--tenue)}
+#tcag .cnt-anteprima{border-top:4px solid var(--nv);min-width:0;overflow-wrap:anywhere}
+#tcag .cnt-h3{font:600 15px var(--sans);color:var(--testo);margin:16px 0 4px}
+#tcag .cnt-elenco{margin:0;padding-left:20px}
+#tcag .cnt-elenco li{margin:0 0 6px}
+#tcag .cnt-num{list-style:decimal}
+@media (max-width:479px){#tcag .cnt-riga .cnt-azioni{width:100%}
+#tcag .cnt-riga .cnt-ico{flex:1 1 0;width:auto}
+#tcag .cnt-largo{width:100%}
+}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6882,7 +6911,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.100.0';
+  var VERSIONE = 'V6.101.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -7522,7 +7551,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -7947,6 +7976,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'utenti'){ if(GAC.stato === 'idle') caricaAccessiNativi(false); }       // V6.94.0: «Gestione accessi» has its own state (GAC), not ADM
     else if(sec === 'admin' && S.adm === 'interruttori'){ if(INT.stato === 'idle' || INT.stato === 'uscito' || (INT.stato === 'ok' && Date.now() - INT.agg > 60000)) caricaInterruttori(true); }       // V6.97.0: ricarica se la scheda si apre dopo 60 s dall'ultimo caricamento o dopo una sessione scaduta
     else if(sec === 'admin' && S.adm === 'agenti'){ if(AGT.stato === 'idle' || AGT.stato === 'uscito') caricaAgenti(true); }       // V6.98.0: Agenti has its own state (AGT), not ADM
+    else if(sec === 'admin' && S.adm === 'annunci'){ if(ANN.stato === 'idle') caricaAnnunci(false); }       // V6.101.0: ADM.annunci does not exist (TypeError before)
+    else if(sec === 'admin' && S.adm === 'contenuti'){ if(CNT.stato === 'idle') caricaContenuti(false); }       // V6.101.0: Contenuti has its own state (CNT), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -24003,6 +24034,199 @@ function stucAzione(a, el){
     put(box.querySelector('#tcag-ann-lista'), annunciListaHTML());
     ['tcag-ann-testo', 'tcag-ann-solo', 'tcag-ann-cerca'].forEach(function(id){ var c = box.querySelector('#' + id); if(c) c.disabled = ANN.spenta; });
   }
+  /* =========================================================
+     CONTENUTI PER GLI AGENTI  (V6.101.0, solo admin)
+     =========================================================
+     Scheda «Contenuti per gli agenti» in Amministrazione, gruppo «Documenti e moduli» (id 'contenuti').
+     Azioni 'contenuti-leggi' e 'contenuti-salva' della piattaforma: domande, modelli WhatsApp, traccia, link e blocchi di testo.
+     Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
+     Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
+  var CNT = { stato: 'idle', spenta: false, errore: '', dati: null, versione: 0, importati: false, cambiato: false, modifica: null, chiede: null, esito: null, anteprima: false };      // stato: idle, carico, ok, errore; spenta = 503
+  var CNT_TIPI = ['domande', 'modelli', 'traccia', 'link', 'blocchi'];
+  var CNT_TITOLI = { domande: 'Domande suggerite', modelli: 'Modelli WhatsApp', traccia: 'Traccia della telefonata', link: 'Link', blocchi: 'Blocchi di testo' };
+  var CNT_MAX = { domande: 6, modelli: 20, traccia: 10, link: 20, blocchi: 20 };
+  var CNT_CAMPI = {
+    domande: [{ k: 'domanda', t: 'Domanda', max: 120 }],
+    modelli: [{ k: 'nome', t: 'Nome', max: 60 }, { k: 'testo', t: 'Testo', max: 1000, area: true }],
+    traccia: [{ k: 'domanda', t: 'Domanda', max: 200 }, { k: 'nota', t: 'Nota', max: 200, facoltativo: true }],
+    link: [{ k: 'nome', t: 'Nome', max: 60 }, { k: 'url', t: 'Indirizzo', max: 300, url: true }],
+    blocchi: [{ k: 'titolo', t: 'Titolo', max: 80 }, { k: 'testo', t: 'Testo', max: 4000, area: true }]
+  };
+  var CNT_SU = 'M12 19V5M5 12l7-7 7 7', CNT_GIU = 'M12 5v14M19 12l-7 7-7-7', CNT_MATITA = 'M4 20h4L19 9l-4-4L4 16z', CNT_X = 'M6 6l12 12M18 6L6 18';
+  function caricaContenuti(forza){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!forza && CNT.stato === 'ok') return Promise.resolve();
+    CNT.stato = 'carico';
+    return chiama('contenuti-leggi', {}).then(function(j){
+      CNT.dati = j.contenuti || null; CNT.versione = j.versione; CNT.importati = j.importati === true;
+      CNT.stato = 'ok'; CNT.cambiato = false; CNT.spenta = false; CNT.errore = '';
+    }).catch(function(e){
+      if(e && e.status === 401){ CNT.stato = 'idle'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      CNT.spenta = !!(e && e.status === 503);
+      CNT.stato = 'errore'; CNT.errore = (e && e.message) || 'Errore';
+    }).then(function(){ renderCorrente(); });
+  }
+  function contenutiLista(tipo){ return CNT.dati && Array.isArray(CNT.dati[tipo]) ? CNT.dati[tipo] : []; }
+  function contenutiIcona(d){ return raw('<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'); }
+  function contenutiPosto(valore){ var p = String(valore).split(':'); return { tipo: p[0], i: Number(p[1]) }; }
+  function contenutiRigaHTML(tipo, v, i, n){
+    var cod = tipo + ':' + i, primo = i === 0, ultimo = i === n - 1;
+    var nome = tipo === 'domande' ? v : tipo === 'traccia' ? v.domanda : tipo === 'blocchi' ? v.titolo : v.nome;
+    var dettaglio = tipo === 'modelli' || tipo === 'blocchi' ? v.testo : tipo === 'traccia' ? v.nota : '';
+    return H`<li class="cnt-riga"><div class="cnt-testo"><b class="cnt-nome">${nome}</b>${dettaglio ? H`<span class="cnt-sec">${dettaglio}</span>` : ''}${tipo === 'link' ? H`<span class="int-codice">${v.url}</span>${v.rapido ? H`<span class="cnt-rapido">Rapido</span>` : ''}` : ''}</div><div class="cnt-azioni"><button class="btn sec cnt-ico" type="button" aria-label="Sposta su" data-cnt-su="${cod}"${primo ? raw(' disabled') : ''}>${contenutiIcona(CNT_SU)}</button><button class="btn sec cnt-ico" type="button" aria-label="Sposta giù" data-cnt-giu="${cod}"${ultimo ? raw(' disabled') : ''}>${contenutiIcona(CNT_GIU)}</button><button class="btn sec cnt-ico" type="button" aria-label="Cambia" data-cnt-cambia="${cod}">${contenutiIcona(CNT_MATITA)}</button><button class="btn sec cnt-ico cnt-togli" type="button" aria-label="Togli" data-cnt-togli="${cod}">${contenutiIcona(CNT_X)}</button></div></li>`;
+  }
+  function contenutiSezioneHTML(tipo){
+    var lista = contenutiLista(tipo), n = lista.length, max = CNT_MAX[tipo];
+    var conta = (n === 1 ? '1 voce' : n + ' voci') + ' su ' + max;
+    return H`<section class="card cnt-sez" aria-label="${CNT_TITOLI[tipo]}"><p class="ss-passo">${conta}</p><h2>${CNT_TITOLI[tipo]}</h2>${lista.length ? H`<ul class="cnt-lista">${lista.map(function(v, i){ return contenutiRigaHTML(tipo, v, i, n); })}</ul>` : H`<p class="mut">Nessuna voce.</p>`}<button class="btn sec cnt-largo" type="button" data-cnt-aggiungi="${tipo}"${n >= max ? raw(' disabled') : ''}>Aggiungi</button></section>`;
+  }
+  function contenutiCampoHTML(c, v){
+    var id = 'tcag-cnt-f-' + c.k, val = v[c.k] == null ? '' : v[c.k];
+    var campo = c.area ? H`<textarea class="gac-campo cnt-area" id="${id}" data-cnt-campo="${c.k}" maxlength="${c.max}" rows="6">${val}</textarea>`
+      : H`<input class="gac-campo" id="${id}" data-cnt-campo="${c.k}" type="${c.url ? 'url' : 'text'}" maxlength="${c.max}" value="${val}" autocomplete="off">`;
+    return H`<div class="cnt-campo"><label for="${id}"><b>${c.t}</b></label>${campo}<p class="cnt-limite">Al massimo ${c.max} caratteri.</p></div>`;
+  }
+  function contenutiModificaHTML(){
+    var m = CNT.modifica; if(!m) return raw('');
+    var v = m.valori;
+    return H`<section class="cnt-modifica" aria-label="Modifica">${m.errore ? H`<p role="alert" class="ss-esito no">${m.errore}</p>` : ''}${CNT_CAMPI[m.tipo].map(function(c){ return contenutiCampoHTML(c, v); })}${m.tipo === 'link' ? H`<div class="ann-casella"><input id="tcag-cnt-f-rapido" type="checkbox" data-cnt-campo="rapido"${v.rapido ? raw(' checked') : ''}><label for="tcag-cnt-f-rapido">Rapido (in alto nella pagina)</label></div>` : ''}<div class="ss-az"><button class="btn pri" type="button" id="tcag-cnt-fatto" data-cnt-fatto="1">Fatto</button><button class="btn sec" type="button" id="tcag-cnt-annulla" data-cnt-annulla="1">Annulla</button></div></section>`;
+  }
+  function contenutiConfermaHTML(){
+    var c = CNT.chiede; if(!c) return raw('');
+    if(c.cosa === 'salva') return H`<div class="agt-conferma"><p><b>Salvare i contenuti? Gli agenti li vedono al prossimo accesso.</b></p><p><button class="btn pri" type="button" id="tcag-cnt-si" data-cnt-si="1">Sì, salva</button> <button class="btn sec" type="button" id="tcag-cnt-no" data-cnt-no="1">No</button></p></div>`;
+    return H`<div class="agt-conferma"><p><b>Togliere questa voce?</b></p><p><button class="btn sec cnt-togli" type="button" id="tcag-cnt-si" data-cnt-si="1">Sì, togli</button> <button class="btn sec" type="button" id="tcag-cnt-no" data-cnt-no="1">No</button></p></div>`;
+  }
+  function contenutiEsitoHTML(){
+    if(!CNT.esito) return raw('');
+    if(CNT.esito.ok) return H`<p role="status" class="ss-esito">${CNT.esito.testo}</p>`;
+    var conflitto = CNT.esito.stato === 409;
+    return H`<div role="alert" class="ss-esito no"><p>${CNT.esito.testo}</p>${conflitto ? H`<p>Le modifiche non salvate si perdono.</p><p><button class="btn pri" type="button" id="tcag-cnt-ricarica" data-cnt-ricarica="1">Ricarica</button></p>` : ''}</div>`;
+  }
+  function contenutiParagrafi(testo){
+    return String(testo || '').split('\n').filter(function(r){ return r.trim(); }).map(function(r){ return H`<p>${r.trim()}</p>`; });
+  }
+  function contenutiAnteprimaHTML(){
+    if(!CNT.dati) return raw('');
+    var d = CNT.dati;
+    return H`<section class="card cnt-anteprima" aria-label="Anteprima"><p class="ss-passo">Anteprima</p><h2>Così lo vede l'agente</h2>
+      <h3 class="cnt-h3">Domande suggerite</h3>${d.domande.length ? H`<ul class="cnt-elenco">${d.domande.map(function(x){ return H`<li>${x}</li>`; })}</ul>` : H`<p class="mut">Nessuna domanda.</p>`}
+      <h3 class="cnt-h3">Modelli WhatsApp</h3>${d.modelli.length ? d.modelli.map(function(m){ return H`<p><b>${m.nome}</b><br>${m.testo}</p>`; }) : H`<p class="mut">Nessun modello.</p>`}
+      <h3 class="cnt-h3">Link</h3>${d.link.length ? H`<ul class="cnt-elenco">${d.link.map(function(l){ return H`<li>${l.nome}${l.rapido ? H` <span class="cnt-rapido">Rapido</span>` : ''}</li>`; })}</ul>` : H`<p class="mut">Nessun link.</p>`}
+      <h3 class="cnt-h3">Traccia della telefonata</h3>${d.traccia.length ? H`<ol class="cnt-elenco cnt-num">${d.traccia.map(function(t){ return H`<li><b>${t.domanda}</b>${t.nota ? H`<br><span class="cnt-sec">${t.nota}</span>` : ''}</li>`; })}</ol>` : H`<p class="mut">Nessuna traccia.</p>`}
+      <h3 class="cnt-h3">Blocchi di testo</h3>${d.blocchi.length ? d.blocchi.map(function(b){ return H`<section class="card"><h3>${b.titolo}</h3>${contenutiParagrafi(b.testo)}</section>`; }) : H`<p class="mut">Nessun blocco.</p>`}
+      <p><button class="btn sec" type="button" id="tcag-cnt-chiudi" data-cnt-chiudi="1">Chiudi anteprima</button></p></section>`;
+  }
+  function contenutiSposta(tipo, i, passo){
+    var lista = contenutiLista(tipo), j = i + passo;
+    if(Math.abs(passo) !== 1 || i < 0 || i >= lista.length || j < 0 || j >= lista.length) return false;
+    var tmp = lista[i]; lista[i] = lista[j]; lista[j] = tmp;
+    CNT.cambiato = true;
+    return true;
+  }
+  function contenutiApri(tipo, i){
+    var lista = contenutiLista(tipo), voce = i >= 0 && i < lista.length ? lista[i] : null, valori = {};
+    if(tipo === 'link') valori.rapido = false;
+    CNT_CAMPI[tipo].forEach(function(c){ valori[c.k] = ''; });
+    if(voce && tipo === 'domande') valori.domanda = String(voce);
+    else if(voce) Object.keys(voce).forEach(function(k){ valori[k] = voce[k]; });
+    CNT.modifica = { tipo: tipo, i: voce ? i : -1, valori: valori, errore: '' };
+  }
+  function contenutiFatto(valori){
+    var m = CNT.modifica; if(!m) return '';
+    var campi = CNT_CAMPI[m.tipo], out = {};
+    for(var n = 0; n < campi.length; n++){
+      var c = campi[n], v = String(valori[c.k] == null ? '' : valori[c.k]).trim();
+      if(!v && !c.facoltativo) return 'Scrivi il testo.';
+      if(!c.url && v.length > c.max) return 'Al massimo ' + c.max + ' caratteri.';
+      out[c.k] = v;
+    }
+    if(m.tipo === 'link' && !(/^https:\/\/[^\s"'<>]+$/.test(out.url) && out.url.length <= 300)) return "L'indirizzo deve iniziare con https://.";
+    var lista = contenutiLista(m.tipo);
+    if(m.i < 0 && lista.length >= CNT_MAX[m.tipo]) return 'Al massimo ' + CNT_MAX[m.tipo] + ' voci.';
+    var dato = m.tipo === 'domande' ? out.domanda : m.tipo === 'link' ? { nome: out.nome, url: out.url, rapido: !!valori.rapido } : out;
+    if(m.i < 0 || m.i >= lista.length) lista.push(dato); else lista[m.i] = dato;
+    CNT.cambiato = true; CNT.modifica = null;
+    return '';
+  }
+  function contenutiChiedi(cosa, tipo, i){
+    CNT.chiede = { cosa: cosa, tipo: tipo, i: i };
+  }
+  function contenutiDaInviare(){
+    var copia = {};
+    CNT_TIPI.forEach(function(t){ copia[t] = contenutiLista(t); });
+    return JSON.parse(JSON.stringify(copia));
+  }
+  function contenutiSalva(){
+    return chiama('contenuti-salva', { versione: CNT.versione, contenuti: contenutiDaInviare() }).then(function(j){
+      CNT.versione = j.versione; CNT.cambiato = false;
+      CNT.esito = { ok: true, testo: 'Contenuti salvati.' };
+      toast('Contenuti salvati.');
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      CNT.esito = { ok: false, testo: (e && e.message) || 'Riprova tra poco.', stato: e && e.status };
+    }).then(function(){ renderCorrente(); });
+  }
+  function contenutiConferma(){
+    var c = CNT.chiede; CNT.chiede = null;
+    if(!c) return;
+    if(c.cosa === 'salva') return contenutiSalva();
+    var lista = contenutiLista(c.tipo);
+    if(c.i >= 0 && c.i < lista.length){ lista.splice(c.i, 1); CNT.cambiato = true; }
+  }
+  function contenutiBarraHTML(){
+    return H`<button class="btn pri" type="button" id="tcag-cnt-salva" data-cnt-salva="1"${CNT.cambiato ? '' : raw(' disabled')}>Salva</button><button class="btn sec" type="button" id="tcag-cnt-anteprima" data-cnt-anteprima="1" aria-pressed="${CNT.anteprima ? 'true' : 'false'}">Anteprima</button>`;
+  }
+  function contenutiCorpoHTML(){
+    if(CNT.spenta || CNT.stato === 'errore') return H`<div class="card"><p role="alert">${CNT.errore}</p><p><button class="btn sec" type="button" id="tcag-cnt-riprova" data-cnt-riprova="1">Riprova</button></p></div>`;
+    if(CNT.stato !== 'ok') return H`<p class="mut">Caricamento…</p>`;
+    if(!CNT.importati) return H`<div class="ann-foglio"><p>I contenuti non sono ancora sul server.</p></div>`;
+    return H`${CNT_TIPI.map(function(t){ return contenutiSezioneHTML(t); })}`;
+  }
+  function contenutiDisegna(box){
+    put(box.querySelector('#tcag-cnt-barra'), contenutiBarraHTML());
+    put(box.querySelector('#tcag-cnt-conferma'), contenutiConfermaHTML());
+    put(box.querySelector('#tcag-cnt-esito'), contenutiEsitoHTML());
+    put(box.querySelector('#tcag-cnt-modifica'), contenutiModificaHTML());
+    put(box.querySelector('#tcag-cnt-sezioni'), contenutiCorpoHTML());
+    put(box.querySelector('#tcag-cnt-vista'), CNT.anteprima ? contenutiAnteprimaHTML() : '');
+  }
+  function contenutiCampoCambia(ev){
+    var el = ev.target, k = el && el.getAttribute ? el.getAttribute('data-cnt-campo') : null;
+    if(!k || !CNT.modifica) return;
+    CNT.modifica.valori[k] = el.type === 'checkbox' ? !!el.checked : String(el.value == null ? '' : el.value);
+  }
+  function contenutiClic(box, ev){
+    var t = ev.target, x;
+    if(!t || !t.closest) return;
+    if(t.closest('[data-cnt-salva]')){ if(CNT.cambiato) contenutiChiedi('salva', '', -1); }
+    else if(t.closest('[data-cnt-anteprima]')) CNT.anteprima = !CNT.anteprima;
+    else if(t.closest('[data-cnt-chiudi]')) CNT.anteprima = false;
+    else if((x = t.closest('[data-cnt-aggiungi]'))) contenutiApri(x.getAttribute('data-cnt-aggiungi'), -1);
+    else if((x = t.closest('[data-cnt-su]'))){ var su = contenutiPosto(x.getAttribute('data-cnt-su')); contenutiSposta(su.tipo, su.i, -1); }
+    else if((x = t.closest('[data-cnt-giu]'))){ var gi = contenutiPosto(x.getAttribute('data-cnt-giu')); contenutiSposta(gi.tipo, gi.i, 1); }
+    else if((x = t.closest('[data-cnt-cambia]'))){ var ca = contenutiPosto(x.getAttribute('data-cnt-cambia')); contenutiApri(ca.tipo, ca.i); }
+    else if((x = t.closest('[data-cnt-togli]'))){ var to = contenutiPosto(x.getAttribute('data-cnt-togli')); contenutiChiedi('togli', to.tipo, to.i); }
+    else if(t.closest('[data-cnt-fatto]')){ var errore = contenutiFatto(CNT.modifica ? CNT.modifica.valori : {}); if(errore && CNT.modifica) CNT.modifica.errore = errore; }
+    else if(t.closest('[data-cnt-annulla]')) CNT.modifica = null;
+    else if(t.closest('[data-cnt-si]')) contenutiConferma();
+    else if(t.closest('[data-cnt-no]')) CNT.chiede = null;
+    else if(t.closest('[data-cnt-ricarica]') || t.closest('[data-cnt-riprova]')){ CNT.esito = null; caricaContenuti(true); }
+    contenutiDisegna(box);
+  }
+  // admin only: the page state for this tab lives in CNT; the skeleton is drawn once, the rest is redrawn
+  function renderContenutiAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(CNT.stato === 'idle') caricaContenuti(false);
+    if(!box.querySelector('#tcag-cnt-sezioni')){
+      put(box, H`<div class="narrow"><p class="agt-nota">Qui cambi i testi che gli agenti vedono nella loro pagina.</p><p class="agt-nota">Le modifiche partono solo con «Salva».</p><div id="tcag-cnt-barra" class="cnt-azioni"></div><div id="tcag-cnt-conferma"></div><div id="tcag-cnt-esito"></div><div id="tcag-cnt-modifica"></div><div id="tcag-cnt-sezioni"></div><div id="tcag-cnt-vista"></div></div>`);
+      ['tcag-cnt-barra', 'tcag-cnt-conferma', 'tcag-cnt-esito', 'tcag-cnt-modifica', 'tcag-cnt-sezioni', 'tcag-cnt-vista'].forEach(function(id){
+        box.querySelector('#' + id).addEventListener('click', function(ev){ contenutiClic(box, ev); });
+      });
+      box.querySelector('#tcag-cnt-modifica').addEventListener('input', contenutiCampoCambia);
+      box.querySelector('#tcag-cnt-modifica').addEventListener('change', contenutiCampoCambia);
+    }
+    contenutiDisegna(box);
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -24013,9 +24237,10 @@ function stucAzione(a, el){
   var ADM_GRUPPI = [
     ['Lavoro di ogni giorno', [['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti']]],
-    ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan']]],
+    ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
     ['Annunci e sito', [['annunci', 'Annunci']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
+    ['Statistiche', []],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
@@ -24065,6 +24290,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['interruttori', 'Interruttori della piattaforma']);      // V6.97.0: Sistema > Interruttori della piattaforma (04e9k), admin only
     if(U && U.ruolo === 'admin') schede.push(['agenti', 'Agenti']);      // V6.98.0: Persone e accessi > Agenti (04e9l), admin only
     if(U && U.ruolo === 'admin') schede.push(['annunci', 'Annunci']);      // V6.100.0: Annunci e sito > Annunci (04e9n), admin only
+    if(U && U.ruolo === 'admin') schede.push(['contenuti', 'Contenuti per gli agenti']);      // V6.101.0: Documenti e moduli > Contenuti per gli agenti (04e9o), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -24079,6 +24305,7 @@ function stucAzione(a, el){
     if(S.adm === 'interruttori'){ renderInterruttoriAdmin(b); return; }                         // V6.97.0
     if(S.adm === 'agenti'){ renderAgentiAdmin(b); return; }                                   // V6.98.0
     if(S.adm === 'annunci'){ renderAnnunciAdmin(b); return; }                                 // V6.100.0
+    if(S.adm === 'contenuti'){ renderContenutiAdmin(b); return; }                             // V6.101.0
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
