@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build b3e110b9)
+  Guscio app Team Contato - V1.4.2 (build 20dfd94c)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.101.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.102.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'b3e110b9', blocco: 'V6.101.0' };
+window.TC_APP = { versione: '1.4.2', build: '20dfd94c', blocco: 'V6.102.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6876,6 +6876,19 @@ html.tc-guscio body{margin:0}
 #tcag .cnt-riga .cnt-ico{flex:1 1 0;width:auto}
 #tcag .cnt-largo{width:100%}
 }
+#tcag .gst-stato{border-left:4px solid var(--bordo)}
+#tcag .gst-ok{border-left-color:var(--verde)}
+#tcag .gst-ko{border-left-color:var(--rosso)}
+#tcag .gst-riga{margin:0 0 4px;font:600 18px/1.4 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .gst-tab td{overflow-wrap:anywhere}
+#tcag .gst-et{display:none}
+#tcag .gst-codici{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+#tcag .gst-codici li{padding:4px 12px;border:1px solid var(--bordo);border-radius:999px;font:600 14px/1.4 var(--sans);color:var(--testo)}
+#tcag .gst-errori{margin:0;padding-left:20px}
+#tcag .gst-errori li{margin:0 0 8px;overflow-wrap:anywhere}
+#tcag .gst-int{min-height:44px}
+@media (max-width:479px){#tcag .gst-et{display:inline}
+}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6911,7 +6924,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.101.0';
+  var VERSIONE = 'V6.102.0';
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -7551,7 +7564,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -7978,6 +7991,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'agenti'){ if(AGT.stato === 'idle' || AGT.stato === 'uscito') caricaAgenti(true); }       // V6.98.0: Agenti has its own state (AGT), not ADM
     else if(sec === 'admin' && S.adm === 'annunci'){ if(ANN.stato === 'idle') caricaAnnunci(false); }       // V6.101.0: ADM.annunci does not exist (TypeError before)
     else if(sec === 'admin' && S.adm === 'contenuti'){ if(CNT.stato === 'idle') caricaContenuti(false); }       // V6.101.0: Contenuti has its own state (CNT), not ADM
+    else if(sec === 'admin' && S.adm === 'gestim'){ if(GST.stato === 'idle' || GST.stato === 'errore' || GST.stato === 'uscito' || (GST.stato === 'ok' && Date.now() - GST.agg > 60000)) caricaGestim(true); }       // V6.102.0: Flusso Gestim has its own state (GST); reload after an error, an expired session or 60 s from the last read
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -24227,6 +24241,68 @@ function stucAzione(a, el){
     }
     contenutiDisegna(box);
   }
+  /* =========================================================
+     FLUSSO GESTIM  (V6.102.0, sola lettura, solo admin)
+     =========================================================
+     ADMINISTRATION > GESTIM FLOW (V6.102.0): admin only, read only, action 'gestim-flusso'.
+     Scheda «Flusso Gestim» in Amministrazione, sezione Annunci e sito. Lo script controlla il ruolo a ogni chiamata:
+     qui si nasconde solo la scheda agli altri ruoli. Questa pagina legge soltanto: nessun invio parte da qui. */
+  var GST = { stato:'idle', dati:null, errore:'', agg:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg: Date.now() of the last good read
+  function caricaGestim(forza){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(GST.stato === 'carico') return Promise.resolve();      // a read is already running: no second request
+    if(!forza && GST.stato === 'ok') return Promise.resolve();
+    GST.stato = 'carico';
+    return chiama('gestim-flusso', {}).then(function(j){
+      GST.dati = j; GST.stato = 'ok'; GST.errore = ''; GST.agg = Date.now();
+    }).catch(function(e){
+      if(e && e.status === 401){ GST.stato = 'uscito'; return; }         // sessione scaduta: chiama() ha gia' chiamato esci()
+      GST.stato = 'errore'; GST.errore = (e && e.message) || 'Errore';
+    }).then(function(){
+      if(GST.stato === 'uscito') return;
+      if(S.sec === 'admin' && S.adm === 'gestim') renderCorrente();
+    });
+  }
+  function gestimQuando(iso){
+    var d = dt(iso);
+    return d ? F_DATA.format(d) + ' alle ' + F_ORA.format(d) : 'data sconosciuta';
+  }
+  function gestimEsito(esito){
+    if(esito === 'ok') return 'ok';
+    if(esito === 'errore') return 'errore';
+    if(esito === 'bloccato') return 'fermato';
+    return 'sconosciuto';
+  }
+  function gestimRigaStato(dati){
+    if(!dati || !dati.invii || !dati.invii.length) return 'Nessun invio di Gestim ancora.';
+    return 'Ultimo invio: ' + gestimQuando(dati.invii[0].quando) + ', esito ' + gestimEsito(dati.invii[0].esito);
+  }
+  function gestimRigaTabella(x){
+    var esito = gestimEsito(x.esito), classe = esito === 'ok' ? 's-app' : esito === 'fermato' ? 's-corso' : 's-chiusa';
+    return H`<tr><td>${gestimQuando(x.quando)}</td><td><span class="pill ${classe}">${esito}</span></td><td><span class="gst-et">Nuovi: </span>${x.nuovi}</td><td><span class="gst-et">Aggiornati: </span>${x.aggiornati}</td><td><span class="gst-et">Ritirati: </span>${x.ritirati}</td><td><span class="gst-et">Foto non scaricate: </span>${x.foto_fallite == null ? '-' : x.foto_fallite}</td></tr>`;
+  }
+  function gestimHTML(){
+    if(GST.stato === 'errore') return H`<div class="card"><p role="alert">${GST.errore}</p></div>`;
+    if(!GST.dati && (GST.stato === 'carico' || GST.stato === 'idle' || GST.stato === 'uscito')) return H`<p class="mut">Caricamento…</p>`;
+    var d = GST.dati || {}, invii = d.invii || [], errori = d.errori || [], fallite = d.foto_fallite || [], interruttori = d.interruttori || [];
+    var ultimo = invii[0], buono = !!ultimo && ultimo.esito === 'ok';
+    return H`<div class="narrow">
+      <div class="card gst-stato ${!ultimo ? '' : buono ? 'gst-ok' : 'gst-ko'}"><p class="gst-riga">${gestimRigaStato(d)}</p><p class="mut">Da qui si legge soltanto: nessun invio si rilancia.</p></div>
+      <div class="sec-h">Ultimi invii</div>
+      ${invii.length ? H`<table class="camp-tab gac-tab gst-tab"><thead><tr><th scope="col">Quando</th><th scope="col">Esito</th><th scope="col">Nuovi</th><th scope="col">Aggiornati</th><th scope="col">Ritirati</th><th scope="col">Foto non scaricate</th></tr></thead><tbody>${invii.map(gestimRigaTabella)}</tbody></table>` : H`<p class="mut">Nessun invio da mostrare.</p>`}
+      <div class="sec-h">Foto non scaricate</div>
+      <div class="card"><p>Annunci con foto in coda: ${d.foto_in_coda || 0}</p>${fallite.length ? H`<p>Annunci con foto non scaricate: ${fallite.length}</p><ul class="gst-codici">${fallite.map(function(c){ return H`<li>${c}</li>`; })}</ul>` : H`<p class="mut">Nessuna foto non scaricata.</p>`}</div>
+      <div class="sec-h">Ultimi errori</div>
+      <div class="card">${errori.length ? H`<ul class="gst-errori">${errori.map(function(e){ return H`<li><b>${gestimQuando(e.quando)}</b> ${e.testo}</li>`; })}</ul>` : H`<p class="mut">Nessun errore.</p>`}</div>
+      <div class="sec-h">Interruttori di Gestim</div>
+      <div class="card"><p class="mut">Si cambiano sulla VPS, nel file .env.</p>${interruttori.map(function(i){ return H`<div class="lrow gst-int"><span class="g">${i.nome}</span><span class="pill ${i.stato === 'Acceso' ? 's-app' : 's-chiusa'}">${i.stato}</span></div>`; })}</div>
+    </div>`;
+  }
+  function renderGestimAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(GST.stato === 'idle') caricaGestim(false);
+    put(box, gestimHTML());
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -24238,7 +24314,7 @@ function stucAzione(a, el){
     ['Lavoro di ogni giorno', [['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
-    ['Annunci e sito', [['annunci', 'Annunci']]],
+    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', []],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma']]]
@@ -24291,6 +24367,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['agenti', 'Agenti']);      // V6.98.0: Persone e accessi > Agenti (04e9l), admin only
     if(U && U.ruolo === 'admin') schede.push(['annunci', 'Annunci']);      // V6.100.0: Annunci e sito > Annunci (04e9n), admin only
     if(U && U.ruolo === 'admin') schede.push(['contenuti', 'Contenuti per gli agenti']);      // V6.101.0: Documenti e moduli > Contenuti per gli agenti (04e9o), admin only
+    if(U && U.ruolo === 'admin') schede.push(['gestim', 'Flusso Gestim']);      // V6.102.0: Annunci e sito > Flusso Gestim (04e9p), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -24306,6 +24383,7 @@ function stucAzione(a, el){
     if(S.adm === 'agenti'){ renderAgentiAdmin(b); return; }                                   // V6.98.0
     if(S.adm === 'annunci'){ renderAnnunciAdmin(b); return; }                                 // V6.100.0
     if(S.adm === 'contenuti'){ renderContenutiAdmin(b); return; }                             // V6.101.0
+    if(S.adm === 'gestim'){ renderGestimAdmin(b); return; }                                   // V6.102.0
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
