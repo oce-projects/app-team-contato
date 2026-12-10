@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 2adeabe2)
+  Guscio app Team Contato - V1.4.2 (build 2ea0154f)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.103.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '2adeabe2', blocco: 'V6.103.0' };
+window.TC_APP = { versione: '1.4.2', build: '2ea0154f', blocco: 'V6.103.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6940,6 +6940,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
   var VERSIONE = 'V6.103.0';
+
+  // V6.103.0: Documenti: «Salva sulla VPS» nel compilatore PDF e in Precompila con AI, con il campo «Nome del documento» (proposto: modulo e data) e conferma; voce «I miei documenti compilati» con nome, data, «Si cancella il», «Apri», «Stampa» e «Togli» (con conferma); ogni documento si cancella da solo dopo 60 giorni. L'admin vede solo quanti documenti e quanto spazio ha ogni agente. Richiede la piattaforma 0.80.0 con ACCESSI_NATIVI=1 e COMPILATI_ATTIVO=1 (azioni compilati-*); senza, il pulsante non c'è.
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
   function suIndirizzoProva(host){
@@ -24507,13 +24509,98 @@ function stucAzione(a, el){
   }
 
   /* =========================================================
+     CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
+     =========================================================
+     Scheda «Cruscotto» in Amministrazione. Lo script controlla il ruolo a ogni chiamata:
+     qui si nasconde solo la scheda agli altri ruoli. */
+  var CRU = { stato:'idle', dati:null, errore:'', spenta:false };      // stato: idle, carico, ok, errore, spento
+  function caricaCruscotto(forza){
+    // admin only: the page state for this tab lives in CRU, not in ADM
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!forza && CRU.stato === 'ok') return Promise.resolve();
+    CRU.stato = 'carico'; CRU.spenta = false;
+    return chiama('cruscotto', {}).then(function(j){
+      if(j.spento){ CRU.spenta = true; CRU.stato = 'ok'; CRU.dati = {}; return; }
+      CRU.dati = j.dati || {}; CRU.stato = 'ok'; CRU.errore = '';
+    }).catch(function(e){
+      if(e && e.status === 401){ CRU.stato = 'idle'; return; }           // session gone: chiama() handles it, next visit retries
+      if(e && e.status === 503){ CRU.spenta = true; CRU.stato = 'ok'; CRU.dati = {}; return; }
+      CRU.stato = 'errore'; CRU.errore = (e && e.message) || 'Errore';
+    }).then(function(){
+      if(S.sec === 'admin' && S.adm === 'cruscotto') renderCorrente();
+    });
+  }
+  function cruscottoRiquadriHTML(){
+    if(!CRU.dati || CRU.stato === 'errore') return '';
+    var d = CRU.dati, items = [
+      { val: d.richieste_nuove_oggi || 0, lbl: 'Richieste nuove oggi', go: 'richieste' },
+      { val: d.richieste_nuove_7gg || 0, lbl: 'Richieste nuove 7 gg', go: 'richieste' },
+      { val: d.richieste_da_assegnare || 0, lbl: 'Da assegnare', go: 'admin/assegna' },
+      { val: d.errori_dispositivo_24h || 0, lbl: 'Errori dispositivo', go: 'admin/problemi' },
+      { val: d.lavori_falliti || 0, lbl: 'Lavori falliti', go: 'admin/vps' },
+      { val: d.solleciti_scaduti ? d.solleciti_scaduti.length : 0, lbl: 'Solleciti scaduti', go: 'richieste' },
+      { val: d.appuntamenti_prossimi_7gg ? d.appuntamenti_prossimi_7gg.length : 0, lbl: 'Appuntamenti prossimi', go: 'oggi' },
+      { val: d.ultimo_backup || '—', lbl: 'Ultimo backup', go: 'admin/vps' },
+      { val: d.ultimo_gestim || '—', lbl: 'Ultimo Gestim', go: 'admin/gestim' }
+    ];
+    return items.map(function(it){
+      return H`<a class="cruscotto-rq" role="button" tabindex="0" data-act="go" data-h="${it.go}"><span class="cruscotto-num">${it.val}</span><span class="cruscotto-lbl">${it.lbl}</span></a>`;
+    }).join('');
+  }
+  function cruscottoTabellaHTML(){
+    if(!CRU.dati || CRU.stato === 'errore') return '';
+    var d = CRU.dati;
+    var righe = [];
+    if(d.solleciti_scaduti && d.solleciti_scaduti.length){
+      righe = righe.concat(d.solleciti_scaduti.map(function(s, i){
+        return { cls: i % 2 === 0 ? '' : 'av', celle: [s.scadenza || '', s.titolo || '', s.agente || ''] };
+      }));
+    }
+    if(d.appuntamenti_prossimi_7gg && d.appuntamenti_prossimi_7gg.length){
+      righe = righe.concat(d.appuntamenti_prossimi_7gg.map(function(a, i){
+        return { cls: (righe.length + i) % 2 === 0 ? '' : 'av', celle: [a.data || '', a.titolo || '', a.agente || ''] };
+      }));
+    }
+    if(!righe.length) return vuoto('Nessun elemento da mostrare.');
+      return H`<table class="cruscotto-tab"><thead><tr><th>Data</th><th>Elemento</th><th>Agente</th></tr></thead><tbody>${righe.map(function(r){
+      return H`<tr class="${r.cls}"><td>${r.celle[0]}</td><td>${r.celle[1]}</td><td>${r.celle[2]}</td></tr>`;
+    })}</tbody></table>`;
+  }
+  function renderCruscotto(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(CRU.stato === 'idle') caricaCruscotto(false);
+    var lista = box.querySelector('#tcag-cru-contenuto');
+    if(!lista){
+      put(box, H`<div class="narrow cru-contenuto-box">
+        <div id="tcag-cru-contenuto" class="cruscotto-grid"></div>
+      </div>`);
+      lista = box.querySelector('#tcag-cru-contenuto');
+    }
+    if(CRU.spenta){
+      put(lista, H`<div class="card"><p class="mut">Il cruscotto è al momento disattivato dall'amministratore della piattaforma.</p></div>`);
+      return;
+    }
+    if(CRU.stato === 'errore'){
+      put(lista, H`<div class="card"><p class="mut cruscotto-errore">Errore nel caricamento: ${CRU.errore}</p></div>`);
+      return;
+    }
+    if(CRU.stato === 'carico' && !CRU.dati){
+      put(lista, skel(4));
+      return;
+    }
+    put(lista, H`<div class="cruscotto-grid">${cruscottoRiquadriHTML()}</div>
+      <div class="cruscotto-tab-sep"></div>
+      ${cruscottoTabellaHTML()}`);
+  }
+
+  /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
      ========================================================= */
   var EVENTI_LOG = { aperta:'ha aperto la richiesta', stato:'ha cambiato lo stato di', nota:'ha aggiornato la nota di', contatto:'ha registrato un contatto su', assegnata:'ha assegnato', creata:'ha creato' };
   /* V6.95.0: menu a sinistra a gruppi (Oscar: «si fa fatica a gestire tutte le impostazioni»). La lista `schede` di renderAdmin dice chi vede cosa;
      ADM_GRUPPI dice dove sta ogni voce nel menu. Diana Assistant apre la Gestione Diana (#diana/personalita), che gia' ha Indietro verso Amministrazione. */
   var ADM_GRUPPI = [
-    ['Lavoro di ogni giorno', [['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
+    ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim']]],
@@ -24586,6 +24673,7 @@ function stucAzione(a, el){
     if(S.adm === 'annunci'){ renderAnnunciAdmin(b); return; }                                 // V6.100.0
     if(S.adm === 'contenuti'){ renderContenutiAdmin(b); return; }                             // V6.101.0
     if(S.adm === 'gestim'){ renderGestimAdmin(b); return; }                                   // V6.102.0
+    if(S.adm === 'cruscotto'){ renderCruscotto(b); return; }                                   // V6.96.0: cruscotto amministrazione (04e9x)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
