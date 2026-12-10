@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 2ea0154f)
+  Guscio app Team Contato - V1.4.2 (build f3a299e7)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.103.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.104.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '2ea0154f', blocco: 'V6.103.0' };
+window.TC_APP = { versione: '1.4.2', build: 'f3a299e7', blocco: 'V6.104.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6939,8 +6939,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.103.0';
+  var VERSIONE = 'V6.104.0';
 
+  // V6.104.0: Agency dashboard (admin only): tiles for new requests today and in the last 7 days, requests to assign, device errors, failed jobs, overdue reminders, next appointments, last backup, last Gestim sync; table of reminders and appointments. Needs platform 0.81.0 (action `cruscotto`).
   // V6.103.0: Documenti: «Salva sulla VPS» nel compilatore PDF e in Precompila con AI, con il campo «Nome del documento» (proposto: modulo e data) e conferma; voce «I miei documenti compilati» con nome, data, «Si cancella il», «Apri», «Stampa» e «Togli» (con conferma); ogni documento si cancella da solo dopo 60 giorni. L'admin vede solo quanti documenti e quanto spazio ha ogni agente. Richiede la piattaforma 0.80.0 con ACCESSI_NATIVI=1 e COMPILATI_ATTIVO=1 (azioni compilati-*); senza, il pulsante non c'è.
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
@@ -24673,7 +24674,7 @@ function stucAzione(a, el){
     if(S.adm === 'annunci'){ renderAnnunciAdmin(b); return; }                                 // V6.100.0
     if(S.adm === 'contenuti'){ renderContenutiAdmin(b); return; }                             // V6.101.0
     if(S.adm === 'gestim'){ renderGestimAdmin(b); return; }                                   // V6.102.0
-    if(S.adm === 'cruscotto'){ renderCruscotto(b); return; }                                   // V6.96.0: cruscotto amministrazione (04e9x)
+    if(S.adm === 'cruscotto'){ renderCruscotto(b); return; }                                   // V6.104.0: cruscotto amministrazione (04e9x)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
