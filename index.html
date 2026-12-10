@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build f3a299e7)
+  Guscio app Team Contato - V1.4.2 (build 64c84460)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.104.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.105.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'f3a299e7', blocco: 'V6.104.0' };
+window.TC_APP = { versione: '1.4.2', build: '64c84460', blocco: 'V6.105.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6904,6 +6904,24 @@ html.tc-guscio body{margin:0}
 #tcag .cmp-testa{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #tcag .cmp-stampa{position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
 #tcag .cmp-titolo{font:600 34px/1.15 var(--serif);letter-spacing:-0.02em;margin:12px 0 8px}
+#tcag .prv-box{max-width:900px;min-width:0}
+#tcag .prv-scheda{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;margin-bottom:24px}
+@media (min-width:768px){#tcag .prv-scheda{padding:24px}
+}
+#tcag .prv-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px}
+#tcag .prv-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .prv-btn{min-height:44px}
+#tcag .prv-rosso{color:var(--rosso);border-color:var(--rosso)}
+#tcag .prv-tab{width:100%;border-collapse:collapse}
+#tcag .prv-tab th,
+#tcag .prv-tab td{padding:8px;border-bottom:1px solid var(--bordo);text-align:left;overflow-wrap:anywhere}
+@media (max-width:479px){#tcag .prv-tab,
+#tcag .prv-tab tbody,
+#tcag .prv-tab tr,
+#tcag .prv-tab td{display:block;width:100%}
+}
+#tcag .prv-errore{color:var(--rosso)}
+#tcag .prv-promemoria{margin-top:24px;color:var(--tenue);max-width:65ch}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6939,8 +6957,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.104.0';
+  var VERSIONE = 'V6.105.0';
 
+  // V6.105.0: Amministrazione > Sistema > Privacy (04e9y, admin only): search and erase the data of one client, two confirmations, list of past requests. Needs platform 0.84.0 (actions privacy-*).
   // V6.104.0: Agency dashboard (admin only): tiles for new requests today and in the last 7 days, requests to assign, device errors, failed jobs, overdue reminders, next appointments, last backup, last Gestim sync; table of reminders and appointments. Needs platform 0.81.0 (action `cruscotto`).
   // V6.103.0: Documenti: «Salva sulla VPS» nel compilatore PDF e in Precompila con AI, con il campo «Nome del documento» (proposto: modulo e data) e conferma; voce «I miei documenti compilati» con nome, data, «Si cancella il», «Apri», «Stampa» e «Togli» (con conferma); ogni documento si cancella da solo dopo 60 giorni. L'admin vede solo quanti documenti e quanto spazio ha ogni agente. Richiede la piattaforma 0.80.0 con ACCESSI_NATIVI=1 e COMPILATI_ATTIVO=1 (azioni compilati-*); senza, il pulsante non c'è.
 
@@ -7582,7 +7601,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -24593,6 +24612,134 @@ function stucAzione(a, el){
       <div class="cruscotto-tab-sep"></div>
       ${cruscottoTabellaHTML()}`);
   }
+  /* =========================================================
+     PRIVACY  (V6.105.0, solo admin)
+     =========================================================
+     PRIVACY (V6.105.0, solo admin): azioni 'privacy-cerca', 'privacy-cancella', 'privacy-elenco'.
+     Scheda «Privacy» in Amministrazione, sezione Sistema (id 'privacy'). Lo script controlla il ruolo a ogni chiamata:
+     qui si nasconde solo la scheda agli altri ruoli. Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
+  var PRV = { stato:'idle', spenta:false, errore:'', chiave:null, trovati:null, passo:0, esito:null, elenco:[], elencoStato:'idle' };      // stato: idle, carico, ok, errore; spenta = 503; passo: 0 cerca, 1 prima conferma, 2 ultima conferma
+  var PRV_TABELLE = [['richiesta', 'Richieste'], ['richiesta_evento', 'Note e storia delle richieste'], ['richiesta_fonte', 'Provenienza delle richieste'], ['questionario', 'Questionari'], ['iscritto_newsletter', 'Iscrizioni alla newsletter'], ['consenso', 'Consensi'], ['posta_registro', 'Email inviate'], ['candidatura', 'Candidature']];
+  var PRV_PROMEMORIA = 'Cancella anche in MAXimizer e nella posta di Google: qui si cancella solo quello che sta sulla VPS.';
+  var PRV_BOX = null;      // il riquadro disegnato per ultimo: da lì si legge il campo di ricerca
+  function privacyRighe(n){ return n === 1 ? '1 riga' : n + ' righe'; }
+  function privacyData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : '';
+  }
+  function privacyChiave(valore){
+    var t = String(valore == null ? '' : valore).trim();
+    if(!t) return null;
+    return t.indexOf('@') >= 0 ? { email: t } : { telefono: t };
+  }
+  function privacyCerca(valore){
+    var chiave = privacyChiave(valore);
+    if(!(U && U.ruolo === 'admin') || !chiave) return Promise.resolve();
+    PRV.stato = 'carico'; PRV.passo = 0; PRV.esito = null;
+    return chiama('privacy-cerca', chiave).then(function(j){
+      PRV.trovati = j; PRV.chiave = chiave; PRV.stato = 'ok'; PRV.errore = '';
+    }).catch(function(e){
+      if(e && e.status === 401){ PRV.stato = 'idle'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      if(e && e.status === 503) PRV.spenta = true;
+      PRV.stato = 'errore'; PRV.errore = (e && e.message) || 'Errore';
+    }).then(function(){ renderCorrente(); });
+  }
+  function privacyCancella(){
+    if(!(U && U.ruolo === 'admin') || PRV.passo !== 2 || !PRV.chiave) return Promise.resolve();
+    var c = PRV.chiave, dati = {};
+    if(c.email) dati.email = c.email; else dati.telefono = c.telefono;
+    dati.conferma = true; dati.ripeti = c.email || c.telefono;
+    return chiama('privacy-cancella', dati).then(function(j){
+      PRV.esito = j; PRV.trovati = null; PRV.passo = 0; PRV.errore = '';
+      return caricaPrivacyElenco(true);
+    }).catch(function(e){
+      if(e && e.status === 503) PRV.spenta = true;
+      PRV.errore = (e && e.message) || 'Errore'; PRV.passo = 0;
+    }).then(function(){ renderCorrente(); });
+  }
+  function caricaPrivacyElenco(forza){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!forza && PRV.elencoStato === 'ok') return Promise.resolve();
+    PRV.elencoStato = 'carico';
+    return chiama('privacy-elenco', {}).then(function(j){
+      PRV.elenco = j.richieste || []; PRV.elencoStato = 'ok';
+    }).catch(function(e){
+      if(e && e.status === 503) PRV.spenta = true;
+      PRV.elencoStato = 'errore';
+    }).then(function(){ renderCorrente(); });
+  }
+  function privacyAzioniHTML(tot){
+    if(tot <= 0) return raw('');
+    if(PRV.passo === 1) return H`<p>I dati di questa persona diventano «[cancellato]». Le richieste restano solo per le statistiche.</p><p><button class="btn sec prv-btn prv-rosso" type="button" data-prv="conferma">Sì, continua</button> <button class="btn sec prv-btn" type="button" data-prv="annulla">No, lascia com’è</button></p>`;
+    if(PRV.passo === 2) return H`<p>Ultima conferma: non si può tornare indietro.</p><p><button class="btn sec prv-btn prv-rosso" type="button" data-prv="cancella">Sì, cancella adesso</button> <button class="btn sec prv-btn" type="button" data-prv="annulla">No, lascia com’è</button></p>`;
+    return H`<p><button class="btn sec prv-btn prv-rosso" type="button" data-prv="chiedi">Cancella i dati di questa persona</button></p>`;
+  }
+  function privacyRisultatoHTML(){
+    var t = PRV.trovati, c = t.conteggi || {}, tot = Number(t.totale) || 0;
+    var ric = Array.isArray(t.richieste) ? t.richieste : [];
+    var righe = PRV_TABELLE.map(function(v){ return H`<tr><td>${v[1]}</td><td>${privacyRighe(Number(c[v[0]]) || 0)}</td></tr>`; });
+    return H`<section class="card prv-scheda" aria-label="Risultato"><h2>${tot > 0 ? 'Trovate ' + privacyRighe(tot) : 'Nessun dato trovato.'}</h2>
+      <table class="prv-tab"><tbody>${righe}</tbody></table>
+      ${ric.length ? H`<h3>Richieste di questa persona</h3><ul class="prv-ric">${ric.map(function(x){ return H`<li>${privacyData(x.data)} · ${x.tipo} · ${x.id}</li>`; })}</ul>` : ''}
+      ${privacyAzioniHTML(tot)}</section>`;
+  }
+  function privacyEsitoHTML(){
+    var e = PRV.esito, tot = Number(e.totale) || 0;
+    var testo = e.esito === 'NESSUNO' ? 'Nessun dato trovato: richiesta registrata.' : 'Fatto: ' + privacyRighe(tot) + ' trattate.';
+    return H`<p role="status">${testo}</p>`;
+  }
+  function privacyElencoHTML(){
+    var righe = PRV.elenco.map(function(x){
+      var esito = x.esito === 'OK' ? 'Fatto' : 'Nessun dato trovato';
+      return H`<li>${privacyData(x.data)} · ${esito} · ${privacyRighe(Number(x.totale) || 0)}</li>`;
+    });
+    return H`<section class="card prv-scheda" aria-label="Richieste fatte"><h2>Richieste fatte</h2>${PRV.elenco.length ? H`<ul class="prv-ric">${righe}</ul>` : H`<p class="mut">Nessuna richiesta fatta.</p>`}</section>`;
+  }
+  function privacyCorpoHTML(){
+    var parti = [];
+    if(PRV.spenta){
+      parti.push(H`<section class="card prv-scheda"><p>Non disponibile.</p></section>`);
+    } else {
+      if(PRV.errore) parti.push(H`<p role="alert" class="prv-errore">${PRV.errore}</p>`);
+      if(PRV.trovati) parti.push(privacyRisultatoHTML());
+      if(PRV.esito) parti.push(privacyEsitoHTML());
+      parti.push(privacyElencoHTML());
+    }
+    parti.push(H`<p class="prv-promemoria">${PRV_PROMEMORIA}</p>`);
+    return H`${parti}`;
+  }
+  function privacyClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-prv]') : null;
+    if(!b) return;
+    var azione = b.getAttribute('data-prv');
+    if(azione === 'cerca'){ var campo = PRV_BOX ? PRV_BOX.querySelector('#tcag-prv-campo') : null; return privacyCerca(campo ? campo.value : ''); }
+    if(azione === 'cancella') return privacyCancella();
+    if(azione === 'chiedi') PRV.passo = 1;
+    else if(azione === 'conferma') PRV.passo = 2;
+    else if(azione === 'annulla') PRV.passo = 0;
+    else return;
+    renderCorrente();
+  }
+  // admin only: la scheda si disegna una volta sola; il resto (risultato, registro, promemoria) si ridisegna
+  function renderPrivacyAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    PRV_BOX = box;
+    if(PRV.elencoStato === 'idle') caricaPrivacyElenco(false);
+    if(!box.querySelector('#tcag-prv')){
+      put(box, H`<div id="tcag-prv" class="narrow prv-box">
+        <p class="mut">Trova i dati di un cliente che ha chiesto di cancellarli e rendili anonimi. Le richieste restano nei conteggi delle statistiche.</p>
+        <section class="card prv-scheda">
+        <label for="tcag-prv-campo">Email o telefono</label>
+        <input id="tcag-prv-campo" class="prv-campo" type="text" autocomplete="off" maxlength="254">
+        <p class="mut">Il telefono si confronta solo sulle cifre: +39 e spazi non contano.</p>
+        <button type="button" class="btn pri prv-btn" data-prv="cerca">Cerca</button>
+        </section>
+        <div id="tcag-prv-corpo"></div>
+      </div>`);
+      box.querySelector('#tcag-prv').addEventListener('click', privacyClic);
+    }
+    put(box.querySelector('#tcag-prv-corpo'), privacyCorpoHTML());
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -24607,7 +24754,7 @@ function stucAzione(a, el){
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', []],
-    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma']]]
+    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
   function admStretto(){ return !!(window.matchMedia && window.matchMedia(ADM_STRETTO).matches); }      // V6.95.0: menu del telefono e del tablet sotto 1024 px (isPhone() arriva solo a 899 px)
@@ -24658,6 +24805,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['annunci', 'Annunci']);      // V6.100.0: Annunci e sito > Annunci (04e9n), admin only
     if(U && U.ruolo === 'admin') schede.push(['contenuti', 'Contenuti per gli agenti']);      // V6.101.0: Documenti e moduli > Contenuti per gli agenti (04e9o), admin only
     if(U && U.ruolo === 'admin') schede.push(['gestim', 'Flusso Gestim']);      // V6.102.0: Annunci e sito > Flusso Gestim (04e9p), admin only
+    if(U && U.ruolo === 'admin') schede.push(['privacy', 'Privacy']);      // V6.105.0: Sistema > Privacy (04e9y), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -24675,6 +24823,7 @@ function stucAzione(a, el){
     if(S.adm === 'contenuti'){ renderContenutiAdmin(b); return; }                             // V6.101.0
     if(S.adm === 'gestim'){ renderGestimAdmin(b); return; }                                   // V6.102.0
     if(S.adm === 'cruscotto'){ renderCruscotto(b); return; }                                   // V6.104.0: cruscotto amministrazione (04e9x)
+    if(S.adm === 'privacy'){ renderPrivacyAdmin(b); return; }                                   // V6.105.0: Privacy (04e9y)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){

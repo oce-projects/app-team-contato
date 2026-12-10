@@ -1,5 +1,5 @@
 /*
- * Service worker dell'app Team Contato - V1.4.2 (build f3a299e7)
+ * Service worker dell'app Team Contato - V1.4.2 (build 64c84460)
  * Generato da strumenti/costruisci-app.cjs. Non modificare a mano: modificare sorgenti/shell/sw.template.js.
  *
  * Regole:
@@ -25,7 +25,7 @@
  */
 'use strict';
 const VERSIONE = '1.4.2';
-const BUILD = 'f3a299e7';
+const BUILD = '64c84460';
 const CACHE = 'tc-app-' + BUILD;
 const PRECACHE = [
   "offline.html",
