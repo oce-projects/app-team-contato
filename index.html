@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build fde689d8)
+  Guscio app Team Contato - V1.4.2 (build 479b9c51)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.111.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.112.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'fde689d8', blocco: 'V6.111.0' };
+window.TC_APP = { versione: '1.4.2', build: '479b9c51', blocco: 'V6.112.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7016,6 +7016,44 @@ html.tc-guscio body{margin:0}
 #tcag .ind-percorso{overflow-wrap:anywhere;word-break:break-word}
 #tcag .ind-errore{color:var(--rosso)}
 #tcag .ind-ok{color:var(--verde)}
+#tcag .sta-box{max-width:960px;min-width:0}
+#tcag .sta-titolo{font:600 34px/1.1 var(--serif);letter-spacing:-0.02em;color:var(--nv);margin:0 0 16px}
+@media (max-width:479px){#tcag .sta-titolo{font-size:28px}
+}
+#tcag .sta-blocco .sta-sotto{font:600 18px/1.2 var(--serif);color:var(--nv);margin:0 0 12px}
+#tcag .sta-nota{font:13px/1.4 var(--sans);color:var(--tenue);margin:0 0 12px}
+#tcag .sta-periodi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+#tcag .sta-periodo{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--bordo);background:var(--bianco);color:var(--testo);font:600 15px var(--sans);transition:background-color 180ms,color 180ms,border-color 180ms}
+#tcag .sta-periodo[aria-pressed=true]{background:var(--nv);color:var(--bianco);border-color:var(--nv)}
+#tcag .sta-periodo:disabled{opacity:.5;cursor:default}
+#tcag .sta-riepilogo{font:600 24px/1.2 var(--serif);color:var(--testo);max-width:65ch;margin:0 0 32px}
+#tcag .sta-griglia{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:768px){#tcag .sta-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#tcag .sta-largo{grid-column:1/-1}
+#tcag .sta-blocco{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;min-width:0}
+@media (min-width:768px){#tcag .sta-blocco{padding:24px}
+}
+#tcag .sta-tab{width:100%;border-collapse:collapse;table-layout:fixed;font:15px/1.4 var(--sans);color:var(--testo)}
+#tcag .sta-tab th,
+#tcag .sta-tab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bordo);overflow-wrap:anywhere}
+#tcag .sta-tab tr:last-child th,
+#tcag .sta-tab tr:last-child td{border-bottom:0}
+#tcag .sta-tab th{font:600 13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .sta-num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+#tcag .sta-errore{color:var(--rosso);font:15px/1.4 var(--sans);margin:0 0 16px}
+#tcag .sta-riprova{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:599px){#tcag .sta-tab thead{display:none}
+#tcag .sta-tab,
+#tcag .sta-tab tbody,
+#tcag .sta-tab tr{display:block;width:100%}
+#tcag .sta-tab tr{padding:12px 0;border-bottom:1px solid var(--bordo)}
+#tcag .sta-tab tr:last-child{border-bottom:0}
+#tcag .sta-tab td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:32px;padding:4px 0;border:0}
+#tcag .sta-tab td:first-child{display:block;font-weight:600}
+#tcag .sta-tab td::before{content:attr(data-etichetta);font:13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .sta-tab td:first-child::before{content:none}
+}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7051,8 +7089,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.111.0';
+  var VERSIONE = 'V6.112.0';
 
+  // V6.112.0: Amministrazione > Statistiche > Numeri dell’agenzia (04e9w, admin only). Needs platform 0.99.0 (action statistiche).
   // V6.111.0: Amministrazione > Annunci e sito > Indirizzi del sito (04e9v, admin only). Needs platform 0.98.0 (actions indirizzi-elenco, indirizzi-salva, indirizzi-togli).
   // V6.110.0: Amministrazione > Persone e accessi > Candidature (04e9u, admin only). Needs platform 0.97.0 (actions candidature-elenco, candidatura-cv, candidatura-stato, candidatura-cancella).
   // V6.109.0: Amministrazione > Annunci e sito > Newsletter (04e9t, admin only). Needs platform 0.96.0 (actions newsletter-*).
@@ -7701,7 +7740,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8134,6 +8173,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'newsletter'){ if(NWL.stato === 'idle') caricaNewsletter(); }       // V6.109.0: Newsletter has its own state (NWL), not ADM
     else if(sec === 'admin' && S.adm === 'candidature'){ if(CND.stato === 'idle') caricaCandidature(1); }       // V6.110.0: Candidature has its own state (CND), not ADM
     else if(sec === 'admin' && S.adm === 'indirizzi'){ if(IND.stato === 'idle') caricaIndirizzi(); }       // V6.111.0: Indirizzi del sito has its own state (IND), not ADM
+    else if(sec === 'admin' && S.adm === 'statistiche'){ if(STA.stato === 'idle') caricaStatistiche(STA.giorni); }       // V6.112.0: Numeri dell’agenzia has its own state (STA), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -25484,6 +25524,121 @@ function stucAzione(a, el){
     });
     if(IND.chiede){ var no = box.querySelector('[data-ind="no"]'); if(no && no.focus) no.focus(); }
   }
+  /* =========================================================
+     NUMERI DELL'AGENZIA  (V6.112.0, solo admin)
+     =========================================================
+     Scheda «Numeri dell’agenzia» in Amministrazione, gruppo «Statistiche» (id 'statistiche').
+     Una sola azione: 'statistiche' con giorni (30, 90 o 365). È in sola lettura: lo script controlla il ruolo a ogni chiamata,
+     qui si nasconde solo la scheda agli altri ruoli. Il testo passa solo da H`` o da textContent: mai HTML scritto a mano. */
+  var STA = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30 };      // stato: idle, carico, ok, errore; spenta = 503
+  var STA_PERIODI = [30, 90, 365];
+  // numero in formato italiano: punto ogni tre cifre, virgola prima dei decimali
+  function staNumero(n, decimali){
+    var v = Number(n); if(!isFinite(v)) v = 0;
+    var p = v.toFixed(decimali || 0).split('.');
+    var intera = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return p.length > 1 ? intera + ',' + p[1] : intera;
+  }
+  // ore di risposta: «1 ora», «3,5 ore», «meno di 1 ora»; senza risposta (null) una frase fissa
+  function staOre(v){
+    if(v === null || v === undefined) return 'Nessuna risposta';
+    var n = Number(v);
+    if(n < 1) return 'meno di 1 ora';
+    if(n === 1) return '1 ora';
+    return staNumero(n, 1) + ' ore';
+  }
+  // quante richieste o quanti immobili, con la parola giusta: «1 richiesta», «1.234 richieste»
+  function staQuante(n, uno, molti){
+    return n === 1 ? '1 ' + uno : staNumero(n) + ' ' + molti;
+  }
+  // data del server (AAAA-MM-GG) in GG/MM/AAAA
+  function staData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+  // i numeri del periodo scelto: solo admin; 401 lo gestisce chiama, 503 spegne la scheda
+  function caricaStatistiche(giorni){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    STA.giorni = giorni; STA.stato = 'carico';
+    return chiama('statistiche', { giorni: giorni }).then(function(j){
+      STA.dati = j; STA.stato = 'ok'; STA.errore = ''; STA.spenta = false;
+    }).catch(function(e){
+      if(e && e.status === 401){ STA.stato = 'idle'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso, niente nuovo giro
+      if(e && e.status === 503) STA.spenta = true;
+      STA.stato = 'errore'; STA.errore = (e && e.message) || 'Errore';
+    }).then(function(){ if(STA.stato !== 'idle') renderCorrente(); });
+  }
+  function staPeriodiHTML(){
+    var occ = raw(STA.stato === 'carico' ? 'disabled' : '');
+    return H`<div class="sta-periodi" role="group" aria-label="Periodo">${STA_PERIODI.map(function(p){
+      return H`<button type="button" class="sta-periodo" data-sta-giorni="${p}" aria-pressed="${String(STA.giorni === p)}" ${occ}>${p} giorni</button>`;
+    })}</div>`;
+  }
+  function staRiepilogo(d){
+    var n = Number(d.richieste_totale) || 0, dal = staData(d.dal);
+    var verbo = n === 1 ? 'è arrivata ' : 'sono arrivate ';
+    return (dal ? 'Dal ' + dal + ' a oggi ' : 'In questo periodo ') + verbo + staQuante(n, 'richiesta', 'richieste') + '.';
+  }
+  function staBlocco(titolo, corpo, extra){
+    return H`<section class="card sta-blocco${extra ? ' ' + extra : ''}" aria-label="${titolo}"><h3 class="sta-sotto">${titolo}</h3>${corpo}</section>`;
+  }
+  // tabella con le intestazioni e le righe pronte; senza righe una frase sola (il blocco resta)
+  function staTabella(testate, righe){
+    if(!righe.length) return H`<p class="mut">Nessun dato in questo periodo.</p>`;
+    return H`<table class="sta-tab"><thead><tr>${testate.map(function(t){ return H`<th scope="col">${t}</th>`; })}</tr></thead><tbody>${righe}</tbody></table>`;
+  }
+  // due colonne: nome e numero (campo = 'richieste' o 'immobili')
+  function staRighe(lista, campo, uno, molti){
+    return (Array.isArray(lista) ? lista : []).map(function(r){
+      return H`<tr><td>${r.nome}</td><td class="sta-num">${staQuante(Number(r[campo]) || 0, uno, molti)}</td></tr>`;
+    });
+  }
+  // agenti: assegnate, chiuse, con risposta e il tempo per rispondere (mediana); senza risposta, una frase in grigio
+  function staRigheAgenti(lista){
+    return (Array.isArray(lista) ? lista : []).map(function(a){
+      return H`<tr><td>${a.nome}</td><td class="sta-num" data-etichetta="Assegnate">${staQuante(Number(a.assegnate) || 0, 'richiesta', 'richieste')}</td><td class="sta-num" data-etichetta="Chiuse">${staQuante(Number(a.chiuse) || 0, 'richiesta', 'richieste')}</td><td class="sta-num" data-etichetta="Con risposta">${staQuante(Number(a.con_risposta) || 0, 'richiesta', 'richieste')}</td><td class="sta-num${a.mediana_ore == null ? ' mut' : ''}" data-etichetta="Tempo per rispondere (metà dei casi entro)">${staOre(a.mediana_ore)}</td></tr>`;
+    });
+  }
+  function staBlocchi(d){
+    var immobili = H`<p class="sta-nota">Tutti gli immobili, non dipende dal periodo.</p>`;
+    return [
+      staBlocco('Da dove arrivano i clienti', staTabella(['Fonte', 'Richieste'], staRighe(d.per_fonte, 'richieste', 'richiesta', 'richieste'))),
+      staBlocco('Quanto ci mette ogni agente', H`<p class="sta-nota">Metà delle richieste ha avuto risposta entro questo tempo.</p>${staTabella(['Agente', 'Assegnate', 'Chiuse', 'Con risposta', 'Tempo per rispondere (metà dei casi entro)'], staRigheAgenti(d.agenti))}`, 'sta-largo'),
+      staBlocco('Che cosa chiedono', staTabella(['Tipo', 'Richieste'], staRighe(d.per_tipo, 'richieste', 'richiesta', 'richieste'))),
+      staBlocco('A che punto sono le richieste', staTabella(['Stato', 'Richieste'], staRighe(d.per_stato, 'richieste', 'richiesta', 'richieste'))),
+      staBlocco('Immobili per stato', H`${immobili}${staTabella(['Stato', 'Immobili'], staRighe(d.immobili_per_stato, 'immobili', 'immobile', 'immobili'))}`),
+      staBlocco('Immobili per contratto', H`${immobili}${staTabella(['Contratto', 'Immobili'], staRighe(d.immobili_per_contratto, 'immobili', 'immobile', 'immobili'))}`)
+    ];
+  }
+  function staPaginaHTML(d){
+    return H`<div id="tcag-sta" class="narrow sta-box"><h2 class="sta-titolo">Numeri dell’agenzia</h2>${staPeriodiHTML()}<p class="sta-riepilogo" aria-live="polite">${staRiepilogo(d)}</p><div class="sta-griglia">${staBlocchi(d)}</div></div>`;
+  }
+  // il periodo scelto richiama l'azione (solo 30, 90 o 365); «Riprova» rifa l'ultimo periodo
+  function statisticheClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-sta-giorni],[data-sta]') : null;
+    if(!b || STA.stato === 'carico') return;
+    var giorni = b.getAttribute('data-sta-giorni');
+    if(giorni !== null){
+      if(STA_PERIODI.indexOf(Number(giorni)) < 0) return;
+      caricaStatistiche(Number(giorni)); renderCorrente();
+      return;
+    }
+    if(b.getAttribute('data-sta') === 'riprova'){ caricaStatistiche(STA.giorni); renderCorrente(); }
+  }
+  // solo admin: la scheda si disegna ogni volta; il primo giro legge i numeri del periodo di 30 giorni
+  function renderStatisticheAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(STA.stato === 'idle') caricaStatistiche(STA.giorni);
+    if(STA.spenta){ put(box, H`<p class="mut">Non disponibile.</p>`); return; }
+    if(STA.stato === 'errore'){
+      put(box, H`<div id="tcag-sta" class="narrow sta-box"><p role="alert" class="sta-errore">${STA.errore}</p><p><button type="button" class="btn sec sta-riprova" data-sta="riprova">Riprova</button></p></div>`);
+    } else if(!STA.dati){
+      put(box, H`<p class="mut">Sto contando le richieste…</p>`);
+      return;
+    } else put(box, staPaginaHTML(STA.dati));
+    var el = box.querySelector('#tcag-sta');
+    if(el) el.addEventListener('click', statisticheClic);
+  }
 
   /* =========================================================
      CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
@@ -25710,7 +25865,7 @@ function stucAzione(a, el){
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
-    ['Statistiche', []],
+    ['Statistiche', [['statistiche', 'Numeri dell’agenzia']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
@@ -25770,6 +25925,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['newsletter', 'Newsletter']);      // V6.109.0: Annunci e sito > Newsletter (04e9t), admin only
     if(U && U.ruolo === 'admin') schede.push(['candidature', 'Candidature']);      // V6.110.0: Persone e accessi > Candidature (04e9u), admin only
     if(U && U.ruolo === 'admin') schede.push(['indirizzi', 'Indirizzi del sito']);      // V6.111.0: Annunci e sito > Indirizzi del sito (04e9v), admin only
+    if(U && U.ruolo === 'admin') schede.push(['statistiche', 'Numeri dell’agenzia']);      // V6.112.0: Statistiche > Numeri dell’agenzia (04e9w), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -25795,6 +25951,7 @@ function stucAzione(a, el){
     if(S.adm === 'newsletter'){ renderNewsletterAdmin(b); return; }      // V6.109.0: Newsletter (04e9t)
     if(S.adm === 'candidature'){ renderCandidatureAdmin(b); return; }      // V6.110.0: Candidature (04e9u)
     if(S.adm === 'indirizzi'){ renderIndirizziAdmin(b); return; }      // V6.111.0: Indirizzi del sito (04e9v)
+    if(S.adm === 'statistiche'){ renderStatisticheAdmin(b); return; }      // V6.112.0: Numeri dell’agenzia (04e9w)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
