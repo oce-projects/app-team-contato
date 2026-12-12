@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 774f506f)
+  Guscio app Team Contato - V1.4.2 (build 390419f8)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.108.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.109.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '774f506f', blocco: 'V6.108.0' };
+window.TC_APP = { versione: '1.4.2', build: '390419f8', blocco: 'V6.109.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6969,6 +6969,20 @@ html.tc-guscio body{margin:0}
 #tcag .pst-spenta,
 #tcag .pst-errore{color:var(--rosso)}
 #tcag .pst-ok{color:var(--verde)}
+#tcag .nwl-box{max-width:900px;min-width:0}
+#tcag .nwl-scheda{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;margin-bottom:24px}
+@media (min-width:768px){#tcag .nwl-scheda{padding:24px}
+}
+#tcag .nwl-titolo{font:600 24px/1.15 var(--serif);color:var(--nv);margin:0 0 8px}
+#tcag .nwl-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px;background:var(--bianco)}
+#tcag .nwl-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .nwl-btn{min-height:44px}
+#tcag .nwl-pagine{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#tcag .nwl-righe{list-style:none;margin:0;padding:0}
+#tcag .nwl-riga{padding:12px 0;border-bottom:1px solid var(--bordo);overflow-wrap:anywhere}
+#tcag .nwl-spenta,
+#tcag .nwl-errore{color:var(--rosso)}
+#tcag .nwl-ok{color:var(--verde)}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7004,8 +7018,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.108.0';
+  var VERSIONE = 'V6.109.0';
 
+  // V6.109.0: Amministrazione > Annunci e sito > Newsletter (04e9t, admin only). Needs platform 0.96.0 (actions newsletter-*).
   // V6.108.0: Amministrazione > Sistema > Posta (04e9s, admin only). Needs platform 0.95.0 (actions posta-prova, posta-registro).
   // V6.107.0: Amministrazione > Sistema > Impostazioni dell’agenzia (04e9r, admin only). Needs platform 0.94.0 (actions agenzia-leggi, agenzia-salva).
   // V6.106.0: Amministrazione > Sistema > Registro and Lavori automatici (04e9q, admin only, read only). Needs platform 0.93.0 (actions sistema-registro, sistema-lavori).
@@ -7651,7 +7666,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8081,6 +8096,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'gestim'){ if(GST.stato === 'idle' || GST.stato === 'errore' || GST.stato === 'uscito' || (GST.stato === 'ok' && Date.now() - GST.agg > 60000)) caricaGestim(true); }       // V6.102.0: Flusso Gestim has its own state (GST); reload after an error, an expired session or 60 s from the last read
     else if(sec === 'admin' && S.adm === 'agenzia'){ if(AGZ.stato === 'idle') caricaAgenzia(false); }       // V6.107.0: Impostazioni dell’agenzia has its own state (AGZ), not ADM
     else if(sec === 'admin' && S.adm === 'posta'){ if(PST.stato === 'idle') caricaPosta(); }       // V6.108.0: Posta has its own state (PST), not ADM
+    else if(sec === 'admin' && S.adm === 'newsletter'){ if(NWL.stato === 'idle') caricaNewsletter(); }       // V6.109.0: Newsletter has its own state (NWL), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -24975,6 +24991,165 @@ function stucAzione(a, el){
       if(PST.dati && PST.filtri.pagina < PST.dati.pagine) return caricaPosta(PST.filtri.pagina + 1);
     }
   }
+  /* =========================================================
+     NEWSLETTER  (V6.109.0, solo admin)
+     =========================================================
+     Scheda «Newsletter» in Amministrazione, gruppo «Annunci e sito» (id 'newsletter').
+     Cinque azioni: 'newsletter-stato' (com'e' la newsletter oggi), 'newsletter-prepara' (prepara una campagna),
+     'newsletter-prova' (una prova a te), 'newsletter-invia' (invio a tutti, con due conferme) e 'newsletter-iscritti' (elenco a pagine da 50).
+     Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
+     Il testo passa solo da H`` o da textContent: mai HTML scritto a mano. */
+  var NWL = { stato:'idle', spenta:false, errore:'', dati:null, tipo:'immobili', iscritti:null, filtro:'attivi', pagina:1, caricaIsc:false, erroreIsc:'', chiede:'', lavora:false, esito:null };      // stato: idle, carico, ok, errore; spenta = 503; chiede: prepara, prova, invia1, invia2
+  var NWL_TIPI = [['immobili', 'Immobili'], ['eventi', 'Eventi']];
+  var NWL_FILTRI = [['attivi', 'Iscritti attivi'], ['disiscritti', 'Disiscritti']];
+  var NWL_BOX = null;      // il riquadro disegnato per ultimo: il tipo e il filtro si leggono da lì
+  function nwlData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : '';
+  }
+  function nwlPersone(n){ return n === 1 ? '1 persona' : n + ' persone'; }
+  function nwlStatoCampagna(s){ return s === 'preparata' ? 'Preparata' : s === 'provata' ? 'Prova mandata' : s === 'inviata' ? 'Inviata' : s; }
+  function nwlCampagna(){ return (NWL.dati && NWL.dati.ultima_campagna) || null; }
+  function nwlAcceso(tipo){ return !!(NWL.dati && NWL.dati.tipi && NWL.dati.tipi[tipo] && NWL.dati.tipi[tipo].acceso); }
+  function nwlPuoProvare(){
+    var c = nwlCampagna();
+    return !!c && c.stato !== 'inviata' && nwlAcceso(c.tipo) && !NWL.lavora;
+  }
+  function nwlPuoInviare(){
+    var c = nwlCampagna();
+    return nwlPuoProvare() && c.prova_valida === true && !NWL.dati.fogli_accesi && NWL.dati.iscritti_attivi > 0;
+  }
+  // valore di un campo della pagina disegnata per ultima; vuoto se la pagina non c'e'
+  function nwlCampo(sel){
+    var c = NWL_BOX && NWL_BOX.querySelector ? NWL_BOX.querySelector(sel) : null;
+    return c ? String(c.value || '') : '';
+  }
+  // stato e primi iscritti; un 401 lo gestisce la funzione chiama e basta. 503 spegne la pagina
+  function caricaNewsletter(){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    NWL.stato = 'carico';
+    return chiama('newsletter-stato', {}).then(function(j){
+      NWL.dati = j; NWL.stato = 'ok'; NWL.errore = '';
+      return caricaIscrittiNewsletter(NWL.pagina);
+    }).catch(function(e){
+      if(e && e.status === 401){ NWL.stato = 'idle'; return; }      // sessione scaduta: la funzione chiama ha gia' riportato all'accesso
+      if(e && e.status === 503) NWL.spenta = true;
+      NWL.stato = 'errore'; NWL.errore = (e && e.message) || 'Errore';
+    }).then(function(){ renderCorrente(); });
+  }
+  function caricaIscrittiNewsletter(p){
+    NWL.caricaIsc = true;
+    return chiama('newsletter-iscritti', { filtro: NWL.filtro, pagina: p }).then(function(j){
+      NWL.iscritti = j; NWL.pagina = p; NWL.erroreIsc = '';
+    }).catch(function(e){
+      if(!(e && e.status === 401)) NWL.erroreIsc = (e && e.message) || 'Errore';      // 401: la funzione chiama ha gia' riportato all'accesso
+    }).then(function(){ NWL.caricaIsc = false; renderCorrente(); });
+  }
+  // una delle cinque azioni, solo dopo la conferma: il messaggio del server si mostra com'e'
+  function newsletterAzione(){
+    var azione = NWL.chiede, c = nwlCampagna(), p = null;
+    NWL.chiede = ''; NWL.lavora = true; NWL.esito = null;
+    if(azione === 'prepara') p = chiama('newsletter-prepara', { tipo: NWL.tipo });
+    else if(azione === 'prova' && c) p = chiama('newsletter-prova', { campagna: c.id });
+    else if(azione === 'invia2' && c) p = chiama('newsletter-invia', { campagna: c.id, conferma: true, riconferma: true });
+    if(!p){ NWL.lavora = false; renderCorrente(); return; }
+    return p.then(function(j){
+      NWL.esito = { ok: true, testo: (j && j.messaggio) || 'Fatto.' };
+      return caricaNewsletter();
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: niente esito
+      NWL.esito = { ok: false, testo: (e && e.message) || 'Errore' };
+    }).then(function(){ NWL.lavora = false; renderCorrente(); });
+  }
+  function nwlConfermaHTML(){
+    var domande = { prepara: 'Preparare una campagna nuova?', prova: 'Mandare la prova al tuo indirizzo?', invia1: 'Mandare la newsletter a ' + nwlPersone((NWL.dati && NWL.dati.iscritti_attivi) || 0) + '?', invia2: 'Sei sicuro? Dopo non si può annullare.' };
+    return H`<div class="agt-conferma"><p><b>${domande[NWL.chiede] || ''}</b></p><p><button class="btn pri nwl-btn" type="button" data-nwl="si">Sì</button> <button class="btn sec nwl-btn" type="button" data-nwl="no">No</button></p></div>`;
+  }
+  function nwlStatoHTML(){
+    var d = NWL.dati || {}, c = nwlCampagna();
+    var accesa = function(t){ return nwlAcceso(t) ? H`<span class="nwl-ok">accesa</span>` : H`<span class="nwl-spenta">spenta</span>`; };
+    var righe = [
+      H`<p>Iscritti attivi: ${nwlPersone(Number(d.iscritti_attivi) || 0)}</p>`,
+      H`<p>Disiscritti: ${nwlPersone(Number(d.disiscritti) || 0)}</p>`,
+      H`<p>Limite di oggi: ancora ${Number(d.quota_restante) || 0} email su ${Number(d.quota_giornaliera) || 0} email</p>`,
+      H`<p>Newsletter immobili: ${accesa('immobili')}</p>`,
+      H`<p>Newsletter eventi: ${accesa('eventi')}</p>`,
+      c ? H`<p>Ultima campagna: numero ${c.id} · ${c.tipo} · ${nwlStatoCampagna(c.stato)}${c.stato === 'inviata' ? ' a ' + nwlPersone(Number(c.destinatari) || 0) : ''}</p>` : H`<p>Nessuna campagna preparata.</p>`
+    ];
+    return H`<section class="card nwl-scheda" aria-label="Stato">${righe}</section>`;
+  }
+  function nwlPassiHTML(){
+    if(NWL.spenta) return raw('');
+    var d = NWL.dati || {}, inviaAcceso = !!d.invio_acceso, n = Number(d.iscritti_attivi) || 0, e = NWL.esito;
+    var tipoOpts = NWL_TIPI.map(function(x){
+      return H`<option value="${x[0]}" ${raw(x[0] === NWL.tipo ? 'selected' : '')}>${x[1]}</option>`;
+    });
+    var parti = [];
+    if(NWL.dati && !d.invio_acceso) parti.push(H`<p class="nwl-spenta" role="status">L'invio è spento.</p>`);
+    if(NWL.dati && d.fogli_accesi) parti.push(H`<p class="nwl-spenta" role="status">La copia dei fogli è accesa: l'invio è bloccato.</p>`);
+    parti.push(H`<section class="card nwl-scheda" aria-label="1. Prepara"><h2 class="nwl-titolo">1. Prepara</h2><p>Sceglie gli immobili o gli eventi segnati per la newsletter.</p><p><label for="tcag-nwl-tipo">Tipo</label> <select id="tcag-nwl-tipo" class="nwl-campo">${tipoOpts}</select></p><p><button type="button" class="btn sec nwl-btn" data-nwl="prepara" ${raw(inviaAcceso && !NWL.lavora ? '' : 'disabled')}>Prepara la campagna</button></p></section>`);
+    parti.push(H`<section class="card nwl-scheda" aria-label="2. Mandami una prova"><h2 class="nwl-titolo">2. Mandami una prova</h2><p>La prova arriva solo a te.</p><p><button type="button" class="btn sec nwl-btn" data-nwl="prova" ${raw(nwlPuoProvare() ? '' : 'disabled')}>Mandami una prova</button></p></section>`);
+    parti.push(H`<section class="card nwl-scheda" aria-label="3. Invia a tutti"><h2 class="nwl-titolo">3. Invia a tutti</h2><p>Destinatari: ${nwlPersone(n)}.</p><p>Serve una prova di questa campagna, fatta nelle ultime 24 ore.</p><p><button type="button" class="btn pri nwl-btn" data-nwl="invia" ${raw(nwlPuoInviare() ? '' : 'disabled')}>Invia a tutti</button></p></section>`);
+    if(NWL.chiede) parti.push(nwlConfermaHTML());
+    if(e) parti.push(e.ok ? H`<p role="status" class="nwl-ok">${e.testo}</p>` : H`<p role="alert" class="nwl-errore">${e.testo}</p>`);
+    return H`${parti}`;
+  }
+  function nwlIscrittiHTML(){
+    var filtri = NWL_FILTRI.map(function(x){
+      return H`<option value="${x[0]}" ${raw(x[0] === NWL.filtro ? 'selected' : '')}>${x[1]}</option>`;
+    });
+    var parti = [H`<p><label for="tcag-nwl-filtro">Elenco</label> <select id="tcag-nwl-filtro" class="nwl-campo">${filtri}</select> <button type="button" class="btn pri nwl-btn" data-nwl="mostra">Mostra</button></p>`];
+    if(NWL.erroreIsc) parti.push(H`<p role="alert" class="nwl-errore">${NWL.erroreIsc}</p>`);
+    var d = NWL.iscritti;
+    if(d){
+      var pagina = Number(d.pagina) || 1, pagine = Number(d.pagine) || 1, totale = Number(d.totale) || 0, per = Number(d.per_pagina) || 50;
+      var righe = Array.isArray(d.righe) ? d.righe : [];
+      parti.push(H`<p class="mut">Pagina ${pagina} di ${pagine} · ${nwlPersone(totale)} in tutto · ${per} per pagina</p>`);
+      parti.push(righe.length ? H`<ul class="nwl-righe">${righe.map(function(x){
+        return H`<li class="nwl-riga"><b>${x.email}</b><br>${(x.nome || '') + ' · lingua ' + (x.lingua || '')}<br><span class="mut">${'Iscritto il ' + nwlData(x.iscritto_il) + (x.disiscritto_il ? ' · Disiscritto il ' + nwlData(x.disiscritto_il) : '')}</span></li>`;
+      })}</ul>` : H`<p class="mut">Nessuna persona in questo elenco.</p>`);
+      parti.push(H`<div class="nwl-pagine"><button type="button" class="btn sec nwl-btn" data-nwl="prima" ${raw(pagina <= 1 ? 'disabled' : '')}>Indietro</button><button type="button" class="btn sec nwl-btn" data-nwl="dopo" ${raw(pagina >= pagine ? 'disabled' : '')}>Avanti</button></div>`);
+    }
+    return H`<section class="card nwl-scheda" aria-label="Iscritti"><h2 class="nwl-titolo">Iscritti</h2>${parti}</section>`;
+  }
+  // admin only: la scheda si disegna ogni volta; il primo giro legge lo stato
+  function renderNewsletterAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    NWL_BOX = box;
+    if(NWL.stato === 'idle') caricaNewsletter();
+    if(NWL.spenta){ put(box, H`<section class="card nwl-scheda"><p>Non disponibile.</p></section>`); return; }
+    if(NWL.stato === 'errore'){ put(box, H`<p role="alert" class="nwl-errore">${NWL.errore}</p>`); return; }
+    if(NWL.stato === 'carico' && !NWL.dati){ put(box, H`<p class="mut">Carico…</p>`); return; }
+    put(box, H`<div id="tcag-nwl" class="narrow nwl-box">${nwlStatoHTML()}${nwlPassiHTML()}${nwlIscrittiHTML()}</div>`);
+    var el = box.querySelector && box.querySelector('#tcag-nwl');
+    if(el) el.addEventListener('click', newsletterClic);
+  }
+  function newsletterClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-nwl]') : null;
+    if(!b) return;
+    if(NWL.stato === 'carico' || NWL.lavora) return;
+    var azione = b.getAttribute('data-nwl');
+    if(azione === 'prepara'){
+      var letto = nwlCampo('#tcag-nwl-tipo'), tipo = letto === 'eventi' || letto === 'immobili' ? letto : NWL.tipo;
+      if(!nwlAcceso(tipo)){ NWL.esito = { ok: false, testo: 'Questo tipo di newsletter è spento.' }; renderCorrente(); return; }
+      NWL.tipo = tipo; NWL.chiede = 'prepara'; renderCorrente(); return;
+    }
+    if(azione === 'prova'){ if(nwlPuoProvare()){ NWL.chiede = 'prova'; renderCorrente(); } return; }
+    if(azione === 'invia'){ if(nwlPuoInviare()){ NWL.chiede = 'invia1'; renderCorrente(); } return; }
+    if(azione === 'no'){ NWL.chiede = ''; renderCorrente(); return; }
+    if(azione === 'si'){
+      if(NWL.chiede === 'invia1'){ NWL.chiede = 'invia2'; renderCorrente(); return; }
+      return newsletterAzione();
+    }
+    if(azione === 'mostra'){
+      NWL.filtro = nwlCampo('#tcag-nwl-filtro') === 'disiscritti' ? 'disiscritti' : 'attivi';
+      return caricaIscrittiNewsletter(1);
+    }
+    if(azione === 'prima'){ if(NWL.pagina > 1) return caricaIscrittiNewsletter(NWL.pagina - 1); return; }
+    if(azione === 'dopo'){
+      if(NWL.iscritti && NWL.pagina < Number(NWL.iscritti.pagine)) return caricaIscrittiNewsletter(NWL.pagina + 1);
+    }
+  }
 
   /* =========================================================
      CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
@@ -25199,7 +25374,7 @@ function stucAzione(a, el){
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
-    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim']]],
+    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', []],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
@@ -25258,6 +25433,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['lavori', 'Lavori automatici']);      // V6.106.0: Sistema > Lavori automatici (04e9q), admin only
     if(U && U.ruolo === 'admin') schede.push(['agenzia', 'Impostazioni dell’agenzia']);      // V6.107.0: Sistema > Impostazioni dell’agenzia (04e9r), admin only
     if(U && U.ruolo === 'admin') schede.push(['posta', 'Posta']);      // V6.108.0: Sistema > Posta (04e9s), admin only
+    if(U && U.ruolo === 'admin') schede.push(['newsletter', 'Newsletter']);      // V6.109.0: Annunci e sito > Newsletter (04e9t), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -25280,6 +25456,7 @@ function stucAzione(a, el){
     if(S.adm === 'lavori'){ renderLavoriAdmin(b); return; }                                     // V6.106.0: Lavori automatici (04e9q)
     if(S.adm === 'agenzia'){ renderAgenziaAdmin(b); return; }                                   // V6.107.0: Impostazioni dell’agenzia (04e9r)
     if(S.adm === 'posta'){ renderPostaAdmin(b); return; }                                       // V6.108.0: Posta (04e9s)
+    if(S.adm === 'newsletter'){ renderNewsletterAdmin(b); return; }      // V6.109.0: Newsletter (04e9t)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
