@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 4e5ff6a2)
+  Guscio app Team Contato - V1.4.2 (build fde689d8)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.110.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.111.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '4e5ff6a2', blocco: 'V6.110.0' };
+window.TC_APP = { versione: '1.4.2', build: 'fde689d8', blocco: 'V6.111.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7002,6 +7002,20 @@ html.tc-guscio body{margin:0}
 #tcag .cnd-apri b{display:block}
 #tcag .cnd-apri span{display:block;font-size:13px;color:var(--tenue)}
 #tcag .btn.sec.cnd-togli{color:var(--rosso)!important;border-color:var(--rosso)}
+#tcag .ind-box{max-width:900px;min-width:0}
+#tcag .ind-scheda{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;margin-bottom:24px}
+@media (min-width:768px){#tcag .ind-scheda{padding:24px}
+}
+#tcag .ind-titolo{font:600 24px/1.15 var(--serif);color:var(--nv);margin:0 0 8px}
+#tcag .ind-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:15px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px;background:var(--bianco);color:var(--testo)}
+#tcag .ind-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .ind-btn{min-height:44px;display:inline-flex;align-items:center}
+#tcag .btn.sec.ind-togli{color:var(--rosso)!important;border-color:var(--rosso)}
+#tcag .ind-righe{list-style:none;margin:0;padding:0}
+#tcag .ind-riga{border-bottom:1px solid var(--bordo);padding:12px 0;overflow-wrap:anywhere}
+#tcag .ind-percorso{overflow-wrap:anywhere;word-break:break-word}
+#tcag .ind-errore{color:var(--rosso)}
+#tcag .ind-ok{color:var(--verde)}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7037,8 +7051,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.110.0';
+  var VERSIONE = 'V6.111.0';
 
+  // V6.111.0: Amministrazione > Annunci e sito > Indirizzi del sito (04e9v, admin only). Needs platform 0.98.0 (actions indirizzi-elenco, indirizzi-salva, indirizzi-togli).
   // V6.110.0: Amministrazione > Persone e accessi > Candidature (04e9u, admin only). Needs platform 0.97.0 (actions candidature-elenco, candidatura-cv, candidatura-stato, candidatura-cancella).
   // V6.109.0: Amministrazione > Annunci e sito > Newsletter (04e9t, admin only). Needs platform 0.96.0 (actions newsletter-*).
   // V6.108.0: Amministrazione > Sistema > Posta (04e9s, admin only). Needs platform 0.95.0 (actions posta-prova, posta-registro).
@@ -7686,7 +7701,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8118,6 +8133,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'posta'){ if(PST.stato === 'idle') caricaPosta(); }       // V6.108.0: Posta has its own state (PST), not ADM
     else if(sec === 'admin' && S.adm === 'newsletter'){ if(NWL.stato === 'idle') caricaNewsletter(); }       // V6.109.0: Newsletter has its own state (NWL), not ADM
     else if(sec === 'admin' && S.adm === 'candidature'){ if(CND.stato === 'idle') caricaCandidature(1); }       // V6.110.0: Candidature has its own state (CND), not ADM
+    else if(sec === 'admin' && S.adm === 'indirizzi'){ if(IND.stato === 'idle') caricaIndirizzi(); }       // V6.111.0: Indirizzi del sito has its own state (IND), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -25320,6 +25336,154 @@ function stucAzione(a, el){
     if(azione === 'no'){ CND.chiede = ''; return renderCorrente(); }
     if(azione === 'si' && CND.chiede){ return candidatureAzione(); }
   }
+  /* =========================================================
+     INDIRIZZI DEL SITO  (V6.111.0, solo admin)
+     =========================================================
+     Scheda «Indirizzi del sito» in Amministrazione, gruppo «Annunci e sito» (id 'indirizzi').
+     Tre azioni: 'indirizzi-elenco' (elenco e ricerca), 'indirizzi-salva' (aggiunge o cambia un indirizzo, con conferma)
+     e 'indirizzi-togli' (toglie un indirizzo, con conferma). Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
+     Il testo passa solo da H`` o da textContent: mai HTML scritto a mano. */
+  var IND = { stato:'idle', spenta:false, errore:'', dati:null, cerca:'', chiede:'', bozza:null, scelto:-1, lavora:false, esito:null };      // stato: idle, carico, ok, errore; spenta = 503; chiede: salva, togli
+  var IND_BOX = null;      // il riquadro disegnato per ultimo: i campi del modulo si leggono da lì
+  function indQuanti(n){ return n === 1 ? '1 indirizzo' : n + ' indirizzi'; }
+  function indTipo(codice){ return Number(codice) === 410 ? 'Non esiste più' : Number(codice) === 301 ? 'Spostato' : ''; }
+  function indData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+  // le righe che contengono il testo cercato (minuscolo, senza spazi ai lati) in vecchio o in nuovo
+  function indFiltra(righe, testo){
+    var q = String(testo || '').trim().toLowerCase();
+    if(!q) return righe;
+    return righe.filter(function(r){
+      return String(r.vecchio || '').toLowerCase().indexOf(q) >= 0 || String(r.nuovo || '').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  // «Prova» apre il vecchio indirizzo sul sito: solo https del sito e un percorso che inizia con una sola /
+  function indProvaUrl(sito, vecchio){
+    var s = String(sito || ''), v = String(vecchio || '');
+    return /^https:\/\/[a-z0-9.-]+$/i.test(s) && v.charAt(0) === '/' && v.slice(0, 2) !== '//' ? s + v : '';
+  }
+  // valore di un campo del modulo; vuoto se la scheda non è disegnata
+  function indCampo(id){
+    var c = IND_BOX && IND_BOX.querySelector ? IND_BOX.querySelector('#' + id) : null;
+    return c ? String(c.value || '') : '';
+  }
+  // i valori scritti nel modulo restano anche dopo un clic: la scheda si ridisegna tutta
+  function indTieniCampi(){
+    if(!IND_BOX || !IND_BOX.querySelector || !IND_BOX.querySelector('#tcag-ind-tipo')) return;
+    var codice = indCampo('tcag-ind-tipo') === '410' ? 410 : 301;
+    IND.bozza = { vecchio: indCampo('tcag-ind-vecchio'), nuovo: codice === 410 ? '' : indCampo('tcag-ind-nuovo'), codice: codice };
+  }
+  // elenco dal server; un 401 lo gestisce la funzione chiama e basta. 503 spegne la scheda
+  function caricaIndirizzi(){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    IND.stato = 'carico';
+    return chiama('indirizzi-elenco', {}).then(function(j){
+      IND.dati = j; IND.stato = 'ok'; IND.errore = '';
+    }).catch(function(e){
+      if(e && e.status === 401){ IND.stato = 'idle'; return; }      // sessione scaduta: la funzione chiama ha gia' riportato all'accesso
+      if(e && e.status === 503) IND.spenta = true;
+      IND.stato = 'errore'; IND.errore = (e && e.message) || 'Errore';
+    }).then(function(){ renderCorrente(); });
+  }
+  // l'elenco filtrato: «X su Y», la nota se è troncato, poi le righe o il messaggio di lista vuota
+  function indRigheHTML(){
+    var d = IND.dati || {}, tutte = Array.isArray(d.righe) ? d.righe : [];
+    var viste = indFiltra(tutte, IND.cerca), totale = Number(d.totale) || tutte.length, sito = d.sito || '', occupato = raw(IND.lavora ? 'disabled' : '');
+    var vuota = String(IND.cerca || '').trim() ? H`<p class="mut">Nessun indirizzo contiene "${IND.cerca}".</p>` : H`<p class="mut">Nessun indirizzo vecchio. Aggiungine uno con il modulo qui sopra.</p>`;
+    var righe = viste.length ? H`<ul class="ind-righe">${viste.map(function(r){
+      var prova = indProvaUrl(sito, r.vecchio);
+      return H`<li class="ind-riga"><b class="ind-percorso">${r.vecchio}</b><br>${Number(r.codice) === 410 ? 'Non esiste più' : 'Va a: ' + r.nuovo}<br>Tipo: ${indTipo(r.codice)}${r.creato_il ? H`<br>Aggiunto il ${indData(r.creato_il)}` : ''}<br>${prova ? H`<a class="btn sec ind-btn" href="${prova}" target="_blank" rel="noopener">Prova</a>` : ''} <button type="button" class="btn sec ind-btn ind-togli" data-ind="togli" data-i="${tutte.indexOf(r)}" ${occupato}>Togli</button></li>`;
+    })}</ul>` : vuota;
+    return H`<p class="mut">${viste.length} su ${totale}</p>${d.troncato ? H`<p class="mut">Mostro solo i primi 2000.</p>` : ''}${righe}`;
+  }
+  function indElencoHTML(){
+    return H`<label for="tcag-ind-cerca">Cerca un indirizzo</label><input type="search" id="tcag-ind-cerca" class="ind-campo" value="${IND.cerca}"><div id="tcag-ind-righe">${indRigheHTML()}</div>`;
+  }
+  function indModuloHTML(){
+    var b = IND.bozza || { vecchio: '', nuovo: '', codice: 301 }, occupato = raw(IND.lavora ? 'disabled' : '');
+    return H`<section class="card ind-scheda" aria-label="Aggiungi o cambia"><h2 class="ind-titolo">Aggiungi o cambia</h2>
+      <div><label for="tcag-ind-vecchio">Indirizzo vecchio</label><input id="tcag-ind-vecchio" class="ind-campo" type="text" placeholder="/vecchia-pagina" value="${b.vecchio}"><p class="mut">Inizia con /. Per esempio /find-your-home/villa-sul-lago</p></div>
+      <div><label for="tcag-ind-nuovo">Va a</label><input id="tcag-ind-nuovo" class="ind-campo" type="text" placeholder="/contatti" value="${b.nuovo}"><p class="mut">Un percorso del sito, per esempio /contatti. Vuoto se la pagina non esiste più.</p></div>
+      <div><label for="tcag-ind-tipo">Tipo</label><select id="tcag-ind-tipo" class="ind-campo"><option value="301" ${raw(b.codice === 410 ? '' : 'selected')}>Spostato</option><option value="410" ${raw(b.codice === 410 ? 'selected' : '')}>Non esiste più</option></select></div>
+      <button type="button" class="btn pri ind-btn" data-ind="salva" ${occupato}>Salva indirizzo</button></section>`;
+  }
+  // la domanda prima di salvare o togliere: si chiede sempre, nessuna chiamata prima del Sì
+  function indConfermaHTML(){
+    var b = IND.bozza || { vecchio: '', nuovo: '', codice: 301 }, r = IND.dati && IND.dati.righe ? IND.dati.righe[IND.scelto] : null;
+    var togli = IND.chiede === 'togli';
+    var domanda = togli ? 'Togliere «' + (r ? r.vecchio : '') + '»? Il link vecchio non porterà più alla pagina nuova.'
+      : b.codice === 410 ? 'Salvare «' + b.vecchio + '» come pagina che non esiste più?'
+      : 'Salvare «' + b.vecchio + '» verso «' + b.nuovo + '»?';
+    return H`<div class="agt-conferma"><p><b>${domanda}</b></p><p><button type="button" class="btn ${togli ? 'dng' : 'pri'} ind-btn" data-ind="si">${togli ? 'Sì, togli' : 'Sì, salva'}</button> <button type="button" class="btn sec ind-btn" data-ind="no">No, lascia</button></p></div>`;
+  }
+  // salva o togli, solo dopo il Sì: il messaggio del server (o l'errore) si mostra com'è
+  function indirizziAzione(){
+    var azione = IND.chiede, p = null;
+    IND.chiede = ''; IND.lavora = true; IND.esito = null;
+    if(azione === 'salva') p = chiama('indirizzi-salva', IND.bozza);
+    else if(azione === 'togli'){
+      var riga = IND.dati && Array.isArray(IND.dati.righe) ? IND.dati.righe[IND.scelto] : null;
+      if(!riga){ IND.lavora = false; IND.esito = { ok: false, testo: "Questo indirizzo non è più nell'elenco: ricarica la pagina." }; renderCorrente(); return; }
+      p = chiama('indirizzi-togli', { vecchio: riga.vecchio, conferma: true });
+    }
+    if(!p){ IND.lavora = false; renderCorrente(); return; }
+    return p.then(function(j){
+      IND.esito = { ok: true, testo: (j && j.messaggio) || 'Fatto.' };
+      if(azione === 'salva') IND.bozza = null;
+      return caricaIndirizzi();
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: niente esito
+      IND.esito = { ok: false, testo: (e && e.message) || 'Errore' };
+    }).then(function(){ IND.lavora = false; renderCorrente(); });
+  }
+  function indirizziClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-ind]') : null;
+    if(!b) return;
+    if(IND.stato === 'carico' || IND.lavora) return;
+    var azione = b.getAttribute('data-ind');
+    if(azione === 'riprova'){ IND.esito = null; return caricaIndirizzi(); }
+    if(azione !== 'si') indTieniCampi();
+    if(azione === 'salva'){
+      var tipo = indCampo('tcag-ind-tipo');
+      if(tipo === '301' || tipo === '410'){
+        IND.bozza = { vecchio: indCampo('tcag-ind-vecchio'), nuovo: tipo === '410' ? '' : indCampo('tcag-ind-nuovo'), codice: Number(tipo) };
+        if(IND.bozza.vecchio.trim().charAt(0) !== '/'){ IND.esito = { ok: false, testo: 'Indirizzo vecchio non valido: deve iniziare con / e non avere il dominio.' }; IND.chiede = ''; }
+        else if(IND.bozza.codice === 301 && !IND.bozza.nuovo.trim()){ IND.esito = { ok: false, testo: "Scrivi dove porta l'indirizzo vecchio." }; IND.chiede = ''; }
+        else { IND.esito = null; IND.chiede = 'salva'; }
+      }
+    }
+    else if(azione === 'togli'){ IND.scelto = Number(b.getAttribute('data-i')); IND.chiede = 'togli'; }
+    else if(azione === 'no') IND.chiede = '';
+    else if(azione === 'si' && IND.chiede) return indirizziAzione();
+    renderCorrente();
+  }
+  // solo admin: la scheda si disegna ogni volta; il primo giro legge l'elenco
+  function renderIndirizziAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    IND_BOX = box;
+    if(IND.stato === 'idle') caricaIndirizzi();
+    if(IND.spenta){ put(box, H`<p class="mut">Non disponibile.</p>`); return; }
+    var esito = IND.esito ? (IND.esito.ok ? H`<p role="status" class="ind-ok">${IND.esito.testo}</p>` : H`<p role="alert" class="ind-errore">${IND.esito.testo}</p>`) : '';
+    if(IND.stato === 'errore'){
+      put(box, H`<div id="tcag-ind" class="narrow ind-box">${esito}<p role="alert" class="ind-errore">${IND.errore}</p><p><button type="button" class="btn sec ind-btn" data-ind="riprova">Riprova</button></p></div>`);
+      var er = box.querySelector('#tcag-ind');
+      if(er) er.addEventListener('click', indirizziClic);
+      return;
+    }
+    if(IND.stato === 'carico' && !IND.dati){ put(box, H`<p class="mut">Carico gli indirizzi…</p>`); return; }
+    put(box, H`<div id="tcag-ind" class="narrow ind-box"><h2 class="ind-titolo">Indirizzi del sito</h2><p class="mut">Quando il sito vecchio si spegne, i link vecchi portano alla pagina giusta.</p>${esito}${IND.chiede ? indConfermaHTML() : ''}${indModuloHTML()}${indElencoHTML()}</div>`);
+    var el = box.querySelector('#tcag-ind');
+    if(el) el.addEventListener('click', indirizziClic);
+    var cerca = box.querySelector('#tcag-ind-cerca');
+    if(cerca) cerca.addEventListener('input', function(){
+      IND.cerca = cerca.value;
+      var righe = box.querySelector('#tcag-ind-righe');
+      if(righe) put(righe, indRigheHTML());      // solo l'elenco: il campo di ricerca non perde il fuoco
+    });
+    if(IND.chiede){ var no = box.querySelector('[data-ind="no"]'); if(no && no.focus) no.focus(); }
+  }
 
   /* =========================================================
      CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
@@ -25544,7 +25708,7 @@ function stucAzione(a, el){
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
-    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter']]],
+    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', []],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
@@ -25605,6 +25769,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['posta', 'Posta']);      // V6.108.0: Sistema > Posta (04e9s), admin only
     if(U && U.ruolo === 'admin') schede.push(['newsletter', 'Newsletter']);      // V6.109.0: Annunci e sito > Newsletter (04e9t), admin only
     if(U && U.ruolo === 'admin') schede.push(['candidature', 'Candidature']);      // V6.110.0: Persone e accessi > Candidature (04e9u), admin only
+    if(U && U.ruolo === 'admin') schede.push(['indirizzi', 'Indirizzi del sito']);      // V6.111.0: Annunci e sito > Indirizzi del sito (04e9v), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -25629,6 +25794,7 @@ function stucAzione(a, el){
     if(S.adm === 'posta'){ renderPostaAdmin(b); return; }                                       // V6.108.0: Posta (04e9s)
     if(S.adm === 'newsletter'){ renderNewsletterAdmin(b); return; }      // V6.109.0: Newsletter (04e9t)
     if(S.adm === 'candidature'){ renderCandidatureAdmin(b); return; }      // V6.110.0: Candidature (04e9u)
+    if(S.adm === 'indirizzi'){ renderIndirizziAdmin(b); return; }      // V6.111.0: Indirizzi del sito (04e9v)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
