@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 64c84460)
+  Guscio app Team Contato - V1.4.2 (build 5b9c2b0f)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.105.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.106.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '64c84460', blocco: 'V6.105.0' };
+window.TC_APP = { versione: '1.4.2', build: '5b9c2b0f', blocco: 'V6.106.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6922,6 +6922,26 @@ html.tc-guscio body{margin:0}
 }
 #tcag .prv-errore{color:var(--rosso)}
 #tcag .prv-promemoria{margin-top:24px;color:var(--tenue);max-width:65ch}
+#tcag .srg-box{max-width:900px;min-width:0}
+#tcag .srg-scheda{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;margin-bottom:24px}
+@media (min-width:768px){#tcag .srg-scheda{padding:24px}
+}
+#tcag .srg-filtri{display:grid;gap:12px}
+@media (min-width:768px){#tcag .srg-filtri{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#tcag .srg-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px;background:var(--bianco)}
+#tcag .srg-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .srg-btn{min-height:44px}
+#tcag .srg-pagine{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#tcag .srg-riepilogo{font:600 18px/1.3 var(--sans);color:var(--testo);margin:0 0 12px}
+#tcag .srg-righe,
+#tcag .slv-righe{list-style:none;margin:0;padding:0}
+#tcag .srg-riga{padding:12px 0;border-bottom:1px solid var(--bordo);overflow-wrap:anywhere}
+#tcag .slv-riga{padding:12px 0 12px 12px;border-bottom:1px solid var(--bordo);border-left:4px solid transparent;overflow-wrap:anywhere}
+#tcag .slv-rosso{border-left-color:var(--rosso)}
+#tcag .slv-rosso .slv-tipo,
+#tcag .slv-motivo{color:var(--rosso)}
+#tcag .srg-errore{color:var(--rosso)}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6957,8 +6977,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.105.0';
+  var VERSIONE = 'V6.106.0';
 
+  // V6.106.0: Amministrazione > Sistema > Registro and Lavori automatici (04e9q, admin only, read only). Needs platform 0.93.0 (actions sistema-registro, sistema-lavori).
   // V6.105.0: Amministrazione > Sistema > Privacy (04e9y, admin only): search and erase the data of one client, two confirmations, list of past requests. Needs platform 0.84.0 (actions privacy-*).
   // V6.104.0: Agency dashboard (admin only): tiles for new requests today and in the last 7 days, requests to assign, device errors, failed jobs, overdue reminders, next appointments, last backup, last Gestim sync; table of reminders and appointments. Needs platform 0.81.0 (action `cruscotto`).
   // V6.103.0: Documenti: «Salva sulla VPS» nel compilatore PDF e in Precompila con AI, con il campo «Nome del documento» (proposto: modulo e data) e conferma; voce «I miei documenti compilati» con nome, data, «Si cancella il», «Apri», «Stampa» e «Togli» (con conferma); ogni documento si cancella da solo dopo 60 giorni. L'admin vede solo quanti documenti e quanto spazio ha ogni agente. Richiede la piattaforma 0.80.0 con ACCESSI_NATIVI=1 e COMPILATI_ATTIVO=1 (azioni compilati-*); senza, il pulsante non c'è.
@@ -7601,7 +7622,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -24527,6 +24548,151 @@ function stucAzione(a, el){
     if(GST.stato === 'idle') caricaGestim(false);
     put(box, gestimHTML());
   }
+  /* =========================================================
+     REGISTRO E LAVORI AUTOMATICI  (V6.106.0, admin only)
+     =========================================================
+     REGISTRO E LAVORI AUTOMATICI (V6.106.0, admin only): actions 'sistema-registro' and 'sistema-lavori'.
+     Entries «Registro» (id 'registro') and «Lavori automatici» (id 'lavori') in Amministrazione > Sistema. Read only: no button changes data.
+     Text passes through H`` or textContent only. The server checks the admin role on every call. */
+  var SRG = { stato:'idle', spenta:false, errore:'', dati:null, filtri:{ operazione:'', autore:'', giorni:7, pagina:1 } };      // stato: idle, carico, ok, errore; spenta = 503
+  var SLV = { stato:'idle', spenta:false, errore:'', tipi:[] };
+  var SRG_GIORNI = [[7, 'Ultimi 7 giorni'], [30, 'Ultimi 30 giorni'], [90, 'Ultimi 90 giorni']];
+  var SRG_BOX = null;      // the box drawn last: the filters are read from it
+  function registroData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : '';
+  }
+  function registroRighe(n){ return n === 1 ? '1 riga' : n + ' righe'; }
+  function lavoriNumero(n){ return n === 1 ? '1 lavoro' : n + ' lavori'; }
+  // one failed read: 503 switches the page off, 401 is handled by chiama(), anything else shows the server message
+  function letturaErrore(st, e){
+    if(e && e.status === 401){ st.stato = 'idle'; return; }
+    if(e && e.status === 503) st.spenta = true;
+    st.stato = 'errore'; st.errore = (e && e.message) || 'Errore';
+  }
+  function campoValore(box, sel){
+    var c = box && box.querySelector ? box.querySelector(sel) : null;
+    return c ? String(c.value || '') : '';
+  }
+  function caricaRegistro(pagina){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    var f = SRG.filtri, p = pagina || f.pagina;
+    SRG.stato = 'carico';
+    return chiama('sistema-registro', { operazione: f.operazione, autore: f.autore, giorni: f.giorni, pagina: p }).then(function(j){
+      SRG.dati = j; SRG.filtri.pagina = p; SRG.stato = 'ok'; SRG.errore = '';
+    }).catch(function(e){ letturaErrore(SRG, e); }).then(function(){ renderCorrente(); });
+  }
+  function caricaLavori(){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    SLV.stato = 'carico';
+    return chiama('sistema-lavori', {}).then(function(j){
+      SLV.tipi = j.tipi || []; SLV.stato = 'ok'; SLV.errore = '';
+    }).catch(function(e){ letturaErrore(SLV, e); }).then(function(){ renderCorrente(); });
+  }
+  function registroFiltriHTML(){
+    var f = SRG.filtri, dati = SRG.dati || {};
+    var listaOperazioni = Array.isArray(dati.operazioni) ? dati.operazioni.slice() : [];
+    if(f.operazione && listaOperazioni.indexOf(f.operazione) < 0) listaOperazioni.push(f.operazione);
+    var operazioni = [H`<option value="" ${raw(f.operazione ? '' : 'selected')}>Tutte</option>`].concat(listaOperazioni.map(function(o){
+      return H`<option value="${o}" ${raw(o === f.operazione ? 'selected' : '')}>${o}</option>`;
+    }));
+    var listaAutori = Array.isArray(dati.autori) ? dati.autori.slice() : [];
+    if(f.autore && listaAutori.indexOf(f.autore) < 0) listaAutori.push(f.autore);
+    var autori = [H`<option value="" ${raw(f.autore ? '' : 'selected')}>Tutti</option>`].concat(listaAutori.map(function(a){
+      return H`<option value="${a}" ${raw(a === f.autore ? 'selected' : '')}>${a}</option>`;
+    }));
+    var giorni = SRG_GIORNI.map(function(x){
+      return H`<option value="${x[0]}" ${raw(x[0] === f.giorni ? 'selected' : '')}>${x[1]}</option>`;
+    });
+    return H`<section class="card srg-scheda" aria-label="Filtri"><div class="srg-filtri">
+      <div><label for="tcag-srg-op">Operazione</label><select id="tcag-srg-op" class="srg-campo">${operazioni}</select></div>
+      <div><label for="tcag-srg-chi">Chi</label><select id="tcag-srg-chi" class="srg-campo">${autori}</select></div>
+      <div><label for="tcag-srg-giorni">Periodo</label><select id="tcag-srg-giorni" class="srg-campo">${giorni}</select></div>
+      </div>
+      <p><button type="button" class="btn pri srg-btn" data-srg="mostra">Mostra</button></p></section>`;
+  }
+  function registroCorpoHTML(){
+    if(SRG.spenta) return H`<section class="card srg-scheda"><p>Non disponibile.</p></section>`;
+    var parti = [];
+    if(SRG.errore) parti.push(H`<p role="alert" class="srg-errore">${SRG.errore}</p>`);
+    if(SRG.stato === 'carico') parti.push(H`<p class="mut">Carico…</p>`);
+    var d = SRG.dati;
+    if(d){
+      var pagina = Number(d.pagina) || 1, pagine = Number(d.pagine) || 1, totale = Number(d.totale) || 0;
+      var righe = Array.isArray(d.righe) ? d.righe : [];
+      var perPagina = Number(d.per_pagina) || 50;
+      parti.push(H`<p class="mut">Pagina ${pagina} di ${pagine} · ${registroRighe(totale)} in tutto · ${perPagina} righe per pagina</p>`);
+      parti.push(righe.length ? H`<ul class="srg-righe">${righe.map(function(x){
+        return H`<li class="srg-riga"><b>${registroData(x.quando)}</b> · ${x.operazione} · ${x.esito}<br>${x.messaggio}<br><span class="mut">${'Chi: ' + (x.autore || 'sistema')}</span></li>`;
+      })}</ul>` : H`<p class="mut">Nessuna operazione in questo periodo.</p>`);
+      parti.push(H`<div class="srg-pagine"><button type="button" class="btn sec srg-btn" data-srg="prima" ${raw(pagina <= 1 ? 'disabled' : '')}>Indietro</button><button type="button" class="btn sec srg-btn" data-srg="dopo" ${raw(pagina >= pagine ? 'disabled' : '')}>Avanti</button></div>`);
+    }
+    return H`${parti}`;
+  }
+  function lavoriRigaHTML(t){
+    var motivi = [], lunghi = Number(t.in_attesa_da_oltre_1_ora) || 0;
+    if(t.ultimo_giro_fallito) motivi.push('Ultimo giro fallito');
+    if(lunghi > 0) motivi.push(lavoriNumero(lunghi) + ' in attesa da più di 1 ora');
+    return H`<li class="${t.rosso ? 'slv-riga slv-rosso' : 'slv-riga'}"><b class="slv-tipo">${t.tipo}</b>${motivi.length ? H`<p class="slv-motivo">${motivi.join(' · ')}</p>` : ''}
+      <p>Ultimo finito: ${registroData(t.ultimo_finito) || 'mai'}</p>
+      <p>In attesa: ${lavoriNumero(Number(t.in_attesa) || 0)}</p>
+      <p>Falliti negli ultimi 7 giorni: ${lavoriNumero(Number(t.falliti_7_giorni) || 0)}</p>
+      ${t.ultimo_errore ? H`<p>${registroData(t.ultimo_errore_il) ? 'Ultimo errore (' + registroData(t.ultimo_errore_il) + '): ' : 'Ultimo errore: '}${t.ultimo_errore}</p>` : ''}</li>`;
+  }
+  function lavoriCorpoHTML(){
+    if(SLV.spenta) return H`<section class="card srg-scheda"><p>Non disponibile.</p></section>`;
+    var parti = [];
+    if(SLV.errore) parti.push(H`<p role="alert" class="srg-errore">${SLV.errore}</p>`);
+    if(SLV.stato === 'carico') parti.push(H`<p class="mut">Carico…</p>`);
+    var rossi = SLV.tipi.filter(function(t){ return t.rosso; }).length;
+    parti.push(H`<p class="srg-riepilogo">${rossi ? lavoriNumero(rossi) + ' da controllare.' : 'Tutti i lavori girano.'}</p>`);
+    parti.push(H`<p class="mut">Riga rossa: l’ultimo giro è fallito, oppure un lavoro aspetta da più di 1 ora.</p>`);
+    parti.push(H`<button type="button" class="btn sec srg-btn" data-slv="aggiorna">Aggiorna</button>`);
+    parti.push(SLV.tipi.length ? H`<ul class="slv-righe">${SLV.tipi.map(function(t){ return lavoriRigaHTML(t); })}</ul>` : H`<p class="mut">Nessun lavoro automatico registrato.</p>`);
+    return H`${parti}`;
+  }
+  function renderRegistroAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    SRG_BOX = box;
+    if(SRG.stato === 'idle') caricaRegistro();
+    put(box, H`<div id="tcag-srg" class="narrow srg-box"><p class="mut">Chi ha fatto cosa, dalla più recente.</p>${registroFiltriHTML()}${registroCorpoHTML()}</div>`);
+    var el = box.querySelector && box.querySelector('#tcag-srg');
+    if(el) el.addEventListener('click', registroClic);
+  }
+  function renderLavoriAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(SLV.stato === 'idle') caricaLavori();
+    put(box, H`<div id="tcag-slv" class="narrow srg-box"><p class="mut">Lavori che la piattaforma fa da sola, per tipo.</p>${lavoriCorpoHTML()}</div>`);
+    var el = box.querySelector && box.querySelector('#tcag-slv');
+    if(el) el.addEventListener('click', lavoriClic);
+  }
+  function registroClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-srg]') : null;
+    if(!b) return;
+    if(SRG.stato === 'carico') return;
+    var azione = b.getAttribute('data-srg');
+    if(azione === 'mostra'){
+      SRG.filtri = {
+        operazione: campoValore(SRG_BOX, '#tcag-srg-op'),
+        autore: campoValore(SRG_BOX, '#tcag-srg-chi'),
+        giorni: Number(campoValore(SRG_BOX, '#tcag-srg-giorni')) || 7,
+        pagina: 1
+      };
+      return caricaRegistro();
+    }
+    if(azione === 'prima'){
+      if(SRG.filtri.pagina > 1) return caricaRegistro(SRG.filtri.pagina - 1);
+      return;
+    }
+    if(azione === 'dopo'){
+      if(SRG.dati && SRG.filtri.pagina < SRG.dati.pagine) return caricaRegistro(SRG.filtri.pagina + 1);
+    }
+  }
+  function lavoriClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-slv]') : null;
+    if(SLV.stato === 'carico') return;
+    if(b && b.getAttribute('data-slv') === 'aggiorna') return caricaLavori();
+  }
 
   /* =========================================================
      CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
@@ -24754,7 +24920,7 @@ function stucAzione(a, el){
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', []],
-    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy']]]
+    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
   function admStretto(){ return !!(window.matchMedia && window.matchMedia(ADM_STRETTO).matches); }      // V6.95.0: menu del telefono e del tablet sotto 1024 px (isPhone() arriva solo a 899 px)
@@ -24806,6 +24972,8 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['contenuti', 'Contenuti per gli agenti']);      // V6.101.0: Documenti e moduli > Contenuti per gli agenti (04e9o), admin only
     if(U && U.ruolo === 'admin') schede.push(['gestim', 'Flusso Gestim']);      // V6.102.0: Annunci e sito > Flusso Gestim (04e9p), admin only
     if(U && U.ruolo === 'admin') schede.push(['privacy', 'Privacy']);      // V6.105.0: Sistema > Privacy (04e9y), admin only
+    if(U && U.ruolo === 'admin') schede.push(['registro', 'Registro']);      // V6.106.0: Sistema > Registro (04e9q), admin only
+    if(U && U.ruolo === 'admin') schede.push(['lavori', 'Lavori automatici']);      // V6.106.0: Sistema > Lavori automatici (04e9q), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -24824,6 +24992,8 @@ function stucAzione(a, el){
     if(S.adm === 'gestim'){ renderGestimAdmin(b); return; }                                   // V6.102.0
     if(S.adm === 'cruscotto'){ renderCruscotto(b); return; }                                   // V6.104.0: cruscotto amministrazione (04e9x)
     if(S.adm === 'privacy'){ renderPrivacyAdmin(b); return; }                                   // V6.105.0: Privacy (04e9y)
+    if(S.adm === 'registro'){ renderRegistroAdmin(b); return; }                                 // V6.106.0: Registro (04e9q)
+    if(S.adm === 'lavori'){ renderLavoriAdmin(b); return; }                                     // V6.106.0: Lavori automatici (04e9q)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
