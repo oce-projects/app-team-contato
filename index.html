@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 390419f8)
+  Guscio app Team Contato - V1.4.2 (build 4e5ff6a2)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.109.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.110.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '390419f8', blocco: 'V6.109.0' };
+window.TC_APP = { versione: '1.4.2', build: '4e5ff6a2', blocco: 'V6.110.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6983,6 +6983,25 @@ html.tc-guscio body{margin:0}
 #tcag .nwl-spenta,
 #tcag .nwl-errore{color:var(--rosso)}
 #tcag .nwl-ok{color:var(--verde)}
+#tcag .cnd-box{max-width:900px;min-width:0}
+#tcag .cnd-scheda{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;margin-bottom:24px}
+@media (min-width:768px){#tcag .cnd-scheda{padding:24px}
+}
+#tcag .cnd-titolo{font:600 24px/1.15 var(--serif);color:var(--nv);margin:0 0 8px}
+#tcag .cnd-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px;background:var(--bianco)}
+#tcag .cnd-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .cnd-btn{min-height:44px}
+#tcag .cnd-apri{display:block;width:100%;min-height:44px;padding:12px 0;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer;overflow-wrap:anywhere}
+#tcag .cnd-apri:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .cnd-righe{list-style:none;margin:0;padding:0}
+#tcag .cnd-riga{border-bottom:1px solid var(--bordo);overflow-wrap:anywhere}
+#tcag .cnd-pagine{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#tcag .cnd-messaggio{white-space:pre-wrap;overflow-wrap:anywhere;max-width:65ch}
+#tcag .cnd-errore{color:var(--rosso)}
+#tcag .cnd-ok{color:var(--verde)}
+#tcag .cnd-apri b{display:block}
+#tcag .cnd-apri span{display:block;font-size:13px;color:var(--tenue)}
+#tcag .btn.sec.cnd-togli{color:var(--rosso)!important;border-color:var(--rosso)}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7018,8 +7037,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.109.0';
+  var VERSIONE = 'V6.110.0';
 
+  // V6.110.0: Amministrazione > Persone e accessi > Candidature (04e9u, admin only). Needs platform 0.97.0 (actions candidature-elenco, candidatura-cv, candidatura-stato, candidatura-cancella).
   // V6.109.0: Amministrazione > Annunci e sito > Newsletter (04e9t, admin only). Needs platform 0.96.0 (actions newsletter-*).
   // V6.108.0: Amministrazione > Sistema > Posta (04e9s, admin only). Needs platform 0.95.0 (actions posta-prova, posta-registro).
   // V6.107.0: Amministrazione > Sistema > Impostazioni dell’agenzia (04e9r, admin only). Needs platform 0.94.0 (actions agenzia-leggi, agenzia-salva).
@@ -7666,7 +7686,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8097,6 +8117,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'agenzia'){ if(AGZ.stato === 'idle') caricaAgenzia(false); }       // V6.107.0: Impostazioni dell’agenzia has its own state (AGZ), not ADM
     else if(sec === 'admin' && S.adm === 'posta'){ if(PST.stato === 'idle') caricaPosta(); }       // V6.108.0: Posta has its own state (PST), not ADM
     else if(sec === 'admin' && S.adm === 'newsletter'){ if(NWL.stato === 'idle') caricaNewsletter(); }       // V6.109.0: Newsletter has its own state (NWL), not ADM
+    else if(sec === 'admin' && S.adm === 'candidature'){ if(CND.stato === 'idle') caricaCandidature(1); }       // V6.110.0: Candidature has its own state (CND), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -25150,6 +25171,155 @@ function stucAzione(a, el){
       if(NWL.iscritti && NWL.pagina < Number(NWL.iscritti.pagine)) return caricaIscrittiNewsletter(NWL.pagina + 1);
     }
   }
+  /* =========================================================
+     CANDIDATURE  (V6.110.0, solo admin)
+     =========================================================
+     Scheda «Candidature» in Amministrazione, gruppo «Persone e accessi» (id 'candidature').
+     Quattro azioni: 'candidature-elenco' (elenco a pagine da 50), 'candidatura-cv' (scarica il CV),
+     'candidatura-stato' (cambia lo stato) e 'candidatura-cancella' (cancella i dati, con conferma).
+     Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
+     Il testo passa solo da H`` o da textContent: mai HTML scritto a mano. */
+  var CND = { stato:'idle', spenta:false, errore:'', dati:null, filtroStato:'', filtroTipo:'', pagina:1, scelta:0, chiede:'', nuovoStato:'', lavora:false, esito:null };      // stato: idle, carico, ok, errore; spenta = 503; chiede: stato, cancella
+  var CND_STATI = [['nuova', 'Nuova'], ['vista', 'Vista'], ['contattata', 'Contattata'], ['scartata', 'Scartata']];
+  var CND_TIPI = [['esperto', 'Agente con esperienza'], ['inizio', 'Agente alle prime armi'], ['segnalatore', 'Segnalatore']];
+  var CND_BOX = null;      // il riquadro disegnato per ultimo: i filtri e il nuovo stato si leggono da lì
+  function cndData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : '';
+  }
+  function cndQuante(n){ return n === 1 ? '1 candidatura' : n + ' candidature'; }
+  function cndTipo(t){
+    var x = CND_TIPI.filter(function(y){ return y[0] === t; })[0];
+    return x ? x[1] : '';
+  }
+  function cndEtichetta(k){
+    var x = CND_STATI.filter(function(y){ return y[0] === k; })[0];
+    return x ? x[1] : '';
+  }
+  function cndChiavi(lista){ return lista.map(function(x){ return x[0]; }); }
+  function cndRiga(id){
+    var righe = CND.dati && Array.isArray(CND.dati.righe) ? CND.dati.righe : [];
+    return righe.filter(function(r){ return r.id === id; })[0] || null;
+  }
+  // valore di un campo della pagina disegnata per ultima; vuoto se il valore non e' ammesso
+  function cndCampo(sel, ammessi){
+    var c = CND_BOX && CND_BOX.querySelector ? CND_BOX.querySelector(sel) : null;
+    var v = c ? String(c.value || '') : '';
+    return ammessi.indexOf(v) >= 0 ? v : '';
+  }
+  function cndOpzioni(lista, corrente, primo){
+    var out = primo == null ? [] : [H`<option value="">${primo}</option>`];
+    return out.concat(lista.map(function(x){
+      return H`<option value="${x[0]}" ${raw(x[0] === corrente ? 'selected' : '')}>${x[1]}</option>`;
+    }));
+  }
+  // elenco e stato dal server; un 401 lo gestisce la funzione chiama e basta. 503 spegne la pagina
+  function caricaCandidature(p){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    CND.stato = 'carico';
+    return chiama('candidature-elenco', { stato: CND.filtroStato, tipo: CND.filtroTipo, pagina: p }).then(function(j){
+      CND.dati = j; CND.pagina = p; CND.stato = 'ok'; CND.errore = '';
+    }).catch(function(e){
+      if(e && e.status === 401){ CND.stato = 'idle'; return; }      // sessione scaduta: la funzione chiama ha gia' riportato all'accesso
+      if(e && e.status === 503) CND.spenta = true;
+      CND.stato = 'errore'; CND.errore = (e && e.message) || 'Errore';
+    }).then(function(){ renderCorrente(); });
+  }
+  // stato o cancella, solo dopo la conferma: il messaggio del server si mostra com'e'
+  function candidatureAzione(){
+    var azione = CND.chiede, p = null;
+    CND.chiede = ''; CND.lavora = true; CND.esito = null;
+    if(azione === 'stato') p = chiama('candidatura-stato', { id: CND.scelta, stato: CND.nuovoStato });
+    else if(azione === 'cancella') p = chiama('candidatura-cancella', { id: CND.scelta, conferma: true });
+    if(!p){ CND.lavora = false; renderCorrente(); return; }
+    return p.then(function(j){
+      CND.esito = { ok: true, testo: (j && j.messaggio) || 'Fatto.' };
+      return caricaCandidature(CND.pagina);
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: niente esito
+      CND.esito = { ok: false, testo: (e && e.message) || 'Errore' };
+    }).then(function(){ CND.lavora = false; renderCorrente(); });
+  }
+  function candidaturaScaricaCv(r){
+    if(!r || !r.cv_file) return Promise.resolve();
+    CND.lavora = true; CND.esito = null;
+    return chiama('candidatura-cv', { id: r.id, file: r.cv_file }).then(function(j){
+      scaricaBlob(new Blob([daBase64(j.base64)], { type: j.mime || 'application/pdf' }), j.nome || 'cv.pdf');
+    }).catch(function(e){
+      if(e && e.status === 401) return;
+      CND.esito = { ok: false, testo: (e && e.message) || 'Errore' };
+    }).then(function(){ CND.lavora = false; renderCorrente(); });
+  }
+  function cndFiltriHTML(){
+    return H`<section class="card cnd-scheda" aria-label="Filtri"><p><label for="tcag-cnd-filtro-stato">Stato</label> <select id="tcag-cnd-filtro-stato" class="cnd-campo">${cndOpzioni(CND_STATI, CND.filtroStato, 'Tutti gli stati')}</select></p><p><label for="tcag-cnd-filtro-tipo">Tipo</label> <select id="tcag-cnd-filtro-tipo" class="cnd-campo">${cndOpzioni(CND_TIPI, CND.filtroTipo, 'Tutti i tipi')}</select></p><p><button type="button" class="btn pri cnd-btn" data-cnd="mostra">Mostra</button></p></section>`;
+  }
+  function cndElencoHTML(){
+    var d = CND.dati || {}, righe = Array.isArray(d.righe) ? d.righe : [];
+    var pagina = Number(d.pagina) || 1, pagine = Number(d.pagine) || 1, totale = Number(d.totale) || 0, per = Number(d.per_pagina) || 50;
+    var elenco = righe.length ? H`<ul class="cnd-righe">${righe.map(function(r){
+      return H`<li class="cnd-riga"><button type="button" class="cnd-apri" data-cnd="apri" data-id="${r.id}"><b>${r.cancellata ? 'Dati cancellati' : r.nome}</b><span>${cndData(r.creata_il)}</span><span>${cndTipo(r.tipo)}</span><span>${r.zona || ''}</span><span>${'Stato: ' + (r.stato || '')}</span></button></li>`;
+    })}</ul>` : H`<p class="mut">Nessuna candidatura.</p>`;
+    return H`<p class="mut">Pagina ${pagina} di ${pagine} · ${cndQuante(totale)} in tutto · ${per} per pagina</p><section class="card cnd-scheda" aria-label="Elenco">${elenco}<div class="cnd-pagine"><button type="button" class="btn sec cnd-btn" data-cnd="prima" ${raw(pagina <= 1 ? 'disabled' : '')}>Indietro</button><button type="button" class="btn sec cnd-btn" data-cnd="dopo" ${raw(pagina >= pagine ? 'disabled' : '')}>Avanti</button></div></section>`;
+  }
+  function cndSchedaHTML(r){
+    if(r.cancellata) return H`<section class="card cnd-scheda" aria-label="Candidatura"><p>I dati di questa candidatura sono cancellati.</p><p><button type="button" class="btn sec cnd-btn" data-cnd="chiudi">Torna all'elenco</button></p></section>`;
+    var cv = r.cv_file ? H`<p><button type="button" class="btn pri cnd-btn" data-cnd="cv">Scarica CV</button></p>` : H`<p class="mut">Nessun CV.</p>`;
+    return H`<section class="card cnd-scheda" aria-label="Candidatura"><h2 class="cnd-titolo">${r.nome}</h2><p>Arrivata il ${cndData(r.creata_il)}</p><p>Tipo: ${cndTipo(r.tipo)}</p><p>Zona: ${r.zona || ''}</p><p>Telefono: ${r.telefono || ''}</p><p>Email: ${r.email || ''}</p><p>Messaggio:</p><p class="cnd-messaggio">${r.messaggio || ''}</p>${cv}<p><label for="tcag-cnd-stato">Stato</label> <select id="tcag-cnd-stato" class="cnd-campo">${cndOpzioni(CND_STATI, r.stato_chiave)}</select> <button type="button" class="btn sec cnd-btn" data-cnd="stato">Salva lo stato</button></p><p><button type="button" class="btn sec cnd-btn cnd-togli" data-cnd="cancella">Cancella i dati</button></p><p><button type="button" class="btn sec cnd-btn" data-cnd="chiudi">Torna all'elenco</button></p></section>`;
+  }
+  function cndConfermaHTML(){
+    var domanda = CND.chiede === 'stato' ? 'Cambiare lo stato in «' + cndEtichetta(CND.nuovoStato) + '»?' : 'Cancellare i dati e il CV di questa persona? Dopo non si può annullare.';
+    return H`<div class="agt-conferma" role="alertdialog" aria-label="Conferma" tabindex="-1"><p><b>${domanda}</b></p><p><button type="button" class="btn pri cnd-btn" data-cnd="si">Sì</button> <button type="button" class="btn sec cnd-btn" data-cnd="no">No</button></p></div>`;
+  }
+  // admin only: la scheda si disegna ogni volta; il primo giro legge l'elenco
+  function renderCandidatureAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    CND_BOX = box;
+    if(CND.stato === 'idle') caricaCandidature(1);
+    if(CND.spenta){ put(box, H`<section class="card cnd-scheda"><p>Non disponibile.</p></section>`); return; }
+    var esito = CND.esito ? (CND.esito.ok ? H`<p role="status" class="cnd-ok">${CND.esito.testo}</p>` : H`<p role="alert" class="cnd-errore">${CND.esito.testo}</p>`) : '';
+    if(CND.stato === 'errore'){
+      put(box, H`<div id="tcag-cnd" class="narrow cnd-box">${cndFiltriHTML()}<p role="alert" class="cnd-errore">${CND.errore}</p><p><button type="button" class="btn pri cnd-btn" data-cnd="riprova">Riprova</button></p>${esito}</div>`);
+      var er = box.querySelector && box.querySelector('#tcag-cnd');
+      if(er) er.addEventListener('click', candidatureClic);
+      return;
+    }
+    if(CND.stato === 'carico' && !CND.dati){ put(box, H`<p class="mut">Carico…</p>`); return; }
+    var r = CND.scelta ? cndRiga(CND.scelta) : null;
+    put(box, H`<div id="tcag-cnd" class="narrow cnd-box">${cndFiltriHTML()}${r ? cndSchedaHTML(r) : cndElencoHTML()}${CND.chiede ? cndConfermaHTML() : ''}${esito}</div>`);
+    var el = box.querySelector && box.querySelector('#tcag-cnd');
+    if(el) el.addEventListener('click', candidatureClic);
+    if(CND.chiede){ var cf = box.querySelector && box.querySelector('.agt-conferma'); if(cf && cf.focus) cf.focus(); }
+  }
+  function candidatureClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-cnd]') : null;
+    if(!b) return;
+    if(CND.stato === 'carico' || CND.lavora) return;
+    var azione = b.getAttribute('data-cnd');
+    if(azione === 'riprova'){ CND.esito = null; return caricaCandidature(CND.pagina || 1); }
+    if(azione === 'mostra'){
+      CND.filtroStato = cndCampo('#tcag-cnd-filtro-stato', cndChiavi(CND_STATI));
+      CND.filtroTipo = cndCampo('#tcag-cnd-filtro-tipo', cndChiavi(CND_TIPI));
+      CND.scelta = 0; CND.chiede = ''; CND.esito = null;
+      return caricaCandidature(1);
+    }
+    if(azione === 'prima' || azione === 'dopo'){
+      var p = CND.pagina + (azione === 'dopo' ? 1 : -1), ultima = Number(CND.dati && CND.dati.pagine) || 1;
+      if(p < 1 || p > ultima) return;
+      CND.scelta = 0; CND.chiede = ''; CND.esito = null;
+      return caricaCandidature(p);
+    }
+    if(azione === 'apri'){ CND.scelta = Number(b.getAttribute('data-id')); CND.chiede = ''; CND.esito = null; return renderCorrente(); }
+    if(azione === 'chiudi'){ CND.scelta = 0; CND.chiede = ''; CND.esito = null; return renderCorrente(); }
+    if(azione === 'cv'){ return candidaturaScaricaCv(cndRiga(CND.scelta)); }
+    if(azione === 'stato'){
+      var v = cndCampo('#tcag-cnd-stato', cndChiavi(CND_STATI));
+      if(v){ CND.nuovoStato = v; CND.chiede = 'stato'; renderCorrente(); }
+      return;
+    }
+    if(azione === 'cancella'){ CND.chiede = 'cancella'; return renderCorrente(); }
+    if(azione === 'no'){ CND.chiede = ''; return renderCorrente(); }
+    if(azione === 'si' && CND.chiede){ return candidatureAzione(); }
+  }
 
   /* =========================================================
      CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
@@ -25372,7 +25542,7 @@ function stucAzione(a, el){
      ADM_GRUPPI dice dove sta ogni voce nel menu. Diana Assistant apre la Gestione Diana (#diana/personalita), che gia' ha Indietro verso Amministrazione. */
   var ADM_GRUPPI = [
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
-    ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti']]],
+    ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
@@ -25434,6 +25604,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['agenzia', 'Impostazioni dell’agenzia']);      // V6.107.0: Sistema > Impostazioni dell’agenzia (04e9r), admin only
     if(U && U.ruolo === 'admin') schede.push(['posta', 'Posta']);      // V6.108.0: Sistema > Posta (04e9s), admin only
     if(U && U.ruolo === 'admin') schede.push(['newsletter', 'Newsletter']);      // V6.109.0: Annunci e sito > Newsletter (04e9t), admin only
+    if(U && U.ruolo === 'admin') schede.push(['candidature', 'Candidature']);      // V6.110.0: Persone e accessi > Candidature (04e9u), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -25457,6 +25628,7 @@ function stucAzione(a, el){
     if(S.adm === 'agenzia'){ renderAgenziaAdmin(b); return; }                                   // V6.107.0: Impostazioni dell’agenzia (04e9r)
     if(S.adm === 'posta'){ renderPostaAdmin(b); return; }                                       // V6.108.0: Posta (04e9s)
     if(S.adm === 'newsletter'){ renderNewsletterAdmin(b); return; }      // V6.109.0: Newsletter (04e9t)
+    if(S.adm === 'candidature'){ renderCandidatureAdmin(b); return; }      // V6.110.0: Candidature (04e9u)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
