@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 479b9c51)
+  Guscio app Team Contato - V1.4.2 (build ef42dafb)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.112.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.113.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '479b9c51', blocco: 'V6.112.0' };
+window.TC_APP = { versione: '1.4.2', build: 'ef42dafb', blocco: 'V6.113.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7089,8 +7089,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.112.0';
+  var VERSIONE = 'V6.113.0';
 
+  // V6.113.0: Salute VPS, cards Backup di Nextcloud, Nextcloud and Notifiche push (04e9j). Needs platform 0.100.0.
   // V6.112.0: Amministrazione > Statistiche > Numeri dell’agenzia (04e9w, admin only). Needs platform 0.99.0 (action statistiche).
   // V6.111.0: Amministrazione > Annunci e sito > Indirizzi del sito (04e9v, admin only). Needs platform 0.98.0 (actions indirizzi-elenco, indirizzi-salva, indirizzi-togli).
   // V6.110.0: Amministrazione > Persone e accessi > Candidature (04e9u, admin only). Needs platform 0.97.0 (actions candidature-elenco, candidatura-cv, candidatura-stato, candidatura-cancella).
@@ -23400,9 +23401,30 @@ function stucAzione(a, el){
       if(dati.database == null) add('database', 'grave', 'Database non raggiungibile');
       else add('database', 'ok', 'Database raggiungibile');
     }
+    // backup di Nextcloud, Nextcloud e notifiche push: chiavi in cima alla risposta (dati.backup_nextcloud, dati.nextcloud, dati.push), anche con attuale null
+    function altre(){
+      var b = dati.backup_nextcloud, ms = b ? Date.parse(b.ultimo_backup) : NaN;
+      if(b == null) add('backup_nextcloud', 'grave', 'Nessun backup di Nextcloud');
+      else if(b.esito !== 'ok') add('backup_nextcloud', 'grave', 'Ultimo backup di Nextcloud con errore');
+      else if(b.ultimo_backup == null || isNaN(ms)) add('backup_nextcloud', 'grave', 'Nessun backup di Nextcloud riuscito');
+      else if(oraMs - ms > 26 * 3600 * 1000) add('backup_nextcloud', 'grave', 'Ultimo backup di Nextcloud di più di 26 ore fa');
+      else add('backup_nextcloud', 'ok', 'Ultimo backup di Nextcloud riuscito');
+      var nc = dati.nextcloud, gruppi = nc ? nc.gruppi_verifica : null;
+      if(nc == null) add('nextcloud', 'attenzione', 'Nessun dato da Nextcloud');
+      else if(nc.verifica_tutti === true || (Array.isArray(gruppi) && gruppi.indexOf('agenti') >= 0)) add('nextcloud', 'ok', 'Verifica in due passaggi imposta agli agenti');
+      else if(nc.verifica_tutti == null && gruppi == null) add('nextcloud', 'attenzione', 'Verifica in due passaggi non leggibile');
+      else add('nextcloud', 'attenzione', 'Verifica in due passaggi non imposta agli agenti');
+      var pu = dati.push;
+      if(pu == null) add('push', 'attenzione', 'Nessun dato sulle notifiche push');
+      else if(pu.attivo !== true) add('push', 'ok', 'Notifiche push spente sulla VPS');
+      else if(pu.errori_24h == null) add('push', 'attenzione', 'Notifiche push: dati non leggibili');
+      else if(Number(pu.errori_24h) > 0) add('push', 'attenzione', 'Errori di invio nelle ultime 24 ore: ' + pu.errori_24h);
+      else add('push', 'ok', 'Nessun errore di invio nelle ultime 24 ore');
+    }
     if(!a){
       add('dati', 'grave', 'Nessun dato dalla VPS');
       database();
+      altre();
       return out;
     }
     var eta = Number(dati.attuale_eta_s);
@@ -23451,6 +23473,7 @@ function stucAzione(a, el){
     if(s.riavvio_richiesto === true || Number(s.aggiornamenti_sicurezza) > 0) add('sistema', 'attenzione', 'Riavvio o aggiornamenti di sicurezza da fare');
     else add('sistema', 'ok', 'Sistema aggiornato');
     database();
+    altre();
     if(dati.fogli === 'spenta') add('fogli', 'ok', 'Copia dei fogli spenta');
     else if(dati.fogli && Number(dati.fogli.in_errore) > 0) add('fogli', 'attenzione', 'Copia dei fogli: ' + dati.fogli.in_errore + ' in errore');
     else add('fogli', 'ok', 'Copia dei fogli ok');
@@ -23635,6 +23658,24 @@ function stucAzione(a, el){
       var p = s.usata_mb / s.totale_mb * 100;
       return { v: vpsCifra(p, 1) + ' %', p: p, d: s.usata_mb + ' MB usati su ' + s.totale_mb + ' MB' };
     }
+    // Nextcloud: utenti, spazio e verifica in due passaggi, una frase per riga; senza dati il valore è «-»
+    function cartaNextcloud(nc){
+      if(!nc) return '-';
+      var gruppi = nc.gruppi_verifica, d = [];
+      if(num(nc.spazio_byte)) d.push('Spazio dei dati: ' + vpsCifra(nc.spazio_byte / 1073741824, 1) + ' GB');
+      var verifica = nc.verifica_tutti === true ? 'per tutti'
+        : Array.isArray(gruppi) && gruppi.length ? gruppi.slice(0, 3).join(', ') + (gruppi.length > 3 ? ' e altri ' + (gruppi.length - 3) : '')
+        : nc.verifica_tutti == null && gruppi == null ? 'non leggibile' : 'non imposta';
+      d.push('Verifica in due passaggi: ' + verifica);
+      return { v: num(nc.utenti_attivi) ? nc.utenti_attivi + ' utenti attivi' : '-', p: null, d: d };
+    }
+    // notifiche push: accese o spente, ultimo invio e errori delle ultime 24 ore; senza dati il valore è «-»
+    function cartaPush(p){
+      if(!p) return '-';
+      var d = [p.ultimo_invio ? 'Ultimo invio: ' + fmt(p.ultimo_invio) : 'Nessun invio riuscito'];
+      if(num(p.errori_24h)) d.push('Errori nelle ultime 24 ore: ' + p.errori_24h);
+      return { v: p.attivo === true ? 'Accese' : 'Spente', p: null, d: d };
+    }
     function cartaDischi(lista){
       var radice = discoRadice() || lista[0] || null;
       var p = radice && num(radice.usato_pct) ? radice.usato_pct : null;
@@ -23659,6 +23700,9 @@ function stucAzione(a, el){
       ['contenitori', 'Contenitori', a && a.contenitori ? a.contenitori.filter(function(c){ return c.stato === 'running'; }).length + '/' + a.contenitori.length + ' in funzione' : '-'],
       ['certificati', 'Certificati', giorniMin === null ? '-' : giorniMin + ' giorni'],
       ['backup', 'Backup', a && a.backup ? fmt(a.backup.ultimo_backup) : '-'],
+      ['backup_nextcloud', 'Backup di Nextcloud', d.backup_nextcloud && d.backup_nextcloud.ultimo_backup ? fmt(d.backup_nextcloud.ultimo_backup) : '-'],
+      ['nextcloud', 'Nextcloud', cartaNextcloud(d.nextcloud)],
+      ['push', 'Notifiche push', cartaPush(d.push)],
       ['rilascio', 'Rilascio', a && a.rilascio ? a.rilascio.esito + ' · ' + String(a.rilascio.commit || '').slice(0, 7) : '-'],
       ['database', 'Database', d.database ? mb(Number(d.database.byte) / 1048576) + ' MB · ' + d.database.connessioni + ' connessioni' : '-'],
       ['fogli', 'Copia dei fogli', d.fogli === 'spenta' ? 'Spenta' : d.fogli && d.fogli.ultima_copia ? fmt(d.fogli.ultima_copia) : '-'],
@@ -23669,7 +23713,7 @@ function stucAzione(a, el){
       var t = c[2] && typeof c[2] === 'object' ? c[2] : { v: c[2], p: null, d: '' };
       var w = vpsLarghezza(t.p);
       var barra = w === null ? '' : H`<svg class="vps-barra" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="vps-barra-fondo" width="100" height="6"/><rect class="vps-barra-pieno vps-b-${liv}" width="${w}" height="6"/></svg>`;
-      var det = t.d ? H`<p class="vps-det">${t.d}</p>` : '';
+      var det = Array.isArray(t.d) ? t.d.map(function(x){ return H`<p class="vps-det">${x}</p>`; }) : t.d ? H`<p class="vps-det">${t.d}</p>` : '';
       return H`<section class="card vps-card"><div class="vps-card-testa"><h3>${c[1]}</h3><span class="pill ${VPS_PILL[liv]}">${VPS_LIVELLO[liv]}</span></div><p class="vps-valore">${t.v}</p>${barra}${det}<p class="mut">${testiDi(c[0])}</p></section>`;
     });
     var passo = Number(serie.passo_s) || 300;
