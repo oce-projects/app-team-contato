@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build a2f99b44)
+  Guscio app Team Contato - V1.4.2 (build 774f506f)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.107.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.108.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'a2f99b44', blocco: 'V6.107.0' };
+window.TC_APP = { versione: '1.4.2', build: '774f506f', blocco: 'V6.108.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6952,6 +6952,23 @@ html.tc-guscio body{margin:0}
 #tcag .agz-limite{color:var(--tenue);margin:4px 0 0}
 #tcag .agz-avviso{border-left:4px solid var(--rosso);padding:8px 12px;color:var(--testo);background:var(--bianco);overflow-wrap:anywhere}
 #tcag .agz-btn{min-height:44px}
+#tcag .pst-box{max-width:900px;min-width:0}
+#tcag .pst-scheda{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;margin-bottom:24px}
+@media (min-width:768px){#tcag .pst-scheda{padding:24px}
+}
+#tcag .pst-titolo{font:600 24px/1.15 var(--serif);color:var(--nv);margin:0 0 8px}
+#tcag .pst-filtri{display:grid;gap:12px}
+@media (min-width:768px){#tcag .pst-filtri{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#tcag .pst-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);padding:0 12px;background:var(--bianco)}
+#tcag .pst-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .pst-btn{min-height:44px}
+#tcag .pst-pagine{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#tcag .pst-righe{list-style:none;margin:0;padding:0}
+#tcag .pst-riga{padding:12px 0;border-bottom:1px solid var(--bordo);overflow-wrap:anywhere}
+#tcag .pst-spenta,
+#tcag .pst-errore{color:var(--rosso)}
+#tcag .pst-ok{color:var(--verde)}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -6987,8 +7004,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.107.0';
+  var VERSIONE = 'V6.108.0';
 
+  // V6.108.0: Amministrazione > Sistema > Posta (04e9s, admin only). Needs platform 0.95.0 (actions posta-prova, posta-registro).
   // V6.107.0: Amministrazione > Sistema > Impostazioni dell’agenzia (04e9r, admin only). Needs platform 0.94.0 (actions agenzia-leggi, agenzia-salva).
   // V6.106.0: Amministrazione > Sistema > Registro and Lavori automatici (04e9q, admin only, read only). Needs platform 0.93.0 (actions sistema-registro, sistema-lavori).
   // V6.105.0: Amministrazione > Sistema > Privacy (04e9y, admin only): search and erase the data of one client, two confirmations, list of past requests. Needs platform 0.84.0 (actions privacy-*).
@@ -7633,7 +7651,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8062,6 +8080,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'contenuti'){ if(CNT.stato === 'idle') caricaContenuti(false); }       // V6.101.0: Contenuti has its own state (CNT), not ADM
     else if(sec === 'admin' && S.adm === 'gestim'){ if(GST.stato === 'idle' || GST.stato === 'errore' || GST.stato === 'uscito' || (GST.stato === 'ok' && Date.now() - GST.agg > 60000)) caricaGestim(true); }       // V6.102.0: Flusso Gestim has its own state (GST); reload after an error, an expired session or 60 s from the last read
     else if(sec === 'admin' && S.adm === 'agenzia'){ if(AGZ.stato === 'idle') caricaAgenzia(false); }       // V6.107.0: Impostazioni dell’agenzia has its own state (AGZ), not ADM
+    else if(sec === 'admin' && S.adm === 'posta'){ if(PST.stato === 'idle') caricaPosta(); }       // V6.108.0: Posta has its own state (PST), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -24844,6 +24863,118 @@ function stucAzione(a, el){
     }
     agenziaDisegna(box);
   }
+  /* =========================================================
+     POSTA  (V6.108.0, solo admin)
+     =========================================================
+     Scheda «Posta» in Amministrazione, gruppo «Sistema» (id 'posta').
+     Azioni 'posta-prova' (un'email di prova all'admin, con conferma) e 'posta-registro' (le email mandate, con filtri e pagine da 50).
+     Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
+     Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
+  var PST = { stato:'idle', spenta:false, errore:'', dati:null, filtri:{ giorni:7, esito:'', pagina:1 }, chiede:false, invio:false, esito:null };      // stato: idle, carico, ok, errore; spenta = 503
+  var PST_GIORNI = [[1, 'Ultimo giorno'], [7, 'Ultimi 7 giorni'], [30, 'Ultimi 30 giorni']];
+  var PST_ESITI = [['', 'Tutti'], ['ok', 'Partite'], ['errore', 'Non partite'], ['simulato', 'Solo registrate (posta spenta)']];
+  var PST_BOX = null;      // il riquadro disegnato per ultimo: i filtri si leggono da lì
+  function postaData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : '';
+  }
+  function postaEmail(n){ return n === 1 ? '1 email' : n + ' email'; }
+  function postaTentativi(n){ return n === 1 ? '1 tentativo' : n + ' tentativi'; }
+  function postaEsito(e){ return e === 'ok' ? 'Partita' : e === 'errore' ? 'Non partita' : e === 'simulato' ? 'Solo registrata' : e; }
+  function postaCampo(sel){
+    var c = PST_BOX && PST_BOX.querySelector ? PST_BOX.querySelector(sel) : null;
+    return c ? String(c.value || '') : '';
+  }
+  // un errore di lettura: 503 spegne la pagina, 401 lo gestisce chiama() e basta
+  function caricaPosta(pagina){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    var f = PST.filtri, p = pagina || f.pagina;
+    PST.stato = 'carico';
+    return chiama('posta-registro', { giorni: f.giorni, esito: f.esito, pagina: p }).then(function(j){
+      PST.dati = j; PST.filtri.pagina = p; PST.stato = 'ok'; PST.errore = '';
+    }).catch(function(e){
+      if(e && e.status === 401){ PST.stato = 'idle'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      if(e && e.status === 503) PST.spenta = true;
+      PST.stato = 'errore'; PST.errore = (e && e.message) || 'Errore';
+    }).then(function(){ renderCorrente(); });
+  }
+  function postaProva(){
+    PST.invio = true; PST.esito = null;
+    return chiama('posta-prova', {}).then(function(j){
+      PST.esito = { ok: true, testo: (j && j.messaggio) || 'Email di prova inviata.' };
+      return caricaPosta(1);
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: niente esito
+      PST.esito = { ok: false, testo: (e && e.message) || 'Errore' };
+    }).then(function(){ PST.invio = false; renderCorrente(); });
+  }
+  function postaConfermaHTML(){
+    return H`<div class="agt-conferma"><p><b>Mandare un’email di prova al tuo indirizzo?</b></p><p><button class="btn pri pst-btn" type="button" data-pst="si">Sì, manda</button> <button class="btn sec pst-btn" type="button" data-pst="no">No</button></p></div>`;
+  }
+  function postaProvaHTML(){
+    if(PST.spenta) return raw('');
+    var attiva = !!(PST.dati && PST.dati.posta_attiva);
+    return H`<section class="card pst-scheda" aria-label="Email di prova"><h2 class="pst-titolo">Email di prova</h2><p>L’email di prova arriva solo a te.</p>${PST.dati && PST.dati.posta_attiva === false ? H`<p class="pst-spenta" role="status">La posta e' spenta.</p>` : ''}<p><button type="button" class="btn pri pst-btn" data-pst="prova" ${raw(!attiva || PST.invio ? 'disabled' : '')}>Mandami un'email di prova</button></p>${PST.chiede ? postaConfermaHTML() : ''}${PST.esito ? (PST.esito.ok ? H`<p role="status" class="pst-ok">${PST.esito.testo}</p>` : H`<p role="alert" class="pst-errore">${PST.esito.testo}</p>`) : ''}</section>`;
+  }
+  function postaFiltriHTML(){
+    var f = PST.filtri;
+    var giorni = PST_GIORNI.map(function(x){
+      return H`<option value="${x[0]}" ${raw(x[0] === f.giorni ? 'selected' : '')}>${x[1]}</option>`;
+    });
+    var esiti = PST_ESITI.map(function(x){
+      return H`<option value="${x[0]}" ${raw(x[0] === f.esito ? 'selected' : '')}>${x[1]}</option>`;
+    });
+    return H`<section class="card pst-scheda" aria-label="Filtri"><div class="pst-filtri"><div><label for="tcag-pst-giorni">Periodo</label><select id="tcag-pst-giorni" class="pst-campo">${giorni}</select></div><div><label for="tcag-pst-esito">Esito</label><select id="tcag-pst-esito" class="pst-campo">${esiti}</select></div></div><p><button type="button" class="btn pri pst-btn" data-pst="mostra">Mostra</button></p></section>`;
+  }
+  function postaCorpoHTML(){
+    if(PST.spenta) return H`<section class="card pst-scheda"><p>Non disponibile.</p></section>`;
+    var parti = [];
+    if(PST.errore) parti.push(H`<p role="alert" class="pst-errore">${PST.errore}</p>`);
+    if(PST.stato === 'carico') parti.push(H`<p class="mut">Carico…</p>`);
+    var d = PST.dati;
+    if(d){
+      var pagina = Number(d.pagina) || 1, pagine = Number(d.pagine) || 1, totale = Number(d.totale) || 0, perPagina = Number(d.per_pagina) || 50;
+      var righe = Array.isArray(d.righe) ? d.righe : [];
+      parti.push(H`<p class="mut">Pagina ${pagina} di ${pagine} · ${postaEmail(totale)} in tutto · ${perPagina} email per pagina</p>`);
+      parti.push(righe.length ? H`<ul class="pst-righe">${righe.map(function(x){
+        return H`<li class="pst-riga pst-${x.esito}"><b>${postaData(x.quando)}</b> · ${postaEsito(x.esito)}<br>${x.oggetto || 'Senza oggetto'}<br><span class="mut">${'A: ' + (x.destinatario || '') + ' · Modulo: ' + (x.modulo || '') + ' · Lingua: ' + (x.lingua || '') + ' · ' + postaTentativi(Number(x.tentativi) || 0)}</span></li>`;
+      })}</ul>` : H`<p class="mut">Nessuna email in questo periodo.</p>`);
+      parti.push(H`<div class="pst-pagine"><button type="button" class="btn sec pst-btn" data-pst="prima" ${raw(pagina <= 1 ? 'disabled' : '')}>Indietro</button><button type="button" class="btn sec pst-btn" data-pst="dopo" ${raw(pagina >= pagine ? 'disabled' : '')}>Avanti</button></div>`);
+    }
+    return H`${parti}`;
+  }
+  // admin only: la scheda si disegna ogni volta; il primo giro legge il registro
+  function renderPostaAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    PST_BOX = box;
+    if(PST.stato === 'idle') caricaPosta();
+    put(box, H`<div id="tcag-pst" class="narrow pst-box"><p class="mut">Email mandate dalla piattaforma, dalla più recente.</p>${postaProvaHTML()}${postaFiltriHTML()}${postaCorpoHTML()}</div>`);
+    var el = box.querySelector && box.querySelector('#tcag-pst');
+    if(el) el.addEventListener('click', postaClic);
+  }
+  function postaClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-pst]') : null;
+    if(!b) return;
+    if(PST.stato === 'carico' || PST.invio) return;
+    var azione = b.getAttribute('data-pst');
+    if(azione === 'prova'){
+      if(PST.dati && PST.dati.posta_attiva){ PST.chiede = true; renderCorrente(); }
+      return;
+    }
+    if(azione === 'no'){ PST.chiede = false; renderCorrente(); return; }
+    if(azione === 'si'){ PST.chiede = false; return postaProva(); }
+    if(azione === 'mostra'){
+      PST.filtri = { giorni: Number(postaCampo('#tcag-pst-giorni')) || 7, esito: postaCampo('#tcag-pst-esito'), pagina: 1 };
+      return caricaPosta();
+    }
+    if(azione === 'prima'){
+      if(PST.filtri.pagina > 1) return caricaPosta(PST.filtri.pagina - 1);
+      return;
+    }
+    if(azione === 'dopo'){
+      if(PST.dati && PST.filtri.pagina < PST.dati.pagine) return caricaPosta(PST.filtri.pagina + 1);
+    }
+  }
 
   /* =========================================================
      CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
@@ -25071,7 +25202,7 @@ function stucAzione(a, el){
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', []],
-    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia']]]
+    ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
   function admStretto(){ return !!(window.matchMedia && window.matchMedia(ADM_STRETTO).matches); }      // V6.95.0: menu del telefono e del tablet sotto 1024 px (isPhone() arriva solo a 899 px)
@@ -25126,6 +25257,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['registro', 'Registro']);      // V6.106.0: Sistema > Registro (04e9q), admin only
     if(U && U.ruolo === 'admin') schede.push(['lavori', 'Lavori automatici']);      // V6.106.0: Sistema > Lavori automatici (04e9q), admin only
     if(U && U.ruolo === 'admin') schede.push(['agenzia', 'Impostazioni dell’agenzia']);      // V6.107.0: Sistema > Impostazioni dell’agenzia (04e9r), admin only
+    if(U && U.ruolo === 'admin') schede.push(['posta', 'Posta']);      // V6.108.0: Sistema > Posta (04e9s), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -25147,6 +25279,7 @@ function stucAzione(a, el){
     if(S.adm === 'registro'){ renderRegistroAdmin(b); return; }                                 // V6.106.0: Registro (04e9q)
     if(S.adm === 'lavori'){ renderLavoriAdmin(b); return; }                                     // V6.106.0: Lavori automatici (04e9q)
     if(S.adm === 'agenzia'){ renderAgenziaAdmin(b); return; }                                   // V6.107.0: Impostazioni dell’agenzia (04e9r)
+    if(S.adm === 'posta'){ renderPostaAdmin(b); return; }                                       // V6.108.0: Posta (04e9s)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
