@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build ef42dafb)
+  Guscio app Team Contato - V1.4.2 (build e15b48b8)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.113.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.114.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'ef42dafb', blocco: 'V6.113.0' };
+window.TC_APP = { versione: '1.4.2', build: 'e15b48b8', blocco: 'V6.114.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7054,6 +7054,13 @@ html.tc-guscio body{margin:0}
 #tcag .sta-tab td::before{content:attr(data-etichetta);font:13px/1.4 var(--sans);color:var(--tenue)}
 #tcag .sta-tab td:first-child::before{content:none}
 }
+#tcag .ap-lista{list-style:none;margin:8px 0 16px;padding:0}
+#tcag .ap-passo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--bordo);overflow-wrap:anywhere}
+#tcag .ap-segno{display:inline-block;width:10px;height:10px;border-radius:999px}
+#tcag .ap-segno-fatto{background:var(--verde)}
+#tcag .ap-segno-manca{background:var(--bordo);border:1px solid var(--tenue)}
+#tcag .ap-tutti{font-weight:600;color:var(--verde)}
+#tcag .ap-scheda{margin-top:24px}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7089,8 +7096,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.113.0';
+  var VERSIONE = 'V6.114.0';
 
+  // V6.114.0: Agenti, steps of an agent joining or leaving (04e9z, admin only). Needs platform 0.101.0 (actions agente-passi, agente-passo-segna).
   // V6.113.0: Salute VPS, cards Backup di Nextcloud, Nextcloud and Notifiche push (04e9j). Needs platform 0.100.0.
   // V6.112.0: Amministrazione > Statistiche > Numeri dell’agenzia (04e9w, admin only). Needs platform 0.99.0 (action statistiche).
   // V6.111.0: Amministrazione > Annunci e sito > Indirizzi del sito (04e9v, admin only). Needs platform 0.98.0 (actions indirizzi-elenco, indirizzi-salva, indirizzi-togli).
@@ -23856,7 +23864,7 @@ function stucAzione(a, el){
     put(lista, interruttoriListaHTML());
   }
   /* =========================================================
-     AGENTI  (V6.98.0, solo admin; V6.99.0: Agente uscito e Trasferisci immobili, 04e9m)
+     AGENTI  (V6.98.0, solo admin; V6.99.0: Agente uscito e Trasferisci immobili, 04e9m; V6.114.0: colonna Passi mancanti e passi di ingresso e uscita, 04e9z)
      =========================================================
      Scheda «Agenti» in Amministrazione, gruppo «Persone e accessi» (id 'agenti').
      Azioni 'agenti-elenco' e 'agenti-salva' della piattaforma: anagrafica degli agenti e codice Gestim.
@@ -23882,6 +23890,8 @@ function stucAzione(a, el){
   // campo vuoto nella tabella: un trattino grigio, la riga resta uguale per tutti
   function agtVuoto(v){ return v ? v : H`<span class="mut">—</span>`; }
   function agtDi(codice){ return AGT.dati.filter(function(x){ return x.codice === codice; })[0]; }
+  // V6.114.0: colonna Passi mancanti (04e9z); senza la pagina dei passi resta il trattino
+  function agtPassiCella(a){ return typeof apMancantiHTML === 'function' ? apMancantiHTML(a.codice) : H`<span class="mut">—</span>`; }
   // V6.99.0: staff tools on each row (04e9m); when a tool is off the button says «Non disponibile» and has no data attribute
   function agtStaffBottoni(a){
     var uscito = ssDisponibile('agente-uscito')
@@ -23896,10 +23906,10 @@ function stucAzione(a, el){
     if(AGT.stato === 'errore') return H`<div class="card"><p role="alert">${AGT.errore}</p><p><button class="btn sec t16" type="button" data-agt-riprova="1">Riprova</button></p></div>`;
     if(AGT.stato === 'carico' && !AGT.dati.length) return H`<p class="mut">Caricamento…</p>`;
     if(!AGT.dati.length) return H`<p class="mut">Nessun agente.</p>`;
-    return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Sigla</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
+    return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Sigla</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Passi mancanti</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
       var cls = a.accesso === 'attivo' ? 'ok' : a.accesso === 'disattivato' ? 'spento' : 'nessuno';
       var testo = a.accesso === 'attivo' ? 'Attivo' : a.accesso === 'disattivato' ? 'Disattivato' : 'Nessuno';
-      return H`<tr><td>${agtVuoto(a.nome)}</td><td class="agt-mono">${a.codice}</td><td class="agt-mono">${agtVuoto(a.sigla)}</td><td>${agtVuoto(a.telefono)}</td><td class="agt-mono">${agtVuoto(a.codiceGestim)}</td><td><span class="agt-stato"><span class="agt-acc agt-acc-${cls}" aria-hidden="true"></span>${testo}</span></td><td><div class="gac-az"><button class="btn sec t16" type="button" data-agt-modifica="${a.codice}">Modifica</button>${agtStaffBottoni(a)}</div></td></tr>`;
+      return H`<tr><td>${agtVuoto(a.nome)}</td><td class="agt-mono">${a.codice}</td><td class="agt-mono">${agtVuoto(a.sigla)}</td><td>${agtVuoto(a.telefono)}</td><td class="agt-mono">${agtVuoto(a.codiceGestim)}</td><td><span class="agt-stato"><span class="agt-acc agt-acc-${cls}" aria-hidden="true"></span>${testo}</span></td><td>${agtPassiCella(a)}</td><td><div class="gac-az"><button class="btn sec t16" type="button" data-agt-modifica="${a.codice}">Modifica</button><button class="btn sec t16" type="button" data-agt-passi="${a.codice}">Passi</button>${agtStaffBottoni(a)}</div></td></tr>`;
     })}</tbody></table>`;
   }
   // il modulo si disegna una volta sola: i campi restano com'erano quando l'elenco si aggiorna
@@ -23961,6 +23971,7 @@ function stucAzione(a, el){
       // se nel frattempo l'admin ha aperto un altro agente o un modulo nuovo, il modulo resta com'e'
       if(AGT.giro === giro) AGT.modifica = dati.codice;
       toast('Agente salvato.');
+      if(typeof caricaPassiAgenti === 'function') caricaPassiAgenti(true);
       return caricaAgenti(true);
     }).catch(function(e){
       if(e && e.status === 401) return;      // sessione scaduta: chiama() ha gia' riportato all'accesso
@@ -23996,10 +24007,11 @@ function stucAzione(a, el){
   function renderAgentiAdmin(box){
     if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
     if(AGT.stato === 'idle') caricaAgenti(false);
+    if(typeof caricaPassiAgenti === 'function') caricaPassiAgenti(false);
     var lista = box.querySelector('#tcag-agt-lista');
     // il modulo si disegna una sola volta: un nuovo disegno dell'elenco non cancella quello che l'admin sta scrivendo
     if(!lista){
-      put(box, H`<div class="narrow"><div class="card">${agentiModuloHTML()}<div id="tcag-agt-conferma"></div><div id="tcag-agt-esito"></div></div><div id="tcag-agt-ss"></div><div id="tcag-agt-lista"></div></div>`);
+      put(box, H`<div class="narrow"><div class="card">${agentiModuloHTML()}<div id="tcag-agt-conferma"></div><div id="tcag-agt-esito"></div></div><div id="tcag-agt-ss"></div><div id="tcag-agt-lista"></div><div id="tcag-agt-passi"></div></div>`);
       agtCampo(box, 'salva').addEventListener('click', function(){ agentiChiedi(agentiDatiModulo(box)); renderAgentiAdmin(box); });
       agtCampo(box, 'nuovo').addEventListener('click', function(){ agentiNuovoModulo(box); renderAgentiAdmin(box); });
       agtCampo(box, 'conferma').addEventListener('click', function(ev){
@@ -24012,9 +24024,11 @@ function stucAzione(a, el){
         var c = ev.target.getAttribute && ev.target.getAttribute('data-agt-modifica');
         var u = ev.target.getAttribute && ev.target.getAttribute('data-agt-uscito');
         var t = ev.target.getAttribute && ev.target.getAttribute('data-agt-trasferisci');
+        var p = ev.target.getAttribute && ev.target.getAttribute('data-agt-passi');
         if(c){ agentiModifica(box, c); renderAgentiAdmin(box); }
         else if(u){ var au = agtDi(u); if(au) ssApriUscito(au.email || '', au.nome || au.codice); }
         else if(t){ var at = agtDi(t); if(at) ssApriTrasferisci(at.sigla || '', at.nome || at.codice); }
+        else if(p){ if(typeof apApri === 'function') apApri(p); }
         else if(ev.target.getAttribute && ev.target.getAttribute('data-agt-riprova') === '1') caricaAgenti(true);
       });
     }
@@ -24028,6 +24042,7 @@ function stucAzione(a, el){
     put(agtCampo(box, 'esito'), agentiEsitoHTML());
     put(lista, agentiListaHTML());
     ssDisegnaAgenti(agtCampo(box, 'ss'));
+    if(typeof apDisegna === 'function') apDisegna(agtCampo(box, 'passi'));
   }
   /* =========================================================
      STRUMENTI DELLO STAFF  (V6.99.0, solo admin)
@@ -25895,6 +25910,131 @@ function stucAzione(a, el){
       box.querySelector('#tcag-prv').addEventListener('click', privacyClic);
     }
     put(box.querySelector('#tcag-prv-corpo'), privacyCorpoHTML());
+  }
+  /* =========================================================
+     PASSI DELL'AGENTE  (V6.114.0, solo admin, 04e9z)
+     =========================================================
+     Dentro la voce «Agenti» (04e9l): la colonna «Passi mancanti» e, con il pulsante «Passi», le liste «Ingresso» e «Uscita».
+     Azioni 'agente-passi' (lettura) e 'agente-passo-segna' (scrittura) della piattaforma. Ogni cambio chiede prima conferma.
+     Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
+  var AP = { stato:'idle', agenti:{}, errore:'', aperto:'', chiede:null, esito:null, spenta:false };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); spenta = 503
+  function caricaPassiAgenti(forza){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    if(!forza && AP.stato !== 'idle') return Promise.resolve();
+    AP.stato = 'carico';
+    return chiama('agente-passi', {}).then(function(j){
+      var mappa = {};
+      (j.agenti || []).forEach(function(v){ mappa[v.codice] = v; });
+      AP.agenti = mappa; AP.stato = 'ok'; AP.errore = ''; AP.spenta = false;
+    }).catch(function(e){
+      if(e && e.status === 401){ AP.stato = 'uscito'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      AP.spenta = !!(e && e.status === 503);
+      AP.stato = 'errore'; AP.errore = (e && e.message) || 'Errore';
+    }).then(function(){
+      if(AP.stato === 'uscito') return;
+      if(S.sec === 'admin' && S.adm === 'agenti') renderCorrente();
+    });
+  }
+  // il testo del numero di passi che mancano: «Nessuno», «1 passo», «3 passi»
+  function apMancantiTesto(n){
+    n = Number(n) || 0;
+    return n === 0 ? 'Nessuno' : n === 1 ? '1 passo' : n + ' passi';
+  }
+  function apMancantiHTML(codice){
+    var v = AP.stato === 'ok' ? AP.agenti[codice] : null;
+    if(!v) return H`<span class="mut">—</span>`;
+    if(!v.mancanti) return H`<span class="ap-tutti">Nessuno</span>`;
+    return apMancantiTesto(v.mancanti);
+  }
+  // AAAA-MM-GG in GG/MM/AAAA; vuoto resta vuoto
+  function apData(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+  // data di oggi (AAAA-MM-GG) dall'orologio del computer
+  function apOggi(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function apApri(codice){
+    AP.aperto = codice; AP.chiede = null; AP.esito = null;
+    caricaPassiAgenti(false);
+    if(S.sec === 'admin' && S.adm === 'agenti') renderCorrente();
+  }
+  // una riga di passo: spunta, titolo, stato, pulsante (solo per i passi manuali)
+  function apPassoHTML(tipo, p){
+    var fatto = !!p.fatto;
+    var stato = fatto ? (p.fatto_il ? 'Fatto il ' + apData(p.fatto_il) : 'Fatto') : 'Da fare';
+    var azione = p.automatico
+      ? H` <span class="mut">Si segna da solo</span>`
+      : H` <button class="btn sec t16" type="button" data-ap-segna="${tipo}|${p.passo}">${fatto ? 'Togli la spunta' : 'Segna fatto'}</button>`;
+    return H`<li class="ap-passo"><span class="ap-segno ${fatto ? 'ap-segno-fatto' : 'ap-segno-manca'}" aria-hidden="true"></span><span>${p.titolo}</span> <span class="mut">${stato}</span>${azione}${p.nota ? H` <span class="mut">${p.nota}</span>` : ''}</li>`;
+  }
+  function apPassiHTML(){
+    if(!AP.aperto) return raw('');
+    if(AP.stato === 'errore') return H`<div class="card"><p role="alert">${AP.errore}</p></div>`;
+    var v = AP.agenti[AP.aperto];
+    if(!v) return H`<p class="mut">Caricamento…</p>`;
+    return H`<div class="card ap-scheda"><h2>Passi di ${v.nome}</h2><p class="mut">Mancano: ${apMancantiTesto(v.mancanti)}</p><h3>Ingresso</h3><ul class="ap-lista">${(v.ingresso || []).map(function(p){ return apPassoHTML('ingresso', p); })}</ul><h3>Uscita</h3><ul class="ap-lista">${(v.uscita || []).map(function(p){ return apPassoHTML('uscita', p); })}</ul><p><button class="btn sec t16" type="button" data-ap-chiudi="1">Chiudi</button></p></div>`;
+  }
+  // prima di ogni cambio: la domanda di conferma, senza chiamate al server
+  function apConfermaHTML(){
+    var c = AP.chiede;
+    if(!c) return raw('');
+    if(!c.fatto) return H`<div class="agt-conferma"><p><b>Togliere la spunta?</b></p><p>${c.titolo}</p><p><button class="btn pri t16" type="button" id="tcag-ap-si">Sì, togli</button> <button class="btn sec t16" type="button" id="tcag-ap-no">No</button></p></div>`;
+    var oggi = apOggi();
+    return H`<div class="agt-conferma"><p><b>Segnare questo passo?</b></p><p>${c.titolo}</p><p><label for="tcag-ap-data">Data</label><br><input id="tcag-ap-data" type="date" class="gac-campo" value="${oggi}" max="${oggi}"></p><p><label for="tcag-ap-nota">Nota (facoltativa)</label><br><input id="tcag-ap-nota" type="text" maxlength="200" class="gac-campo"></p><p><button class="btn pri t16" type="button" id="tcag-ap-si">Sì, segna</button> <button class="btn sec t16" type="button" id="tcag-ap-no">No</button></p></div>`;
+  }
+  function apEsitoHTML(){
+    if(!AP.esito) return raw('');
+    if(AP.esito.ok) return H`<p role="status" class="mut">${AP.esito.testo}</p>`;
+    return H`<p role="alert">${AP.esito.testo}</p>`;
+  }
+  // chiamata vera: solo dopo il «Sì». Il server risponde con la voce aggiornata; qui si ricarica la lista
+  function apSegna(dati){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    AP.chiede = null;
+    return chiama('agente-passo-segna', { agente: dati.agente, tipo: dati.tipo, passo: dati.passo, fatto: dati.fatto, data: dati.data || '', nota: dati.nota || '' }).then(function(){
+      AP.esito = { ok: true, testo: 'Passo salvato.' };
+      toast('Passo salvato.');
+      return caricaPassiAgenti(true);
+    }).catch(function(e){
+      if(e && e.status === 401) return;      // sessione scaduta: chiama() ha gia' riportato all'accesso
+      AP.esito = { ok: false, testo: (e && e.message) || 'Riprova tra poco.' };
+      if(S.sec === 'admin' && S.adm === 'agenti') renderCorrente();
+    });
+  }
+  // clic dentro la parte dei passi: prima la richiesta di conferma, poi (con «Sì») la chiamata
+  function apClic(ev, el){
+    var t = ev.target || {}, att = function(n){ return t.getAttribute ? t.getAttribute(n) : null; };
+    var segna = att('data-ap-segna');
+    if(segna){
+      var parti = segna.split('|'), v = AP.agenti[AP.aperto] || {}, lista = (parti[0] === 'uscita' ? v.uscita : v.ingresso) || [];
+      var p = lista.filter(function(x){ return x.passo === parti[1]; })[0];
+      if(!p) return;
+      AP.chiede = { agente: AP.aperto, tipo: parti[0], passo: parti[1], fatto: !p.fatto, titolo: p.titolo };
+      AP.esito = null;
+      renderCorrente();
+    } else if(t.id === 'tcag-ap-si' && AP.chiede){
+      var data = el.querySelector('#tcag-ap-data'), nota = el.querySelector('#tcag-ap-nota');
+      var dati = { agente: AP.chiede.agente, tipo: AP.chiede.tipo, passo: AP.chiede.passo, fatto: AP.chiede.fatto, data: data ? data.value : '', nota: nota ? nota.value : '' };
+      renderCorrente();
+      apSegna(dati);
+    } else if(t.id === 'tcag-ap-no'){
+      AP.chiede = null; renderCorrente();
+    } else if(att('data-ap-chiudi')){
+      AP.aperto = ''; AP.chiede = null; AP.esito = null; renderCorrente();
+    }
+  }
+  // disegna la parte dei passi nel contenitore; il clic si aggancia una sola volta
+  function apDisegna(el){
+    if(!el) return;
+    if(!AP.aperto){ put(el, ''); return; }
+    put(el, H`${apPassiHTML()}<div>${apConfermaHTML()}</div>${apEsitoHTML()}`);
+    if(AP.el !== el){
+      AP.el = el;
+      el.addEventListener('click', function(ev){ apClic(ev, el); });
+    }
   }
 
   /* =========================================================
