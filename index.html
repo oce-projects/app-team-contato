@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build e15b48b8)
+  Guscio app Team Contato - V1.4.2 (build 55eec755)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.114.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.115.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'e15b48b8', blocco: 'V6.114.0' };
+window.TC_APP = { versione: '1.4.2', build: '55eec755', blocco: 'V6.115.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7096,8 +7096,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.114.0';
+  var VERSIONE = 'V6.115.0';
 
+  // V6.115.0: Amministrazione > Lavoro di ogni giorno > Regole di assegnazione (04e9z-admin-regole-lead.js, solo admin): per tipo di richiesta e per comune, con agente di ripiego. Richiede le azioni regole-lead-leggi e regole-lead-salva, e titolo leggibile delle voci «Cosa manca» del business plan.
   // V6.114.0: Agenti, steps of an agent joining or leaving (04e9z, admin only). Needs platform 0.101.0 (actions agente-passi, agente-passo-segna).
   // V6.113.0: Salute VPS, cards Backup di Nextcloud, Nextcloud and Notifiche push (04e9j). Needs platform 0.100.0.
   // V6.112.0: Amministrazione > Statistiche > Numeri dell’agenzia (04e9w, admin only). Needs platform 0.99.0 (action statistiche).
@@ -14409,12 +14410,28 @@ function cmpTogli(id){
       ${ho.length ? H`<ul>${ho.map(function(x){ return H`<li>${x && x.frase ? x.frase : ''}</li>`; })}</ul>` : H`<p class="bp-nota">Ancora niente.</p>`}
     </section>`;
   }
+  // il titolo della voce: la domanda del server, senza il nome tecnico del campo (cantiere.mesi, vendita.unita, ...)
+  function bpMancaTitolo(x, campo){
+    var q = x && typeof x.domanda === 'string' ? x.domanda.trim() : '';
+    if(q && campo && q === campo) return bpMancaTitoloDaCampo(campo);
+    return q || bpMancaTitoloDaCampo(campo);
+  }
+  // senza domanda dal server: il nome del campo leggibile (vendita.unita -> Vendita unita), mai il punto
+  function bpMancaTitoloDaCampo(campo){
+    var c = String(campo || '').trim();
+    if(!c) return 'Campo da completare';
+    return c.split('.').map(function(pezzo){
+      var t = pezzo.replace(/_/g, ' ').trim();
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }).join(' ');
+  }
   function bpMancaHTML(x, aperta){
     var campo = x && x.campo ? String(x.campo) : '';
     var d = campo && BP.modulo && Object.prototype.hasOwnProperty.call(BP.modulo, campo) ? BP.modulo[campo] : null;
     var doc = x && typeof x.documento === 'string' ? x.documento : '';
+    var titolo = bpMancaTitolo(x, campo);
     var dentro = aperta && d ? bpCampoHTML(campo, d) : '';
-    return H`<div class="bp-manca" data-campo="${campo}"><p><b>${x && (x.domanda || x.campo) || ''}</b></p>${doc ? H`<p class="bp-nota">Documento suggerito: ${doc}</p>` : ''}${dentro}${aperta && !d ? H`<div class="bp-azioni"><button class="btn sec sm" type="button" data-act="bp-carica">Carica il documento</button></div>` : ''}</div>`;
+    return H`<div class="bp-manca" data-campo="${campo}">${titolo ? H`<p><b>${titolo}</b></p>` : ''}${doc ? H`<p class="bp-nota">Documento suggerito: ${doc}</p>` : ''}${dentro}${aperta && !d ? H`<div class="bp-azioni"><button class="btn sec sm" type="button" data-act="bp-carica">Carica il documento</button></div>` : ''}</div>`;
   }
   function bpUnitaRiga(){
     return H`<div class="bp-unita-riga"><label class="fld">Unità<input type="text" data-bp-u="etichetta" maxlength="80"></label><label class="fld">Mq commerciali<input type="text" data-bp-u="mq" inputmode="decimal"></label><label class="fld">Prezzo al mq (€)<input type="text" data-bp-u="prezzo" inputmode="decimal"></label><button class="btn sec sm" type="button" data-act="bp-unita-togli">Togli</button></div>`;
@@ -26036,6 +26053,268 @@ function stucAzione(a, el){
       el.addEventListener('click', function(ev){ apClic(ev, el); });
     }
   }
+/* =========================================================
+   REGOLE DI ASSEGNAZIONE LEAD (solo admin: azioni 'regole-lead-leggi', 'regole-lead-salva')
+   =========================================================
+   Scheda «Regole di assegnazione» in Amministrazione, gruppo «Lavoro di ogni giorno».
+   Le regole dicono a quale agente va una richiesta: prima il comune (zona), poi il tipo, poi l'agente di ripiego.
+   Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli. */
+var RGL_TIPI = [
+  ['immobile', 'Immobile'],
+  ['valutazione', 'Valutazione'],
+  ['off_market', 'Off market'],
+  ['contatto_generale', 'Contatto generale'],
+  ['telefono', 'Telefono']
+];
+var GR_REGOLE_LEAD = null; // cache delle regole lette
+var VER_REGOLE_LEAD = 0;   // versione attuale per concorrenza ottimistica
+var RGL_ST = { stato:'idle', errore:'', salvo:false };      // stato: idle, carico, ok, errore (401 lo gestisce chiama()); salvo: un salvataggio e' in volo
+
+function caricaRegoleLead(forza){
+  if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+  if(!forza && RGL_ST.stato === 'ok') return Promise.resolve();
+  RGL_ST.stato = 'carico';
+  return chiama('regole-lead-leggi', {}).then(function(j){
+    GR_REGOLE_LEAD = j.regole || { tipi:{}, comuni:{}, ripiego:null };
+    VER_REGOLE_LEAD = j.versione || 0;
+    RGL_ST.stato = 'ok';
+    RGL_ST.errore = '';
+  }).catch(function(e){
+    if(e && e.status === 401){ RGL_ST.stato = 'idle'; return; }    // sessione scaduta: chiama() ha gia' riportato all'accesso
+    RGL_ST.stato = 'errore';
+    RGL_ST.errore = (e && e.message) || 'Errore nel caricamento delle regole.';   // il testo del server resta così com'è
+  }).then(function(){
+    if(S.sec === 'admin' && S.adm === 'regole-lead') renderCorrente();
+  });
+}
+
+// conferma con apriFoglio prima di ogni salvataggio
+function salvaRegoleLead(box){
+  if(!(U && U.ruolo === 'admin') || !GR_REGOLE_LEAD) return;
+  apriFoglio(H`<h2>Salvare le regole?</h2>
+    <p>Da subito ogni richiesta segue queste regole: prima il comune, poi il tipo, poi il ripiego.</p>
+    <div class="sheet-btns"><button class="btn pri t16" type="button" id="tcag-rgl-conferma">Sì, salva</button><button class="btn sec t16" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Salva le regole');
+  var si = document.getElementById('tcag-rgl-conferma');
+  if(si) si.addEventListener('click', function(){ closeModals(); rglSalvaDavvero(box); });
+}
+
+function rglChiaveComune(testo){ return String(testo == null ? '' : testo).normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+// legge le scelte a schermo: tipi (vuoto = null), comuni (dalla tabella, nessun selettore con il nome del comune), ripiego
+function rglLeggiForm(box){
+  if(!box.querySelector('#rl-tipo-immobile')){
+    // la tabella non e' a schermo: si usano le regole gia' lette
+    return { tipi: Object.assign({}, GR_REGOLE_LEAD.tipi), comuni: Object.assign({}, GR_REGOLE_LEAD.comuni), ripiego: GR_REGOLE_LEAD.ripiego };
+  }
+  var tipi = {};
+  RGL_TIPI.forEach(function(t){
+    var el = box.querySelector('#rl-tipo-' + t[0]);
+    tipi[t[0]] = el && el.value ? el.value : null;
+  });
+  var comuni = {};
+  Array.prototype.forEach.call(box.querySelectorAll('#rl-tab-comuni tr[data-comune]'), function(tr){
+    var c = tr.getAttribute('data-comune');
+    var sel = tr.querySelector('select');
+    comuni[c] = sel && sel.value ? sel.value : null;
+  });
+  var ripiegoEl = box.querySelector('#rl-ripiego');
+  return { tipi: tipi, comuni: comuni, ripiego: ripiegoEl && ripiegoEl.value ? ripiegoEl.value : null };
+}
+
+// tiene le scelte fatte a schermo in GR_REGOLE_LEAD, prima di ridisegnare la pagina
+function rglTieniForm(box){
+  var f = rglLeggiForm(box);
+  GR_REGOLE_LEAD.tipi = f.tipi;
+  GR_REGOLE_LEAD.comuni = f.comuni;
+  GR_REGOLE_LEAD.ripiego = f.ripiego;
+}
+
+function rglSalvaDavvero(box){
+  if(RGL_ST.salvo) return;                      // niente doppio invio con la stessa versione
+  var f = rglLeggiForm(box);
+  var btn = box.querySelector('#rl-salva');
+  RGL_ST.salvo = true;
+  if(btn) btn.disabled = true;
+  chiama('regole-lead-salva', { versione: VER_REGOLE_LEAD, tipi: f.tipi, comuni: f.comuni, ripiego: f.ripiego }).then(function(j){
+    VER_REGOLE_LEAD = j.versione || (VER_REGOLE_LEAD + 1);
+    GR_REGOLE_LEAD.tipi = f.tipi;
+    GR_REGOLE_LEAD.comuni = f.comuni;
+    GR_REGOLE_LEAD.ripiego = f.ripiego;
+    toast('Regole salvate.');
+  }).catch(function(e){
+    // errore del server mostrato così com'è
+    if(e && e.status !== 401) toast((e && e.message) || 'Errore nel salvataggio.');
+    if(e && e.status === 409) caricaRegoleLead(true);
+  }).then(function(){
+    RGL_ST.salvo = false;
+    if(btn) btn.disabled = false;
+  });
+}
+
+// nome dell'agente da una email (dall'elenco degli agenti); se non c'e', l'email
+function rglNomeAgente(email){
+  var ag = (OGGI.dati && OGGI.dati.agenti) || [];
+  for(var i=0; i<ag.length; i++){
+    if(ag[i].email === email) return ag[i].nome || email;
+  }
+  return email;
+}
+
+// calcola localmente secondo l'ordine: comune → tipo → ripiego → Da assegnare
+function provaRegolaLead(box){
+  var f = rglLeggiForm(box);
+  var tEl = box.querySelector('#rl-prova-tipo');
+  var cEl = box.querySelector('#rl-prova-comune');
+  var tipo = tEl ? String(tEl.value || '') : '';
+  var comune = cEl ? String(cEl.value || '').trim() : '';
+  var k = rglChiaveComune(comune);
+  var risultato = 'Da assegnare';
+  if(comune && Object.prototype.hasOwnProperty.call(f.comuni, k) && f.comuni[k]) risultato = f.comuni[k];
+  else if(tipo && Object.prototype.hasOwnProperty.call(f.tipi, tipo) && f.tipi[tipo]) risultato = f.tipi[tipo];
+  else if(f.ripiego) risultato = f.ripiego;
+  var ris = box.querySelector('#rl-prova-risultato');
+  if(ris) ris.textContent = 'Andrebbe a: ' + rglNomeAgente(risultato);
+}
+
+function rglAgenteOptions(sel){
+  var ag = (OGGI.dati && OGGI.dati.agenti) || [];
+  var opts = [`<option value="" ${!sel ? 'selected' : ''}>Da assegnare</option>`];
+  var presente = false;
+  for(var i=0; i<ag.length; i++){
+    if(ag[i].email === sel) presente = true;
+    opts.push(`<option value="${esc(ag[i].email)}" ${ag[i].email === sel ? 'selected' : ''}>${esc(ag[i].nome)}</option>`);
+  }
+  // una regola salvata con un agente non piu' nell'elenco resta selezionata (non diventa Da assegnare al salvataggio)
+  if(sel && !presente) opts.splice(1, 0, `<option value="${esc(sel)}" selected>${esc(sel)}</option>`);
+  return raw(opts.join(''));
+}
+
+function rglTabTipiHTML(){
+  var righe = RGL_TIPI.map(function(t){
+    var sel = GR_REGOLE_LEAD.tipi[t[0]] || '';
+    return H`<tr>
+      <td data-etichetta="Tipo di richiesta">${t[1]}</td>
+      <td data-etichetta="Agente"><select id="rl-tipo-${t[0]}" class="gac-campo">${rglAgenteOptions(sel)}</select></td>
+    </tr>`;
+  });
+  return H`<table id="rl-tab-tipi" class="camp-tab gac-tab">
+    <thead><tr><th scope="col">Tipo di richiesta</th><th scope="col">Agente</th></tr></thead>
+    <tbody>${righe}</tbody>
+  </table>`;
+}
+
+function rglTabComuniHTML(){
+  var chiavi = Object.keys(GR_REGOLE_LEAD.comuni).sort();
+  var righe = chiavi.map(function(c){
+    var email = GR_REGOLE_LEAD.comuni[c] || '';
+    return H`<tr data-comune="${c}">
+      <td data-etichetta="Comune">${maiusc(c)}</td>
+      <td data-etichetta="Agente"><select class="gac-campo" aria-label="Agente per ${maiusc(c)}">${rglAgenteOptions(email)}</select></td>
+      <td><button class="btn sec t16 dng" type="button" data-rgl-togli="${c}">Togli</button></td>
+    </tr>`;
+  });
+  return H`<table id="rl-tab-comuni" class="camp-tab gac-tab"><thead><tr><th scope="col">Comune</th><th scope="col">Agente</th><th scope="col">Azione</th></tr></thead><tbody>${righe.length ? righe : H`<tr><td colspan="3" class="mut">Nessun comune: ogni richiesta di zona va alle altre regole.</td></tr>`}</tbody></table>`;
+}
+
+function renderRegoleLeadAdmin(box){
+  if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+  if(RGL_ST.stato === 'idle') caricaRegoleLead(false);
+
+  var corpo = [];
+  if(RGL_ST.stato === 'errore'){
+    corpo.push(H`<div class="err" role="alert">${ic('warn', 18)}<span>${RGL_ST.errore}</span><button class="btn sec sm" type="button" data-rgl-riprova="1">Riprova</button></div>`);
+  } else if((RGL_ST.stato === 'carico' || RGL_ST.stato === 'idle') && !GR_REGOLE_LEAD){
+    corpo.push(skel(2));
+  } else if(GR_REGOLE_LEAD){
+    corpo.push(H`
+      <section>
+        <div class="sec-h">Per tipo di richiesta</div>
+        ${rglTabTipiHTML()}
+      </section>
+      <section>
+        <div class="sec-h">Per comune</div>
+        <p>La zona ha la precedenza sul tipo.</p>
+        ${rglTabComuniHTML()}
+        <p>
+          <label for="rl-nuovo-comune"><b>Nuovo comune</b></label><br>
+          <input type="text" id="rl-nuovo-comune" maxlength="80" autocomplete="off" class="gac-campo">
+          <button class="btn sec t16" type="button" id="rl-agg-comune">Aggiungi comune</button>
+        </p>
+      </section>
+      <section>
+        <div class="sec-h">Ripiego</div>
+        <label for="rl-ripiego"><b>Agente di ripiego</b></label><br>
+        <select id="rl-ripiego" class="gac-campo">${rglAgenteOptions(GR_REGOLE_LEAD.ripiego)}</select>
+      </section>
+      <section>
+        <div class="sec-h">Prova</div>
+        <p>Controlla a chi andrebbe una richiesta con questi dati.</p>
+        <p>
+          <label for="rl-prova-tipo"><b>Tipo di richiesta</b></label><br>
+          <select id="rl-prova-tipo" class="gac-campo">
+            <option value="">Scegli…</option>
+            ${RGL_TIPI.map(function(t){ return H`<option value="${t[0]}">${t[1]}</option>`; })}
+          </select>
+        </p>
+        <p>
+          <label for="rl-prova-comune"><b>Comune</b></label><br>
+          <input type="text" id="rl-prova-comune" maxlength="80" autocomplete="off" class="gac-campo">
+        </p>
+        <p>
+          <button class="btn pri t16" type="button" id="rl-btn-prova">Vedi a chi andrebbe</button>
+        </p>
+        <p role="status" aria-live="polite"><b>Risultato:</b> <strong id="rl-prova-risultato">—</strong></p>
+      </section>
+      <p><button class="btn pri t16" type="button" id="rl-salva">Salva le regole</button></p>
+    `);
+  }
+
+  put(box, H`<div class="narrow">
+    <h2>Regole di assegnazione</h2>
+    <p>Ogni richiesta va all'agente giusto da sola: prima la zona, poi il tipo, poi il ripiego. Senza regole tutto va in Da assegnare.</p>
+    ${corpo}
+  </div>`);
+
+  // Event listeners (solo se i dati sono ok o c'è un errore da riprovare)
+  var btnRiprova = box.querySelector('[data-rgl-riprova]');
+  if(btnRiprova) btnRiprova.addEventListener('click', function(){ RGL_ST.stato='idle'; renderRegoleLeadAdmin(box); });
+
+  if(GR_REGOLE_LEAD){
+    var btnAgg = box.querySelector('#rl-agg-comune');
+    if(btnAgg) btnAgg.addEventListener('click', function(){
+      var inp = box.querySelector('#rl-nuovo-comune');
+      var c = rglChiaveComune(inp ? inp.value : '');
+      if(!c){ toast('Scrivi il nome del comune.'); return; }
+      if(Object.prototype.hasOwnProperty.call(GR_REGOLE_LEAD.comuni, c)){ toast('Questo comune è già nelle regole.'); return; }
+      rglTieniForm(box);
+      GR_REGOLE_LEAD.comuni[c] = '';
+      renderRegoleLeadAdmin(box);
+    });
+
+    var tabComuni = box.querySelector('#rl-tab-comuni');
+    if(tabComuni) tabComuni.addEventListener('click', function(ev){
+      var btnTogli = ev.target.closest && ev.target.closest('[data-rgl-togli]');
+      if(!btnTogli) return;
+      var c = btnTogli.getAttribute('data-rgl-togli');
+      apriFoglio(H`<h2>Togliere ${c} dalle regole?</h2>
+        <p>Dopo il salvataggio, le richieste di quel comune seguiranno le altre regole o andranno in Da assegnare.</p>
+        <div class="sheet-btns"><button class="btn sec t16 dng" type="button" id="tcag-rgl-si">Sì, togli</button><button class="btn sec t16" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Togli il comune');
+      var si = document.getElementById('tcag-rgl-si');
+      if(si) si.addEventListener('click', function(){
+        rglTieniForm(box);
+        delete GR_REGOLE_LEAD.comuni[c];
+        closeModals();
+        renderRegoleLeadAdmin(box);
+      });
+    });
+
+    var btnProva = box.querySelector('#rl-btn-prova');
+    if(btnProva) btnProva.addEventListener('click', function(){ provaRegolaLead(box); });
+
+    var btnSalva = box.querySelector('#rl-salva');
+    if(btnSalva) btnSalva.addEventListener('click', function(){ salvaRegoleLead(box); });
+  }
+}
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -26044,7 +26323,7 @@ function stucAzione(a, el){
   /* V6.95.0: menu a sinistra a gruppi (Oscar: «si fa fatica a gestire tutte le impostazioni»). La lista `schede` di renderAdmin dice chi vede cosa;
      ADM_GRUPPI dice dove sta ogni voce nel menu. Diana Assistant apre la Gestione Diana (#diana/personalita), che gia' ha Indietro verso Amministrazione. */
   var ADM_GRUPPI = [
-    ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['problemi', 'Problemi']]],
+    ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['regole-lead', 'Regole di assegnazione'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito']]],
@@ -26110,6 +26389,7 @@ function stucAzione(a, el){
     if(U && U.ruolo === 'admin') schede.push(['candidature', 'Candidature']);      // V6.110.0: Persone e accessi > Candidature (04e9u), admin only
     if(U && U.ruolo === 'admin') schede.push(['indirizzi', 'Indirizzi del sito']);      // V6.111.0: Annunci e sito > Indirizzi del sito (04e9v), admin only
     if(U && U.ruolo === 'admin') schede.push(['statistiche', 'Numeri dell’agenzia']);      // V6.112.0: Statistiche > Numeri dell’agenzia (04e9w), admin only
+    if(U && U.ruolo === 'admin') schede.push(['regole-lead', 'Regole di assegnazione']);      // Regole lead: lavoro di ogni giorno
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -26136,6 +26416,7 @@ function stucAzione(a, el){
     if(S.adm === 'candidature'){ renderCandidatureAdmin(b); return; }      // V6.110.0: Candidature (04e9u)
     if(S.adm === 'indirizzi'){ renderIndirizziAdmin(b); return; }      // V6.111.0: Indirizzi del sito (04e9v)
     if(S.adm === 'statistiche'){ renderStatisticheAdmin(b); return; }      // V6.112.0: Numeri dell’agenzia (04e9w)
+    if(S.adm === 'regole-lead'){ renderRegoleLeadAdmin(b); return; }
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
