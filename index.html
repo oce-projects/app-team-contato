@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 55eec755)
+  Guscio app Team Contato - V1.4.2 (build ca2e7729)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.115.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.116.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '55eec755', blocco: 'V6.115.0' };
+window.TC_APP = { versione: '1.4.2', build: 'ca2e7729', blocco: 'V6.116.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7061,6 +7061,19 @@ html.tc-guscio body{margin:0}
 #tcag .ap-segno-manca{background:var(--bordo);border:1px solid var(--tenue)}
 #tcag .ap-tutti{font-weight:600;color:var(--verde)}
 #tcag .ap-scheda{margin-top:24px}
+#tcag .tem-box{max-width:900px;min-width:0}
+#tcag .tem-elenco{list-style:none;margin:0;padding:0}
+#tcag .tem-email{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bordo);padding:12px 0;overflow-wrap:anywhere}
+#tcag .tem-btn{min-height:44px;display:inline-flex;align-items:center}
+#tcag .tem-chiave{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:16px;margin-bottom:24px;min-width:0}
+#tcag .tem-lingua{display:block;margin:16px 0 4px;font-weight:600;overflow-wrap:anywhere}
+#tcag .tem-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:88px;padding:8px 12px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);background:var(--bianco);color:var(--testo);resize:vertical}
+#tcag .tem-campo-riga{max-width:100%;box-sizing:border-box;min-height:44px;font:16px var(--sans)}
+#tcag .tem-campo:focus,
+#tcag .tem-campo-riga:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .tem-vuota{color:var(--rosso);font-weight:600}
+#tcag .tem-errore{color:var(--rosso)}
+#tcag .tem-nota{color:var(--tenue);max-width:65ch}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7096,8 +7109,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.115.0';
+  var VERSIONE = 'V6.116.0';
 
+  // V6.116.0: Amministrazione > Documenti e moduli > Testi delle email (04e9za-admin-testi.js, admin only). Needs platform 0.103.0 (actions testi-elenco, testi-salva).
   // V6.115.0: Amministrazione > Lavoro di ogni giorno > Regole di assegnazione (04e9z-admin-regole-lead.js, solo admin): per tipo di richiesta e per comune, con agente di ripiego. Richiede le azioni regole-lead-leggi e regole-lead-salva, e titolo leggibile delle voci «Cosa manca» del business plan.
   // V6.114.0: Agenti, steps of an agent joining or leaving (04e9z, admin only). Needs platform 0.101.0 (actions agente-passi, agente-passo-segna).
   // V6.113.0: Salute VPS, cards Backup di Nextcloud, Nextcloud and Notifiche push (04e9j). Needs platform 0.100.0.
@@ -7750,7 +7764,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']) : ADM_SCHEDE; }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -26315,6 +26329,188 @@ function renderRegoleLeadAdmin(box){
     if(btnSalva) btnSalva.addEventListener('click', function(){ salvaRegoleLead(box); });
   }
 }
+/* =========================================================
+   TESTI DELLE EMAIL  (solo admin: azioni 'testi-elenco', 'testi-salva')
+   =========================================================
+   Scheda «Testi delle email» in Amministrazione, gruppo «Documenti e moduli».
+   Le frasi che arrivano ai clienti, in 7 lingue una sotto l'altra. Ogni salvataggio chiede conferma.
+   Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli. */
+var TEM = { stato:'idle', errore:'', dati:null, aperta:'', salvo:false, promessa:null, bozze:{} };      // stato: idle, carico, ok, errore; aperta = il modulo aperto; salvo = un salvataggio e' in volo
+var TEM_ANTEPRIMA = { nome: 'Maria Rossi' };      // dato finto per l'anteprima: nessun dato reale
+var TEM_LINGUE_NOMI = { it:'Italiano', en:'English', de:'Deutsch', fr:'Français', es:'Español', ru:'Русский', pl:'Polski' };      // il nome nella lingua stessa, mai bandiere
+
+function temLingue(){ return TEM.dati && Array.isArray(TEM.dati.lingue) ? TEM.dati.lingue : Object.keys(TEM_LINGUE_NOMI); }
+// la voce di un'email (per modulo) e di una sua chiave
+function temEmailDi(modulo){
+  var em = TEM.dati && Array.isArray(TEM.dati.email) ? TEM.dati.email : [];
+  for(var i = 0; i < em.length; i++) if(em[i].modulo === modulo) return em[i];
+  return null;
+}
+function temChiaveDi(em, chiave){
+  var ch = em && Array.isArray(em.chiavi) ? em.chiavi : [];
+  for(var i = 0; i < ch.length; i++) if(ch[i].chiave === chiave) return ch[i];
+  return null;
+}
+
+// caricamento dell'elenco dal server; un 401 lo gestisce la funzione chiama e basta
+function caricaTestiEmail(forza){
+  if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+  if(TEM.stato === 'carico' && TEM.promessa) return TEM.promessa;      // one elenco request at a time
+  if(!forza && TEM.stato === 'ok') return Promise.resolve();
+  TEM.stato = 'carico';
+  var attesa = chiama('testi-elenco', {}).then(function(j){
+    TEM.dati = j; TEM.stato = 'ok'; TEM.errore = '';
+  }).catch(function(e){
+    if(e && e.status === 401){ TEM.stato = 'idle'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+    TEM.stato = 'errore';
+    TEM.errore = (e && e.message) || 'Errore nel caricamento dei testi.';      // il testo del server resta così com'è
+  }).then(function(){
+    TEM.promessa = null;
+    if(S.sec === 'admin' && S.adm === 'testi') renderCorrente();
+  });
+  TEM.promessa = attesa;
+  return attesa;
+}
+
+function temVuoteTesto(n){ return n === 0 ? 'Tutte le ' + temLingue().length + ' lingue scritte' : n === 1 ? '1 lingua vuota' : n + ' lingue vuote'; }
+function temVuoteEmail(em){
+  return (em.chiavi || []).reduce(function(n, c){ return n + (c.vuote || []).length; }, 0);
+}
+function temTesto(modulo, chiave, lingua){
+  var c = temChiaveDi(temEmailDi(modulo), chiave);
+  return c && c.testi && c.testi[lingua] ? String(c.testi[lingua]) : '';
+}
+// il testo a schermo se la scheda mostra questo modulo, altrimenti il testo salvato
+function temValore(box, modulo, chiave, lingua){
+  var campo = modulo === TEM.aperta && box && box.querySelector ? box.querySelector('#tem-t-' + chiave + '-' + lingua) : null;
+  return campo ? String(campo.value || '') : temTesto(modulo, chiave, lingua);
+}
+// i pezzi dell'anteprima: oggetto, titolo e le righe del corpo, con {nome} sostituito dal dato finto
+function temFinto(s){ return String(s || '').split('{nome}').join(TEM_ANTEPRIMA.nome); }
+function temAnteprima(box, modulo, lingua){
+  return {
+    oggetto: temFinto(temValore(box, modulo, 'oggetto', lingua)),
+    titolo: temFinto(temValore(box, modulo, 'titolo', lingua)),
+    righe: [temValore(box, 'comune', 'saluto', lingua), temValore(box, modulo, 'intro', lingua), temValore(box, 'comune', 'chiusura', lingua), temValore(box, 'comune', 'firma', lingua), temValore(box, 'comune', 'no_reply', lingua)].map(temFinto)
+  };
+}
+function temMostraAnteprima(box, modulo, lingua){
+  var a = temAnteprima(box, modulo, lingua);
+  apriFoglio(H`<h2>Anteprima</h2><p><b>Oggetto:</b> ${a.oggetto}</p><h3>${a.titolo}</h3>${a.righe.filter(Boolean).map(function(r){ return H`<p>${r}</p>`; })}<p class="tem-nota">Dati finti: il nome è ${TEM_ANTEPRIMA.nome}.</p><div class="sheet-btns"><button class="btn sec t16 tem-btn" type="button" data-act="close-modal">Chiudi</button></div>`, 'Anteprima dell’email');
+}
+
+// una riga dell'elenco: titolo, conteggio delle lingue vuote, Apri
+function temEmailHTML(em){
+  return H`<li class="tem-email"><span>${em.titolo}</span><span class="mut">${temVuoteTesto(temVuoteEmail(em))}</span><button class="btn sec t16 tem-btn" type="button" data-tem-apri="${em.modulo}">Apri</button></li>`;
+}
+// una chiave con le sue 7 lingue, una sotto l'altra; le lingue vuote sono segnate
+function temChiaveHTML(modulo, c){
+  var vuote = c.vuote || [];
+  var segn = (c.segnaposto || []).length ? H`<p class="tem-nota">Segnaposto da tenere: ${c.segnaposto.map(function(s){ return '{' + s + '}'; }).join(', ')}</p>` : '';
+  var max = c.chiave === 'oggetto' ? 200 : 2000;
+  var righe = temLingue().map(function(l){
+    var testo = TEM.bozze[c.chiave + '-' + l] !== undefined ? TEM.bozze[c.chiave + '-' + l] : ((c.testi && c.testi[l]) || '');
+    return H`<div><label class="tem-lingua" for="tem-t-${c.chiave}-${l}">${TEM_LINGUE_NOMI[l] || l} (${l})</label>${vuote.indexOf(l) >= 0 ? H`<p class="tem-vuota">Vuoto: manca il testo in questa lingua.</p>` : ''}<textarea class="tem-campo" id="tem-t-${c.chiave}-${l}" maxlength="${max}">${testo}</textarea><p class="tem-errore" role="alert" id="tem-e-${c.chiave}-${l}"></p><button class="btn pri t16 tem-btn" type="button" data-tem-salva="1" aria-label="Salva ${TEM_LINGUE_NOMI[l] || l}" data-modulo="${modulo}" data-chiave="${c.chiave}" data-lingua="${l}">Salva</button></div>`;
+  });
+  return H`<section class="tem-chiave"><h3>${c.nome}</h3>${segn}${righe}</section>`;
+}
+// il dettaglio di un'email aperta: anteprima (tranne per le parti comuni) e le chiavi
+function temDettaglioHTML(em){
+  var anteprima = em.modulo !== 'comune' ? H`<p><label for="tem-ant-lingua">Lingua dell'anteprima</label> <select id="tem-ant-lingua" class="tem-campo-riga">${temLingue().map(function(l){ return H`<option value="${l}">${TEM_LINGUE_NOMI[l] || l} (${l})</option>`; })}</select> <button class="btn sec t16 tem-btn" type="button" data-tem-anteprima="${em.modulo}">Anteprima</button></p>` : '';
+  return H`<div class="tem-dettaglio"><h2>${em.titolo}</h2><p><button class="btn sec t16 tem-btn" type="button" data-tem-chiudi="1">Torna all'elenco</button></p>${anteprima}${(em.chiavi || []).map(function(c){ return temChiaveHTML(em.modulo, c); })}</div>`;
+}
+
+// true when a field of the open email differs from its saved text (only the fields on screen are read)
+function temCiSonoModifiche(box){
+  if(!TEM.aperta || !box || !box.querySelector) return false;
+  var em = temEmailDi(TEM.aperta);
+  if(!em) return false;
+  return (em.chiavi || []).some(function(c){
+    return temLingue().some(function(l){
+      var campo = box.querySelector('#tem-t-' + c.chiave + '-' + l);
+      return !!campo && String(campo.value) !== ((c.testi && c.testi[l]) || '');
+    });
+  });
+}
+// leaving with unsaved changes asks first; fai() runs at once when nothing is unsaved, or after «Sì, esci»
+function temEsci(box, fai){
+  if(!temCiSonoModifiche(box)){ fai(); return; }
+  apriFoglio(H`<h2>Uscire senza salvare?</h2><p>Ci sono modifiche non salvate. Se esci, le perdi.</p><div class="sheet-btns"><button class="btn pri t16 tem-btn" type="button" id="tcag-tem-esci">Sì, esci</button><button class="btn sec t16 tem-btn" type="button" data-act="close-modal">No, resto qui</button></div>`, 'Modifiche non salvate');
+  var si = document.getElementById('tcag-tem-esci');
+  if(si) si.addEventListener('click', function(){ closeModals(); fai(); });
+}
+// il salvataggio passa sempre da una conferma: nessuna chiamata prima del Sì
+function temSalva(box, modulo, chiave, lingua){
+  var testo = temValore(box, modulo, chiave, lingua);
+  apriFoglio(H`<h2>Salvare il testo?</h2><p>Lingua: ${TEM_LINGUE_NOMI[lingua] || lingua}. Le email nuove useranno questo testo.</p><div class="sheet-btns"><button class="btn pri t16 tem-btn" type="button" id="tcag-tem-si">Sì, salva</button><button class="btn sec t16 tem-btn" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Salva il testo');
+  var si = document.getElementById('tcag-tem-si');
+  if(si) si.addEventListener('click', function(){ closeModals(); temSalvaDavvero(box, modulo, chiave, lingua, testo); });
+}
+// le bozze delle altre lingue del modulo aperto restano in memoria; la coppia appena salvata esce dalle bozze
+function temRaccogliBozze(box, modulo, chiave, lingua){
+  var em = temEmailDi(modulo);
+  if(!em || !box || !box.querySelector) return;
+  (em.chiavi || []).forEach(function(c){
+    temLingue().forEach(function(l){
+      var campo = box.querySelector('#tem-t-' + c.chiave + '-' + l), k = c.chiave + '-' + l, salvato = (c.testi && c.testi[l]) || '';
+      if(campo){ if(String(campo.value) !== salvato) TEM.bozze[k] = String(campo.value); else delete TEM.bozze[k]; }      // a draft equal to the saved text is dropped
+    });
+  });
+  delete TEM.bozze[chiave + '-' + lingua];
+}
+function temSalvaDavvero(box, modulo, chiave, lingua, testo){
+  if(TEM.salvo){ toast('Salvataggio in corso.'); return Promise.resolve(); }      // niente doppio invio mentre il primo è in volo
+  TEM.salvo = true;
+  return chiama('testi-salva', { modulo: modulo, chiave: chiave, lingua: lingua, testo: testo }).then(function(j){
+    TEM.salvo = false;
+    var salvato = j && j.testo !== undefined ? String(j.testo) : testo;
+    var ch = temChiaveDi(temEmailDi(modulo), chiave);
+    if(ch){
+      ch.testi = ch.testi || {};
+      ch.testi[lingua] = salvato;
+      ch.vuote = (ch.vuote || []).filter(function(l){ return l !== lingua; });
+      if(salvato.trim() === '') ch.vuote.push(lingua);
+    }
+    temRaccogliBozze(box, modulo, chiave, lingua);
+    toast((j && j.messaggio) || 'Testo salvato.');
+    renderTestiEmailAdmin(box);
+  }, function(e){
+    TEM.salvo = false;
+    if(e && e.status === 401) return;      // sessione scaduta: niente messaggio
+    var msg = (e && e.message) || 'Errore nel salvataggio.';      // il messaggio del server così com'è
+    toast(msg);
+    var p = box.querySelector('#tem-e-' + chiave + '-' + lingua);
+    if(p) p.textContent = msg;
+  });
+}
+
+// un solo gestore per tutta la scheda: apri, chiudi, salva, anteprima
+function temClic(box, ev){
+  var t = ev && ev.target, b = t && t.closest ? t.closest('[data-tem-riprova],[data-tem-apri],[data-tem-chiudi],[data-tem-salva],[data-tem-anteprima]') : null;
+  if(!b) return;
+  if(b.getAttribute('data-tem-riprova') !== null){ TEM.stato = 'idle'; caricaTestiEmail(true); renderTestiEmailAdmin(box); return; }
+  if(b.getAttribute('data-tem-apri') !== null){ var modulo = b.getAttribute('data-tem-apri'); temEsci(box, function(){ TEM.bozze = {}; TEM.aperta = modulo; renderTestiEmailAdmin(box); }); return; }
+  if(b.getAttribute('data-tem-chiudi') !== null){ temEsci(box, function(){ TEM.bozze = {}; TEM.aperta = ''; renderTestiEmailAdmin(box); }); return; }
+  if(b.getAttribute('data-tem-salva') !== null){ temSalva(box, b.getAttribute('data-modulo'), b.getAttribute('data-chiave'), b.getAttribute('data-lingua')); return; }
+  var sel = box.querySelector('#tem-ant-lingua');
+  temMostraAnteprima(box, b.getAttribute('data-tem-anteprima'), sel ? sel.value || 'it' : 'it');
+}
+
+// solo admin: la scheda si disegna ogni volta; il primo giro legge l'elenco
+function renderTestiEmailAdmin(box){
+  if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+  if(TEM.stato === 'idle') caricaTestiEmail(false);
+  var corpo = skel(2);
+  if(TEM.stato === 'errore') corpo = H`<div class="err" role="alert">${TEM.errore}</div><p><button class="btn sec t16 tem-btn" type="button" data-tem-riprova="1">Riprova</button></p>`;
+  else if(TEM.dati){
+    var em = TEM.aperta ? temEmailDi(TEM.aperta) : null;
+    corpo = em ? temDettaglioHTML(em) : H`<ul class="tem-elenco">${(TEM.dati.email || []).map(temEmailHTML)}</ul>`;
+  }
+  var spento = TEM.dati && TEM.dati.attivo === false ? H`<p class="tem-nota" id="tem-spento">Le email usano ancora i testi di base. I testi salvati qui valgono quando si accende «Testi delle email modificati» in Interruttori della piattaforma.</p>` : '';
+  put(box, H`<div class="tem-box" id="tem-box"><h2>Testi delle email</h2><p class="tem-nota">Qui cambi le frasi delle email che arrivano ai clienti. Ogni email ha 7 lingue, una sotto l'altra.</p><p class="tem-nota">Le parole tra graffe, per esempio {nome}, restano uguali in ogni lingua.</p>${spento}${corpo}</div>`);
+  var c = box.querySelector('#tem-box');
+  if(c) c.addEventListener('click', function(ev){ temClic(box, ev); });
+}
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -26325,7 +26521,7 @@ function renderRegoleLeadAdmin(box){
   var ADM_GRUPPI = [
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['regole-lead', 'Regole di assegnazione'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature']]],
-    ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti']]],
+    ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti'], ['testi', 'Testi delle email']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', [['statistiche', 'Numeri dell’agenzia']]],
@@ -26390,6 +26586,7 @@ function renderRegoleLeadAdmin(box){
     if(U && U.ruolo === 'admin') schede.push(['indirizzi', 'Indirizzi del sito']);      // V6.111.0: Annunci e sito > Indirizzi del sito (04e9v), admin only
     if(U && U.ruolo === 'admin') schede.push(['statistiche', 'Numeri dell’agenzia']);      // V6.112.0: Statistiche > Numeri dell’agenzia (04e9w), admin only
     if(U && U.ruolo === 'admin') schede.push(['regole-lead', 'Regole di assegnazione']);      // Regole lead: lavoro di ogni giorno
+    if(U && U.ruolo === 'admin') schede.push(['testi', 'Testi delle email']);      // V6.116.0: Documenti e moduli > Testi delle email (04e9za), admin only
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
@@ -26417,6 +26614,7 @@ function renderRegoleLeadAdmin(box){
     if(S.adm === 'indirizzi'){ renderIndirizziAdmin(b); return; }      // V6.111.0: Indirizzi del sito (04e9v)
     if(S.adm === 'statistiche'){ renderStatisticheAdmin(b); return; }      // V6.112.0: Numeri dell’agenzia (04e9w)
     if(S.adm === 'regole-lead'){ renderRegoleLeadAdmin(b); return; }
+    if(S.adm === 'testi'){ renderTestiEmailAdmin(b); return; }      // V6.116.0: Testi delle email (04e9za)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
