@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 6dfaed45)
+  Guscio app Team Contato - V1.4.2 (build 0e198666)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.119.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.120.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '6dfaed45', blocco: 'V6.119.0' };
+window.TC_APP = { versione: '1.4.2', build: '0e198666', blocco: 'V6.120.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7104,6 +7104,11 @@ html.tc-guscio body{margin:0}
 #tcag .sit-btn{min-height:44px;white-space:normal}
 #tcag .sit-btn:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 #tcag .sit-errore{color:var(--rosso);font-weight:600}
+#tcag .avv-letti{font-size:13px;color:var(--tenue)}
+#tcag .avv-nl-btn{min-height:44px;margin-top:8px;white-space:normal;max-width:100%}
+#tcag .avv-nl-btn:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .avv-nl{margin:8px 0 0;padding-left:20px;min-width:0;overflow-wrap:anywhere}
+#tcag .avv-nl li{padding:2px 0}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7139,8 +7144,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.119.0';
+  var VERSIONE = 'V6.120.0';
 
+  // V6.120.0: Administration > Avvisi shows who read each notice (04e9e, admin only). Needs platform 0.107.0 (avvisi-elenco).
   // V6.119.0: Administration > Annunci e sito > Sito (04e9zc-admin-sito.js, admin only, read only). Needs platform 0.106.0 (action sito-stato).
   // V6.118.0: Administration > Persone e accessi > Permessi della segreteria (04e9zb-admin-permessi.js, admin only); the segreteria menu follows the saved permissions. Needs platform 0.105.0 (actions permessi-leggi, permessi-salva).
   // V6.117.0: Administration > Sistema > Interruttori della piattaforma: Cambia and Torna al valore del file .env on the 14 entries of the closed list (04e9k, admin only). Needs platform 0.104.0 (actions interruttori-cambia, interruttori-ripristina).
@@ -22325,7 +22331,7 @@ function altroGuida(){
      =========================================================
      Scheda «Avvisi» in Amministrazione. Lo script controlla il ruolo a ogni chiamata:
      qui si nasconde solo la scheda agli altri ruoli. */
-  var AVV = { stato:'idle', dati:[], errore:'', esito:null, ritira:null };      // stato: idle, carico, ok, errore
+  var AVV = { stato:'idle', dati:[], errore:'', esito:null, ritira:null, aperti:{} };      // stato: idle, carico, ok, errore
   function caricaAvvisi(forza){
     // admin only: the page state for this tab lives in AVV, not in ADM
     if(!(U && U.ruolo === 'admin')) return Promise.resolve();
@@ -22340,6 +22346,16 @@ function altroGuida(){
       if(S.sec === 'admin' && S.adm === 'avvisi') renderCorrente();
     });
   }
+  function avvisiLettureHTML(a){
+    if(typeof a.letti !== 'number' || typeof a.destinatari !== 'number') return '';
+    if(a.destinatari === 0) return H`<div class="rq-as avv-letti">Nessuna persona attiva riceve questo avviso.</div>`;
+    var riga = H`<div class="rq-as avv-letti">Letto da ${a.letti} su ${a.destinatari} ${a.destinatari === 1 ? 'persona' : 'persone'}</div>`;
+    var nonLetti = Array.isArray(a.nonLetti) ? a.nonLetti : [];
+    if(!nonLetti.length) return H`${riga}<div class="rq-as avv-letti">L’hanno letto tutti.</div>`;
+    var aperto = !!AVV.aperti[a.riga];
+    var testo = aperto ? 'Nascondi chi non l’ha letto' : 'Chi non l’ha letto: ' + nonLetti.length + (nonLetti.length === 1 ? ' persona' : ' persone');
+    return H`${riga}<button class="btn sec avv-nl-btn" type="button" data-act="avv-letture" data-r="${a.riga}" aria-expanded="${String(aperto)}">${testo}</button>${aperto ? H`<ul class="avv-nl">${nonLetti.map(function(n){ return H`<li>${n}</li>`; })}</ul>` : ''}`;
+  }
   function avvisiListaHTML(){
     if(AVV.stato === 'errore') return erroreBox('gli avvisi', AVV.errore);
     if(AVV.stato === 'carico' && !AVV.dati.length) return skel(2);
@@ -22348,6 +22364,7 @@ function altroGuida(){
       return H`<div class="card rq" style="cursor:default"><div class="rq-top"><span class="rq-time">${a.data ? fmt(a.data) : ''}</span><span class="pill ${a.attiva ? 's-corso' : 's-chiusa'}">${a.attiva ? 'Attivo' : 'Ritirato'}</span></div>
         <div class="rq-nm">${a.titolo}</div><div class="rq-msg" style="white-space:normal">${a.testo}</div>
         <div class="rq-as">A chi: ${a.perChi}${a.link ? ' · ' + a.link : ''}</div>
+        ${avvisiLettureHTML(a)}
         ${a.attiva ? H`<div class="rq-act"><button class="btn sec sm" type="button" data-act="avv-ritira-chiedi" data-r="${a.riga}">Ritira</button></div>` : ''}</div>`;
     });
   }
@@ -22415,6 +22432,11 @@ function altroGuida(){
       closeModals(); toast((e && e.message) || 'Riprova tra poco.');
       caricaAvvisi(true);
     });
+  }
+  function avvisiLetture(riga){
+    if(!(U && U.ruolo === 'admin')) return;
+    AVV.aperti[riga] = !AVV.aperti[riga];
+    if(S.sec === 'admin' && S.adm === 'avvisi') renderCorrente();
   }
 /* =========================================================
    GESTIONE ACCESSI  (solo admin: azioni 'accessi-elenco', 'accessi-aggiungi', 'accessi-modifica')
@@ -27372,6 +27394,7 @@ function prmSalva(){
       case 'avv-invia': avvisiInvia(el); break;
       case 'avv-ritira-chiedi': avvisiRitiraChiedi(Number(el.getAttribute('data-r'))); break;
       case 'avv-ritira': avvisiRitira(Number(el.getAttribute('data-r')), el); break;
+      case 'avv-letture': avvisiLetture(Number(el.getAttribute('data-r'))); break;
       case 'gac-aggiungi': if(U && U.ruolo === 'admin') gacAggiungi(el); break;
       case 'gac-attivo-chiedi': if(U && U.ruolo === 'admin') gacAttivoChiedi(el.getAttribute('data-e')); break;
       case 'gac-attivo': if(U && U.ruolo === 'admin') gacAttivo(el.getAttribute('data-e'), el); break;
