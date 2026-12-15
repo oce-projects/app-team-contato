@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build ebd7b0b1)
+  Guscio app Team Contato - V1.4.2 (build 6dfaed45)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.118.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.119.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'ebd7b0b1', blocco: 'V6.118.0' };
+window.TC_APP = { versione: '1.4.2', build: '6dfaed45', blocco: 'V6.119.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7095,6 +7095,15 @@ html.tc-guscio body{margin:0}
 #tcag .prm-azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 #tcag .prm-btn{min-height:44px}
 #tcag .prm-esito{font-weight:600}
+#tcag .sit-box{max-width:47.5rem;min-width:0}
+#tcag .sit-titolo{font:600 24px/1.15 var(--serif);color:var(--nv);margin:0 0 16px}
+#tcag .sit-righe{margin:0 0 16px;padding:0}
+#tcag .sit-riga{display:flex;flex-wrap:wrap;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--bordo);min-width:0}
+#tcag .sit-riga dt{flex:1 1 11rem;min-width:0;font:600 13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .sit-riga dd{flex:1 1 9rem;min-width:0;margin:0;font:600 15px/1.55 var(--sans);color:var(--testo);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#tcag .sit-btn{min-height:44px;white-space:normal}
+#tcag .sit-btn:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .sit-errore{color:var(--rosso);font-weight:600}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7130,8 +7139,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.118.0';
+  var VERSIONE = 'V6.119.0';
 
+  // V6.119.0: Administration > Annunci e sito > Sito (04e9zc-admin-sito.js, admin only, read only). Needs platform 0.106.0 (action sito-stato).
   // V6.118.0: Administration > Persone e accessi > Permessi della segreteria (04e9zb-admin-permessi.js, admin only); the segreteria menu follows the saved permissions. Needs platform 0.105.0 (actions permessi-leggi, permessi-salva).
   // V6.117.0: Administration > Sistema > Interruttori della piattaforma: Cambia and Torna al valore del file .env on the 14 entries of the closed list (04e9k, admin only). Needs platform 0.104.0 (actions interruttori-cambia, interruttori-ripristina).
   // V6.116.0: Amministrazione > Documenti e moduli > Testi delle email (04e9za-admin-testi.js, admin only). Needs platform 0.103.0 (actions testi-elenco, testi-salva).
@@ -7787,7 +7797,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8221,6 +8231,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'candidature'){ if(CND.stato === 'idle') caricaCandidature(1); }       // V6.110.0: Candidature has its own state (CND), not ADM
     else if(sec === 'admin' && S.adm === 'indirizzi'){ if(IND.stato === 'idle') caricaIndirizzi(); }       // V6.111.0: Indirizzi del sito has its own state (IND), not ADM
     else if(sec === 'admin' && S.adm === 'statistiche'){ if(STA.stato === 'idle') caricaStatistiche(STA.giorni); }       // V6.112.0: Numeri dell’agenzia has its own state (STA), not ADM
+    else if(sec === 'admin' && S.adm === 'sito'){ if(SIT.stato === 'idle') caricaSitoStato(); }       // V6.119.0: Sito has its own state (SIT), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -26788,6 +26799,82 @@ function prmSalva(){
     if(S.sec === 'admin' && S.adm === 'permessi') renderCorrente();
   });
 }
+  /* =========================================================
+     SITO  (V6.119.0, admin only, 04e9zc)
+     =========================================================
+     Administration page «Sito», group «Annunci e sito», id 'sito'. One read-only action: sito-stato
+     (published version of the site, SEO, date of the mortgage rates, spread and the editor address).
+     The text goes only through H`` or textContent. */
+  var SIT = { stato:'idle', spenta:false, errore:'', dati:null };      // stato: idle, carico, ok, errore; spenta = 503
+  // data del server (AAAA-MM-GG, anche con l'ora dopo) in GG/MM/AAAA; altrimenti vuoto
+  function sitData(iso){
+    var m = typeof iso === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.slice(0, 10)) : null;
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+  // punti percentuali con la virgola: «1,25 punti percentuali», «1 punto percentuale»; senza numero «Non disponibile»
+  function sitPunti(n){
+    if(n == null || n === '') return 'Non disponibile';
+    var v = Number(n);
+    if(!isFinite(v)) return 'Non disponibile';
+    if(v === 1) return '1 punto percentuale';
+    return String(Math.round(v * 100) / 100).replace('.', ',') + ' punti percentuali';
+  }
+  // l'indirizzo dell'editor arriva dal server: solo https://host/editor/, altrimenti nessun link
+  function sitEditor(url){
+    return typeof url === 'string' && /^https:\/\/[a-z0-9.-]+\/editor\/$/i.test(url) ? url : '';
+  }
+  // come caricaStatistiche: solo admin; 401 lo gestisce il server, 503 spegne la scheda
+  function caricaSitoStato(){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    SIT.stato = 'carico';
+    return chiama('sito-stato', {}).then(function(j){
+      SIT.dati = j; SIT.stato = 'ok'; SIT.errore = ''; SIT.spenta = false;
+    }).catch(function(e){
+      if(e && e.status === 401){ SIT.stato = 'idle'; return; }      // sessione scaduta: il controllo di accesso ha gia' riportato al login
+      if(e && e.status === 503) SIT.spenta = true;
+      SIT.stato = 'errore'; SIT.errore = (e && e.message) || 'Errore';
+    }).then(function(){ if(SIT.stato !== 'idle') renderCorrente(); });
+  }
+  // le righe della scheda: [etichetta, valore]; ogni valore passa da H`` quindi viene escapato
+  function sitRighe(d){
+    var s = d.sito || {}, t = d.tassi || {}, gg = sitData(s.data);
+    var ruolo = s.ruolo === 'principale' ? 'Principale' : s.ruolo === 'vetrina' ? 'Vetrina di riserva' : (s.ruolo || '');
+    var versione = !s.disponibile ? 'Non disponibile' : gg ? 'Aggiornata il ' + gg : 'Nessun aggiornamento ricevuto';
+    if(s.impronta) versione += ' · codice ' + s.impronta;
+    return [
+      ['Versione pubblicata', versione],
+      ['Server', ruolo],
+      ['Motori di ricerca', d.seo_attivo ? 'Il sito si fa trovare (acceso)' : 'Il sito non si fa trovare (spento)'],
+      ['Tassi del mutuo aggiornati il', sitData(t.aggiornati_il) || 'Mai aggiornati'],
+      ['Maggiorazione sul tasso variabile (spread)', sitPunti(t.spread)]
+    ];
+  }
+  function sitPaginaHTML(d){
+    var link = sitEditor(d.editor);
+    return H`<div id="tcag-sit" class="narrow sit-box"><h2 class="sit-titolo">Sito</h2><dl class="sit-righe">${sitRighe(d).map(function(r){
+      return H`<div class="sit-riga"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`;
+    })}</dl>${link ? H`<a class="btn pri sit-btn" href="${link}" target="_blank" rel="noopener">Apri l’editor del sito</a><p class="mut">Si apre in una scheda nuova.</p>` : H`<p class="mut">L’indirizzo dell’editor non è impostato.</p>`}</div>`;
+  }
+  // solo admin: la scheda si disegna ogni volta; il primo giro legge lo stato del sito
+  function renderSitoAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(SIT.stato === 'idle') caricaSitoStato();
+    if(SIT.spenta){ put(box, H`<p class="mut">Non disponibile.</p>`); return; }
+    if(SIT.stato === 'errore'){
+      put(box, H`<div id="tcag-sit" class="narrow sit-box"><p role="alert" class="sit-errore">${SIT.errore}</p><p><button type="button" class="btn sec sit-btn" data-sit="riprova">Riprova</button></p></div>`);
+    } else if(!SIT.dati){
+      put(box, H`<p class="mut">Sto leggendo lo stato del sito…</p>`);
+      return;
+    } else put(box, sitPaginaHTML(SIT.dati));
+    var c = box.querySelector('#tcag-sit');
+    if(c) c.addEventListener('click', sitClic);
+  }
+  // «Riprova» rifa la lettura, se non e' gia' in corso
+  function sitClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-sit]') : null;
+    if(!b || b.getAttribute('data-sit') !== 'riprova' || SIT.stato === 'carico') return;
+    caricaSitoStato(); renderCorrente();
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -26799,7 +26886,7 @@ function prmSalva(){
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['regole-lead', 'Regole di assegnazione'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature'], ['permessi', 'Permessi della segreteria']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti'], ['testi', 'Testi delle email']]],
-    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito']]],
+    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito'], ['sito', 'Sito']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', [['statistiche', 'Numeri dell’agenzia']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
@@ -26865,6 +26952,7 @@ function prmSalva(){
     if(U && U.ruolo === 'admin') schede.push(['regole-lead', 'Regole di assegnazione']);      // Regole lead: lavoro di ogni giorno
     if(U && U.ruolo === 'admin') schede.push(['testi', 'Testi delle email']);      // V6.116.0: Documenti e moduli > Testi delle email (04e9za), admin only
     if(U && U.ruolo === 'admin') schede.push(['permessi', 'Permessi della segreteria']);      // V6.118.0: Persone e accessi > Permessi della segreteria (04e9zb), admin only
+    if(U && U.ruolo === 'admin') schede.push(['sito', 'Sito']);      // V6.119.0: Annunci e sito > Sito (04e9zc), admin only
     if(U && U.ruolo === 'segreteria' && typeof permSchedeSegreteria === 'function'){ caricaPermessiMiei(); schede = permSchedeSegreteria(schede); }      // V6.118.0: the segreteria menu follows the permissions chosen by the admin (04e9zb)
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     if(U && U.ruolo === 'segreteria' && !schede.some(function(s){ return s[0] === S.adm; })){ if(!schede.length){ admVoci(schede, da); put(g('adm-body'), vuoto('Nessuna voce di Amministrazione per te. Chiedi all’admin.')); return; } S.adm = schede[0][0]; }      // V6.118.0
@@ -26896,6 +26984,7 @@ function prmSalva(){
     if(S.adm === 'regole-lead'){ renderRegoleLeadAdmin(b); return; }
     if(S.adm === 'testi'){ renderTestiEmailAdmin(b); return; }      // V6.116.0: Testi delle email (04e9za)
     if(S.adm === 'permessi'){ renderPermessiAdmin(b); return; }      // V6.118.0: Permessi della segreteria (04e9zb)
+    if(S.adm === 'sito'){ renderSitoAdmin(b); return; }      // V6.119.0: Sito (04e9zc)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
