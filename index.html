@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build ca2e7729)
+  Guscio app Team Contato - V1.4.2 (build 0b6b514f)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.116.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.117.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: 'ca2e7729', blocco: 'V6.116.0' };
+window.TC_APP = { versione: '1.4.2', build: '0b6b514f', blocco: 'V6.117.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7074,6 +7074,13 @@ html.tc-guscio body{margin:0}
 #tcag .tem-vuota{color:var(--rosso);font-weight:600}
 #tcag .tem-errore{color:var(--rosso)}
 #tcag .tem-nota{color:var(--tenue);max-width:65ch}
+#tcag .int-btn{min-height:44px;display:inline-flex;align-items:center;margin:8px 8px 0 0}
+#tcag .int-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);background:var(--bianco);color:var(--testo)}
+#tcag .int-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .int-form{grid-column:1 / -1;min-width:0;padding:12px 0 0}
+#tcag .int-errore{color:var(--rosso)}
+#tcag .int-pagina{display:inline-block;margin-top:4px;font-weight:600;color:var(--oro-t)}
+#tcag .int-vps{grid-column:1 / -1}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7109,8 +7116,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.116.0';
+  var VERSIONE = 'V6.117.0';
 
+  // V6.117.0: Administration > Sistema > Interruttori della piattaforma: Cambia and Torna al valore del file .env on the 14 entries of the closed list (04e9k, admin only). Needs platform 0.104.0 (actions interruttori-cambia, interruttori-ripristina).
   // V6.116.0: Amministrazione > Documenti e moduli > Testi delle email (04e9za-admin-testi.js, admin only). Needs platform 0.103.0 (actions testi-elenco, testi-salva).
   // V6.115.0: Amministrazione > Lavoro di ogni giorno > Regole di assegnazione (04e9z-admin-regole-lead.js, solo admin): per tipo di richiesta e per comune, con agente di ripiego. Richiede le azioni regole-lead-leggi e regole-lead-salva, e titolo leggibile delle voci «Cosa manca» del business plan.
   // V6.114.0: Agenti, steps of an agent joining or leaving (04e9z, admin only). Needs platform 0.101.0 (actions agente-passi, agente-passo-segna).
@@ -23832,12 +23840,13 @@ function stucAzione(a, el){
     }
   }
   /* =========================================================
-     INTERRUTTORI DELLA PIATTAFORMA  (V6.97.0, sola lettura, solo admin)
+     INTERRUTTORI DELLA PIATTAFORMA  (V6.117.0, admin only)
      =========================================================
-     ADMINISTRATION > PLATFORM SWITCHES (V6.97.0): admin only, read only, action 'sistema-interruttori'.
+     ADMINISTRATION > PLATFORM SWITCHES (V6.117.0): admin only, actions 'sistema-interruttori', 'interruttori-cambia' and 'interruttori-ripristina'.
      Scheda «Interruttori della piattaforma» in Amministrazione, sezione Sistema. Lo script controlla il ruolo a ogni chiamata:
-     qui si nasconde solo la scheda agli altri ruoli. Gli interruttori si cambiano sulla VPS: questa pagina non scrive niente. */
-  var INT = { stato:'idle', gruppi:[], errore:'', q:'', agg:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg = ora dell'ultimo caricamento riuscito (ms)
+     qui si nasconde solo la scheda agli altri ruoli. Le voci della lista chiusa (modificabile) si cambiano da qui; le altre si cambiano sulla VPS, nel file .env. */
+  var INT = { stato:'idle', gruppi:[], errore:'', q:'', agg:0, aperto:'', passo:0, bozza:null, erroreForm:'', messaggio:'' };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg = ora dell'ultimo caricamento riuscito (ms); aperto = nome della voce aperta; passo: 0 niente, 1 modulo, 2 conferma del cambio, 3 conferma del ripristino
+  var INT_BOX = null;      // il riquadro disegnato per ultimo: da lì si leggono i campi del modulo
   function caricaInterruttori(forza){
     // admin only: the page state lives in INT
     if(!(U && U.ruolo === 'admin')) return Promise.resolve();
@@ -23863,26 +23872,121 @@ function stucAzione(a, el){
       }) };
     }).filter(function(gr){ return gr.voci.length; });
   }
+  function interruttoriVoce(nome){
+    var trovata = null;
+    INT.gruppi.forEach(function(gr){ gr.voci.forEach(function(v){ if(!trovata && v.nome === nome) trovata = v; }); });
+    return trovata;
+  }
+  // il valore si controlla per primo, poi il motivo: { errore } oppure { dati } pronto per il server
+  function interruttoriDatiCambio(voce, valoreGrezzo, motivo){
+    if(!voce) return { errore: 'Voce non trovata.' };
+    var unita = voce.unita ? ' ' + voce.unita : '', valore = '', testo;
+    if(voce.modifica_tipo === 'interruttore') valore = voce.stato === 'Acceso' ? '0' : '1';
+    else if(voce.modifica_tipo === 'intero'){
+      testo = String(valoreGrezzo == null ? '' : valoreGrezzo).trim();
+      if(!/^\d+$/.test(testo) || Number(testo) < voce.minimo || Number(testo) > voce.massimo) return { errore: 'Scrivi un numero intero da ' + voce.minimo + ' a ' + voce.massimo + unita + '.' };
+      valore = String(parseInt(testo, 10));
+    }
+    else if(voce.modifica_tipo === 'decimale'){
+      testo = String(valoreGrezzo == null ? '' : valoreGrezzo).trim().replace(/,/g, '.');
+      if(!/^\d+(\.\d+)?$/.test(testo) || Number(testo) < voce.minimo || Number(testo) > voce.massimo) return { errore: 'Scrivi un numero da ' + voce.minimo + ' a ' + voce.massimo + unita + '.' };
+      valore = String(Number(testo));
+    }
+    else return { errore: 'Voce non modificabile dalla pagina.' };
+    var m = String(motivo || '').trim();
+    if(!m) return { errore: 'Scrivi il motivo.' };
+    if(m.length > 200) return { errore: 'Motivo troppo lungo: al massimo 200 caratteri.' };
+    return { dati: { nome: voce.nome, valore: valore, motivo: m, conferma: true } };
+  }
+  function interruttoriCambia(){
+    if(!(U && U.ruolo === 'admin') || INT.passo !== 2 || !INT.bozza) return Promise.resolve();
+    return chiama('interruttori-cambia', INT.bozza).then(function(j){
+      INT.messaggio = (j && j.messaggio) || 'Fatto.'; INT.aperto = ''; INT.passo = 0; INT.bozza = null; INT.erroreForm = '';
+      return caricaInterruttori(true);
+    }).catch(function(e){
+      if(e && e.status === 401){ INT.stato = 'uscito'; return; }      // sessione scaduta: niente ridisegno
+      INT.erroreForm = (e && e.message) || 'Errore';                   // il messaggio del server com'e'
+      INT.passo = 1;
+    }).then(function(){
+      if(INT.stato !== 'uscito') renderCorrente();
+    });
+  }
+  function interruttoriRipristina(){
+    if(!(U && U.ruolo === 'admin') || INT.passo !== 3 || !INT.aperto) return Promise.resolve();
+    return chiama('interruttori-ripristina', { nome: INT.aperto, conferma: true }).then(function(j){
+      INT.messaggio = (j && j.messaggio) || 'Fatto.'; INT.aperto = ''; INT.passo = 0; INT.bozza = null; INT.erroreForm = '';
+      return caricaInterruttori(true);
+    }).catch(function(e){
+      if(e && e.status === 401){ INT.stato = 'uscito'; return; }
+      INT.erroreForm = (e && e.message) || 'Errore';
+      INT.passo = 1;
+    }).then(function(){
+      if(INT.stato !== 'uscito') renderCorrente();
+    });
+  }
+  function interruttoriClic(ev){
+    var b = ev && ev.target && ev.target.closest ? ev.target.closest('[data-int]') : null;
+    if(!b) return;
+    var azione = b.getAttribute('data-int'), nome = b.getAttribute('data-nome') || '';
+    if(azione === 'apri'){ INT.aperto = nome; INT.passo = 1; INT.erroreForm = ''; INT.bozza = null; }
+    else if(azione === 'annulla'){ INT.aperto = ''; INT.passo = 0; INT.bozza = null; INT.erroreForm = ''; }
+    else if(azione === 'salva'){
+      var campoValore = INT_BOX ? INT_BOX.querySelector('#tcag-int-valore') : null;
+      var campoMotivo = INT_BOX ? INT_BOX.querySelector('#tcag-int-motivo') : null;
+      var r = interruttoriDatiCambio(interruttoriVoce(INT.aperto), campoValore ? campoValore.value : '', campoMotivo ? campoMotivo.value : '');
+      if(r.errore){ INT.erroreForm = r.errore; }
+      else { INT.bozza = r.dati; INT.passo = 2; INT.erroreForm = ''; }
+    }
+    else if(azione === 'si') return interruttoriCambia();
+    else if(azione === 'ripristina-chiedi'){ INT.aperto = nome; INT.passo = 3; INT.erroreForm = ''; }
+    else if(azione === 'ripristina-si') return interruttoriRipristina();
+    renderCorrente();
+  }
+  // il modulo della voce aperta: passo 1 valore e motivo, passo 2 conferma del cambio, passo 3 conferma del ripristino
+  function interruttoriFormHTML(v){
+    var b = INT.bozza || {};
+    if(INT.passo === 2){
+      var nuovo = v.modifica_tipo === 'interruttore' ? (b.valore === '1' ? 'Acceso' : 'Spento') : b.valore + (v.unita ? ' ' + v.unita : '');
+      return H`<div class="int-form"><p>${'«' + v.etichetta + '»: da ' + v.stato + ' a ' + nuovo + '. Motivo: ' + b.motivo}</p><p><button type="button" class="btn pri int-btn" data-int="si">Sì, cambia</button> <button type="button" class="btn sec int-btn" data-int="annulla">No, lascia com’è</button></p></div>`;
+    }
+    if(INT.passo === 3){
+      return H`<div class="int-form"><p>Torna il valore del file .env per «${v.etichetta}».</p><p><button type="button" class="btn pri int-btn" data-int="ripristina-si">Sì, torna al .env</button> <button type="button" class="btn sec int-btn" data-int="annulla">No, lascia com’è</button></p></div>`;
+    }
+    var campo = v.modifica_tipo === 'interruttore'
+      ? H`<p>${'Diventa: ' + (v.stato === 'Acceso' ? 'Spento' : 'Acceso')}</p>`
+      : H`<p><label for="tcag-int-valore">Nuovo valore</label><br><input id="tcag-int-valore" class="int-campo" type="number" inputmode="decimal" min="${v.minimo}" max="${v.massimo}" step="${v.modifica_tipo === 'intero' ? '1' : 'any'}"> ${v.unita}</p>`;
+    return H`<div class="int-form">${campo}<p><label for="tcag-int-motivo">Motivo (obbligatorio)</label><br><input id="tcag-int-motivo" class="int-campo" type="text" maxlength="200" autocomplete="off"></p>${INT.erroreForm ? H`<p role="alert" class="int-errore">${INT.erroreForm}</p>` : ''}<p><button type="button" class="btn pri int-btn" data-int="salva">Continua</button> <button type="button" class="btn sec int-btn" data-int="annulla">Annulla</button></p></div>`;
+  }
+  function interruttoriRigaHTML(v){
+    var classe = v.stato === 'Acceso' ? 's-app' : (v.stato === 'Spento' || v.stato === 'Vuoto') ? 's-chiusa' : 's-corso';
+    var numero = v.modificabile === true && v.modifica_tipo !== 'interruttore' && v.stato !== 'Vuoto';
+    var pillola = numero && v.unita ? v.stato + ' ' + v.unita : v.stato;
+    var azioni = v.modificabile === true
+      ? H`<br><button type="button" class="btn sec int-btn" data-int="apri" data-nome="${v.nome}">Cambia</button>${v.da_pagina === true ? H`<br><span class="int-pagina">Cambiato dalla pagina</span> <button type="button" class="btn sec int-btn" data-int="ripristina-chiedi" data-nome="${v.nome}">Torna al valore del file .env</button>` : ''}`
+      : '';
+    var vps = v.modificabile === true ? '' : H`<span class="mut int-vps">Si cambia sulla VPS</span>`;
+    var pannello = v.modificabile === true && INT.aperto === v.nome ? interruttoriFormHTML(v) : '';
+    return H`<div class="lrow int-riga"><span class="g"><b>${v.etichetta}</b><br><span class="mut">${v.frase}</span><br><span class="int-codice">${v.nome}</span>${azioni}</span><span class="pill ${classe} int-stato">${pillola}</span>${vps}${pannello}</div>`;
+  }
   function interruttoriListaHTML(){
     if(INT.stato === 'errore') return H`<div class="card"><p role="alert">${INT.errore}</p></div>`;
     if(INT.stato === 'carico' && !INT.gruppi.length) return H`<p class="mut">Caricamento…</p>`;
     var gruppi = interruttoriFiltra(INT.gruppi, INT.q), cerco = String(INT.q || '').trim();
-    if(!gruppi.length) return H`<p class="mut">Nessun valore trovato.</p>`;
+    var esito = INT.messaggio ? H`<p role="status">${INT.messaggio}</p>` : '';
+    if(!gruppi.length) return H`${esito}<p class="mut">Nessun valore trovato.</p>`;
     var conta = gruppi.reduce(function(n, gr){ return n + gr.voci.length; }, 0);
-    return H`<p class="mut">${conta} valori${cerco ? ' trovati' : ''}</p>${gruppi.map(function(gr){
-      return H`<div class="sec-h">${gr.gruppo}</div><div class="card">${gr.voci.map(function(v){
-        var classe = v.stato === 'Acceso' ? 's-app' : (v.stato === 'Spento' || v.stato === 'Vuoto') ? 's-chiusa' : 's-corso';
-        return H`<div class="lrow int-riga"><span class="g"><b>${v.etichetta}</b><br><span class="mut">${v.frase}</span><br><span class="int-codice">${v.nome}</span></span><span class="pill ${classe} int-stato">${v.stato}</span></div>`;
-      })}</div>`;
+    return H`${esito}<p class="mut">${conta} valori${cerco ? ' trovati' : ''}</p>${gruppi.map(function(gr){
+      return H`<div class="sec-h">${gr.gruppo}</div><div class="card">${gr.voci.map(interruttoriRigaHTML)}</div>`;
     })}`;
   }
   function renderInterruttoriAdmin(box){
     if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    INT_BOX = box;
     if(INT.stato === 'idle') caricaInterruttori(false);
     var lista = box.querySelector('#tcag-int-lista');
-    // the search box is drawn once: a redraw from a background tick must not wipe what the admin is typing
+    // the shell is drawn once: a redraw from a background tick must not wipe what the admin is typing or the open form
     if(!lista){
-      put(box, H`<div class="narrow"><div class="card"><p class="int-avviso">Si cambiano sulla VPS, nel file .env. Da qui si leggono soltanto.</p><p><label for="tcag-int-cerca"><b>Cerca</b></label><br><input id="tcag-int-cerca" type="search" class="gac-campo" autocomplete="off"></p></div><div id="tcag-int-lista"></div></div>`);
+      put(box, H`<div id="tcag-int" class="narrow"><div class="card"><p class="int-avviso">Le voci con il pulsante Cambia si cambiano da qui. Le altre si cambiano sulla VPS, nel file .env.</p><p><label for="tcag-int-cerca"><b>Cerca</b></label><br><input id="tcag-int-cerca" type="search" class="gac-campo" autocomplete="off"></p></div><div id="tcag-int-lista"></div></div>`);
       var cerca = box.querySelector('#tcag-int-cerca');
       cerca.value = INT.q;
       cerca.addEventListener('input', function(){
@@ -23890,6 +23994,8 @@ function stucAzione(a, el){
         var l = box.querySelector('#tcag-int-lista');
         if(l) put(l, interruttoriListaHTML());
       });
+      var w = box.querySelector('#tcag-int');
+      if(w) w.addEventListener('click', interruttoriClic);
       lista = box.querySelector('#tcag-int-lista');
     }
     put(lista, interruttoriListaHTML());
