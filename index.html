@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 0b6b514f)
+  Guscio app Team Contato - V1.4.2 (build ebd7b0b1)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.117.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.118.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '0b6b514f', blocco: 'V6.117.0' };
+window.TC_APP = { versione: '1.4.2', build: 'ebd7b0b1', blocco: 'V6.118.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7081,6 +7081,20 @@ html.tc-guscio body{margin:0}
 #tcag .int-errore{color:var(--rosso)}
 #tcag .int-pagina{display:inline-block;margin-top:4px;font-weight:600;color:var(--oro-t)}
 #tcag .int-vps{grid-column:1 / -1}
+#tcag .prm-box{max-width:47.5rem;min-width:0}
+#tcag .prm-gruppo{margin:24px 0 8px;font:600 18px var(--serif);color:var(--nv)}
+#tcag .prm-elenco{list-style:none;margin:0;padding:0}
+#tcag .prm-riga{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;min-width:0;border-bottom:1px solid var(--bordo);padding:8px 0;overflow-wrap:anywhere}
+#tcag .prm-nome{min-width:0}
+#tcag .prm-tasti{display:flex;flex-wrap:wrap;gap:8px}
+#tcag .prm-tasto{min-height:44px;padding:0 16px;border:1px solid var(--bordo);border-radius:999px;background:var(--bianco);color:var(--testo);font:600 15px var(--sans)}
+#tcag .prm-tasto[aria-pressed=true]{background:var(--nv);border-color:var(--nv);color:var(--bianco)}
+#tcag .prm-tasto:disabled{opacity:.5}
+#tcag .prm-tasto:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .prm-sola{color:var(--tenue)}
+#tcag .prm-azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#tcag .prm-btn{min-height:44px}
+#tcag .prm-esito{font-weight:600}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7116,8 +7130,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.117.0';
+  var VERSIONE = 'V6.118.0';
 
+  // V6.118.0: Administration > Persone e accessi > Permessi della segreteria (04e9zb-admin-permessi.js, admin only); the segreteria menu follows the saved permissions. Needs platform 0.105.0 (actions permessi-leggi, permessi-salva).
   // V6.117.0: Administration > Sistema > Interruttori della piattaforma: Cambia and Torna al valore del file .env on the 14 entries of the closed list (04e9k, admin only). Needs platform 0.104.0 (actions interruttori-cambia, interruttori-ripristina).
   // V6.116.0: Amministrazione > Documenti e moduli > Testi delle email (04e9za-admin-testi.js, admin only). Needs platform 0.103.0 (actions testi-elenco, testi-salva).
   // V6.115.0: Amministrazione > Lavoro di ogni giorno > Regole di assegnazione (04e9z-admin-regole-lead.js, solo admin): per tipo di richiesta e per comune, con agente di ripiego. Richiede le azioni regole-lead-leggi e regole-lead-salva, e titolo leggibile delle voci «Cosa manca» del business plan.
@@ -7772,7 +7787,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']) : ADM_SCHEDE; }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8161,7 +8176,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
       foglioUscitaImp();
       return;
     }
-    if(sec === 'admin'){ if(admSchede().indexOf(sub) < 0) sub = admSchede().indexOf(S.adm) < 0 ? 'assegna' : S.adm; S.adm = sub; }       // V6.8.5: «moduli» solo per l'admin (la segreteria che scrive #admin/moduli resta dov'era)
+    if(sec === 'admin'){ if(admSchede().indexOf(sub) < 0) sub = admSchede().indexOf(S.adm) < 0 ? (admSchede()[0] || 'assegna') : S.adm; S.adm = sub; }       // V6.8.5: «moduli» solo per l'admin (la segreteria che scrive #admin/moduli resta dov'era)
     if(sec === 'richieste' && sub && !RE_ID.test(sub)) sub = '';
     if(sec === 'documenti' && sub === 'compila' && !DOC.compile) sub = '';
     if(sec === 'documenti' && sub === 'vedi' && !DOC.view) sub = '';          // V6.10.0: no viewer without a document
@@ -26617,6 +26632,162 @@ function renderTestiEmailAdmin(box){
   var c = box.querySelector('#tem-box');
   if(c) c.addEventListener('click', function(ev){ temClic(box, ev); });
 }
+/* =========================================================
+   PERMESSI DELLA SEGRETERIA  (V6.118.0, solo admin, 04e9zb)
+   =========================================================
+   Scheda «Permessi della segreteria» in Amministrazione, gruppo «Persone e accessi».
+   Azioni 'permessi-leggi' e 'permessi-salva' (solo admin) e sezione 'permessi' di 'amministrazione' (per la segreteria).
+   Il server controlla comunque ogni chiamata: qui si nasconde solo la scheda agli altri ruoli. */
+var PRM = { stato:'idle', voci:[], vietate:[], salvati:false, bozza:{}, errore:'', spenta:false, salvando:false, esito:'' };      // stato: idle, carico, ok, errore, uscito; spenta = il server risponde 503
+var PRM_BASE = ['assegna', 'accessi', 'log', 'problemi'];      // le 4 voci che la segreteria vede senza permessi salvati
+var PRM_MIE = null, PRM_MIE_STATO = 'idle';      // permessi della segreteria che usa la pagina (sezione 'permessi' di 'amministrazione')
+
+// vede una voce: l'admin vede tutto; la segreteria segue i permessi letti, o le 4 voci di base
+function permVede(chiave){
+  if(U && U.ruolo === 'admin') return true;
+  if(U && U.ruolo === 'segreteria') return PRM_MIE ? !!(PRM_MIE[chiave] && PRM_MIE[chiave].vede === true) : PRM_BASE.indexOf(chiave) >= 0;
+  return false;
+}
+// può cambiare una voce: solo con «vede» acceso
+function permCambia(chiave){
+  if(U && U.ruolo === 'admin') return true;
+  if(U && U.ruolo === 'segreteria') return PRM_MIE ? !!(PRM_MIE[chiave] && PRM_MIE[chiave].vede === true && PRM_MIE[chiave].cambia === true) : chiave === 'assegna';
+  return false;
+}
+function permChiaviSegreteria(chiavi){ return chiavi.filter(permVede); }
+function permSchedeSegreteria(schede){ return schede.filter(function(s){ return permVede(s[0]); }); }
+
+// i permessi della segreteria che sta usando la pagina: una sola lettura, poi restano in memoria
+function caricaPermessiMiei(){
+  if(!(U && U.ruolo === 'segreteria') || PRM_MIE_STATO !== 'idle') return Promise.resolve();
+  PRM_MIE_STATO = 'carico';
+  return chiama('amministrazione', { sezione: 'permessi' }).then(function(j){
+    PRM_MIE = (j && j.permessi && typeof j.permessi === 'object') ? j.permessi : null;
+    PRM_MIE_STATO = 'ok';
+  }).catch(function(e){
+    PRM_MIE_STATO = (e && e.status === 401) ? 'uscito' : 'errore';      // mai 'idle': niente ciclo di richieste
+  }).then(function(){
+    if(S.sec === 'admin') renderCorrente();
+  });
+}
+
+// la bozza è una copia delle voci: {chiave: {vede, cambia}}
+function prmBozzaDa(voci){
+  var b = {};
+  (voci || []).forEach(function(v){ b[v.chiave] = { vede: !!v.vede, cambia: !!v.cambia }; });
+  return b;
+}
+// ci sono modifiche rispetto a quello che il server ha salvato?
+function prmModifiche(){
+  return PRM.voci.some(function(v){
+    var b = PRM.bozza[v.chiave] || {};
+    return !!b.vede !== !!v.vede || !!b.cambia !== !!v.cambia;
+  });
+}
+
+function prmCarica(forza){
+  if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+  if(!forza && PRM.stato === 'ok') return Promise.resolve();
+  PRM.stato = 'carico';
+  return chiama('permessi-leggi', {}).then(function(j){
+    var d = j || {};
+    PRM.voci = Array.isArray(d.voci) ? d.voci : [];
+    PRM.vietate = Array.isArray(d.vietate) ? d.vietate : [];
+    PRM.salvati = d.salvati === true;
+    PRM.bozza = prmBozzaDa(PRM.voci);
+    PRM.spenta = false; PRM.errore = ''; PRM.stato = 'ok';
+  }).catch(function(e){
+    if(e && e.status === 401){ PRM.stato = 'uscito'; return; }      // sessione scaduta: chiama() ha gia' riportato all'accesso
+    if(e && e.status === 503){ PRM.spenta = true; PRM.voci = []; PRM.vietate = []; PRM.bozza = {}; PRM.stato = 'ok'; return; }      // accessi nativi spenti: la pagina dice «Non disponibile»
+    PRM.stato = 'errore';
+    PRM.errore = (e && e.message) || 'Errore nel caricamento dei permessi.';      // il testo del server resta così com'è
+  }).then(function(){
+    if(S.sec === 'admin' && S.adm === 'permessi') renderCorrente();
+  });
+}
+
+// una riga: nome, «Vede» e «Può cambiare» (o «Solo lettura»)
+function prmRigaHTML(v){
+  var b = PRM.bozza[v.chiave] || { vede: false, cambia: false };
+  var cambia = v.modifica
+    ? (b.vede
+      ? H`<button class="prm-tasto" type="button" data-prm="cambia" data-k="${v.chiave}" aria-pressed="${String(!!b.cambia)}">Può cambiare</button>`
+      : H`<button class="prm-tasto" type="button" data-prm="cambia" data-k="${v.chiave}" aria-pressed="${String(!!b.cambia)}" disabled>Può cambiare</button>`)
+    : H`<span class="prm-sola">Solo lettura</span>`;
+  return H`<li class="prm-riga"><span class="prm-nome">${v.nome}</span><span class="prm-tasti"><button class="prm-tasto" type="button" data-prm="vede" data-k="${v.chiave}" aria-pressed="${String(!!b.vede)}">Vede</button>${cambia}</span></li>`;
+}
+function prmGruppoHTML(gr){
+  return H`<h3 class="prm-gruppo">${gr.t}</h3><ul class="prm-elenco">${gr.voci.map(prmRigaHTML)}</ul>`;
+}
+
+// solo admin: la scheda si disegna ogni volta; il primo giro legge l'elenco
+function renderPermessiAdmin(box){
+  if(!(U && U.ruolo === 'admin') || PRM.stato === 'uscito'){ put(box, ''); return; }
+  if(PRM.stato === 'idle') prmCarica(false);
+  if(PRM.spenta){ put(box, H`<p class="mut">Non disponibile.</p>`); return; }
+  if(PRM.stato === 'errore'){ put(box, erroreBox('i permessi', PRM.errore)); return; }
+  if(PRM.stato !== 'ok' && !PRM.voci.length){ put(box, skel(2)); return; }
+  var gruppi = [];
+  PRM.voci.forEach(function(v){
+    var gr = gruppi.filter(function(x){ return x.t === v.gruppo; })[0];
+    if(!gr){ gr = { t: v.gruppo, voci: [] }; gruppi.push(gr); }
+    gr.voci.push(v);
+  });
+  var off = !prmModifiche() || PRM.salvando;
+  var azioni = off
+    ? H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva" disabled>Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla" disabled>Annulla le modifiche</button></div>`
+    : H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva">Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla">Annulla le modifiche</button></div>`;
+  var vietate = PRM.vietate.map(function(v){ return v.nome; }).join(', ');
+  put(box, H`<div class="prm-box" id="tcag-prm-box"><h2>Permessi della segreteria</h2><p>Scegli cosa vede e cosa può cambiare la segreteria. Vale per tutte le persone con il ruolo segreteria.</p>${PRM.salvati ? '' : H`<p class="int-avviso">Nessuna scelta salvata: la segreteria vede Da assegnare, Accessi, Log accessi ai lead e Problemi.</p>`}<p class="mut">Per ora la pagina della segreteria mostra solo Da assegnare, Accessi, Log accessi ai lead e Problemi. Le altre voci valgono già sul server: la pagina arriva con un prossimo aggiornamento.</p>${gruppi.map(prmGruppoHTML)}<p class="mut">Sempre solo per l’admin: ${vietate}. Restano solo per l’admin anche Salute VPS, Moduli compilabili, Precompila, Business plan, Study Assistant e Diana Assistant.</p>${PRM.esito ? H`<p role="status" class="prm-esito">${PRM.esito}</p>` : ''}${azioni}</div>`);
+  var c = box.querySelector('#tcag-prm-box');
+  if(c) c.addEventListener('click', function(ev){ prmClic(box, ev); });
+}
+
+// un solo gestore per tutta la scheda: Vede, Può cambiare, Annulla, Salva
+function prmClic(box, ev){
+  var t = ev && ev.target, el = t && t.closest ? t.closest('[data-prm]') : null;
+  if(!el) return;
+  var tipo = el.getAttribute('data-prm'), k = el.getAttribute('data-k');
+  if(tipo === 'vede' || tipo === 'cambia'){
+    var b = Object.prototype.hasOwnProperty.call(PRM.bozza, k) ? PRM.bozza[k] : null;
+    if(!b) return;
+    PRM.esito = '';
+    if(tipo === 'vede'){ b.vede = !b.vede; if(!b.vede) b.cambia = false; }      // senza «vede» non si può cambiare
+    else if(b.vede) b.cambia = !b.cambia;
+  } else if(tipo === 'annulla'){ PRM.bozza = prmBozzaDa(PRM.voci); PRM.esito = ''; }
+  else if(tipo === 'salva'){ prmChiediSalva(); return; }
+  renderPermessiAdmin(box);
+}
+
+// il salvataggio passa sempre da una conferma: nessuna chiamata prima del Sì
+function prmChiediSalva(){
+  apriFoglio(H`<h2>Salvare i permessi della segreteria?</h2><p>La segreteria vedrà e potrà cambiare solo le voci scelte.</p><div class="sheet-btns"><button class="btn pri t16 prm-btn" type="button" id="tcag-prm-si">Sì, salva</button><button class="btn sec t16 prm-btn" type="button" data-act="close-modal">No, lascia com’è</button></div>`, 'Salva i permessi');
+  var si = document.getElementById('tcag-prm-si');
+  if(si) si.addEventListener('click', function(){ closeModals(); prmSalva(); });
+}
+
+function prmSalva(){
+  if(PRM.salvando) return Promise.resolve();
+  PRM.salvando = true;
+  if(S.sec === 'admin' && S.adm === 'permessi') renderCorrente();
+  return chiama('permessi-salva', { voci: PRM.bozza }).then(function(j){
+    var d = j || {};
+    // no voci in the answer: read them again from the server instead of rebuilding the draft
+    if(!Array.isArray(d.voci)){ PRM.salvati = true; PRM.salvando = false; PRM.esito = 'Permessi salvati.'; toast('Permessi salvati'); return prmCarica(true); }
+    PRM.voci = Array.isArray(d.voci) ? d.voci : PRM.voci;
+    PRM.vietate = Array.isArray(d.vietate) ? d.vietate : PRM.vietate;
+    PRM.bozza = prmBozzaDa(PRM.voci); PRM.salvati = true; PRM.salvando = false;
+    PRM.esito = 'Permessi salvati.';
+    toast('Permessi salvati');
+  }, function(e){
+    PRM.salvando = false;
+    if(e && e.status === 401){ PRM.stato = 'uscito'; return; }      // sessione scaduta: niente messaggio
+    PRM.esito = (e && e.message) || 'Riprova tra poco.';      // il messaggio del server così com'è
+    toast(PRM.esito);
+  }).then(function(){
+    if(S.sec === 'admin' && S.adm === 'permessi') renderCorrente();
+  });
+}
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -26626,7 +26797,7 @@ function renderTestiEmailAdmin(box){
      ADM_GRUPPI dice dove sta ogni voce nel menu. Diana Assistant apre la Gestione Diana (#diana/personalita), che gia' ha Indietro verso Amministrazione. */
   var ADM_GRUPPI = [
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['regole-lead', 'Regole di assegnazione'], ['problemi', 'Problemi']]],
-    ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature']]],
+    ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature'], ['permessi', 'Permessi della segreteria']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti'], ['testi', 'Testi delle email']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito']]],
     ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
@@ -26693,7 +26864,10 @@ function renderTestiEmailAdmin(box){
     if(U && U.ruolo === 'admin') schede.push(['statistiche', 'Numeri dell’agenzia']);      // V6.112.0: Statistiche > Numeri dell’agenzia (04e9w), admin only
     if(U && U.ruolo === 'admin') schede.push(['regole-lead', 'Regole di assegnazione']);      // Regole lead: lavoro di ogni giorno
     if(U && U.ruolo === 'admin') schede.push(['testi', 'Testi delle email']);      // V6.116.0: Documenti e moduli > Testi delle email (04e9za), admin only
+    if(U && U.ruolo === 'admin') schede.push(['permessi', 'Permessi della segreteria']);      // V6.118.0: Persone e accessi > Permessi della segreteria (04e9zb), admin only
+    if(U && U.ruolo === 'segreteria' && typeof permSchedeSegreteria === 'function'){ caricaPermessiMiei(); schede = permSchedeSegreteria(schede); }      // V6.118.0: the segreteria menu follows the permissions chosen by the admin (04e9zb)
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
+    if(U && U.ruolo === 'segreteria' && !schede.some(function(s){ return s[0] === S.adm; })){ if(!schede.length){ admVoci(schede, da); put(g('adm-body'), vuoto('Nessuna voce di Amministrazione per te. Chiedi all’admin.')); return; } S.adm = schede[0][0]; }      // V6.118.0
     admVoci(schede, da);
     var R = ADM[S.adm], b = g('adm-body'), h;
     if(S.adm === 'moduli'){ renderModuliComp(b); return; }
@@ -26721,14 +26895,15 @@ function renderTestiEmailAdmin(box){
     if(S.adm === 'statistiche'){ renderStatisticheAdmin(b); return; }      // V6.112.0: Numeri dell’agenzia (04e9w)
     if(S.adm === 'regole-lead'){ renderRegoleLeadAdmin(b); return; }
     if(S.adm === 'testi'){ renderTestiEmailAdmin(b); return; }      // V6.116.0: Testi delle email (04e9za)
+    if(S.adm === 'permessi'){ renderPermessiAdmin(b); return; }      // V6.118.0: Permessi della segreteria (04e9zb)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
         return H`<div class="card rq" style="cursor:default"><div class="rq-top"><span class="rq-id">${q.id}</span><span class="pill s-corso">${TIPI[q.tipo] || q.tipo}</span><span class="rq-time">${rel(q.arrivata)}</span></div>
           <div class="rq-nm">${q.nome || '(senza nome)'} <span>${q.zona ? '· ' + q.zona : ''}</span></div><div class="rq-msg" style="white-space:normal">"${q.messaggio}"</div>
           ${q.assegnatoA ? H`<div class="rq-as">Era assegnata a ${q.assegnatoA.nome} (non più attivo)</div>` : ''}
-          <div class="rq-act"><select id="tcag-as-${q.id}" aria-label="Agente per ${q.id}" style="min-height:44px;border:1px solid var(--bordo);border-radius:8px;padding:0 8px;font:16px var(--sans);background:#fff">${agentiOpzioni('')}</select>
-            <button class="btn pri sm" type="button" data-act="assegna" data-id="${q.id}">Assegna a...</button>
+          <div class="rq-act">${permCambia('assegna') ? H`<select id="tcag-as-${q.id}" aria-label="Agente per ${q.id}" style="min-height:44px;border:1px solid var(--bordo);border-radius:8px;padding:0 8px;font:16px var(--sans);background:#fff">${agentiOpzioni('')}</select>
+            <button class="btn pri sm" type="button" data-act="assegna" data-id="${q.id}">Assegna a...</button>` : ''}
             <button class="btn sec sm" type="button" data-act="open-req" data-id="${q.id}">Apri</button></div></div>`;
       }) : vuoto('Nessuna richiesta da assegnare.');
     } else if(S.adm === 'accessi'){
