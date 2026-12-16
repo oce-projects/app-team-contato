@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 48854ccb)
+  Guscio app Team Contato - V1.5.0 (build 99fbb9f8)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.121.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.122.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '48854ccb', blocco: 'V6.121.0' };
+window.TC_APP = { versione: '1.5.0', build: '99fbb9f8', blocco: 'V6.122.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7144,8 +7144,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.121.0';
+  var VERSIONE = 'V6.122.0';
 
+  // V6.122.0: name «Iride Assistant» also in diagnostics messages and label, Altro guide and permissions text; comments renamed. Text only.
   // V6.121.0: Iride Assistant on the VPS: with data-tcag-iride-url on the reserved page, chat, history, assistant settings and management go to Iride (/ai/iride, /ai/admin/iride); without it the page works as V6.120.0. Technical names diana -> iride (#iride, old #diana redirects). Needs platform 0.109.0 with Iride on.
   // V6.120.0: Administration > Avvisi shows who read each notice (04e9e, admin only). Needs platform 0.107.0 (avvisi-elenco).
   // V6.119.0: Administration > Annunci e sito > Sito (04e9zc-admin-sito.js, admin only, read only). Needs platform 0.106.0 (action sito-stato).
@@ -8111,7 +8112,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   }
   function closeModals(){
     $$('.modal-bg').forEach(function(m){ m.hidden = true; });
-    if(typeof avvisoIrideChiuso === 'function') avvisoIrideChiuso();       // V6.7.2: finestra degli avvisi di Diana chiusa in qualunque modo = vista per questa sessione
+    if(typeof avvisoIrideChiuso === 'function') avvisoIrideChiuso();       // V6.7.2: finestra degli avvisi di Iride chiusa in qualunque modo = vista per questa sessione
     if(ultimoFuoco && ultimoFuoco.focus){ try { ultimoFuoco.focus(); } catch(e){} }
     ultimoFuoco = null;
   }
@@ -8186,7 +8187,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(sec === 'marketing' && sub === 'campagne'){ sec = 'campagne'; sub = ''; }
     if(sec === 'marketing' && MK_SUB.indexOf(sub) < 0) sub = '';
     if(sec === 'admin' && !staff()){ sec = 'oggi'; sub = ''; }
-    if(sec === 'iride' && !(U && U.ruolo === 'admin')){ sec = 'oggi'; sub = ''; }          // V6.7: Gestione Diana Assistant solo per l'admin (il cancello lo verifica comunque a ogni chiamata)
+    if(sec === 'iride' && !(U && U.ruolo === 'admin')){ sec = 'oggi'; sub = ''; }          // V6.7: Gestione Iride Assistant solo per l'admin (il cancello lo verifica comunque a ogni chiamata)
     if(sec === 'iride' && DG_TAB_ID.indexOf(sub) < 0) sub = GD.tab;
     if(sec === 'impostazioni' || sec === 'campagne') sub = '';
     // Impostazioni con modifiche non salvate: non si esce senza chiedere
@@ -8205,7 +8206,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
       try { history.replaceState(null, '', '#iride' + (GD.tab ? '/' + GD.tab : '')); } catch(e){}
       return;
     }
-    if(sec !== 'iride') GD.da = '';                                                       // V6.7.2: l'origine di Gestione Diana vale solo finche' si resta li' (si azzera QUI, a navigazione avvenuta: con «Annulla» al dialogo resta)
+    if(sec !== 'iride') GD.da = '';                                                       // V6.7.2: l'origine di Gestione Iride vale solo finche' si resta li' (si azzera QUI, a navigazione avvenuta: con «Annulla» al dialogo resta)
     if(avvisiAperti() && !(sec === 'strumenti' && sub === 'assistente')) closeModals();    // V6.7.2: lasciata la chat (Indietro del telefono, link): la finestra degli avvisi si chiude
     var cambiata = sec !== S.sec, eraChat = S.sec === 'strumenti' && S.sub === 'assistente';
     S.sec = sec; S.sub = sub;
@@ -8246,7 +8247,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
     if(sec === 'iride') dgApri(sub);
-    if(sec === 'strumenti'){ dianaCarica(); irideCarica(); }                // V6.7: nome, testo legale, domande e interruttori di Diana Assistant (una volta ogni 10 minuti al massimo)
+    if(sec === 'strumenti'){ dianaCarica(); irideCarica(); }                // V6.7: nome, testo legale, domande e interruttori di Iride Assistant (una volta ogni 10 minuti al massimo)
     if(sec === 'marketing') dianaCarica();                // V6.26.0: stato della card Brochure
     if(sec === 'richieste' && sub && !trova(sub) && RQ.ok) cercaPerId(sub);
     if(sec === 'strumenti' && sub === 'assistente' && !eraChat){ AI.segui = true; chatApri(); }     // V6.6: cronologia dal cancello (prima la copia sul dispositivo)
@@ -11773,7 +11774,7 @@ function cmpTogli(id){
   function apriFoglio(html, etichetta, descrId){
     put(g('sheet'), html);
     g('sheet').setAttribute('aria-label', etichetta || 'Scelta');         // V6.7.2: ogni foglio dice cos'e' (prima sempre «Scelta»)
-    // V6.7.2 revisione: se il foglio ha un testo da leggere (gli avvisi di Diana) il lettore di schermo lo annuncia insieme al titolo; gli altri fogli no
+    // V6.7.2 revisione: se il foglio ha un testo da leggere (gli avvisi di Iride) il lettore di schermo lo annuncia insieme al titolo; gli altri fogli no
     if(descrId) g('sheet').setAttribute('aria-describedby', 'tcag-' + descrId); else g('sheet').removeAttribute('aria-describedby');
     openModal('m-sheet');
   }
@@ -13653,7 +13654,7 @@ function cmpTogli(id){
   function renMotivo(){
     if(REN.carico === 'carico' || REN.carico === 'idle') return 'Sto caricando gli stili…';
     if(REN.carico === 'err') return 'Lo strumento non è raggiungibile. Premi «Riprova».';
-    if(dianaRenderSpento()) return dianaMessaggioRender();             // V6.7: spento dall'admin (Gestione Diana Assistant)
+    if(dianaRenderSpento()) return dianaMessaggioRender();             // V6.7: spento dall'admin (Gestione Iride Assistant)
     if(REN.serv && REN.serv.attivo === false) return 'Lo strumento è spento in questo momento. Riprova più tardi.';
     if(REN.lotto){ if(!renLottoConta('pronta')) return (renLottoConta('attesa') + renLottoConta('preparo')) ? 'Preparo le foto…' : 'Nessuna foto pronta nell’elenco.'; if(!REN.stile) return 'Scegli uno stile (passo 2).'; return ''; }
     if(REN.fotoOcc) return 'Preparo la foto…';
@@ -20579,7 +20580,7 @@ var ALTRO_GUIDA = [
   ['Richieste', 'un tocco per chiamare, scrivere su WhatsApp o cambiare stato.'],
   ['Immobili', 'link, QR e condivisione dei tuoi annunci.'],
   ['Documenti', 'compili e scarichi i moduli. I file scaricati restano sul dispositivo.'],
-  ['Strumenti AI', 'Precompila con AI, Render rustici, Diana Assistant, Business plan e Study Assistant.'],
+  ['Strumenti AI', 'Precompila con AI, Render rustici, Iride Assistant, Business plan e Study Assistant.'],
   ['Marketing', 'Brochure e Vetrine da stampare; Campagne con i risultati delle pubblicità su Google e cosa dicono le ricerche.'],
   ['Altro', 'modelli WhatsApp, link rapidi, app sul telefono, dicitura dei render.'],
   ['Campanella', 'richieste nuove, solleciti, questionari compilati, novità e documenti nuovi. Si legge uguale su telefono e computer.'],
@@ -20864,10 +20865,10 @@ function altroGuida(){
     try {
       var cod, msg;
       if(e && e.manutenzione === true) return;                    // V6.7: spenta dall'admin (manutenzione voluta): non e' un guasto
-      if(scaduto){ cod = 'TIMEOUT'; msg = 'Diana Assistant troppo lento'; }
-      else if(e && e.http){ if(e.http >= 500){ cod = 'S' + e.http; msg = 'Diana Assistant in errore'; } else return; }
+      if(scaduto){ cod = 'TIMEOUT'; msg = 'Iride Assistant troppo lento'; }
+      else if(e && e.http){ if(e.http >= 500){ cod = 'S' + e.http; msg = 'Iride Assistant in errore'; } else return; }
       else if(e && e.name === 'AbortError') return;
-      else if(e && e.name === 'TypeError' && /^(?:Failed to fetch|Load failed|NetworkError|Network request failed|network error)/i.test(String(e.message))){ cod = 'RETE'; msg = 'Diana Assistant non raggiungibile'; }
+      else if(e && e.name === 'TypeError' && /^(?:Failed to fetch|Load failed|NetworkError|Network request failed|network error)/i.test(String(e.message))){ cod = 'RETE'; msg = 'Iride Assistant non raggiungibile'; }
       else if(e && e.name === 'TypeError'){ cod = 'JS'; msg = 'Errore nel disegno della risposta'; }       // un errore nostro nel disegnare la risposta non e' la rete
       else return;
       diagAccoda('ai', '', cod, msg, 0);
@@ -20983,7 +20984,7 @@ function altroGuida(){
      =========================================================
      I dati arrivano dall'azione 'amministrazione' con sezione 'problemi' (CONTRATTO-V6.4 par. 8). Sono solo dati tecnici.
      Ogni testo si scrive con H`` (escape): un messaggio con <img onerror> resta testo. */
-  var DIAG_ET = { js:'Errore nella pagina', promessa:'Errore nascosto nella pagina', chiamata:'Il server non risponde o è lento', ai:'Diana Assistant',
+  var DIAG_ET = { js:'Errore nella pagina', promessa:'Errore nascosto nella pagina', chiamata:'Il server non risponde o è lento', ai:'Iride Assistant',
     push:'Notifiche (dal dispositivo)', login:'Accesso', srv:'Errore dello script', 'srv-push':'Giro delle notifiche', 'srv-ads':'Scambio conversioni Ads' };
   var DIAG_AZ_PAROLE = { accedi:'accesso', pagina:'testi della pagina', albero:'elenco documenti', oggi:'schermata Oggi', richieste:'elenco richieste', 'richiesta-aggiorna':'salvataggio di una richiesta',
     'richiesta-nuova':'nuova richiesta', 'richiesta-letta':'richiesta letta', immobili:'immobili', amministrazione:'amministrazione', notifiche:'notifiche', 'notifiche-lette':'notifiche lette',
@@ -21209,7 +21210,7 @@ function altroGuida(){
     dgDisegna();
   }
   /* V6.7.2 (richiesta di Oscar 10/10/2026: "non vedo nelle impostazioni dell'amministratore la sezione per la gestione della conoscenza"):
-     la Gestione Diana Assistant si apriva SOLO da Altro. Adesso l'admin la trova anche in Impostazioni e in Amministrazione, con un pulsante per
+     la Gestione Iride Assistant si apriva SOLO da Altro. Adesso l'admin la trova anche in Impostazioni e in Amministrazione, con un pulsante per
      ogni scheda (Conoscenza in evidenza), e in chat col pulsante «⚙ Gestione». Agenti e segreteria: niente (la rotta e il cancello lo ribadiscono). */
   function dgRiquadroHTML(da){
     return H`<section class="card imp-card dg-vai" aria-labelledby="tcag-dgv-h-${da}"><div class="sec-h" id="tcag-dgv-h-${da}">Gestione Iride Assistant</div>
@@ -22073,7 +22074,7 @@ function altroGuida(){
   /* =========================================================
      PRECOMPILA CON AI  (V6.8, poi scheda di Amministrazione V6.23.0; CONTRATTO-MODULI-AI.md rev. 2, par. 7.3 e 7.4) — SOLO ADMIN
      =========================================================
-     Amministrazione → Precompila (V6.23.0), solo admin: l'interruttore e il messaggio sono in Strumenti e interruttori (04e9h); prima stavano in Gestione Diana Assistant.
+     Amministrazione → Precompila (V6.23.0), solo admin: l'interruttore e il messaggio sono in Strumenti e interruttori (04e9h); prima stavano in Gestione Iride Assistant.
      Tre cose, tutte nella sezione «moduli» del file delle impostazioni del cancello (POST /ai/admin/impostazioni, stessa conferma di versione delle altre schede):
        1) interruttore «Precompila con AI» + messaggio per gli agenti (parte SPENTO: il pulsante dice «in arrivo» finche' l'admin non lo accende);
        2) DATI DELL'AGENZIA (11 voci) scritti UNA VOLTA: finiscono nei moduli senza passare dall'AI;
@@ -26854,7 +26855,7 @@ function renderPermessiAdmin(box){
     ? H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva" disabled>Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla" disabled>Annulla le modifiche</button></div>`
     : H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva">Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla">Annulla le modifiche</button></div>`;
   var vietate = PRM.vietate.map(function(v){ return v.nome; }).join(', ');
-  put(box, H`<div class="prm-box" id="tcag-prm-box"><h2>Permessi della segreteria</h2><p>Scegli cosa vede e cosa può cambiare la segreteria. Vale per tutte le persone con il ruolo segreteria.</p>${PRM.salvati ? '' : H`<p class="int-avviso">Nessuna scelta salvata: la segreteria vede Da assegnare, Accessi, Log accessi ai lead e Problemi.</p>`}<p class="mut">Per ora la pagina della segreteria mostra solo Da assegnare, Accessi, Log accessi ai lead e Problemi. Le altre voci valgono già sul server: la pagina arriva con un prossimo aggiornamento.</p>${gruppi.map(prmGruppoHTML)}<p class="mut">Sempre solo per l’admin: ${vietate}. Restano solo per l’admin anche Salute VPS, Moduli compilabili, Precompila, Business plan, Study Assistant e Diana Assistant.</p>${PRM.esito ? H`<p role="status" class="prm-esito">${PRM.esito}</p>` : ''}${azioni}</div>`);
+  put(box, H`<div class="prm-box" id="tcag-prm-box"><h2>Permessi della segreteria</h2><p>Scegli cosa vede e cosa può cambiare la segreteria. Vale per tutte le persone con il ruolo segreteria.</p>${PRM.salvati ? '' : H`<p class="int-avviso">Nessuna scelta salvata: la segreteria vede Da assegnare, Accessi, Log accessi ai lead e Problemi.</p>`}<p class="mut">Per ora la pagina della segreteria mostra solo Da assegnare, Accessi, Log accessi ai lead e Problemi. Le altre voci valgono già sul server: la pagina arriva con un prossimo aggiornamento.</p>${gruppi.map(prmGruppoHTML)}<p class="mut">Sempre solo per l’admin: ${vietate}. Restano solo per l’admin anche Salute VPS, Moduli compilabili, Precompila, Business plan, Study Assistant e Iride Assistant.</p>${PRM.esito ? H`<p role="status" class="prm-esito">${PRM.esito}</p>` : ''}${azioni}</div>`);
   var c = box.querySelector('#tcag-prm-box');
   if(c) c.addEventListener('click', function(ev){ prmClic(box, ev); });
 }

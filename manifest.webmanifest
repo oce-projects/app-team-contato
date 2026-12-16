@@ -121,9 +121,9 @@
       ]
     },
     {
-      "name": "Diana Assistant",
-      "short_name": "Diana",
-      "description": "Apri Diana Assistant",
+      "name": "Iride Assistant",
+      "short_name": "Iride",
+      "description": "Apri Iride Assistant",
       "url": "/#strumenti",
       "icons": [
         {
