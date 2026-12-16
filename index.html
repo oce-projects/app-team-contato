@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.4.2 (build 0e198666)
+  Guscio app Team Contato - V1.4.2 (build 48854ccb)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.120.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.121.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.4.2', build: '0e198666', blocco: 'V6.120.0' };
+window.TC_APP = { versione: '1.4.2', build: '48854ccb', blocco: 'V6.121.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -312,9 +312,9 @@ html.tc-guscio body{margin:0}
         </div>
       </section>
 
-      <section id="tcag-s-diana" class="sec" hidden aria-labelledby="tcag-t-dg">
+      <section id="tcag-s-iride" class="sec" hidden aria-labelledby="tcag-t-dg">
         <div class="wrap">
-          <div class="sec-head"><div><div class="sub">Solo per l'amministratore</div><h1 class="sec-t" id="tcag-t-dg">Gestione Diana Assistant</h1></div>
+          <div class="sec-head"><div><div class="sub">Solo per l'amministratore</div><h1 class="sec-t" id="tcag-t-dg">Gestione Iride Assistant</h1></div>
             <button class="btn sec big hide-phone" type="button" data-act="back"><svg class="i" width="18" height="18"><use href="#tci-arrow-left"/></svg>Indietro</button></div>
           <div class="chips dg-tabs" id="tcag-dg-tabs" role="group" aria-label="Parti della gestione"></div>
           <div id="tcag-dg-body" class="dg-body"></div>
@@ -7144,8 +7144,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.120.0';
+  var VERSIONE = 'V6.121.0';
 
+  // V6.121.0: Iride Assistant on the VPS: with data-tcag-iride-url on the reserved page, chat, history, assistant settings and management go to Iride (/ai/iride, /ai/admin/iride); without it the page works as V6.120.0. Technical names diana -> iride (#iride, old #diana redirects). Needs platform 0.109.0 with Iride on.
   // V6.120.0: Administration > Avvisi shows who read each notice (04e9e, admin only). Needs platform 0.107.0 (avvisi-elenco).
   // V6.119.0: Administration > Annunci e sito > Sito (04e9zc-admin-sito.js, admin only, read only). Needs platform 0.106.0 (action sito-stato).
   // V6.118.0: Administration > Persone e accessi > Permessi della segreteria (04e9zb-admin-permessi.js, admin only); the segreteria menu follows the saved permissions. Needs platform 0.105.0 (actions permessi-leggi, permessi-salva).
@@ -8062,7 +8063,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(s === 'admin') { if(S.adm === 'moduli') caricaAlbero(true); else if(S.adm === 'avvisi') caricaAvvisi(true); else if(S.adm === 'bp') bpAdmCarica(true); else if(S.adm === 'studio') stuaApri(true); else if(S.adm === 'strumenti') struApri(true); else if(S.adm === 'precompila') preAdmApri(true); else if(S.adm === 'vps') vpsApri(true); else if(S.adm === 'utenti') caricaAccessiNativi(true); else if(S.adm === 'interruttori') caricaInterruttori(true); else caricaAdm(S.adm); }       // V6.8.5: «Moduli compilabili» riprova l'albero (e la scelta)
     else if(s === 'impostazioni') caricaImp();
     else if(s === 'campagne') caricaCamp();
-    else if(s === 'diana') dgRiprova();
+    else if(s === 'iride') dgRiprova();
   }
 
   /* =========================================================
@@ -8110,7 +8111,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   }
   function closeModals(){
     $$('.modal-bg').forEach(function(m){ m.hidden = true; });
-    if(typeof avvisoDianaChiuso === 'function') avvisoDianaChiuso();       // V6.7.2: finestra degli avvisi di Diana chiusa in qualunque modo = vista per questa sessione
+    if(typeof avvisoIrideChiuso === 'function') avvisoIrideChiuso();       // V6.7.2: finestra degli avvisi di Diana chiusa in qualunque modo = vista per questa sessione
     if(ultimoFuoco && ultimoFuoco.focus){ try { ultimoFuoco.focus(); } catch(e){} }
     ultimoFuoco = null;
   }
@@ -8153,9 +8154,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var NAV = [['oggi', 'Oggi', 'calendar'], ['richieste', 'Richieste', 'inbox'], ['immobili', 'Immobili', 'home'],
              ['documenti', 'Documenti', 'folder'], ['strumenti', 'Strumenti AI', 'sparkles'], ['marketing', 'Marketing', 'megaphone'],
              ['altro', 'Altro', 'more']];
-  var SECS = ['oggi', 'richieste', 'immobili', 'documenti', 'strumenti', 'marketing', 'altro', 'impostazioni', 'campagne', 'admin', 'diana'];
+  var SECS = ['oggi', 'richieste', 'immobili', 'documenti', 'strumenti', 'marketing', 'altro', 'impostazioni', 'campagne', 'admin', 'iride'];
   var STR_SUB = ['precompila', 'render', 'assistente', 'bp', 'studio'];
-  var STR_TITOLI = { '':'Strumenti AI', precompila:'Precompila con AI', render:'Render rustici', assistente:'Diana Assistant', bp:'Business plan', studio:'Study Assistant' };
+  var STR_TITOLI = { '':'Strumenti AI', precompila:'Precompila con AI', render:'Render rustici', assistente:'Iride Assistant', bp:'Business plan', studio:'Study Assistant' };
   var MK_SUB = ['brochure', 'vetrine', 'campagne'];
   var MK_TITOLI = { '':'Marketing', brochure:'Brochure', vetrine:'Vetrine', campagne:'Campagne' };
   var RE_ID = /^(RC|OM|CG|VA|TE)-\d{4,6}$/;
@@ -8167,23 +8168,26 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
       return H`<button class="bt-item" type="button" data-act="go" data-h="${n[0]}" data-s="${n[0]}">${ic(n[2], 22)}<span>${n[1]}</span>${n[0] === 'richieste' ? raw('<span class="bdg" data-b="rq" hidden></span>') : ''}</button>`;
     }));
   }
+  // V6.121.0: old #diana addresses go to #iride
+  function hashIride(h){ var m = /^#diana(\/.*)?$/.exec(String(h || '')); return m ? '#iride' + (m[1] || '') : ''; }
   function go(h){ if(location.hash === '#' + h) route(); else location.hash = h; }
   function route(){
     closePops();
-    var parts = (location.hash.slice(1) || 'oggi').split('/'), sec = parts[0], sub = '';
+    var hi = hashIride(location.hash); if(hi){ try { history.replaceState(null, '', hi); } catch(e){} }
+    var parts = ((hi || location.hash).slice(1) || 'oggi').split('/'), sec = parts[0], sub = '';
     try { sub = decodeURIComponent(parts[1] || ''); } catch(e){}
     if(SECS.indexOf(sec) < 0) sec = 'oggi';
     // V6.23.0: old addresses
-    if(sec === 'diana' && sub === 'interruttori'){ try { history.replaceState(null, '', '#diana/limiti'); } catch(e){} sub = 'limiti'; }
-    if(sec === 'diana' && sub === 'moduli'){ try { history.replaceState(null, '', '#admin/precompila'); } catch(e){} sec = 'admin'; sub = 'precompila'; }
+    if(sec === 'iride' && sub === 'interruttori'){ try { history.replaceState(null, '', '#iride/limiti'); } catch(e){} sub = 'limiti'; }
+    if(sec === 'iride' && sub === 'moduli'){ try { history.replaceState(null, '', '#admin/precompila'); } catch(e){} sec = 'admin'; sub = 'precompila'; }
     // V6.26.0: old addresses of the Brochure and of Campagne
     if(sec === 'strumenti' && sub === 'brochure'){ try { history.replaceState(null, '', '#marketing/brochure'); } catch(e){} sec = 'marketing'; }
     if(sec === 'campagne'){ try { history.replaceState(null, '', '#marketing/campagne'); } catch(e){} }
     if(sec === 'marketing' && sub === 'campagne'){ sec = 'campagne'; sub = ''; }
     if(sec === 'marketing' && MK_SUB.indexOf(sub) < 0) sub = '';
     if(sec === 'admin' && !staff()){ sec = 'oggi'; sub = ''; }
-    if(sec === 'diana' && !(U && U.ruolo === 'admin')){ sec = 'oggi'; sub = ''; }          // V6.7: Gestione Diana Assistant solo per l'admin (il cancello lo verifica comunque a ogni chiamata)
-    if(sec === 'diana' && DG_TAB_ID.indexOf(sub) < 0) sub = GD.tab;
+    if(sec === 'iride' && !(U && U.ruolo === 'admin')){ sec = 'oggi'; sub = ''; }          // V6.7: Gestione Diana Assistant solo per l'admin (il cancello lo verifica comunque a ogni chiamata)
+    if(sec === 'iride' && DG_TAB_ID.indexOf(sub) < 0) sub = GD.tab;
     if(sec === 'impostazioni' || sec === 'campagne') sub = '';
     // Impostazioni con modifiche non salvate: non si esce senza chiedere
     if(S.sec === 'impostazioni' && sec !== 'impostazioni' && impSporco()){
@@ -8197,11 +8201,11 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(sec === 'documenti' && sub === 'compila' && !DOC.compile) sub = '';
     if(sec === 'documenti' && sub === 'vedi' && !DOC.view) sub = '';          // V6.10.0: no viewer without a document
     if(sec === 'strumenti' && STR_SUB.indexOf(sub) < 0) sub = '';
-    if(S.sec === 'diana' && sec !== 'diana' && dgSporco() && !window.confirm('Hai modifiche non salvate in Gestione Diana Assistant. Esco senza salvare?')){
-      try { history.replaceState(null, '', '#diana' + (GD.tab ? '/' + GD.tab : '')); } catch(e){}
+    if(S.sec === 'iride' && sec !== 'iride' && dgSporco() && !window.confirm('Hai modifiche non salvate in Gestione Iride Assistant. Esco senza salvare?')){
+      try { history.replaceState(null, '', '#iride' + (GD.tab ? '/' + GD.tab : '')); } catch(e){}
       return;
     }
-    if(sec !== 'diana') GD.da = '';                                                       // V6.7.2: l'origine di Gestione Diana vale solo finche' si resta li' (si azzera QUI, a navigazione avvenuta: con «Annulla» al dialogo resta)
+    if(sec !== 'iride') GD.da = '';                                                       // V6.7.2: l'origine di Gestione Diana vale solo finche' si resta li' (si azzera QUI, a navigazione avvenuta: con «Annulla» al dialogo resta)
     if(avvisiAperti() && !(sec === 'strumenti' && sub === 'assistente')) closeModals();    // V6.7.2: lasciata la chat (Indietro del telefono, link): la finestra degli avvisi si chiude
     var cambiata = sec !== S.sec, eraChat = S.sec === 'strumenti' && S.sub === 'assistente';
     S.sec = sec; S.sub = sub;
@@ -8241,8 +8245,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
-    if(sec === 'diana') dgApri(sub);
-    if(sec === 'strumenti') dianaCarica();                // V6.7: nome, testo legale, domande e interruttori di Diana Assistant (una volta ogni 10 minuti al massimo)
+    if(sec === 'iride') dgApri(sub);
+    if(sec === 'strumenti'){ dianaCarica(); irideCarica(); }                // V6.7: nome, testo legale, domande e interruttori di Diana Assistant (una volta ogni 10 minuti al massimo)
     if(sec === 'marketing') dianaCarica();                // V6.26.0: stato della card Brochure
     if(sec === 'richieste' && sub && !trova(sub) && RQ.ok) cercaPerId(sub);
     if(sec === 'strumenti' && sub === 'assistente' && !eraChat){ AI.segui = true; chatApri(); }     // V6.6: cronologia dal cancello (prima la copia sul dispositivo)
@@ -8263,14 +8267,14 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   }
   function ridisegna(){ if(!appEl.hidden) renderAuto(); }
   function renderCorrente(){
-    var f = { oggi:renderOggi, richieste:renderRichieste, immobili:renderImmobili, documenti:renderDocumenti, admin:renderAdmin, altro:renderAltro, strumenti:renderStrumenti, marketing:renderMarketing, impostazioni:renderImpostazioni, campagne:renderCampagne, diana:renderDiana }[S.sec];
+    var f = { oggi:renderOggi, richieste:renderRichieste, immobili:renderImmobili, documenti:renderDocumenti, admin:renderAdmin, altro:renderAltro, strumenti:renderStrumenti, marketing:renderMarketing, impostazioni:renderImpostazioni, campagne:renderCampagne, iride:renderIride }[S.sec];
     if(f) f();
     aggiornaBarre();
   }
   function aggiornaBarre(){
     var sec = S.sec, sub = S.sub;
-    $$('#tcag-mainnav .nv-item').forEach(function(b){ b.removeAttribute('aria-current'); if(b.getAttribute('data-s') === (sec === 'campagne' ? 'marketing' : sec === 'diana' ? 'altro' : sec)) b.setAttribute('aria-current', 'page'); });
-    var bsec = sec === 'campagne' ? 'marketing' : (sec === 'strumenti' || sec === 'diana') ? 'altro' : sec;
+    $$('#tcag-mainnav .nv-item').forEach(function(b){ b.removeAttribute('aria-current'); if(b.getAttribute('data-s') === (sec === 'campagne' ? 'marketing' : sec === 'iride' ? 'altro' : sec)) b.setAttribute('aria-current', 'page'); });
+    var bsec = sec === 'campagne' ? 'marketing' : (sec === 'strumenti' || sec === 'iride') ? 'altro' : sec;
     $$('#tcag-bottomnav .bt-item').forEach(function(b){ b.removeAttribute('aria-current'); if(b.getAttribute('data-s') === bsec) b.setAttribute('aria-current', 'page'); });
     var n = nonAperte().length;
     $$('[data-b=rq]').forEach(function(b){ b.textContent = n; b.hidden = !n; });
@@ -8288,9 +8292,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(sec === 'admin') g('gear').setAttribute('aria-current', 'page'); else g('gear').removeAttribute('aria-current');
     var da = staff() ? contatoriVista().daAssegnare : null, ba = g('b-assegna');
     ba.textContent = da || 0; ba.hidden = !da;
-    var titoli = { oggi:'Oggi', richieste: sub ? sub + ' | Scheda richiesta' : 'Richieste', immobili:'Immobili', documenti: sub === 'compila' ? 'Compila modulo' : sub === 'vedi' ? 'Visualizza' : 'Documenti', strumenti: STR_TITOLI[sub] || 'Strumenti AI', marketing: MK_TITOLI[sub] || 'Marketing', altro:'Altro', impostazioni:'Impostazioni', campagne:'Campagne', admin:'Amministrazione', diana:'Gestione Diana Assistant' };
+    var titoli = { oggi:'Oggi', richieste: sub ? sub + ' | Scheda richiesta' : 'Richieste', immobili:'Immobili', documenti: sub === 'compila' ? 'Compila modulo' : sub === 'vedi' ? 'Visualizza' : 'Documenti', strumenti: STR_TITOLI[sub] || 'Strumenti AI', marketing: MK_TITOLI[sub] || 'Marketing', altro:'Altro', impostazioni:'Impostazioni', campagne:'Campagne', admin:'Amministrazione', iride:'Gestione Iride' };
     g('ptitle').textContent = titoli[sec];
-    var back = (sec === 'richieste' && !!sub) || (sec === 'documenti' && sub === 'compila') || (sec === 'documenti' && sub === 'vedi') || sec === 'strumenti' || (sec === 'marketing' && !!sub) || sec === 'admin' || sec === 'impostazioni' || sec === 'campagne' || sec === 'diana';
+    var back = (sec === 'richieste' && !!sub) || (sec === 'documenti' && sub === 'compila') || (sec === 'documenti' && sub === 'vedi') || sec === 'strumenti' || (sec === 'marketing' && !!sub) || sec === 'admin' || sec === 'impostazioni' || sec === 'campagne' || sec === 'iride';
     g('ph-back').hidden = !back; g('ph-logo').hidden = back;
   }
   function indietro(){
@@ -8298,7 +8302,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(S.sec === 'documenti') go('documenti');
     else if(S.sec === 'strumenti') go(S.sub ? 'strumenti' : 'altro');
     else if(S.sec === 'marketing') go(S.sub ? 'marketing' : 'oggi');
-    else if(S.sec === 'diana') go(GD.da || 'altro');               // V6.7.2: da Impostazioni/Amministrazione/chat si torna li'; da Altro, ad Altro
+    else if(S.sec === 'iride') go(GD.da || 'altro');               // V6.7.2: da Impostazioni/Amministrazione/chat si torna li'; da Altro, ad Altro
     else if(S.sec === 'campagne') go('marketing');
     else go('oggi');
   }
@@ -12098,8 +12102,8 @@ function cmpTogli(id){
      =========================================================
      Rotte: #strumenti, #strumenti/precompila, #strumenti/render, #strumenti/assistente.
      Precompila e' una pagina "in arrivo" (nessuna chiamata di rete). Render (V6.5) e' in 04e4b-render.js.
-     L'Assistente parla col cancello AI (indirizzo dalla pagina riservata, mai
-     scritto qui): POST con "Authorization: Bearer <sessione del portale>" e
+     L'Assistente parla con Iride (sulla VPS, indirizzo dalla pagina riservata) oppure, senza Iride, col cancello AI
+     (stesso indirizzo di sempre): POST con "Authorization: Bearer <sessione del portale>" e
      {"message": testo, "stream": true}. La risposta arriva a pezzi (SSE formato
      OpenAI). Il testo dell'AI e' NON fidato: si scrive solo con nodi DOM creati a
      mano (mai innerHTML), link solo https con l'host sempre scritto accanto. */
@@ -12116,7 +12120,7 @@ function cmpTogli(id){
       var rOff = dianaRenderSpento();         // V6.7: l'admin puo' spegnere il Render (manutenzione): il riquadro lo dice
       tr.textContent = rOff ? 'In manutenzione' : 'Attivo'; tr.classList.toggle('ok', !rOff);
     }
-    ritocchiHubDiana();
+    ritocchiHubIride();
     ritocchiHubBp();
     ritocchiHubStudio();
     preStrumenti();                       // V6.8: il riquadro Precompila dice «Attivo» quando l'admin accende lo strumento
@@ -12126,30 +12130,31 @@ function cmpTogli(id){
     if(sub === 'studio') renderStudio();
   }
 
-  /* ---------- DIANA ASSISTANT: nome, testo legale, guida, benvenuto, domande, interruttori (V6.7, CONTRATTO-V6.7 par. 6.2 e 9.1) ----------
-     Arrivano dal cancello (GET /ai/diana/impostazioni, con la sessione) e li scrive l'admin dalla pagina "Gestione Diana Assistant".
-     I valori predefiniti sono QUI e sono identici a quelli approvati da Oscar: senza risposta del cancello (cancello 1.4.0, fuori rete) la chat
+  /* ---------- IRIDE ASSISTANT: nome, testo legale, guida, benvenuto, domande, interruttori (V6.7, CONTRATTO-V6.7 par. 6.2 e 9.1) ----------
+     Arrivano dal cancello (GET /ai/diana/impostazioni, con la sessione) e li scrive l'admin dalla pagina "Gestione Iride Assistant".
+     V6.121.0: con Iride attivo (IRIDE_URL) la chat e le impostazioni del testo vengono da Iride (GET <iride>/../ai/iride/impostazioni).
+     I valori predefiniti sono QUI e sono identici a quelli approvati da Oscar: senza risposta (fuori rete) la chat
      si vede lo stesso, col testo legale approvato. Tutto il testo che arriva dal server e' DATO: si scrive solo con renderSicuro()/textContent. */
-  var DIANA_NOME = 'Diana Assistant';
-  var DIANA_MANUT = 'Diana Assistant è in manutenzione: riprova più tardi.';
-  var DIANA_RENDER_MANUT = 'Il Render è in manutenzione: riprova più tardi.';
-  var DIANA_BENV = { titolo:'Chiedimi qualcosa', testo:"Sono Diana Assistant. Rispondo con i documenti dell'agenzia. Scrivi una domanda oppure toccane una." };
+  var IRIDE_NOME = 'Iride Assistant';
+  var IRIDE_MANUT = 'Iride Assistant è in manutenzione: riprova più tardi.';
+  var RENDER_MANUT = 'Il Render è in manutenzione: riprova più tardi.';
+  var IRIDE_BENV = { titolo:'Chiedimi qualcosa', testo:"Sono Iride Assistant. Rispondo con i documenti dell'agenzia. Scrivi una domanda oppure toccane una." };
   // TESTO LEGALE APPROVATO DA OSCAR (09/10/2026): si usa parola per parola, mai riscritto. Le 4 righe vanno a capo con \n.
-  var DIANA_LEGALE = [
-    "🔒 **Diana Assistant lavora su un server dell'agenzia, in sede.** Domande e documenti **non vengono mandati a servizi esterni** e non servono ad addestrare altre AI.",
+  var IRIDE_LEGALE = [
+    "🔒 **Iride Assistant lavora su un server dell'agenzia, in sede.** Domande e documenti **non vengono mandati a servizi esterni** e non servono ad addestrare altre AI.",
     "🤖 **Stai parlando con un'intelligenza artificiale** (obbligo di trasparenza dell'AI Act europeo, art. 50, in vigore dal 2 agosto 2026).",
     "✅ Risponde solo con i documenti dell'agenzia: **controlla sempre** le risposte importanti. Non sostituisce il notaio, il commercialista o l'avvocato.",
     "👤 Scrivi i dati dei clienti **solo se servono** (GDPR)."
   ].join('\n');
   // RIGA OBBLIGATORIA (AI Act art. 50): fissa nel codice, l'admin non la puo' togliere ne' cambiare (il cancello 1.5.0 la richiede nel testo e la pagina la rimette se manca)
-  var DIANA_AI_RIGA = "🤖 **Stai parlando con un'intelligenza artificiale** (obbligo di trasparenza dell'AI Act europeo, art. 50, in vigore dal 2 agosto 2026).";
-  function dianaHaRigaAi(t){ return String(t || '').split('\n').some(function(r){ return r.trim() === DIANA_AI_RIGA; }); }
-  var DIANA_GUIDA_TITOLO = 'Come funziona';
+  var IRIDE_AI_RIGA = "🤖 **Stai parlando con un'intelligenza artificiale** (obbligo di trasparenza dell'AI Act europeo, art. 50, in vigore dal 2 agosto 2026).";
+  function irideHaRigaAi(t){ return String(t || '').split('\n').some(function(r){ return r.trim() === IRIDE_AI_RIGA; }); }
+  var IRIDE_GUIDA_TITOLO = 'Come funziona';
   /* V6.8.2: questo testo e' IDENTICO a quello approvato che il cancello serve (e che il finto cancello delle prove ripete riga per riga). Misurato (prova diana-gestione-accessi): con una frase diversa
-     in questo elenco, entrando in Gestione > Testi e uscendo compare «Hai modifiche non salvate in Gestione Diana Assistant. Esco senza salvare?» senza che l'admin abbia toccato niente.
+     in questo elenco, entrando in Gestione > Testi e uscendo compare «Hai modifiche non salvate in Gestione Iride Assistant. Esco senza salvare?» senza che l'admin abbia toccato niente.
      NON cambiarlo da solo: va cambiato insieme al testo del cancello. */
-  var DIANA_GUIDA = [
-    '**Cosa fa Diana Assistant**',
+  var IRIDE_GUIDA = [
+    '**Cosa fa Iride Assistant**',
     '- Ti aiuta a trovare moduli, procedure e regole dell\'agenzia.',
     '- Risponde solo con i documenti caricati dall\'amministrazione.',
     '- Ti dice da quale documento ha preso la risposta (riga «Fonte»).',
@@ -12167,13 +12172,13 @@ function cmpTogli(id){
     '3. Se è importante, controlla sul documento originale.',
     '',
     '**Pulsanti**',
-    '- **Nuova conversazione**: Diana riparte da zero e dimentica quello che vi siete detti.',
-    '- **Cancella cronologia**: toglie i messaggi da telefono e computer. Diana però li ricorda ancora.',
+    '- **Nuova conversazione**: Iride riparte da zero e dimentica quello che vi siete detti.',
+    '- **Cancella cronologia**: toglie i messaggi da telefono e computer. Iride però li ricorda ancora.',
     '- **Copia**: sotto ogni risposta, copia il testo.',
     '- **Riprova**: sotto l\'ultima risposta, rifà la domanda se la risposta non va bene.',
     '',
     '**Consigli**',
-    '- Se Diana non capisce, riscrivi la domanda con altre parole.',
+    '- Se Iride non capisce, riscrivi la domanda con altre parole.',
     '- Se non trova niente, chiedi all\'amministrazione: forse il documento non è ancora stato caricato.',
     '- Scrivi i dati dei clienti solo se servono.',
     '- L\'amministrazione può mettere un limite di domande al giorno: si contano le domande di ogni agente, non cosa scrivi.',
@@ -12181,6 +12186,17 @@ function cmpTogli(id){
   ].join('\n');
   var DI_TTL_MS = 10 * 60 * 1000;
   var DI = { dati:null, ok:false, vol:null, agg:0, vecchio:false };
+  // V6.121.0: Iride Assistant on the VPS (data-tcag-iride-url); '' = the chat stays on AI_URL
+  var IRIDE_URL = '';
+  var IR = { dati:null, ok:false, vol:null, agg:0, err:'' };
+  function indirizzoIride(valore, host, origin){
+    var v = typeof valore === 'string' ? valore : '', u = '';
+    try { var uu = new URL(v); if(uu.protocol === 'https:' && !uu.username && !uu.password && v.length <= 300) u = uu.href; } catch(e){}
+    return u ? aiSuIndirizzoProva(u, host, origin) : '';
+  }
+  function assistenteUrl(){ return IRIDE_URL || AI_URL; }
+  function irideImpUrl(iride){ try { return new URL(iride).origin + '/ai/iride/impostazioni'; } catch(e){ return ''; } }
+  function irideDati(){ return IRIDE_URL ? IR.dati : DI.dati; }
   // testo del server: solo stringhe, senza caratteri di controllo (a capo e tabulazioni restano), lunghezza massima
   function dianaStr(x, max){ return typeof x === 'string' ? x.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max) : ''; }
   function dianaInt(x, min, max, def){ var n = Math.floor(Number(x)); return isFinite(n) && n >= min && n <= max ? n : def; }
@@ -12192,45 +12208,52 @@ function cmpTogli(id){
     var ma = j.materiali && typeof j.materiali === 'object' ? j.materiali : {}, mp = ma.persona && typeof ma.persona === 'object' ? ma.persona : {}, mg = ma.agenzia && typeof ma.agenzia === 'object' ? ma.agenzia : {};
     var dom = (Array.isArray(j.domande) ? j.domande : []).map(function(d){ return dianaStr(d, 120); }).filter(Boolean).slice(0, 8);
     return {
-      nome: dianaStr(j.nome, 40) || DIANA_NOME,
+      nome: dianaStr(j.nome, 40),
       assistente: { attivo: as.attivo !== false, messaggio: dianaStr(as.messaggio, 300) },
       render: { attivo: rn.attivo !== false, messaggio: dianaStr(rn.messaggio, 300) },
       bp: { attivo: (j.bp && j.bp.attivo) === true, messaggio: dianaStr(j.bp && j.bp.messaggio, 300) },
       studio: { attivo: (j.studio && j.studio.attivo) === true, messaggio: dianaStr(j.studio && j.studio.messaggio, 300) },
       brochure: { attivo: !(j.brochure && j.brochure.attivo === false), messaggio: dianaStr(j.brochure && j.brochure.messaggio, 300) },
       materiali: { persona: { nome: dianaStr(mp.nome, 120), ruolo: dianaStr(mp.ruolo, 120), telefono: dianaStr(mp.telefono, 120), email: dianaStr(mp.email, 120) }, agenzia: { nome: dianaStr(mg.nome, 120), indirizzo: dianaStr(mg.indirizzo, 120), telefono: dianaStr(mg.telefono, 120), email: dianaStr(mg.email, 120), sito: dianaStr(mg.sito, 120) } },
-      benvenuto: { titolo: dianaStr(be.titolo, 60) || DIANA_BENV.titolo, testo: dianaStr(be.testo, 300) || DIANA_BENV.testo },
+      benvenuto: { titolo: dianaStr(be.titolo, 60), testo: dianaStr(be.testo, 300) },
       domande: dom,
-      testi: { avviso_legale: dianaStr(te.avviso_legale, 1200) || DIANA_LEGALE, guida_titolo: dianaStr(te.guida_titolo, 60) || DIANA_GUIDA_TITOLO, guida: dianaStr(te.guida, 4000) || DIANA_GUIDA },
+      testi: { avviso_legale: dianaStr(te.avviso_legale, 1200), guida_titolo: dianaStr(te.guida_titolo, 60), guida: dianaStr(te.guida, 4000) },
       limiti: { domande_giorno: dianaInt(li.domande_giorno, 0, 500, -1), render_giorno: dianaInt(li.render_giorno, 0, 100, -1) },       // V6.7.1: 0 = senza limite (cancello 1.5.1); la pagina dell'agente non mostra contatori e non blocca: a fermare e' solo il cancello
       oggi: { domande: dianaInt(og.domande, 0, 100000, 0), render: dianaInt(og.render, 0, 100000, 0) }
     };
   }
-  function dianaNome(){ return DI.dati ? DI.dati.nome : DIANA_NOME; }
-  function dianaLegale(){
-    var t = DI.dati ? DI.dati.testi.avviso_legale : DIANA_LEGALE;
-    if(dianaHaRigaAi(t)) return t;
+  // i valori che la chat mostra: quelli di Iride se Iride e' attivo, altrimenti quelli del cancello; senza risposta i predefiniti IRIDE_*
+  function irideNome(){ var d = irideDati(); return (d && d.nome) || IRIDE_NOME; }
+  function irideLegale(){
+    var d = irideDati(), t = (d && d.testi.avviso_legale) || IRIDE_LEGALE;
+    if(irideHaRigaAi(t)) return t;
     var r = String(t || '').split('\n').filter(function(x){ return x.trim(); });   // difesa: la riga sull'AI c'e' SEMPRE (seconda, come nel testo approvato)
-    r.splice(Math.min(1, r.length), 0, DIANA_AI_RIGA); return r.join('\n');
+    r.splice(Math.min(1, r.length), 0, IRIDE_AI_RIGA); return r.join('\n');
   }
-  function dianaGuida(){ return DI.dati ? DI.dati.testi.guida : DIANA_GUIDA; }
-  function dianaGuidaTitolo(){ return DI.dati ? DI.dati.testi.guida_titolo : DIANA_GUIDA_TITOLO; }
-  function dianaBenvenuto(){ return DI.dati ? DI.dati.benvenuto : DIANA_BENV; }
-  // domande suggerite: quelle dell'admin (cancello) se ci sono, altrimenti quelle della pagina riservata, altrimenti le 4 di base
-  function dianaDomande(){ return DI.dati && DI.dati.domande.length ? DI.dati.domande : AI_DOMANDE; }
-  function dianaAssistenteSpento(){ return !!DI.dati && !DI.dati.assistente.attivo; }
-  function dianaMessaggioSpento(){ return (DI.dati && DI.dati.assistente.messaggio) || DIANA_MANUT; }
+  function irideGuida(){ var d = irideDati(); return (d && d.testi.guida) || IRIDE_GUIDA; }
+  function irideGuidaTitolo(){ var d = irideDati(); return (d && d.testi.guida_titolo) || IRIDE_GUIDA_TITOLO; }
+  function irideBenvenuto(){ var d = irideDati(); return { titolo: (d && d.benvenuto.titolo) || IRIDE_BENV.titolo, testo: (d && d.benvenuto.testo) || IRIDE_BENV.testo }; }
+  // domande suggerite: quelle dell'admin (cancello o Iride) se ci sono, altrimenti quelle della pagina riservata, altrimenti le 4 di base
+  function irideDomande(){ var d = irideDati(); return d && d.domande.length ? d.domande : AI_DOMANDE; }
+  function irideSpenta(){ var d = irideDati(); return !!d && !d.assistente.attivo; }
+  function irideMessaggioSpento(){ var d = irideDati(); return (d && d.assistente.messaggio) || IRIDE_MANUT; }
   function dianaRenderSpento(){ return !!DI.dati && !DI.dati.render.attivo; }
-  function dianaMessaggioRender(){ return (DI.dati && DI.dati.render.messaggio) || DIANA_RENDER_MANUT; }
+  function dianaMessaggioRender(){ return (DI.dati && DI.dati.render.messaggio) || RENDER_MANUT; }
   function dianaApplica(j, t){
     DI.dati = dianaPulita(j); DI.ok = true; DI.agg = t || Date.now();
-    STR_TITOLI.assistente = DI.dati.nome;
+    assistenteRidisegna();
+  }
+  function irideApplica(j, t){ IR.dati = dianaPulita(j); IR.ok = true; IR.err = ''; IR.agg = t || Date.now(); assistenteRidisegna(); }
+  // quello che si vede dell'assistente (nome, avviso, chat, barra, scheda Strumenti) dopo un arrivo di dati
+  function assistenteRidisegna(){
+    STR_TITOLI.assistente = irideNome();
     disegnaRigaAi(); if(AI.avvisiAperti) disegnaLegale();          // V6.7.2: nome e testo dell'admin arrivati a finestra gia' aperta
     if(S.sec === 'strumenti'){ if(g('as-log')){ disegnaChat(); aggiornaFormAi(); } if(typeof renderStrumenti === 'function') renderStrumenti(); if(typeof aggiornaRender === 'function' && g('ren-stato')) aggiornaRender(); }
     if(S.sec === 'marketing' && typeof renderMarketing === 'function') renderMarketing();
     if(!appEl.hidden) aggiornaBarre();
   }
   function dianaCarica(forza){
+    irideCarica(forza);                                             // V6.121.0: con Iride attivo le sue impostazioni (il resto arriva dal cancello)
     if(DI.vol || !AI_URL || !sessione) return DI.vol;
     if(!forza && DI.ok && Date.now() - DI.agg < DI_TTL_MS) return;
     var url = ''; try { url = new URL(AI_URL).origin + '/ai/diana/impostazioni'; } catch(e){ return; }
@@ -12255,6 +12278,28 @@ function cmpTogli(id){
       .then(function(){ clearTimeout(timer); DI.vol = null; });
     return DI.vol;
   }
+  // impostazioni di Iride (V6.121.0): solo con IRIDE_URL; niente cache sul dispositivo; un 401 chiude la sessione come sempre
+  function irideCarica(forza){
+    if(!IRIDE_URL) return;
+    if(IR.vol || !sessione) return IR.vol;
+    if(!forza && IR.ok && Date.now() - IR.agg < DI_TTL_MS) return;
+    var url = irideImpUrl(IRIDE_URL);
+    if(!url) return;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 15000) : 0;
+    IR.vol = fetch(url, { headers:{ 'Authorization':'Bearer ' + sessione.s }, signal: ctl ? ctl.signal : undefined })
+      .then(function(risp){
+        if(risp.status === 401){ esci('La sessione è scaduta: accedi di nuovo.'); return null; }
+        if(!risp.ok) throw new Error('HTTP ' + risp.status);
+        return risp.json();
+      })
+      .then(function(j){
+        if(j && typeof j === 'object' && j.ok !== false) irideApplica(j, Date.now());
+      })
+      .catch(function(e){ IR.err = String((e && e.message) || 'errore').slice(0, 80); })      // restano i testi predefiniti: nessun ripiego sul cancello
+      .then(function(){ clearTimeout(timer); IR.vol = null; });
+    return IR.vol;
+  }
   // il cancello ha risposto 503 "manutenzione": l'interruttore e' spento anche se la pagina non lo sapeva ancora
   function dianaSegnaSpento(chi, testo){
     var base = DI.dati || dianaPulita({});
@@ -12262,11 +12307,18 @@ function cmpTogli(id){
     DI.dati = base; DI.ok = true;
     if(chi === 'assistente' && g('as-log')){ aggiornaFormAi(); }
   }
-  function ritocchiHubDiana(){
+  function irideSegnaSpento(testo){
+    if(!IRIDE_URL){ dianaSegnaSpento('assistente', testo); return; }
+    var base = IR.dati || dianaPulita({});
+    base.assistente = { attivo:false, messaggio: dianaStr(testo, 300) };
+    IR.dati = base; IR.ok = true;
+    if(g('as-log')) aggiornaFormAi();
+  }
+  function ritocchiHubIride(){
     var t = $('#tcag-str-hub [data-h="strumenti/assistente"]');
     if(!t) return;
-    var nm = $('.hub-t', t), so = $('.soon', t), off = dianaAssistenteSpento();
-    if(nm && nm.textContent !== dianaNome()) nm.textContent = dianaNome();
+    var nm = $('.hub-t', t), so = $('.soon', t), off = irideSpenta();
+    if(nm && nm.textContent !== irideNome()) nm.textContent = irideNome();
     if(so){ so.textContent = off ? 'In manutenzione' : 'Attivo'; so.classList.toggle('ok', !off); }
   }
   // V6.16.1: every hub card added by the code goes through here, so it always has its icon
@@ -12429,7 +12481,8 @@ function cmpTogli(id){
      V6.6 (CONTRATTO-V6.6 par. 2.1 e 6): la conversazione sta sul cancello, per utente: stesso testo su telefono e computer.
      GET <cancello>/cronologia all'apertura e ogni 8 s a chat aperta (con ?rev=: risposta leggera se non e' cambiato niente);
      POST /nuova (l'assistente riparte da zero), POST /cancella (cancella i messaggi, l'assistente li ricorda ancora).
-     Se il cancello e' quello vecchio (1.3.0, la cronologia risponde 404) tutto resta come nella V6.5: solo su questo schermo. */
+     Se il cancello e' quello vecchio (1.3.0, la cronologia risponde 404) tutto resta come nella V6.5: solo su questo schermo.
+     V6.121.0: la chat parla con assistenteUrl() (Iride se c'e', altrimenti il cancello). */
   var AI = { msgs:[], stato:'pronto', ctl:null, timer:0, tick:0, t0:0, ultima:'', pend:0, ultimoRender:0, scaduto:false, cur:null,
     conv:'', rev:0, srv:null, remoto:false, remotoDa:0, caricata:false, daCache:false, sync:null, ultimoSync:0, conferma:'', lavoro:false, poll:0,
     segui:true, gesto:0, raf:0, sig:'', lenCur:-1, nuovi:false, giu:0, kbT:0,
@@ -12533,10 +12586,10 @@ function cmpTogli(id){
           <div class="as-riga" id="tcag-as-riga"></div>
           <p class="as-lim" id="tcag-as-lim" role="alert" hidden></p>
           <div class="as-form">
-            <textarea id="tcag-as-q" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Scrivi la tua domanda..." aria-label="La tua domanda a Diana Assistant"></textarea>
+            <textarea id="tcag-as-q" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Scrivi la tua domanda..." aria-label="La tua domanda a Iride Assistant"></textarea>
             <button class="btn pri" type="button" id="tcag-as-send" data-act="ai-invia">Invia</button>
           </div>
-          <div class="as-ai" id="tcag-as-ai" role="note" aria-label="Avviso su Diana Assistant"><span class="as-ai-t" id="tcag-as-ai-t">🤖 Diana è un'intelligenza artificiale</span><span class="as-ai-s" aria-hidden="true"> · </span><button class="as-ai-b" type="button" id="tcag-as-avvisi" data-act="ai-avvisi" aria-haspopup="dialog">Avvisi</button></div>
+          <div class="as-ai" id="tcag-as-ai" role="note" aria-label="Avviso su Iride Assistant"><span class="as-ai-t" id="tcag-as-ai-t">🤖 Iride è un'intelligenza artificiale</span><span class="as-ai-s" aria-hidden="true"> · </span><button class="as-ai-b" type="button" id="tcag-as-avvisi" data-act="ai-avvisi" aria-haspopup="dialog">Avvisi</button></div>
           <span class="sr" id="tcag-as-sr" role="status" aria-live="polite"></span>
         </div>
         <aside class="card as-side"><div class="as-side-h"><h2>Domande suggerite</h2><button class="as-side-x" type="button" data-act="ai-side-off" aria-label="Nascondi le domande suggerite">✕</button></div><div id="tcag-as-sugg"></div></aside>
@@ -12558,7 +12611,7 @@ function cmpTogli(id){
       else window.addEventListener('resize', function(){ if(AI.segui && inChat()) scorriFondo(); });
       // a chat aperta e scheda visibile: controllo leggero della cronologia (4 s mentre un altro dispositivo fa rispondere l'assistente, altrimenti 8 s)
       if(!AI.poll) AI.poll = setInterval(function(){
-        if(!inChat() || document.hidden || appEl.hidden || !AI_URL || occupata() || AI.srv === false) return;
+        if(!inChat() || document.hidden || appEl.hidden || !assistenteUrl() || occupata() || AI.srv === false) return;
         if(Date.now() - AI.ultimoSync >= (AI.remoto ? AI_SYNC_REMOTO_MS : AI_SYNC_MS) - 100) caricaCronologia();
       }, 2000);
     }
@@ -12566,12 +12619,12 @@ function cmpTogli(id){
   }
   function cresciCasella(q){ q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 136) + 'px'; if(AI.segui && inChat()) scorriFondo(); }
   function limAi(testo){ var l = g('as-lim'); if(!l) return; l.textContent = testo || ''; l.hidden = !testo; }
-  /* ---------- AVVISI DI DIANA (V6.7.2, richiesta di Oscar 10/10/2026: "la scritta sull'AI e' troppo invasiva") ----------
+  /* ---------- AVVISI DI IRIDE (V6.7.2, richiesta di Oscar 10/10/2026: "la scritta sull'AI e' troppo invasiva") ----------
      Prima (V6.7) in fondo alla chat c'era il testo legale intero (4 righe, fino a 34% dell'altezza): rubava lo spazio ai messaggi.
      Adesso: 1) quando si ENTRA nella chat compare UNA volta per sessione della scheda/app (sessionStorage) una finestra con il testo legale
-     intero (approvato, NON cambiato) e il pulsante grande «Ho capito»; 2) in fondo resta SEMPRE una riga sola: «🤖 Diana è un'intelligenza
+     intero (approvato, NON cambiato) e il pulsante grande «Ho capito»; 2) in fondo resta SEMPRE una riga sola: «🤖 Iride è un'intelligenza
      artificiale · Avvisi» (Avvisi riapre la finestra). Cosi' la persona sa che parla con un'AI dalla prima interazione (AI Act, art. 50). */
-  var AVVISO_CHIAVE = 'tcag_avviso_diana';
+  var AVVISO_CHIAVE = 'tcag_avviso_iride';
   function avvisoVisto(){
     if(AI.avvisoMem) return true;
     try { return sessionStorage.getItem(AVVISO_CHIAVE) === '1'; } catch(e){ return false; }
@@ -12580,40 +12633,40 @@ function cmpTogli(id){
   function finestraAperta(){ return $$('.modal-bg').some(function(m){ return !m.hidden; }); }
   function avvisiAperti(){ return AI.avvisiAperti && !g('m-sheet').hidden; }
   // chiamata da closeModals(): la finestra si e' chiusa (Ho capito, Esc, o si e' lasciata la chat): da ora in poi e' vista
-  function avvisoDianaChiuso(){ if(!AI.avvisiAperti) return; AI.avvisiAperti = false; segnaAvvisoVisto(); }
-  // V6.7.2 revisione: nome INTERO scelto dall'admin, senza l'ultima parola «Assistant» (di partenza «Diana Assistant» -> «Diana») e senza il robot iniziale (c'e' gia' nella riga).
-  // Prima prendeva solo la prima parola: «Il tuo assistente» diventava «Il», «Dott. Diana» diventava «Dott.».
-  function dianaPrimoNome(){
-    var n = String(dianaNome() || '').replace(/^[\s\u{1F916}\uFE0F]+/u, '').replace(/\s+assistant\s*$/i, '').trim();
-    return n || 'Diana';
+  function avvisoIrideChiuso(){ if(!AI.avvisiAperti) return; AI.avvisiAperti = false; segnaAvvisoVisto(); }
+  // V6.7.2 revisione: nome INTERO scelto dall'admin, senza l'ultima parola «Assistant» (di partenza «Iride Assistant» -> «Iride») e senza il robot iniziale (c'e' gia' nella riga).
+  // Prima prendeva solo la prima parola: «Il tuo assistente» diventava «Il», «Dott. Iride» diventava «Dott.».
+  function iridePrimoNome(){
+    var n = String(irideNome() || '').replace(/^[\s\u{1F916}\uFE0F]+/u, '').replace(/\s+assistant\s*$/i, '').trim();
+    return n || 'Iride';
   }
   // riga compatta in fondo alla chat: sempre visibile, mai nascosta (nemmeno con la tastiera aperta)
   function disegnaRigaAi(){
     var t = g('as-ai-t'); if(!t) return;
-    var s = '🤖 ' + dianaPrimoNome() + " è un'intelligenza artificiale";
+    var s = '🤖 ' + iridePrimoNome() + " è un'intelligenza artificiale";
     if(t.textContent !== s) t.textContent = s;
   }
   // testo legale (approvato): ogni riga in un blocco suo; renderer sicuro (solo nodi DOM). Sta dentro la finestra (#tcag-as-legale).
   function disegnaLegale(){
     var box = g('as-legale'); if(!box) return;
-    var t = dianaLegale();
+    var t = irideLegale();
     if(box.getAttribute('data-t') === t && box.firstChild) return;
     box.setAttribute('data-t', t); box.textContent = '';
     t.split('\n').forEach(function(riga){
       if(!riga.trim()) return;
-      var d = mdEl('div'); d.className = 'as-leg-r' + (riga.trim() === DIANA_AI_RIGA ? ' as-leg-ai' : ''); d.appendChild(renderSicuro(riga)); box.appendChild(d);
+      var d = mdEl('div'); d.className = 'as-leg-r' + (riga.trim() === IRIDE_AI_RIGA ? ' as-leg-ai' : ''); d.appendChild(renderSicuro(riga)); box.appendChild(d);
     });
   }
-  function apriAvvisiDiana(){
-    var nome = dianaPrimoNome();
+  function apriAvvisiIride(){
+    var nome = iridePrimoNome();
     AI.avvisiAperti = true;
     apriFoglio(H`<h2>Cosa devi sapere su ${nome}</h2><div class="as-avvisi" id="tcag-as-legale" role="note"></div><div class="sheet-btns"><button class="btn pri big" type="button" id="tcag-as-capito" data-act="close-modal">Ho capito</button></div>`, 'Avvisi su ' + nome, 'as-legale');
     disegnaLegale();
   }
-  // all'ingresso nella chat: una volta per sessione. Se non c'e' il cancello AI la chat non funziona e non c'e' niente da dire.
+  // all'ingresso nella chat: una volta per sessione. Se non c'e' nessun indirizzo dell'assistente la chat non funziona e non c'e' niente da dire.
   function avvisoIngresso(){
-    if(!AI_URL || avvisoVisto() || avvisiAperti() || !g('m-sheet').hidden) return;
-    apriAvvisiDiana();
+    if(!assistenteUrl() || avvisoVisto() || avvisiAperti() || !g('m-sheet').hidden) return;
+    apriAvvisiIride();
   }
   // Tab dentro la finestra: il fuoco resta tra i suoi pulsanti (la finestra e' modale)
   function avvisoTab(e){
@@ -12625,19 +12678,19 @@ function cmpTogli(id){
     if(i < 0 || (e.shiftKey && i === 0) || (!e.shiftKey && i === f.length - 1)){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); return true; }
     return false;
   }
-  // V6.7: «Come funziona», la guida di Diana Assistant (scritta dall'admin) in un foglio
-  function apriGuidaDiana(){
-    apriFoglio(H`<h2>${dianaGuidaTitolo()}</h2><div class="as-guida" id="tcag-as-guida-t"></div><div class="sheet-btns"><button class="btn pri" type="button" data-act="close-modal">Ho capito</button></div>`);
-    var c = g('as-guida-t'); if(c) c.appendChild(renderSicuro(dianaGuida()));
+  // V6.7: «Come funziona», la guida di Iride Assistant (scritta dall'admin) in un foglio
+  function apriGuidaIride(){
+    apriFoglio(H`<h2>${irideGuidaTitolo()}</h2><div class="as-guida" id="tcag-as-guida-t"></div><div class="sheet-btns"><button class="btn pri" type="button" data-act="close-modal">Ho capito</button></div>`);
+    var c = g('as-guida-t'); if(c) c.appendChild(renderSicuro(irideGuida()));
   }
   function bottoniDomande(){
-    var spenta = dianaAssistenteSpento();
-    return dianaDomande().map(function(d, i){ return H`<button class="as-sugg-b" type="button" data-act="ai-domanda" data-i="${i}" ${chatBloccata() || !AI_URL || spenta ? 'disabled' : ''}>${d}</button>`; });
+    var spenta = irideSpenta();
+    return irideDomande().map(function(d, i){ return H`<button class="as-sugg-b" type="button" data-act="ai-domanda" data-i="${i}" ${chatBloccata() || !assistenteUrl() || spenta ? 'disabled' : ''}>${d}</button>`; });
   }
   function comandiAi(){
-    var bl = chatBloccata() || !AI_URL, guida = H`<button class="btn sec cmd" type="button" id="tcag-as-guida" data-act="ai-guida" aria-haspopup="dialog">${dianaGuidaTitolo()}</button>`;
-    // V6.7.2: solo l'admin vede «⚙ Gestione» (porta a Gestione Diana Assistant, scheda Conoscenza; Indietro riporta alla chat). Agenti e segreteria: niente.
-    var gest = U && U.ruolo === 'admin' ? H`<button class="btn sec cmd" type="button" id="tcag-as-gestione" data-act="diana-vai" data-gest="1" data-h="diana/conoscenza" data-da="strumenti/assistente" aria-label="Gestione di Diana Assistant (solo amministratore)" title="Gestione di Diana Assistant">⚙ Gestione</button>` : '';
+    var bl = chatBloccata() || !assistenteUrl(), guida = H`<button class="btn sec cmd" type="button" id="tcag-as-guida" data-act="ai-guida" aria-haspopup="dialog">${irideGuidaTitolo()}</button>`;
+    // V6.7.2: solo l'admin vede «⚙ Gestione» (porta a Gestione Iride Assistant, scheda Conoscenza; Indietro riporta alla chat). Agenti e segreteria: niente.
+    var gest = U && U.ruolo === 'admin' ? H`<button class="btn sec cmd" type="button" id="tcag-as-gestione" data-act="iride-vai" data-gest="1" data-h="iride/conoscenza" data-da="strumenti/assistente" aria-label="Gestione di Iride Assistant (solo amministratore)" title="Gestione di Iride Assistant">⚙ Gestione</button>` : '';
     // V6.8.2: «Nuova chat» (col cancello vecchio «Svuota schermo») sta SOLO nella testata (#tcag-as-nuova-top, sempre visibile): nella barra restano gli altri comandi, niente doppioni
     if(AI.srv === false) return H`${guida}${gest}`;
     return H`<button class="btn sec cmd" type="button" id="tcag-as-svuota" data-act="ai-svuota" ${bl ? 'disabled' : ''}>Cancella cronologia</button>${guida}${gest}`;
@@ -12647,26 +12700,26 @@ function cmpTogli(id){
     c.hidden = !AI.conferma;
     if(!AI.conferma){ c.textContent = ''; return; }
     var nuova = AI.conferma === 'nuova';
-    put(c, H`<p><b>${nuova ? 'Diana dimentica la conversazione. Va bene?' : 'Cancello i messaggi da tutti i dispositivi. Diana se li ricorda ancora.'}</b>${nuova ? '' : raw('<br>Per farlo ripartire da zero usa «Nuova chat».')}</p>
+    put(c, H`<p><b>${nuova ? 'Iride dimentica la conversazione. Va bene?' : 'Cancello i messaggi da tutti i dispositivi. Iride se li ricorda ancora.'}</b>${nuova ? '' : raw('<br>Per farlo ripartire da zero usa «Nuova chat».')}</p>
       <div class="as-conf-b"><button class="btn pri big" type="button" data-act="ai-conferma" data-k="${AI.conferma}" ${AI.lavoro ? 'disabled' : ''}>${nuova ? 'Sì, riparti da zero' : 'Sì, cancella'}</button>
       <button class="btn sec big" type="button" data-act="ai-annulla">No, lascia</button></div>`);
   }
   function aggiornaFormAi(){
     var q = g('as-q'), b = g('as-send'); if(!q || !b) return;
     var oc = occupata(), bl = chatBloccata();
-    var spenta = dianaAssistenteSpento();
-    b.disabled = bl || !AI_URL || spenta; b.textContent = oc ? 'Attendi…' : 'Invia';
-    q.disabled = !AI_URL || spenta;
-    q.placeholder = spenta ? DIANA_NOME + ' è in manutenzione' : 'Scrivi la tua domanda...';
-    var mn = g('as-manut'); if(mn){ mn.hidden = !spenta; mn.textContent = spenta ? dianaMessaggioSpento() : ''; }
+    var spenta = irideSpenta(), indirizzo = !!assistenteUrl();
+    b.disabled = bl || !indirizzo || spenta; b.textContent = oc ? 'Attendi…' : 'Invia';
+    q.disabled = !indirizzo || spenta;
+    q.placeholder = spenta ? IRIDE_NOME + ' è in manutenzione' : 'Scrivi la tua domanda...';
+    var mn = g('as-manut'); if(mn){ mn.hidden = !spenta; mn.textContent = spenta ? irideMessaggioSpento() : ''; }
     disegnaRigaAi(); if(AI.avvisiAperti) disegnaLegale();
     g('as-log').setAttribute('aria-busy', String(oc || AI.remoto));
-    if(!AI_URL) limAi('Diana Assistant non è configurata.');
+    if(!indirizzo) limAi('Iride Assistant non è configurata.');
     put(g('as-cmd'), comandiAi());
     var nt = g('as-nuova-top');
     if(nt){                                                      // V6.8.2: «✚ Nuova chat» e' sempre in testa ed e' l'UNICO pulsante per ripartire da zero (la barra dei comandi non ha piu' «Nuova conversazione»)
       var vecchio = AI.srv === false;                            // cancello vecchio: il pulsante in testa diventa «✚ Svuota schermo» (solo lo schermo, senza conferma, come da sempre) e lo dice
-      nt.disabled = chatBloccata() || !AI_URL;
+      nt.disabled = chatBloccata() || !indirizzo;
       nt.setAttribute('data-act', vecchio ? 'ai-svuota' : 'ai-nuova');
       if(nt.lastChild) nt.lastChild.textContent = vecchio ? ' Svuota schermo' : ' Nuova chat';
     }
@@ -12712,7 +12765,7 @@ function cmpTogli(id){
     if(m.s === 'attesa' && !m.t){
       var pt = mdEl('span'); pt.className = 'pt';
       if(m.remoto){
-        pt.appendChild(document.createTextNode('Diana Assistant sta rispondendo (da un altro dispositivo)... '));
+        pt.appendChild(document.createTextNode('Iride Assistant sta rispondendo (da un altro dispositivo)... '));
         for(var j = 0; j < 3; j++) pt.appendChild(mdEl('i'));
         d.appendChild(pt);
         return;
@@ -12774,7 +12827,7 @@ function cmpTogli(id){
     AI.sig = sig;
     log.textContent = '';
     if(!AI.msgs.length && !(AI.remoto && !occupata())){
-      var v = mdEl('div'), be = dianaBenvenuto(); v.className = 'as-vuoto';
+      var v = mdEl('div'), be = irideBenvenuto(); v.className = 'as-vuoto';
       var h = mdEl('h2'); h.textContent = be.titolo; v.appendChild(h);
       var p = mdEl('p'); p.textContent = be.testo; v.appendChild(p);
       var dom = mdEl('div'); dom.style.display = 'grid'; dom.style.gap = '10px';
@@ -12842,8 +12895,8 @@ function cmpTogli(id){
       else if(st === 400) t = det || 'Scrivi una domanda.';
       else if(st === 413) t = 'La domanda è troppo lunga: accorciala.';
       else if(st === 429) t = det || 'Aspetta un minuto e riprova: una domanda alla volta.';
-      else if(st === 502 || st === 503 || st === 504) t = det || 'Diana Assistant non è raggiungibile o è lenta. Riprova tra qualche minuto.';
-      else t = 'Diana Assistant ha avuto un problema. Riprova.';
+      else if(st === 502 || st === 503 || st === 504) t = det || 'Iride Assistant non è raggiungibile o è lenta. Riprova tra qualche minuto.';
+      else t = 'Iride Assistant ha avuto un problema. Riprova.';
       var e = new Error(t); e.testoUtente = t; e.http = st; e.manutenzione = !!(j && j.manutenzione === true); throw e;
     });
   }
@@ -12873,9 +12926,9 @@ function cmpTogli(id){
     return giro();
   }
   function inviaDomanda(testo, riprova){
-    if(chatBloccata()){ if(AI.remoto && !occupata()) limAi('Diana Assistant sta ancora rispondendo a un altro dispositivo: attendi.'); return; }   // niente doppio invio, nemmeno con Invio ripetuto
+    if(chatBloccata()){ if(AI.remoto && !occupata()) limAi('Iride Assistant sta ancora rispondendo a un altro dispositivo: attendi.'); return; }   // niente doppio invio, nemmeno con Invio ripetuto
     testo = String(testo == null ? '' : testo).trim();
-    if(!AI_URL){ limAi('Diana Assistant non è configurata.'); return; }
+    if(!assistenteUrl()){ limAi('Iride Assistant non è configurata.'); return; }
     if(!testo){ limAi('Scrivi una domanda.'); return; }
     if(testo.length > 2000){ limAi('La domanda è troppo lunga: accorciala.'); return; }
     limAi('');
@@ -12896,7 +12949,7 @@ function cmpTogli(id){
     armaTimer(AI_T_PRIMO);
     var corpo = { message: testo, stream: true };
     if(riprova === true) corpo.riprova = true;       // il cancello toglie la risposta vecchia dalla cronologia (non dopo un errore senza testo)
-    fetch(AI_URL, {
+    fetch(assistenteUrl(), {
       method:'POST',
       headers:{ 'Authorization':'Bearer ' + (sessione ? sessione.s : ''), 'Content-Type':'application/json' },
       body: JSON.stringify(corpo),
@@ -12906,17 +12959,17 @@ function cmpTogli(id){
       .catch(function(e){
         var t;
         diagAi(e, AI.scaduto);
-        if(AI.scaduto) t = 'Diana Assistant ci mette troppo. Riprova tra un minuto.';
+        if(AI.scaduto) t = 'Iride Assistant ci mette troppo. Riprova tra un minuto.';
         else if(e && e.testoUtente) t = e.testoUtente;
-        else t = 'Non riesco a collegarmi a Diana Assistant. Controlla la connessione.';
-        if(e && e.manutenzione) dianaSegnaSpento('assistente', e.testoUtente);       // V6.7: l'admin l'ha spenta mentre la pagina era aperta
+        else t = 'Non riesco a collegarmi a Iride Assistant. Controlla la connessione.';
+        if(e && e.manutenzione) irideSegnaSpento(e.testoUtente);       // V6.7: l'admin l'ha spenta mentre la pagina era aperta
         fineChat(m, t);
       });
   }
   function inviaDalForm(){ var q = g('as-q'); if(q) inviaDomanda(q.value); }
 
   /* ---------- cronologia sul cancello (V6.6) ---------- */
-  function urlChat(sub){ return AI_URL.replace(/\/+$/, '') + (sub ? '/' + sub : ''); }
+  function urlChat(sub){ return assistenteUrl().replace(/\/+$/, '') + (sub ? '/' + sub : ''); }
   // risolve col JSON; se non va, un Error con .http (0 = rete) e .testoUtente (solo se il cancello ha scritto una frase corta)
   function chatFetch(metodo, sub, query){
     var ctl = window.AbortController ? new AbortController() : null;
@@ -12973,7 +13026,7 @@ function cmpTogli(id){
     if(g('as-log')) aggiornaFormAi();
   }
   function caricaCronologia(){
-    if(!AI_URL || !sessione) return Promise.resolve();
+    if(!assistenteUrl() || !sessione) return Promise.resolve();
     if(AI.sync) return AI.sync;
     AI.ultimoSync = Date.now();
     // mentre un altro dispositivo fa rispondere l'assistente si legge SEMPRE la risposta piena: "in_corso" deve essere quello vero, non quello di prima
@@ -12994,7 +13047,7 @@ function cmpTogli(id){
   }
   // chiamata da route() quando si entra nella chat: prima la copia sul dispositivo, poi il cancello
   function chatApri(){
-    if(!AI_URL) return;
+    if(!assistenteUrl()) return;
     if(!AI.caricata && !AI.msgs.length && !AI.daCache){
       cacheH().then(function(h){ return h ? cacheLeggi(h, ['chat']) : {}; }).then(function(c){
         var x = c.chat;
@@ -13013,7 +13066,7 @@ function cmpTogli(id){
       AI.rev = Math.max(0, Math.floor(Number(j.rev)) || 0);
       AI.msgs = []; AI.cur = null; AI.remoto = false; AI.caricata = true; AI.srv = true; AI.conferma = '';
       cacheSalva('chat', { ok:true, conv:AI.conv, rev:AI.rev, in_corso:false, msgs:[] });
-      toast(sub === 'nuova' ? 'Nuova chat: Diana riparte da zero.' : 'Cronologia cancellata.');
+      toast(sub === 'nuova' ? 'Nuova chat: Iride riparte da zero.' : 'Cronologia cancellata.');
     }).catch(function(e){
       AI.conferma = '';
       if(e && e.http === 409) limAi(e.testoUtente || 'Sto ancora rispondendo: attendi.');
@@ -20985,9 +21038,9 @@ function altroGuida(){
     return H`${numeri}${perTipo}${perAgente}${gruppi}${foglio}`;
   }
   /* =========================================================
-     GESTIONE DIANA ASSISTANT  (V6.7, CONTRATTO-V6.7 par. 6, 9.2) — SOLO ADMIN
+     GESTIONE IRIDE ASSISTANT  (V6.7, CONTRATTO-V6.7 par. 6, 9.2) — SOLO ADMIN
      =========================================================
-     Sezione #diana (sei schede: Personalità, Benvenuto e domande, Conoscenza, Limiti, Stato e uso, Testi). Interruttori e limite dei render sono in Amministrazione → Strumenti e interruttori (04e9h), Precompila in Amministrazione → Precompila (04e9c).
+     Sezione #iride (sei schede: Personalità, Benvenuto e domande, Conoscenza, Limiti, Stato e uso, Testi). Interruttori e limite dei render sono in Amministrazione → Strumenti e interruttori (04e9h), Precompila in Amministrazione → Precompila (04e9c).
      Si apre dal riquadro in "Altro", che esiste solo per l'admin. Nascondere il riquadro NON protegge niente: ogni chiamata passa dal cancello
      (GET/POST <origine del cancello>/ai/admin/...), che controlla la sessione E il ruolo admin a ogni volta; qui si mostra solo l'esito.
      Con cancello 1.4.0 le rotte rispondono 404: la pagina dice "server non aggiornato" e non rompe niente.
@@ -21003,7 +21056,7 @@ function altroGuida(){
   var DG_STATO_MS = 30000, DG_CON_POLL_MS = 3000;
   var GD = {
     tab: 'personalita', da: '',
-    imp: ris(), per: ris(), con: ris(), sta: ris(),
+    imp: ris(), iimp: ris(), per: ris(), con: ris(), sta: ris(),
     vecchio: false,
     perB: null, benB: null, intB: null, txtB: null, modB: null,
     salvando: '', msg: {},
@@ -21014,16 +21067,16 @@ function altroGuida(){
     timer: 0, poll: 0, pollN: 0
   };
 
-  /* ---------- chiamate al cancello ---------- */
+  /* ---------- chiamate al server (cancello o Iride) ---------- */
   function dgUrl(p){ try { return new URL(AI_URL).origin + '/ai/admin/' + p; } catch(e){ return ''; } }
+  function dgUrlIride(p){ if(!IRIDE_URL) return dgUrl(p); try { return new URL(IRIDE_URL).origin + '/ai/admin/iride/' + p; } catch(e){ return ''; } }
   function dgErrore(st, j){
     var e = new Error('errore'); e.http = st;
     if(j && typeof j.detail === 'string' && j.detail.length <= 200) e.testoUtente = j.detail;
     if(j && j.manutenzione === true) e.manutenzione = true;
     return e;
   }
-  function dgApi(metodo, p, corpo, ms){
-    var url = dgUrl(p);
+  function dgApiUrl(metodo, url, corpo, ms){
     if(!url || !sessione) return Promise.reject(dgErrore(0));
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function(){ ctl.abort(); }, ms || 30000) : 0;
@@ -21041,6 +21094,8 @@ function altroGuida(){
       });
     }, function(){ clearTimeout(timer); throw dgErrore(0); });
   }
+  function dgApi(metodo, p, corpo, ms){ return dgApiUrl(metodo, dgUrl(p), corpo, ms); }
+  function dgApiIride(metodo, p, corpo, ms){ return dgApiUrl(metodo, dgUrlIride(p), corpo, ms); }
   // frase per l'admin (mai il testo grezzo del server, salvo una frase corta scritta dal cancello)
   function dgTesto(e){
     var st = e && e.http, det = (e && e.testoUtente) || '';
@@ -21065,13 +21120,15 @@ function altroGuida(){
   function dgDimensione(b){ b = Number(b) || 0; return b >= 1048576 ? mb(b / 1048576) + ' MB' : b >= 1024 ? Math.round(b / 1024) + ' KB' : b + ' byte'; }
 
   /* ---------- caricamento dei dati (conRis: skeleton la prima volta, errore con "Riprova") ---------- */
-  var DG_ROTTE = { imp: 'impostazioni', per: 'personalita', con: 'conoscenza', sta: 'stato' };
+  var DG_ROTTE = { imp: 'impostazioni', per: 'personalita', con: 'conoscenza', sta: 'stato', iimp: 'impostazioni' };
+  var DG_CHIAVI_IRIDE = ['ben', 'int', 'txt'];
+  function dgK(){ return IRIDE_URL ? 'iimp' : 'imp'; }
   function dgCarica(k, silenzioso){
     var R = GD[k];
     return conRis(R, function(){
-      return dgApi('GET', DG_ROTTE[k]).then(function(j){
+      return (k === 'imp' ? dgApi('GET', DG_ROTTE[k]) : dgApiIride('GET', DG_ROTTE[k])).then(function(j){
         R.dati = j; GD.vecchio = false;
-        if(k === 'imp') dgImpArrivata();
+        if(k === 'imp' || k === 'iimp') dgImpArrivata();
         if(k === 'con') dgPollCon();
       }, function(e){
         if(e.http === 404 || e.http === 405 || e.http === 501) GD.vecchio = true;
@@ -21079,19 +21136,19 @@ function altroGuida(){
       });
     }, !!silenzioso);
   }
-  function dgImpArrivata(){ if(GD.imp.dati) dianaApplica(GD.imp.dati, Date.now()); }
+  function dgImpArrivata(){ if(GD.imp.dati) dianaApplica(GD.imp.dati, Date.now()); if(IRIDE_URL && GD.iimp.dati) irideApplica(GD.iimp.dati, Date.now()); }
   function dgRiprova(){
     if(S.sec === 'admin'){ dgCarica('imp'); return; }                 // Precompila (Amministrazione) legge le impostazioni
-    var k = GD.tab === 'personalita' ? 'per' : GD.tab === 'conoscenza' ? 'con' : GD.tab === 'stato' ? 'sta' : 'imp';
+    var k = GD.tab === 'personalita' ? 'per' : GD.tab === 'conoscenza' ? 'con' : GD.tab === 'stato' ? 'sta' : dgK();
     dgCarica(k);
   }
   // si apre una scheda: si leggono i dati che servono (una volta; "stato" ogni volta)
   function dgApri(sub){
     if(DG_TAB_ID.indexOf(sub) >= 0) GD.tab = sub;
-    var t = GD.tab, k = t === 'personalita' ? 'per' : t === 'conoscenza' ? 'con' : t === 'stato' ? 'sta' : 'imp', R = GD[k];
+    var t = GD.tab, k = t === 'personalita' ? 'per' : t === 'conoscenza' ? 'con' : t === 'stato' ? 'sta' : dgK(), R = GD[k];
     if(R.stato === 'idle' || (R.stato === 'err' && !R.ok) || k === 'sta') dgCarica(k);
     if(!GD.timer) GD.timer = setInterval(function(){
-      if(S.sec === 'diana' && GD.tab === 'stato' && !document.hidden && !appEl.hidden && !GD.sta.vol) dgCarica('sta', true);
+      if(S.sec === 'iride' && GD.tab === 'stato' && !document.hidden && !appEl.hidden && !GD.sta.vol) dgCarica('sta', true);
     }, DG_STATO_MS);
   }
   // sezione chiusa: niente piu' letture a vuoto; i dati restano in memoria (mai sul dispositivo)
@@ -21102,28 +21159,30 @@ function altroGuida(){
   function dgPerMax(){ var m = GD.per.dati && Math.floor(Number(GD.per.dati.max)); return m > 0 && m <= 20000 ? m : DG_PER_MAX; }
   function dgPerBozza(){ if(GD.perB === null) GD.perB = dgPerSalvato(); return GD.perB; }
   function dgImpDati(){ return GD.imp.dati && typeof GD.imp.dati === 'object' ? GD.imp.dati : {}; }
-  function dgPredef(){ var p = dgImpDati().predefiniti; return p && typeof p === 'object' ? p : {}; }
-  function dgLegaleApprovato(){ return typeof dgPredef().avviso_legale === 'string' && dgPredef().avviso_legale ? dgPredef().avviso_legale : DIANA_LEGALE; }
-  function dgGuidaApprovata(){ return typeof dgPredef().guida === 'string' && dgPredef().guida ? dgPredef().guida : DIANA_GUIDA; }
+  function dgGesDati(){ var R = GD[dgK()]; return R.dati && typeof R.dati === 'object' ? R.dati : {}; }
+  function dgPredef(){ var p = dgGesDati().predefiniti; return p && typeof p === 'object' ? p : {}; }
+  function dgLegaleApprovato(){ return typeof dgPredef().avviso_legale === 'string' && dgPredef().avviso_legale ? dgPredef().avviso_legale : IRIDE_LEGALE; }
+  function dgGuidaApprovata(){ return typeof dgPredef().guida === 'string' && dgPredef().guida ? dgPredef().guida : IRIDE_GUIDA; }
   function dgBenSalvato(){
-    var d = dgImpDati(), b = d.benvenuto || {};
-    return { titolo: typeof b.titolo === 'string' ? b.titolo : DIANA_BENV.titolo, testo: typeof b.testo === 'string' ? b.testo : DIANA_BENV.testo,
+    var d = dgGesDati(), b = d.benvenuto || {};
+    return { titolo: typeof b.titolo === 'string' ? b.titolo : IRIDE_BENV.titolo, testo: typeof b.testo === 'string' ? b.testo : IRIDE_BENV.testo,
              domande: (Array.isArray(d.domande) ? d.domande : AI_DOMANDE).filter(function(x){ return typeof x === 'string'; }).slice(0, 8) };
   }
   function dgBenBozza(){ if(!GD.benB) GD.benB = JSON.parse(JSON.stringify(dgBenSalvato())); return GD.benB; }
   /* V6.7.1: con il cancello 1.5.1 il valore 0 vuol dire SENZA LIMITE (domande e render). Lo dice il cancello stesso (vincoli.senza_limite);
      col cancello 1.5.0 la pagina fa come nella V6.7 (domande da 1 a 500, render da 0 a 100 dove 0 = nessun render) e non mostra gli interruttori. */
   function dgSenzaLimite(){ var v = dgImpDati().vincoli; return !!v && typeof v === 'object' && v.senza_limite === true; }
+  function dgGesSenzaLimite(){ var v = dgGesDati().vincoli; return !!v && typeof v === 'object' && v.senza_limite === true; }
   function dgIntSalvato(){
-    var d = dgImpDati(), l = d.limiti || {}, sl = dgSenzaLimite();
+    var d = dgGesDati(), l = d.limiti || {}, sl = dgGesSenzaLimite();
     var dm = dianaInt(l.domande_giorno, sl ? 0 : 1, 500, sl ? 0 : 60);
     return { dom: String(dm || 60), dom_sl: sl && dm === 0 };
   }
   function dgIntBozza(){ if(!GD.intB) GD.intB = dgIntSalvato(); return GD.intB; }
   function dgTxtSalvato(){
-    var t = dgImpDati().testi || {};
-    return { legale: typeof t.avviso_legale === 'string' && t.avviso_legale ? t.avviso_legale : DIANA_LEGALE, gtit: typeof t.guida_titolo === 'string' && t.guida_titolo ? t.guida_titolo : DIANA_GUIDA_TITOLO,
-             guida: typeof t.guida === 'string' && t.guida ? t.guida : DIANA_GUIDA };
+    var t = dgGesDati().testi || {};
+    return { legale: typeof t.avviso_legale === 'string' && t.avviso_legale ? t.avviso_legale : IRIDE_LEGALE, gtit: typeof t.guida_titolo === 'string' && t.guida_titolo ? t.guida_titolo : IRIDE_GUIDA_TITOLO,
+             guida: typeof t.guida === 'string' && t.guida ? t.guida : IRIDE_GUIDA };
   }
   function dgTxtBozza(){ if(!GD.txtB) GD.txtB = dgTxtSalvato(); return GD.txtB; }
   function dgSporcoPer(){ return GD.perB !== null && GD.perB !== dgPerSalvato(); }
@@ -21143,7 +21202,7 @@ function altroGuida(){
       return H`<button class="chip" type="button" data-act="dg-tab" data-k="${t[0]}" aria-pressed="${String(GD.tab === t[0])}">${t[1]}${sp ? raw(' <span class="dg-pt" title="Modifiche non salvate" aria-label="modifiche non salvate"></span>') : ''}</button>`;
     }));
   }
-  function renderDiana(){
+  function renderIride(){
     if(!(U && U.ruolo === 'admin')) return;                          // la rotta lo impedisce gia'; difesa in piu'
     dgChips();
     if(dgDigitando()) return;                                        // mai ridisegnare sotto le dita di chi sta scrivendo
@@ -21153,12 +21212,12 @@ function altroGuida(){
      la Gestione Diana Assistant si apriva SOLO da Altro. Adesso l'admin la trova anche in Impostazioni e in Amministrazione, con un pulsante per
      ogni scheda (Conoscenza in evidenza), e in chat col pulsante «⚙ Gestione». Agenti e segreteria: niente (la rotta e il cancello lo ribadiscono). */
   function dgRiquadroHTML(da){
-    return H`<section class="card imp-card dg-vai" aria-labelledby="tcag-dgv-h-${da}"><div class="sec-h" id="tcag-dgv-h-${da}">Gestione Diana Assistant</div>
-      <p class="imp-p">Solo per l'amministratore: cosa sa, cosa dice e cosa può fare Diana.</p>
-      <button class="btn pri big" type="button" data-act="diana-vai" data-h="diana/conoscenza" data-da="${da}">Conoscenza: i documenti di Diana</button>
-      <button class="btn sec big" type="button" data-act="diana-vai" data-h="admin/precompila" data-da="${da}" style="margin-top:10px">Precompila: dati agenzia e mediatori</button>
+    return H`<section class="card imp-card dg-vai" aria-labelledby="tcag-dgv-h-${da}"><div class="sec-h" id="tcag-dgv-h-${da}">Gestione Iride Assistant</div>
+      <p class="imp-p">Solo per l'amministratore: cosa sa, cosa dice e cosa può fare Iride.</p>
+      <button class="btn pri big" type="button" data-act="iride-vai" data-h="iride/conoscenza" data-da="${da}">Conoscenza: i documenti di Iride</button>
+      <button class="btn sec big" type="button" data-act="iride-vai" data-h="admin/precompila" data-da="${da}" style="margin-top:10px">Precompila: dati agenzia e mediatori</button>
       <div class="dg-vai-l">${DG_TABS.filter(function(t){ return t[0] !== 'conoscenza'; }).map(function(t){
-        return H`<button class="btn sec" type="button" data-act="diana-vai" data-h="diana/${t[0]}" data-da="${da}">${t[1]}</button>`;
+        return H`<button class="btn sec" type="button" data-act="iride-vai" data-h="iride/${t[0]}" data-da="${da}">${t[1]}</button>`;
       })}</div></section>`;
   }
   function dgRiquadro(id, da){
@@ -21193,7 +21252,7 @@ function altroGuida(){
   }
   function dgAnteprimaRighe(box, testo){
     box.textContent = '';
-    String(testo || '').split('\n').forEach(function(riga){ if(!riga.trim()) return; var d = mdEl('div'); d.className = 'as-leg-r' + (riga.trim() === DIANA_AI_RIGA ? ' as-leg-ai' : ''); d.appendChild(renderSicuro(riga)); box.appendChild(d); });
+    String(testo || '').split('\n').forEach(function(riga){ if(!riga.trim()) return; var d = mdEl('div'); d.className = 'as-leg-r' + (riga.trim() === IRIDE_AI_RIGA ? ' as-leg-ai' : ''); d.appendChild(renderSicuro(riga)); box.appendChild(d); });
   }
   function dgErroreBox(cosa, msg){
     return H`<div class="err" role="alert">${ic('warn', 18)}<span>Non riesco a caricare ${cosa}.${msg ? ' ' + msg : ''}</span><button class="btn sec sm" type="button" data-act="dg-riprova">Riprova</button></div>`;
@@ -21217,10 +21276,10 @@ function altroGuida(){
     return H`${dgMsgHTML('per')}
       <div class="dg-griglia">
       <section class="card dg-card" aria-labelledby="tcag-dg-per-h">
-        <h2 id="tcag-dg-per-h">Come parla Diana</h2>
+        <h2 id="tcag-dg-per-h">Come parla Iride</h2>
         <p class="dg-fisso">${ic('lock', 18)}<span>Le regole di sicurezza non si cambiano da qui.</span></p>
         <p class="mut">Scrivi il tono e lo stile: come si presenta, quanto è calda, che parole usa. Frasi corte.</p>
-        <label class="fld">La personalità di Diana<textarea id="tcag-dg-per" rows="11" maxlength="${max}" aria-describedby="tcag-dg-per-n tcag-dg-per-aiuto" spellcheck="true">${t}</textarea></label>
+        <label class="fld">La personalità di Iride<textarea id="tcag-dg-per" rows="11" maxlength="${max}" aria-describedby="tcag-dg-per-n tcag-dg-per-aiuto" spellcheck="true">${t}</textarea></label>
         <div class="dg-riga"><span class="dg-n ${ok ? '' : 'no'}" id="tcag-dg-per-n">${dgCifra(n)} / ${dgCifra(max)}</span><span class="dg-sporco" id="tcag-dg-per-s" ${sp ? '' : 'hidden'}>Non salvato</span></div>
         <p class="dg-aiuto" id="tcag-dg-per-aiuto" ${n < DG_PER_MIN ? '' : 'hidden'}>Servono almeno ${DG_PER_MIN} caratteri.</p>
         <p class="mut dg-nota">Vale dalla prossima domanda. Le chat già aperte possono tenere il vecchio tono: con «Nuova chat» parte col tono nuovo.</p>
@@ -21232,7 +21291,7 @@ function altroGuida(){
         <h2 id="tcag-dg-an-h">Chiedi qualcosa</h2>
         <p class="mut">Prova la personalità che hai scritto qui a fianco, senza salvarla. Non finisce nella cronologia di nessuno.</p>
         <label class="fld">La domanda<input id="tcag-dg-an-q" maxlength="500" autocomplete="off" value="${GD.an.q}" placeholder="Es. Cosa serve per un incarico?"></label>
-        <div class="dg-az"><button class="btn sec big" type="button" id="tcag-dg-an-vai" data-act="dg-an" ${GD.an.vol || n < DG_PER_MIN || n > max ? 'disabled' : ''}>${GD.an.vol ? 'Diana sta pensando…' : 'Prova con questa personalità'}</button></div>
+        <div class="dg-az"><button class="btn sec big" type="button" id="tcag-dg-an-vai" data-act="dg-an" ${GD.an.vol || n < DG_PER_MIN || n > max ? 'disabled' : ''}>${GD.an.vol ? 'Iride sta pensando…' : 'Prova con questa personalità'}</button></div>
         <div class="dg-ris" id="tcag-dg-an-ris" aria-live="polite">${GD.an.vol ? H`<p class="mut">Può volerci mezzo minuto. Non chiudere la pagina.</p>` : ''}
           ${GD.an.err ? H`<p class="dg-msg err" role="alert">${ic('warn', 18)}<span>${GD.an.err}</span></p>` : ''}
           ${GD.an.risposta ? H`<div class="as-m a dg-bolla" id="tcag-dg-an-testo"></div><p class="mut dg-nota">Risposta in ${dgDec(GD.an.secondi, 1)} secondi.</p>` : ''}</div>
@@ -21251,7 +21310,7 @@ function altroGuida(){
     var t = dgPerBozza();
     if(t.length < DG_PER_MIN || t.length > dgPerMax()){ return; }
     GD.salvando = 'per'; dgMsg('per', '', ''); dgDisegna();
-    dgApi('POST', 'personalita', { testo: t }).then(function(){
+    dgApiIride('POST', 'personalita', { testo: t }).then(function(){
       GD.perB = null; dgMsg('per', 'ok', 'Salvata. Vale dalla prossima domanda.');
       return dgCarica('per', true);
     }).catch(function(e){ dgMsg('per', 'err', dgTesto(e)); })
@@ -21260,7 +21319,7 @@ function altroGuida(){
   function dgPerRipristina(a){
     if(GD.salvando) return;
     GD.salvando = 'per'; dgMsg('per', '', ''); dgDisegna();
-    dgApi('POST', 'personalita/ripristina', { a: a }).then(function(){
+    dgApiIride('POST', 'personalita/ripristina', { a: a }).then(function(){
       GD.perB = null; dgMsg('per', 'ok', a === 'partenza' ? 'Ho rimesso la personalità di partenza.' : 'Ho rimesso la versione scelta.');
       return dgCarica('per', true);
     }).catch(function(e){ dgMsg('per', 'err', dgTesto(e)); })
@@ -21272,9 +21331,9 @@ function altroGuida(){
     GD.an.q = String(q || '').slice(0, 500);
     if(!GD.an.q.trim()){ GD.an.err = 'Scrivi una domanda da provare.'; GD.an.risposta = ''; dgDisegna(); return; }
     GD.an.vol = true; GD.an.err = ''; GD.an.risposta = ''; dgDisegna();
-    dgApi('POST', 'personalita/anteprima', { testo: t, domanda: GD.an.q }, 150000).then(function(j){
+    dgApiIride('POST', 'personalita/anteprima', { testo: t, domanda: GD.an.q }, 150000).then(function(j){
       var r = typeof j.risposta === 'string' ? j.risposta.slice(0, 20000) : '';
-      if(!r.trim()) throw dgErrore(502, { detail: 'Diana non ha risposto. Riprova.' });
+      if(!r.trim()) throw dgErrore(502, { detail: 'Iride non ha risposto. Riprova.' });
       GD.an.risposta = r; GD.an.secondi = Number(j.secondi) || 0;
     }).catch(function(e){ GD.an.err = e.http === 502 && e.testoUtente ? e.testoUtente : dgTesto(e); })
       .then(function(){ GD.an.vol = false; dgDisegna(); });
@@ -21297,7 +21356,7 @@ function altroGuida(){
     return p;
   }
   function dgBenHTML(){
-    var car = dgCaricamento(GD.imp, 'le impostazioni'); if(car) return car;
+    var car = dgCaricamento(GD[dgK()], 'le impostazioni'); if(car) return car;
     var B = dgBenBozza(), pr = dgBenProblemi(B), sp = dgSporcoBen(), visti = {};
     return H`${dgMsgHTML('ben')}
       <div class="dg-griglia">
@@ -21310,7 +21369,7 @@ function altroGuida(){
       </section>
       <section class="card dg-card" aria-labelledby="tcag-dg-dom-h">
         <h2 id="tcag-dg-dom-h">Domande suggerite</h2>
-        <p class="mut">Al massimo 8, una per riga. L’agente le tocca per farle a Diana.</p>
+        <p class="mut">Al massimo 8, una per riga. L’agente le tocca per farle a Iride.</p>
         <div class="dg-doms">${B.domande.map(function(d, i){
           var k = d.trim().toLowerCase(), dop = !!k && visti[k]; visti[k] = true;
           return H`<div class="dg-dom"><label class="sr" for="tcag-dg-dom-${i}">Domanda ${i + 1}</label><input id="tcag-dg-dom-${i}" maxlength="120" autocomplete="off" value="${d}" ${!k || dop ? raw('aria-invalid="true"') : ''}>
@@ -21328,17 +21387,19 @@ function altroGuida(){
   function dgRidisegna(){ if(S.sec === 'admin') renderCorrente(); else dgTutto(); }
   function dgSalvaImp(chiave, corpo, ok){
     if(GD.salvando) return;
-    var base = dgImpDati().versione;
+    var ir = DG_CHIAVI_IRIDE.indexOf(chiave) >= 0, k = ir ? dgK() : 'imp';
+    var base = (ir ? dgGesDati() : dgImpDati()).versione;
     GD.salvando = chiave; dgMsg(chiave, '', ''); dgRidisegna();
     var c = JSON.parse(JSON.stringify(corpo)); c.base = base;
-    return dgApi('POST', 'impostazioni', c).then(function(j){
+    return (ir ? dgApiIride : dgApi)('POST', 'impostazioni', c).then(function(j){
       if(j && typeof j === 'object' && j.versione != null){           // la risposta e' l'insieme aggiornato: si unisce a quello che c'e' (i testi approvati restano)
-        var nuovo = {}; Object.keys(dgImpDati()).forEach(function(k2){ nuovo[k2] = dgImpDati()[k2]; }); Object.keys(j).forEach(function(k2){ nuovo[k2] = j[k2]; });
-        GD.imp.dati = nuovo; GD.imp.agg = Date.now(); dgImpArrivata();
-      } else return dgCarica('imp', true);
+        var vecchi = GD[k].dati && typeof GD[k].dati === 'object' ? GD[k].dati : {};
+        var nuovo = {}; Object.keys(vecchi).forEach(function(k2){ nuovo[k2] = vecchi[k2]; }); Object.keys(j).forEach(function(k2){ nuovo[k2] = j[k2]; });
+        GD[k].dati = nuovo; GD[k].agg = Date.now(); dgImpArrivata();
+      } else return dgCarica(k, true);
     }).then(function(){ if(ok) ok(); }).catch(function(e){
       dgMsg(chiave, 'err', dgTesto(e));
-      if(e.http === 409) return dgCarica('imp', true);
+      if(e.http === 409) return dgCarica(k, true);
     }).then(function(){ GD.salvando = ''; dgRidisegna(); });
   }
   function dgBenSalva(){
@@ -21350,11 +21411,11 @@ function altroGuida(){
     if(GD.salvando) return;
     GD.salvando = k; dgMsg(k, '', ''); dgDisegna();
     var p = Promise.resolve();
-    chiavi.forEach(function(c){ p = p.then(function(){ return dgApi('POST', 'impostazioni/ripristina', { chiave: c }); }); });
+    chiavi.forEach(function(c){ p = p.then(function(){ return dgApiIride('POST', 'impostazioni/ripristina', { chiave: c }); }); });
     p.then(function(){
       if(k === 'ben') GD.benB = null;
       dgMsg(k, 'ok', frase);
-      return dgCarica('imp', true);
+      return dgCarica(dgK(), true);
     }).then(function(){ if(dopo) dopo(); }).catch(function(e){ dgMsg(k, 'err', dgTesto(e)); })
       .then(function(){ GD.salvando = ''; dgTutto(); });
   }
@@ -21363,7 +21424,7 @@ function altroGuida(){
      4) INTERRUTTORI E LIMITI
      ========================================================= */
   function dgIntProblemi(I){
-    var d = Number(I.dom), sl = dgSenzaLimite();
+    var d = Number(I.dom), sl = dgGesSenzaLimite();
     if(!(sl && I.dom_sl) && (!/^\d{1,3}$/.test(String(I.dom).trim()) || d < 1 || d > 500)) return 'Le domande al giorno vanno da 1 a 500.' + (sl ? ' Per nessun limite accendi «Senza limite».' : '');
     return '';
   }
@@ -21371,15 +21432,15 @@ function altroGuida(){
     return H`<button class="sw" type="button" role="switch" aria-checked="${String(!!on)}" data-act="dg-sw" data-k="${k}"><span class="sw-t">${testo}</span><span class="sw-st">${on ? 'Acceso' : 'Spento'}</span><span class="sw-i" aria-hidden="true"></span></button>`;
   }
   function dgIntHTML(){
-    var car = dgCaricamento(GD.imp, 'le impostazioni'); if(car) return car;
-    var I = dgIntBozza(), pr = dgIntProblemi(I), sp = dgSporcoInt(), slc = dgSenzaLimite();
-    var fileMsg = dgImpDati().file === 'illeggibile' ? 'Il file delle impostazioni sul server è rovinato: per prudenza Diana Assistant e Render sono SPENTI. Controlla gli interruttori e salva.' : dgImpDati().file === 'bak' ? 'Il file delle impostazioni era rovinato: il server usa la copia di sicurezza precedente. Controlla gli interruttori e salva.' : dgImpDati().file === 'memoria' ? 'Il file delle impostazioni sul server è stato rovinato: il server tiene l’ultimo stato buono. Salva per ripararlo.' : '';
+    var car = dgCaricamento(GD[dgK()], 'le impostazioni'); if(car) return car;
+    var I = dgIntBozza(), pr = dgIntProblemi(I), sp = dgSporcoInt(), slc = dgGesSenzaLimite();
+    var fileMsg = dgGesDati().file === 'illeggibile' ? 'Il file delle impostazioni sul server è rovinato: per prudenza Iride Assistant e Render sono SPENTI. Controlla gli interruttori e salva.' : dgGesDati().file === 'bak' ? 'Il file delle impostazioni era rovinato: il server usa la copia di sicurezza precedente. Controlla gli interruttori e salva.' : dgGesDati().file === 'memoria' ? 'Il file delle impostazioni sul server è stato rovinato: il server tiene l’ultimo stato buono. Salva per ripararlo.' : '';
     return H`${dgMsgHTML('int')}
       ${fileMsg ? H`<p class="dg-msg err" id="tcag-dg-file-avviso" role="alert">${ic('warn', 18)}<span>${fileMsg}</span></p>` : ''}
       <section class="card dg-card" aria-labelledby="tcag-dg-li-h">
-        <h2 id="tcag-dg-li-h">Domande a Diana per agente</h2>
+        <h2 id="tcag-dg-li-h">Domande a Iride per agente</h2>
         <p class="mut">Contano le ultime 24 ore (non il giorno di calendario), per ogni agente.</p>
-        <label class="fld">Domande a Diana<input id="tcag-dg-li-d" inputmode="numeric" maxlength="3" autocomplete="off" value="${I.dom}" aria-describedby="tcag-dg-li-aiuto" ${slc && I.dom_sl ? 'disabled' : ''}></label>
+        <label class="fld">Domande a Iride<input id="tcag-dg-li-d" inputmode="numeric" maxlength="3" autocomplete="off" value="${I.dom}" aria-describedby="tcag-dg-li-aiuto" ${slc && I.dom_sl ? 'disabled' : ''}></label>
         ${slc ? H`<div class="sw-lista">${dgSw('dom-sl', I.dom_sl, 'Senza limite')}</div>` : ''}
         <p class="mut dg-nota" id="tcag-dg-li-aiuto">${slc ? 'Con «Senza limite» acceso, ogni agente può fare quante domande vuole. Se lo spegni, scrivi un numero da 1 a 500.' : 'Domande da 1 a 500.'}</p>
         <p class="mut dg-nota">Gli interruttori dei moduli e il limite dei render sono in Amministrazione.</p>
@@ -21392,7 +21453,7 @@ function altroGuida(){
   function dgIntSalva(){
     var I = dgIntBozza();
     if(dgIntProblemi(I)) return;
-    dgSalvaImp('int', { limiti: { domande_giorno: (dgSenzaLimite() && I.dom_sl) ? 0 : Number(I.dom) } },
+    dgSalvaImp('int', { limiti: { domande_giorno: (dgGesSenzaLimite() && I.dom_sl) ? 0 : Number(I.dom) } },
       function(){ GD.intB = null; dgMsg('int', 'ok', 'Salvato.'); });
   }
 
@@ -21400,9 +21461,9 @@ function altroGuida(){
      6) TESTI (avviso legale e guida)
      ========================================================= */
   function dgTxtHTML(){
-    var car = dgCaricamento(GD.imp, 'le impostazioni'); if(car) return car;
+    var car = dgCaricamento(GD[dgK()], 'le impostazioni'); if(car) return car;
     var T = dgTxtBozza(), sp = dgSporcoTxt(), camb = T.legale.trim() !== dgLegaleApprovato().trim(), gcamb = T.guida.trim() !== dgGuidaApprovata().trim();
-    var vuoto = !T.legale.trim() || !T.guida.trim() || !T.gtit.trim(), senzaAi = !dianaHaRigaAi(T.legale);
+    var vuoto = !T.legale.trim() || !T.guida.trim() || !T.gtit.trim(), senzaAi = !irideHaRigaAi(T.legale);
     return H`${dgMsgHTML('txt')}
       <div class="dg-griglia">
       <section class="card dg-card" aria-labelledby="tcag-dg-lg-h">
@@ -21432,7 +21493,7 @@ function altroGuida(){
   }
   function dgTxtSalva(){
     var T = dgTxtBozza();
-    if(!T.legale.trim() || !T.guida.trim() || !T.gtit.trim() || !dianaHaRigaAi(T.legale)) return;
+    if(!T.legale.trim() || !T.guida.trim() || !T.gtit.trim() || !irideHaRigaAi(T.legale)) return;
     dgSalvaImp('txt', { testi: { avviso_legale: T.legale.trim(), guida_titolo: T.gtit.trim(), guida: T.guida.trim() } },
       function(){ GD.txtB = null; dgMsg('txt', 'ok', 'Salvato. Gli agenti lo vedono alla prossima apertura della chat.'); });
   }
@@ -21455,7 +21516,7 @@ function altroGuida(){
         <div class="lrow"><span class="g"><b>Cancello AI</b><br><span class="mut">${cn.versione ? 'versione ' + cn.versione : ''}${upt ? ' · acceso da ' + uptT : ''}</span></span>${dgSiNo(!!d.ok || !!cn.versione, 'Acceso', 'Spento')}</div>
         <div class="lrow"><span class="g"><b>Concierge (documenti)</b><br><span class="mut">${co.secondi != null ? 'risposta in ' + dgDec(co.secondi, 2) + ' s' : ''}</span></span>${dgSiNo(co.raggiungibile === true, 'Raggiungibile', 'Non risponde')}</div>
         <div class="lrow"><span class="g"><b>Servizio di gestione</b><br><span class="mut">${sa.versione ? 'versione ' + sa.versione : ''}</span></span>${dgSiNo(sa.raggiungibile === true, 'Raggiungibile', 'Non risponde')}</div>
-        <div class="lrow"><span class="g"><b>Cervello di Diana</b><br><span class="mut">${cd.modello_caricato === true ? 'modello pronto' : cd.modello_caricato === false ? 'modello da caricare (la prima risposta è lenta)' : ''}</span></span>${dgSiNo(cd.raggiungibile === true, 'Raggiungibile', 'Non risponde')}</div>
+        <div class="lrow"><span class="g"><b>Cervello di Iride</b><br><span class="mut">${cd.modello_caricato === true ? 'modello pronto' : cd.modello_caricato === false ? 'modello da caricare (la prima risposta è lenta)' : ''}</span></span>${dgSiNo(cd.raggiungibile === true, 'Raggiungibile', 'Non risponde')}</div>
       </section>
       <section class="card dg-card" aria-labelledby="tcag-dg-ix-h"><h2 id="tcag-dg-ix-h">I documenti</h2>
         <div class="dg-num"><div><b>${dgCifra(ix.documenti)}</b><span>documenti</span></div><div><b>${dgCifra(ix.pezzi)}</b><span>parti</span></div></div>
@@ -21465,13 +21526,13 @@ function altroGuida(){
         <div class="dg-num"><div><b>${tempi.domande_medio_s != null ? dgDec(tempi.domande_medio_s, 1) + ' s' : '—'}</b><span>risposta media</span></div><div><b>${tempi.domande_p95_s != null ? dgDec(tempi.domande_p95_s, 1) + ' s' : '—'}</b><span>le più lente (95%)</span></div><div><b>${tempi.render_medio_s != null ? dgDec(tempi.render_medio_s, 1) + ' s' : '—'}</b><span>render medio</span></div></div>
       </section></div>
       <section class="card dg-card" aria-labelledby="tcag-dg-gg-h"><h2 id="tcag-dg-gg-h">Negli ultimi giorni</h2>
-        ${giorni.length ? H`<div class="dg-grafico">${svgBarre(giorni.map(function(x){ return cNum(x.domande); }), giorni.map(function(x){ return cGM(x.data); }), { titolo: 'Domande a Diana per giorno', cls: 1 })}</div>
+        ${giorni.length ? H`<div class="dg-grafico">${svgBarre(giorni.map(function(x){ return cNum(x.domande); }), giorni.map(function(x){ return cGM(x.data); }), { titolo: 'Domande a Iride per giorno', cls: 1 })}</div>
           <div class="dg-lista">${giorni.slice().reverse().map(function(x){ return H`<div class="lrow"><span class="g"><b>${cGM(x.data)}</b></span><span class="mut">Domande ${dgCifra(x.domande)} · Render ${dgCifra(x.render)} · Errori ${dgCifra(x.errori)}</span></div>`; })}</div>` : H`<p class="mut">Ancora nessun dato.</p>`}
       </section>
       <section class="card dg-card" aria-labelledby="tcag-dg-ag-h"><h2 id="tcag-dg-ag-h">Per agente (ultimi 7 giorni)</h2>
         ${ag.length ? H`<div class="dg-lista">${ag.map(function(a){
           return H`<div class="lrow dg-agr"><span class="g"><b>${a.email}</b><br><span class="mut">Ultima volta: ${a.ultimo ? fmt(a.ultimo) : '—'}</span></span><span class="dg-conti"><span>Domande <b>${dgCifra(a.domande_7g)}</b></span><span>Render <b>${dgCifra(a.render_7g)}</b></span><span>Errori <b>${dgCifra(a.errori_7g)}</b></span></span></div>`;
-        })}</div>` : H`<p class="mut">Ancora nessuno ha usato Diana.</p>`}
+        })}</div>` : H`<p class="mut">Ancora nessuno ha usato Iride.</p>`}
       </section>`;
   }
 
@@ -21610,7 +21671,7 @@ function altroGuida(){
     r.addEventListener('dragleave', function(e){ var z = sullaZona(e); if(z) z.classList.remove('sopra'); });
     r.addEventListener('drop', function(e){
       var z = sullaZona(e);
-      if(!z){ if(S.sec === 'diana') e.preventDefault(); return; }          // un file lasciato fuori dalla zona non deve far navigare la pagina
+      if(!z){ if(S.sec === 'iride') e.preventDefault(); return; }          // un file lasciato fuori dalla zona non deve far navigare la pagina
       e.preventDefault(); z.classList.remove('sopra');
       if(!(U && U.ruolo === 'admin') || GD.fase === 'controllo' || GD.fase === 'caricamento') return;
       dgDaDrop(e.dataTransfer);
@@ -21626,7 +21687,7 @@ function altroGuida(){
   }
   function dgInvia(it){
     return new Promise(function(ok, no){
-      var url = dgUrl('conoscenza/carica') + '?nome=' + encodeURIComponent(it.nome) + '&percorso=' + encodeURIComponent(it.percorso);
+      var url = dgUrlIride('conoscenza/carica') + '?nome=' + encodeURIComponent(it.nome) + '&percorso=' + encodeURIComponent(it.percorso);
       var x = new XMLHttpRequest(); GD.xhr = x;
       x.open('POST', url);
       x.setRequestHeader('Authorization', 'Bearer ' + sessione.s);
@@ -21698,7 +21759,7 @@ function altroGuida(){
     lista.forEach(function(it){
       p = p.then(function(){
         it.stato = 'conferma'; dgAggiornaCoda();
-        return dgApi('POST', 'conoscenza/conferma', { id: it.id, sostituisci: it.esiste === true }).then(function(){ it.stato = 'caricato'; },
+        return dgApiIride('POST', 'conoscenza/conferma', { id: it.id, sostituisci: it.esiste === true }).then(function(){ it.stato = 'caricato'; },
           function(e){ it.stato = 'rifiutato'; it.motivo = dgTesto(e); });
       });
     });
@@ -21706,7 +21767,7 @@ function altroGuida(){
   }
   function dgAnnullaLotto(lista){
     var p = Promise.resolve();
-    lista.forEach(function(it){ p = p.then(function(){ return dgApi('POST', 'conoscenza/annulla', { id: it.id }).catch(function(){}); }).then(function(){ it.stato = 'annullato'; }); });
+    lista.forEach(function(it){ p = p.then(function(){ return dgApiIride('POST', 'conoscenza/annulla', { id: it.id }).catch(function(){}); }).then(function(){ it.stato = 'annullato'; }); });
     return p;
   }
   function dgFine(come){
@@ -21810,7 +21871,7 @@ function altroGuida(){
         </div>` : ''}
       </section>
       <section class="card dg-card" aria-labelledby="tcag-dg-el-h">
-        <div class="dg-testa"><h2 id="tcag-dg-el-h">I documenti di Diana (${dgCifra(lista.length)})</h2>
+        <div class="dg-testa"><h2 id="tcag-dg-el-h">I documenti di Iride (${dgCifra(lista.length)})</h2>
           <button class="btn sec" type="button" data-act="dg-con-ricostruisci" ${GD.lavoro.stato === 'in_corso' || occ ? 'disabled' : ''}>${GD.lavoro.stato === 'in_corso' ? 'Ricostruisco…' : 'Ricostruisci l’indice'}</button></div>
         ${GD.lavoro.stato === 'in_corso' ? H`<p class="mut" role="status">Ricostruisco l’indice${GD.lavoro.totale ? ': ' + dgCifra(GD.lavoro.fatti) + ' di ' + dgCifra(GD.lavoro.totale) : ''}…</p>` : ''}
         ${GD.lavoro.stato === 'errore' ? H`<p class="dg-msg err" role="alert">${ic('warn', 18)}<span>${GD.lavoro.err || 'La ricostruzione non è riuscita.'}</span></p>` : ''}
@@ -21826,14 +21887,14 @@ function altroGuida(){
       </section>
       <section class="card dg-card" aria-labelledby="tcag-dg-pr-h">
         <h2 id="tcag-dg-pr-h">Prova una domanda</h2>
-        <p class="mut">Vedi quali documenti trova Diana, senza farla rispondere.</p>
+        <p class="mut">Vedi quali documenti trova Iride, senza farla rispondere.</p>
         <label class="fld">La domanda<input id="tcag-dg-pr-q" maxlength="300" autocomplete="off" value="${GD.prova.q}" placeholder="Es. Che documenti servono per un incarico?"></label>
         <div class="dg-az"><button class="btn sec big" type="button" id="tcag-dg-pr-vai" data-act="dg-pr" ${GD.prova.vol ? 'disabled' : ''}>${GD.prova.vol ? 'Cerco…' : 'Cerca nei documenti'}</button></div>
         <div class="dg-ris" aria-live="polite">${GD.prova.err ? H`<p class="dg-msg err" role="alert">${ic('warn', 18)}<span>${GD.prova.err}</span></p>` : ''}
           ${GD.prova.ris ? (GD.prova.ris.risultati.length ? H`<p class="mut">Ricerca ${GD.prova.ris.metodo === 'ibrida' ? 'per significato' : 'per parole'} · ${dgDec(GD.prova.ris.secondi, 2)} s</p>
             <ol class="dg-trovati" id="tcag-dg-trovati">${GD.prova.ris.risultati.map(function(x, i){
               return H`<li><b>${x.file}</b>${x.pagina ? ' · pagina ' + x.pagina : ''} <span class="mut">· punteggio ${dgDec(x.punteggio, 2)}${x.similarita != null ? ' · somiglianza ' + dgDec(x.similarita, 2) : ''}</span><div class="dg-estratto" data-i="${i}"></div></li>`;
-            })}</ol>` : H`<p class="dg-msg" role="status">${ic('warn', 18)}<span>Non trovo niente su questo. Diana risponderebbe «non lo so».</span></p>`) : ''}</div>
+            })}</ol>` : H`<p class="dg-msg" role="status">${ic('warn', 18)}<span>Non trovo niente su questo. Iride risponderebbe «non lo so».</span></p>`) : ''}</div>
       </section>`;
   }
   // elenco dal manifest: forme accettate { documenti:[...] } | { file:[...] } | { elenco:[...] } | [...]
@@ -21849,18 +21910,18 @@ function altroGuida(){
   // finche' un documento e' "in coda" si rilegge l'elenco ogni 3 secondi (al massimo 200 volte)
   function dgPollCon(){
     clearTimeout(GD.poll); GD.poll = 0;
-    if(S.sec !== 'diana' || GD.tab !== 'conoscenza') { GD.pollN = 0; return; }
+    if(S.sec !== 'iride' || GD.tab !== 'conoscenza') { GD.pollN = 0; return; }
     if(!dgListaDoc().some(function(x){ return x.stato === 'in_coda'; })){ GD.pollN = 0; return; }
     if(GD.pollN >= 200) return;
-    GD.poll = setTimeout(function(){ GD.pollN++; GD.poll = 0; if(S.sec === 'diana' && GD.tab === 'conoscenza' && !GD.con.vol) dgCarica('con', true); else dgPollCon(); }, DG_CON_POLL_MS);
+    GD.poll = setTimeout(function(){ GD.pollN++; GD.poll = 0; if(S.sec === 'iride' && GD.tab === 'conoscenza' && !GD.con.vol) dgCarica('con', true); else dgPollCon(); }, DG_CON_POLL_MS);
   }
   function dgElimina(i){
     var x = dgListaDoc()[i]; if(!x) return;
-    dgFoglioConferma('Tolgo questo documento?', '«' + x.file + '» non sarà più usato da Diana. Resta nel cestino per 30 giorni.', 'Sì, toglilo', 'con-elimina', String(i));
+    dgFoglioConferma('Tolgo questo documento?', '«' + x.file + '» non sarà più usato da Iride. Resta nel cestino per 30 giorni.', 'Sì, toglilo', 'con-elimina', String(i));
   }
   function dgEliminaOk(i){
     var x = dgListaDoc()[+i]; if(!x) return;
-    dgApi('POST', 'conoscenza/elimina', { file: (x.percorso ? x.percorso + '/' : '') + x.file }).then(function(){
+    dgApiIride('POST', 'conoscenza/elimina', { file: (x.percorso ? x.percorso + '/' : '') + x.file }).then(function(){
       dgMsg('con', 'ok', '«' + x.file + '» è stato tolto.'); return dgCarica('con', true);
     }).catch(function(e){ dgMsg('con', 'err', dgTesto(e)); }).then(function(){ dgDisegna(); });
   }
@@ -21870,7 +21931,7 @@ function altroGuida(){
     GD.prova.q = q;
     if(!q){ GD.prova.err = 'Scrivi una domanda.'; GD.prova.ris = null; dgDisegna(); return; }
     GD.prova.vol = true; GD.prova.err = ''; GD.prova.ris = null; dgDisegna();
-    dgApi('POST', 'conoscenza/prova', { domanda: q }, 60000).then(function(j){
+    dgApiIride('POST', 'conoscenza/prova', { domanda: q }, 60000).then(function(j){
       var l = (Array.isArray(j.risultati) ? j.risultati : []).slice(0, 10).map(function(x){
         return { file: String(x && x.file || '').slice(0, 160), pagina: +(x && x.pagina) || 0, punteggio: Number(x && x.punteggio) || 0, similarita: x && x.similarita != null && isFinite(Number(x.similarita)) ? Number(x.similarita) : null, estratto: String(x && x.estratto || '').slice(0, 600) };
       });
@@ -21880,17 +21941,17 @@ function altroGuida(){
   function dgRicostruisci(){
     if(GD.lavoro.stato === 'in_corso') return;
     GD.lavoro = { id: '', stato: 'in_corso', fatti: 0, totale: 0, err: '' }; dgDisegna();
-    dgApi('POST', 'conoscenza/reindicizza', {}).then(function(j){
+    dgApiIride('POST', 'conoscenza/reindicizza', {}).then(function(j){
       GD.lavoro.id = String(j.lavoro || j.id || '').slice(0, 80);
       if(!GD.lavoro.id) throw dgErrore(502);
       (function giro(n){
         if(n > 400){ GD.lavoro = { id: '', stato: 'errore', fatti: 0, totale: 0, err: 'Ci sta mettendo troppo. Guarda lo Stato più tardi.' }; dgDisegna(); return; }
         setTimeout(function(){
-          dgApi('GET', 'lavoro/' + encodeURIComponent(GD.lavoro.id)).then(function(l){
+          dgApiIride('GET', 'lavoro/' + encodeURIComponent(GD.lavoro.id)).then(function(l){
             GD.lavoro.fatti = +l.fatti || 0; GD.lavoro.totale = +l.totale || 0;
             if(l.stato === 'fatto'){ GD.lavoro.stato = 'fatto'; dgCarica('con', true); dgDisegna(); }
             else if(l.stato === 'errore'){ GD.lavoro.stato = 'errore'; GD.lavoro.err = typeof l.errore === 'string' ? l.errore.slice(0, 200) : ''; dgDisegna(); }
-            else { if(S.sec === 'diana' && GD.tab === 'conoscenza' && !dgDigitando()) dgDisegna(); giro(n + 1); }
+            else { if(S.sec === 'iride' && GD.tab === 'conoscenza' && !dgDigitando()) dgDisegna(); giro(n + 1); }
           }).catch(function(e){ GD.lavoro = { id: '', stato: 'errore', fatti: 0, totale: 0, err: dgTesto(e) }; dgDisegna(); });
         }, 2000);
       })(0);
@@ -21929,7 +21990,7 @@ function altroGuida(){
     } else if(id === 'tcag-dg-lg' || id === 'tcag-dg-gt' || id === 'tcag-dg-gd'){
       var T = dgTxtBozza();
       if(id === 'tcag-dg-lg') T.legale = v; else if(id === 'tcag-dg-gt') T.gtit = v; else T.guida = v;
-      var camb = T.legale.trim() !== dgLegaleApprovato().trim(), gcamb = T.guida.trim() !== dgGuidaApprovata().trim(), sp4 = dgSporcoTxt(), vuoto = !T.legale.trim() || !T.guida.trim() || !T.gtit.trim(), senzaAi = !dianaHaRigaAi(T.legale);
+      var camb = T.legale.trim() !== dgLegaleApprovato().trim(), gcamb = T.guida.trim() !== dgGuidaApprovata().trim(), sp4 = dgSporcoTxt(), vuoto = !T.legale.trim() || !T.guida.trim() || !T.gtit.trim(), senzaAi = !irideHaRigaAi(T.legale);
       c = g('dg-lg-n'); if(c) c.textContent = dgCifra(T.legale.length) + ' / 1.200';
       c = g('dg-gd-n'); if(c) c.textContent = dgCifra(T.guida.length) + ' / 4.000';
       c = g('dg-lg-cambiato'); if(c) c.hidden = !camb;
@@ -21956,7 +22017,7 @@ function altroGuida(){
     var i = +el.getAttribute('data-i'), k = el.getAttribute('data-k');
     if(a.indexOf('dg-mod-') === 0){ dgModClic(a, el); return; }                 // V6.8: scheda «Moduli AI» (04e9c)
     switch(a){
-      case 'dg-tab': go('diana/' + k); break;
+      case 'dg-tab': go('iride/' + k); break;
       case 'dg-riprova': dgRiprova(); break;
       case 'dg-per-salva': dgPerSalva(); break;
       case 'dg-per-parti': dgFoglioConferma('Torno alla personalità di partenza?', 'Quella di adesso resta nell’elenco delle versioni di prima. Quello che hai scritto e non hai salvato si perde.', 'Sì, torna a quella di partenza', 'per-parti'); break;
@@ -23017,13 +23078,13 @@ function stuaAzione(a, el){
      The gate re-checks the admin role on every /ai/admin/* call.
      ========================================================= */
   var STRU = { bozza: null, salvando: false, msg: null };
-  var STRU_MODULI = [['assistente', 'Diana Assistant', 'chat-spark', 'diana/personalita'], ['render', 'Render rustici', 'home-brush', ''], ['moduli', 'Precompila moduli', 'doc-spark', 'admin/precompila'], ['bp', 'Business plan', 'bp-chart', 'admin/bp'], ['studio', 'Study Assistant', 'study', 'admin/studio'], ['brochure', 'Brochure', 'brochure', '']];
+  var STRU_MODULI = [['assistente', 'Iride Assistant', 'chat-spark', 'iride/personalita'], ['render', 'Render rustici', 'home-brush', ''], ['moduli', 'Precompila moduli', 'doc-spark', 'admin/precompila'], ['bp', 'Business plan', 'bp-chart', 'admin/bp'], ['studio', 'Study Assistant', 'study', 'admin/studio'], ['brochure', 'Brochure', 'brochure', '']];
 
   // the saved state, in the shape of the draft: null = the gate has no such section
   function struSalvato(){
     var d = dgImpDati(), sl = dgSenzaLimite(), out = {};
     STRU_MODULI.forEach(function(m){
-      var k = m[0], x = d[k];
+      var k = m[0], x = (k === 'assistente' ? dgGesDati() : d)[k];
       out[k] = x && typeof x === 'object' ? { on: (k === 'moduli' || k === 'bp' || k === 'studio') ? x.attivo === true : x.attivo !== false, msg: typeof x.messaggio === 'string' ? x.messaggio : '' } : null;
     });
     var l = d.limiti || {}, rr = dianaInt(l.render_giorno, 0, 100, sl ? 0 : 30);
@@ -23055,9 +23116,13 @@ function stuaAzione(a, el){
   function struSpegne(B, S0){
     return ['assistente', 'render', 'moduli', 'bp', 'studio', 'brochure'].filter(function(k){ return B[k] && S0[k] && S0[k].on && !B[k].on; });
   }
+  // V6.121.0: with Iride on, the assistant switch is saved on Iride, the rest on the gate
+  function struPatchIride(patch, conIride){ if(!conIride || !patch.assistente) return null; var p = { assistente: patch.assistente }; delete patch.assistente; return p; }
+  // the error of a save in two steps: says what is already saved (the gate) and what is not (Iride)
+  function struMsgErrore(testo, gateSalvato){ return gateSalvato ? 'Moduli salvati. Iride Assistant NON salvato: ' + testo : testo; }
   // first problem in plain Italian ('' = all fine)
   function struProblemi(B, sl){
-    var nomi = { assistente: 'Diana Assistant', render: 'Render rustici', moduli: 'Precompila moduli', bp: 'Business plan', studio: 'Study Assistant', brochure: 'Brochure' }, p = '';
+    var nomi = { assistente: 'Iride Assistant', render: 'Render rustici', moduli: 'Precompila moduli', bp: 'Business plan', studio: 'Study Assistant', brochure: 'Brochure' }, p = '';
     ['assistente', 'render', 'moduli', 'bp', 'studio', 'brochure'].forEach(function(k){
       var m = B[k];
       if(!m || p) return;
@@ -23078,6 +23143,7 @@ function stuaAzione(a, el){
     if(!struSporco()) STRU.bozza = null;
     if(!ctSporco()) CT.bozza = null;
     if(GD.imp.stato === 'idle' || (forza && !GD.imp.ok)) dgCarica('imp');
+    if(IRIDE_URL && (GD.iimp.stato === 'idle' || (forza && !GD.iimp.ok))) Promise.resolve(dgCarica('iimp')).then(function(){ if(S.sec === 'admin' && S.adm === 'strumenti') renderCorrente(); });
   }
 
   function renderStruAdmin(box){
@@ -23091,14 +23157,14 @@ function stuaAzione(a, el){
     }
     var B = struBozza(), S0 = struSalvato(), sl = dgSenzaLimite(), pr = struProblemi(B, sl), sp = struSporco();
     var file = dgImpDati().file;
-    var fileMsg = file === 'illeggibile' ? 'Il file delle impostazioni sul server è rovinato: per prudenza Diana Assistant e Render sono SPENTI. Controlla gli interruttori e salva.' : file === 'bak' ? 'Il file delle impostazioni era rovinato: il server usa la copia di sicurezza precedente. Controlla gli interruttori e salva.' : file === 'memoria' ? 'Il file delle impostazioni sul server è stato rovinato: il server tiene l’ultimo stato buono. Salva per ripararlo.' : '';
+    var fileMsg = file === 'illeggibile' ? 'Il file delle impostazioni sul server è rovinato: per prudenza i moduli sono SPENTI. Controlla gli interruttori e salva.' : file === 'bak' ? 'Il file delle impostazioni era rovinato: il server usa la copia di sicurezza precedente. Controlla gli interruttori e salva.' : file === 'memoria' ? 'Il file delle impostazioni sul server è stato rovinato: il server tiene l’ultimo stato buono. Salva per ripararlo.' : '';
 
     function swBtn(k, on, testo){
       return H`<button class="sw" type="button" role="switch" aria-checked="${String(!!on)}" data-act="stru-sw" data-k="${k}" id="tcag-stru-sw-${k}"><span class="sw-t">${testo}</span><span class="sw-st">${on ? 'Acceso' : 'Spento'}</span><span class="sw-i" aria-hidden="true"></span></button>`;
     }
     function struRigaHTML(m, B, S0, sl){
       var k = m[0], b = B[k], s = S0[k], sOn = !!(s && s.on), on = !!(b && b.on), corpo;
-      if(!s) corpo = H`<p class="mut">Il server non è aggiornato per questo interruttore.</p>`;
+      if(!s) corpo = (k === 'assistente' && IRIDE_URL && GD.iimp.stato === 'err') ? H`<div class="err" role="alert">${ic('warn', 18)}<span>Non riesco a caricare Iride Assistant.${GD.iimp.err ? ' ' + GD.iimp.err : ''}</span><button class="btn sec sm" type="button" data-act="stru-riprova">Riprova</button></div>` : H`<p class="mut">Il server non è aggiornato per questo interruttore.</p>`;
       else corpo = H`<div class="sw-lista">${swBtn(k, on, 'Acceso per gli agenti')}</div>${on ? '' : H`<p class="dg-msg err" role="status">${ic('warn', 18)}<span>Spento: gli agenti vedono il messaggio qui sotto.</span></p>`}<label class="fld">Messaggio per gli agenti quando è spento<input id="tcag-stru-msg-${k}" maxlength="300" autocomplete="off" value="${b ? b.msg : s.msg}"></label>${k === 'render' ? H`<div class="stru-limite"><label class="fld">Render al giorno per agente<input id="tcag-stru-ren" inputmode="numeric" maxlength="3" autocomplete="off" value="${B.ren}" aria-describedby="tcag-stru-ren-aiuto" ${sl && B.ren_sl ? 'disabled' : ''}></label>${sl ? H`<div class="sw-lista">${swBtn('ren-sl', B.ren_sl, 'Senza limite')}</div>` : ''}<p class="mut dg-nota" id="tcag-stru-ren-aiuto">${sl ? 'Con «Senza limite» acceso, ogni agente può fare quanti render vuole. Se lo spegni, scrivi un numero da 1 a 100. Il Render si ferma con l’interruttore qui sopra, non con il numero.' : 'Render da 0 a 100 (0 = nessun render).'}</p></div>` : ''}${m[3] ? H`<button class="btn sec stru-link" type="button" data-act="go" data-h="${m[3]}">Impostazioni del modulo ›</button>` : ''}`;
       return H`<section class="card stru-riga" id="tcag-stru-${k}" aria-labelledby="tcag-stru-h-${k}"><div class="stru-testa"><span class="stru-ico" aria-hidden="true">${ic(m[2], 28)}</span><h2 id="tcag-stru-h-${k}">${m[1]}</h2><span class="pill ${sOn ? 's-app' : 's-nuova'}" id="tcag-stru-st-${k}">${sOn ? 'Acceso' : 'Spento'}</span></div><div class="stru-corpo">${corpo}</div></section>`;
     }
@@ -23129,20 +23195,37 @@ function stuaAzione(a, el){
     }
     // ends a save: Salva is enabled again, also when the re-read after a 409 fails
     function struFine(){ STRU.salvando = false; if(S.sec === 'admin' && S.adm === 'strumenti') renderCorrente(); }
-    patch.base = dgImpDati().versione;
+    var pIr = struPatchIride(patch, !!IRIDE_URL);
     STRU.salvando = true; STRU.msg = null; renderCorrente();
-    dgApi('POST', 'impostazioni', patch).then(function(j){
-      if(j && typeof j === 'object' && j.versione != null){
-        var nuovo = {};
-        Object.keys(dgImpDati()).forEach(function(k2){ nuovo[k2] = dgImpDati()[k2]; });
-        Object.keys(j).forEach(function(k2){ nuovo[k2] = j[k2]; });
-        GD.imp.dati = nuovo; GD.imp.agg = Date.now(); dgImpArrivata();
-      } else return dgCarica('imp', true);
-    }).then(function(){
+    var passi = Promise.resolve(), gateSalvato = false;
+    if(Object.keys(patch).length){
+      patch.base = dgImpDati().versione;
+      passi = dgApi('POST', 'impostazioni', patch).then(function(j){
+        gateSalvato = true;
+        if(j && typeof j === 'object' && j.versione != null){
+          var nuovo = {};
+          Object.keys(dgImpDati()).forEach(function(k2){ nuovo[k2] = dgImpDati()[k2]; });
+          Object.keys(j).forEach(function(k2){ nuovo[k2] = j[k2]; });
+          GD.imp.dati = nuovo; GD.imp.agg = Date.now(); dgImpArrivata();
+        } else return dgCarica('imp', true);
+      });
+    }
+    if(pIr) passi = passi.then(function(){
+      pIr.base = dgGesDati().versione;
+      return dgApiIride('POST', 'impostazioni', pIr).then(function(j){
+        if(j && typeof j === 'object' && j.versione != null){
+          var vecchi = dgGesDati(), nuovo = {};
+          Object.keys(vecchi).forEach(function(k2){ nuovo[k2] = vecchi[k2]; });
+          Object.keys(j).forEach(function(k2){ nuovo[k2] = j[k2]; });
+          GD.iimp.dati = nuovo; GD.iimp.agg = Date.now(); dgImpArrivata();
+        } else return dgCarica('iimp', true);
+      });
+    });
+    passi.then(function(){
       STRU.bozza = null; STRU.msg = { t: 'ok', testo: 'Salvato.' }; PRE.statoT = 0; preStrumentiT = 0;
     }).catch(function(e){
-      STRU.msg = { t: 'err', testo: dgTesto(e) };
-      if(e.http === 409){ STRU.bozza = null; return dgCarica('imp', true); }
+      STRU.msg = { t: 'err', testo: struMsgErrore(dgTesto(e), gateSalvato && !!pIr) };
+      if(e.http === 409){ STRU.bozza = null; return Promise.resolve(dgCarica('imp', true)).then(function(){ if(IRIDE_URL) return dgCarica('iimp', true); }); }
     }).then(struFine, function(e2){
       STRU.msg = { t: 'err', testo: dgTesto(e2) };
       struFine();
@@ -26903,13 +26986,13 @@ function prmSalva(){
      ========================================================= */
   var EVENTI_LOG = { aperta:'ha aperto la richiesta', stato:'ha cambiato lo stato di', nota:'ha aggiornato la nota di', contatto:'ha registrato un contatto su', assegnata:'ha assegnato', creata:'ha creato' };
   /* V6.95.0: menu a sinistra a gruppi (Oscar: «si fa fatica a gestire tutte le impostazioni»). La lista `schede` di renderAdmin dice chi vede cosa;
-     ADM_GRUPPI dice dove sta ogni voce nel menu. Diana Assistant apre la Gestione Diana (#diana/personalita), che gia' ha Indietro verso Amministrazione. */
+     ADM_GRUPPI dice dove sta ogni voce nel menu. Iride Assistant apre la Gestione Iride (#iride/personalita), che gia' ha Indietro verso Amministrazione. */
   var ADM_GRUPPI = [
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['regole-lead', 'Regole di assegnazione'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature'], ['permessi', 'Permessi della segreteria']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti'], ['testi', 'Testi delle email']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito'], ['sito', 'Sito']]],
-    ['Assistenti AI', [['diana', 'Diana Assistant'], ['studio', 'Study Assistant']]],
+    ['Assistenti AI', [['iride', 'Iride Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', [['statistiche', 'Numeri dell’agenzia']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
   ];
@@ -26928,20 +27011,20 @@ function prmSalva(){
     if(admMq.addEventListener) admMq.addEventListener('change', admMqCambio); else if(admMq.addListener) admMq.addListener(admMqCambio); }      // girando il telefono o cambiando la finestra, il menu si riallinea
   // V6.96.0: con la Gestione accessi accesa (GAC caricato, non 503) l'admin vede una sola voce «Accessi», che apre 'utenti'; anche mentre si ricarica (stato 'carico' con dati gia' arrivati), cosi' il menu non torna a due voci
   function admAccessiUnica(){ return !!(U && U.ruolo === 'admin' && typeof GAC !== 'undefined' && !GAC.spenta && (GAC.stato === 'ok' || (GAC.stato === 'carico' && GAC.dati && GAC.dati.length > 0))); }
-  // disegna il menu: le voci visibili per ruolo (dalla lista schede e, per Diana, dal ruolo admin) nei gruppi di ADM_GRUPPI, il titolo e il pulsante del telefono
+  // disegna il menu: le voci visibili per ruolo (dalla lista schede e, per Iride, dal ruolo admin) nei gruppi di ADM_GRUPPI, il titolo e il pulsante del telefono
   function admVoci(schede, da){
     var viste = {}, admin = !!(U && U.ruolo === 'admin'), corrente = '';
     schede.forEach(function(s){ viste[s[0]] = true; });
     if(admVoceVista !== S.adm){ admMenuAperto = false; admVoceVista = S.adm; }      // scelta una voce, il menu del telefono si chiude
     var unica = admAccessiUnica();
     var gruppi = ADM_GRUPPI.map(function(gr){
-      return { t: gr[0], voci: gr[1].filter(function(v){ if(unica && v[0] === 'utenti') return false; return v[0] === 'diana' ? admin : !!viste[v[0]]; }).map(function(v){ return unica && v[0] === 'accessi' ? ['utenti', 'Accessi'] : v; }) };
+      return { t: gr[0], voci: gr[1].filter(function(v){ if(unica && v[0] === 'utenti') return false; return v[0] === 'iride' ? admin : !!viste[v[0]]; }).map(function(v){ return unica && v[0] === 'accessi' ? ['utenti', 'Accessi'] : v; }) };
     }).filter(function(gr){ return gr.voci.length; });
     gruppi.forEach(function(gr){ gr.voci.forEach(function(v){ if(v[0] === S.adm) corrente = v[1]; }); });
     put(g('adm-tabs'), gruppi.map(function(gr){
       return H`<div class="adm-gruppo"><h3 class="adm-gruppo-t">${gr.t}</h3><ul>${gr.voci.map(function(v){
         var att = raw(S.adm === v[0] ? 'aria-current="page"' : '');
-        if(v[0] === 'diana') return H`<li><button class="adm-voce" type="button" data-act="diana-vai" data-h="diana/personalita" data-da="admin" ${att}>${v[1]}</button></li>`;
+        if(v[0] === 'iride') return H`<li><button class="adm-voce" type="button" data-act="iride-vai" data-h="iride/personalita" data-da="admin" ${att}>${v[1]}</button></li>`;
         return H`<li><button class="adm-voce" type="button" data-act="adm" data-t="${v[0]}" ${att}>${v[1]}${v[0] === 'assegna' && da ? H`<span class="adm-conta">${da}</span>` : ''}</button></li>`;
       })}</ul></div>`;
     }));
@@ -26953,7 +27036,7 @@ function prmSalva(){
   }
   function renderAdmin(){
     if(U && U.ruolo === 'admin' && GAC.stato === 'idle') caricaAccessiNativi(false);      // V6.96.0: lo stato di GAC decide se il menu ha una voce sola
-    /* V6.95.0: il riquadro Diana non sta piu' sopra le schede (la voce Diana Assistant e' nel menu) */
+    /* V6.95.0: il riquadro Iride non sta piu' sopra le schede (la voce Iride Assistant e' nel menu) */
     var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
     if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
@@ -27146,6 +27229,8 @@ function prmSalva(){
     try { var uu = new URL(au); if(uu.protocol === 'https:' && !uu.username && !uu.password && au.length <= 300) AI_URL = uu.href; } catch(e){}
     // V6.89.0: su agenti.prova l'AI passa dal tunnel della piattaforma, sullo stesso indirizzo (percorsi sotto /ai/)
     if(AI_URL) AI_URL = aiSuIndirizzoProva(AI_URL, location.hostname, location.origin);
+    // V6.121.0: Iride Assistant on the VPS: same rules as data-tcag-ai-url; missing or invalid = '' (chat on AI_URL as before)
+    IRIDE_URL = indirizzoIride((dati && dati.getAttribute('data-tcag-iride-url')) || '', location.hostname, location.origin);
     // cancello delle notifiche (solo per il pulsante "Manda una notifica di prova"): anche questo sta solo qui, mai nel Code Block pubblico
     var pu = (dati && dati.getAttribute('data-tcag-push-url')) || '';
     PUSH_URL = '';
@@ -27297,7 +27382,7 @@ function prmSalva(){
     if(el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
     if(openPopId && !el.closest('.pop') && a !== 'acct' && a !== 'notif' && a !== 'state-menu') closePops();
     var x, v;
-    if(a.indexOf('dg-') === 0){ if(U && U.ruolo === 'admin') dgClic(a, el); return; }          // V6.7: Gestione Diana Assistant (solo admin; il cancello controlla comunque)
+    if(a.indexOf('dg-') === 0){ if(U && U.ruolo === 'admin') dgClic(a, el); return; }          // V6.7: Gestione Iride Assistant (solo admin; il cancello controlla comunque)
     if(a.indexOf('stu-') === 0){ stAzione(a, el); return; }
     if(a.indexOf('br-ed-') === 0){ brEdSmista(a, el, 'click'); return; }
     if(a.indexOf('br-') === 0){ brAzione(a, el); return; }
@@ -27344,10 +27429,10 @@ function prmSalva(){
       case 'maximizer': inviaMax(id); break;
       case 'maximizer-segna': closeModals(); impostaStato(id, 'maximizer'); break;
       case 'ai-invia': inviaDalForm(); break;
-      case 'ai-domanda': inviaDomanda(dianaDomande()[+el.getAttribute('data-i')]); break;
-      case 'ai-guida': apriGuidaDiana(); break;
-      case 'ai-avvisi': apriAvvisiDiana(); break;                                   // V6.7.2: «Avvisi» nella riga in fondo alla chat
-      case 'diana-vai':                                                              // V6.7.2: link a Gestione Diana Assistant da Impostazioni, Amministrazione e chat (solo admin; la rotta lo controlla comunque)
+      case 'ai-domanda': inviaDomanda(irideDomande()[+el.getAttribute('data-i')]); break;
+      case 'ai-guida': apriGuidaIride(); break;
+      case 'ai-avvisi': apriAvvisiIride(); break;                                   // V6.7.2: «Avvisi» nella riga in fondo alla chat
+      case 'iride-vai':                                                              // V6.7.2: link a Gestione Iride Assistant da Impostazioni, Amministrazione e chat (solo admin; la rotta lo controlla comunque)
         if(U && U.ruolo === 'admin'){ closePops(); GD.da = el.getAttribute('data-da') || ''; go(el.getAttribute('data-h')); }
         break;
       case 'ai-nuovi': seguiOra(); break;                                          // V6.7: «Nuovi messaggi ↓»                                    // V6.7: «Come funziona»
@@ -27552,7 +27637,7 @@ function prmSalva(){
     r.addEventListener('change', onChange);
     r.addEventListener('input', onInput);
     r.addEventListener('submit', function(e){ if(e.target.id === 'tcag-f-lead') inviaLead(e); });
-    dgLega();                          // V6.7: trascinamento di file e cartelle nella Gestione Diana Assistant
+    dgLega();                          // V6.7: trascinamento di file e cartelle nella Gestione Iride Assistant
     preLega();                         // V6.8: trascinamento di un documento sopra «Precompila con AI»
     // V6.6: una foto di copertina che non si carica sparisce e torna il segnaposto col codice (l'evento error non risale: si ascolta in cattura)
     r.addEventListener('error', function(e){
@@ -27656,7 +27741,9 @@ function prmSalva(){
     r.classList.add('tcag-dentro');
     attivaLayout();
     route();
-    dianaCarica();                      // V6.7: nome, testo legale, domande e interruttori di Diana Assistant (senza risposta restano i predefiniti)
+    dianaCarica();                      // V6.7: nome, testo legale, domande e interruttori di Iride Assistant (senza risposta restano i predefiniti)
+    // V6.121.0: Iride Assistant settings (only with data-tcag-iride-url)
+    irideCarica();
     if(!daCache){
       salvaDaRete(html);
       caricaNotifiche();                // senza aspettare: l'avvio non dipende dalle notifiche
