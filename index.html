@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build addaa5c0)
+  Guscio app Team Contato - V1.5.0 (build 4d802c0e)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.123.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'addaa5c0', blocco: 'V6.123.0' };
+window.TC_APP = { versione: '1.5.0', build: '4d802c0e', blocco: 'V6.124.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7109,6 +7109,23 @@ html.tc-guscio body{margin:0}
 #tcag .avv-nl-btn:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 #tcag .avv-nl{margin:8px 0 0;padding-left:20px;min-width:0;overflow-wrap:anywhere}
 #tcag .avv-nl li{padding:2px 0}
+#tcag .gad-box{max-width:47.5rem;min-width:0}
+#tcag .gad-titolo{font:600 24px/1.15 var(--serif);color:var(--nv);margin:0 0 16px}
+#tcag .gad-sotto{font:600 18px/1.3 var(--sans);color:var(--testo);margin:24px 0 8px}
+#tcag .gad-righe{margin:0 0 16px;padding:0}
+#tcag .gad-riga{display:flex;flex-wrap:wrap;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--bordo);min-width:0}
+#tcag .gad-riga dt{flex:1 1 11rem;min-width:0;font:600 13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .gad-riga dd{flex:1 1 9rem;min-width:0;margin:0;font:600 15px/1.55 var(--sans);color:var(--testo);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#tcag .gad-lista{margin:0 0 16px;padding:0;min-width:0}
+#tcag .gad-lista li{padding:6px 0;border-bottom:1px solid var(--bordo);overflow-wrap:anywhere}
+#tcag .gad-tabella-box{overflow-x:auto;max-width:100%}
+#tcag .gad-tabella{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 16px}
+#tcag .gad-tabella th,
+#tcag .gad-tabella td{padding:8px 10px;border-bottom:1px solid var(--bordo);font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:anywhere}
+#tcag .gad-tabella th{font:600 13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .gad-btn{min-height:44px;white-space:normal}
+#tcag .gad-btn:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .gad-errore{color:var(--rosso);font-weight:600}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7144,8 +7161,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.123.0';
+  var VERSIONE = 'V6.124.0';
 
+  // V6.124.0: Administration > Statistiche > Google Ads (04e9zd-admin-google-ads.js, admin only, read only). Needs platform 0.116.0 (action ads-rapporti).
   // V6.122.0: name «Iride Assistant» also in diagnostics messages and label, Altro guide and permissions text; comments renamed. Text only.
   // V6.123.0: Candidature shows the application source and the office profile.
   // V6.121.0: Iride Assistant on the VPS: with data-tcag-iride-url on the reserved page, chat, history, assistant settings and management go to Iride (/ai/iride, /ai/admin/iride); without it the page works as V6.120.0. Technical names diana -> iride (#iride, old #diana redirects). Needs platform 0.109.0 with Iride on.
@@ -7806,7 +7824,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']).concat(['google-ads']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8244,6 +8262,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'indirizzi'){ if(IND.stato === 'idle') caricaIndirizzi(); }       // V6.111.0: Indirizzi del sito has its own state (IND), not ADM
     else if(sec === 'admin' && S.adm === 'statistiche'){ if(STA.stato === 'idle') caricaStatistiche(STA.giorni); }       // V6.112.0: Numeri dell’agenzia has its own state (STA), not ADM
     else if(sec === 'admin' && S.adm === 'sito'){ if(SIT.stato === 'idle') caricaSitoStato(); }       // V6.119.0: Sito has its own state (SIT), not ADM
+    else if(sec === 'admin' && S.adm === 'google-ads'){ if(GAD.stato === 'idle') caricaGoogleAds(); }       // V6.124.0: Google Ads has its own state (GAD), not ADM
     else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
@@ -26983,6 +27002,114 @@ function prmSalva(){
     if(!b || b.getAttribute('data-sit') !== 'riprova' || SIT.stato === 'carico') return;
     caricaSitoStato(); renderCorrente();
   }
+  /* =========================================================
+     GOOGLE ADS  (V6.124.0, admin only, 04e9zd)
+     =========================================================
+     Administration page «Google Ads», group «Statistiche», id 'google-ads'. One read-only action: ads-rapporti
+     (daily table and last weekly summary). The numbers arrive already computed from the server: here they only get formatted.
+     The text goes only through H`` (escaped). */
+  var GAD = { stato:'idle', spenta:false, errore:'', dati:null };      // stato: idle, carico, ok, errore; spenta = 503
+  // numero con due decimali e la virgola; null, vuoto o non finito: trattino lungo
+  function gadDec(n){
+    return n == null || n === '' || !isFinite(Number(n)) ? '—' : Number(n).toFixed(2).replace('.', ',');
+  }
+  function gadEuro(n){ return gadDec(n) === '—' ? '—' : gadDec(n) + ' €'; }
+  function gadPerc(n){ return gadDec(n) === '—' ? '—' : gadDec(n) + '%'; }
+  // data del server (AAAA-MM-GG) in GG/MM/AAAA; altrimenti vuoto
+  function gadData(iso){
+    var m = typeof iso === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) : null;
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+  // una riga «etichetta: valore»; ogni pezzo passa da H`` quindi viene escapato
+  function gadRiga(etichetta, valore){
+    return H`<div class="gad-riga"><dt>${etichetta}</dt><dd>${valore}</dd></div>`;
+  }
+  // come caricaSitoStato: solo admin; 401 lo gestisce il server, 503 spegne la pagina
+  function caricaGoogleAds(){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    GAD.stato = 'carico';
+    return chiama('ads-rapporti', {}).then(function(j){
+      GAD.dati = j; GAD.stato = 'ok'; GAD.errore = ''; GAD.spenta = false;
+    }).catch(function(e){
+      if(e && e.status === 401){ GAD.stato = 'idle'; return; }      // sessione scaduta: il controllo di accesso ha gia' riportato al login
+      if(e && e.status === 503) GAD.spenta = true;
+      GAD.stato = 'errore'; GAD.errore = (e && e.message) || 'Errore';
+    }).then(function(){ if(GAD.stato !== 'idle') renderCorrente(); });
+  }
+  // ultimo riepilogo settimanale: senza riepilogo una frase; con il riepilogo cifre, città, termini e confronto
+  function gadRiepilogoHTML(r){
+    if(!r) return H`<h3 class="gad-sotto">Ultimo riepilogo settimanale</h3><p class="mut">Nessun riepilogo settimanale ancora.</p>`;
+    return H`<h3 class="gad-sotto">Ultimo riepilogo settimanale</h3><dl class="gad-righe">${[
+      gadRiga('Settimana', 'dal ' + gadData(r.dal) + ' al ' + gadData(r.al)),
+      gadRiga('Costo', gadEuro(r.costo)),
+      gadRiga('Clic', r.clic),
+      gadRiga('Impressioni', r.impressioni),
+      gadRiga('CTR', gadPerc(r.ctr)),
+      gadRiga('CPC medio', gadEuro(r.cpc)),
+      gadRiga('Lead reali', r.conversioni_lead),
+      gadRiga('Visualizzazioni di pagina', r.conversioni_pagina),
+      gadRiga('Costo per lead reale', gadEuro(r.costo_per_lead)),
+      gadRiga('Quota di clic da Milano', gadPerc(r.quota_milano))
+    ]}</dl>${gadCittaHTML(r.clic_per_citta)}${gadTerminiHTML(r.termini_da_escludere)}${gadConfrontoHTML(r.confronto)}`;
+  }
+  // le prime 10 città per clic
+  function gadCittaHTML(righe){
+    var lista = (righe || []).slice(0, 10);
+    if(!lista.length) return H`<h4 class="gad-sotto">Clic per città</h4><p class="mut">Nessun clic per città.</p>`;
+    return H`<h4 class="gad-sotto">Clic per città</h4><ul class="gad-lista">${lista.map(function(c){
+      return H`<li>${c.citta}: ${c.clic}</li>`;
+    })}</ul>`;
+  }
+  // i termini che il filtro ha trovato, con la parola che li ha fatti scartare
+  function gadTerminiHTML(termini){
+    var lista = termini || [];
+    if(!lista.length) return H`<h4 class="gad-sotto">Termini da escludere</h4><p class="mut">Nessun termine da escludere.</p>`;
+    return H`<h4 class="gad-sotto">Termini da escludere</h4><ul class="gad-lista">${lista.map(function(t){
+      return H`<li>${t.termine} — ${t.parola}, ${t.clic} clic</li>`;
+    })}</ul>`;
+  }
+  // la stessa settimana dell'anno prima, se il server ha i dati
+  function gadConfrontoHTML(c){
+    if(!c) return H`<p class="mut">Dati dell’anno scorso assenti.</p>`;
+    return H`<h4 class="gad-sotto">Stessa settimana dell’anno scorso (dal ${gadData(c.dal)} al ${gadData(c.al)})</h4><dl class="gad-righe">${[
+      gadRiga('Costo', gadEuro(c.costo)),
+      gadRiga('Clic', c.clic),
+      gadRiga('Costo per lead reale', gadEuro(c.costo_per_lead))
+    ]}</dl>`;
+  }
+  // tabella degli ultimi giorni, dal più recente in giù
+  function gadGiorniHTML(giorni){
+    if(!giorni.length) return H`<h3 class="gad-sotto">Ultimi giorni</h3><p class="mut">Nessun giorno scaricato.</p>`;
+    var righe = giorni.slice().sort(function(a, b){ return a.giorno < b.giorno ? 1 : a.giorno > b.giorno ? -1 : 0; });
+    return H`<h3 class="gad-sotto">Ultimi giorni</h3><div class="gad-tabella-box" tabindex="0" aria-label="Ultimi giorni"><table class="gad-tabella"><caption>Ultimi giorni</caption><thead><tr><th scope="col">Giorno</th><th scope="col">Clic</th><th scope="col">Costo</th><th scope="col">CTR</th><th scope="col">CPC</th><th scope="col">Lead reali</th><th scope="col">Visite di pagina</th></tr></thead><tbody>${righe.map(function(g){
+      return H`<tr><th scope="row">${gadData(g.giorno)}</th><td>${g.clic}</td><td>${gadEuro(g.costo)}</td><td>${gadPerc(g.ctr)}</td><td>${gadEuro(g.cpc)}</td><td>${g.conversioni_lead}</td><td>${g.conversioni_pagina}</td></tr>`;
+    })}</tbody></table></div>`;
+  }
+  // la pagina con dati: avviso se lo scarico è spento, poi riepilogo e giorni
+  function gadPaginaHTML(d){
+    var giorni = Array.isArray(d.giorni) ? d.giorni : [];
+    return H`<div id="tcag-gad" class="narrow gad-box"><h2 class="gad-titolo">Google Ads</h2>${d.attivo ? '' : H`<p class="mut">Lo scarico dei rapporti è spento.</p>`}${gadRiepilogoHTML(d.riepilogo)}${gadGiorniHTML(giorni)}</div>`;
+  }
+  // solo admin: la pagina si disegna ogni volta; il primo giro legge i rapporti
+  function renderGoogleAdsAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(GAD.stato === 'idle') caricaGoogleAds();
+    if(GAD.spenta){ put(box, H`<p class="mut">Non disponibile.</p>`); return; }
+    if(GAD.stato === 'errore'){
+      put(box, H`<div id="tcag-gad" class="narrow gad-box"><p role="alert" class="gad-errore">${GAD.errore}</p><p><button type="button" class="btn sec gad-btn" data-gad="riprova">Riprova</button></p></div>`);
+    } else if(!GAD.dati){
+      put(box, H`<p class="mut">Sto leggendo i rapporti di Google Ads…</p>`);
+      return;
+    } else put(box, gadPaginaHTML(GAD.dati));
+    var c = box.querySelector('#tcag-gad');
+    if(c) c.addEventListener('click', gadClic);
+  }
+  // «Riprova» rifa la lettura, se non è già in corso
+  function gadClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-gad]') : null;
+    if(!b || b.getAttribute('data-gad') !== 'riprova' || GAD.stato === 'carico') return;
+    caricaGoogleAds(); renderCorrente();
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -26996,7 +27123,7 @@ function prmSalva(){
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti'], ['testi', 'Testi delle email']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito'], ['sito', 'Sito']]],
     ['Assistenti AI', [['iride', 'Iride Assistant'], ['studio', 'Study Assistant']]],
-    ['Statistiche', [['statistiche', 'Numeri dell’agenzia']]],
+    ['Statistiche', [['statistiche', 'Numeri dell’agenzia'], ['google-ads', 'Google Ads']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
@@ -27061,6 +27188,7 @@ function prmSalva(){
     if(U && U.ruolo === 'admin') schede.push(['testi', 'Testi delle email']);      // V6.116.0: Documenti e moduli > Testi delle email (04e9za), admin only
     if(U && U.ruolo === 'admin') schede.push(['permessi', 'Permessi della segreteria']);      // V6.118.0: Persone e accessi > Permessi della segreteria (04e9zb), admin only
     if(U && U.ruolo === 'admin') schede.push(['sito', 'Sito']);      // V6.119.0: Annunci e sito > Sito (04e9zc), admin only
+    if(U && U.ruolo === 'admin') schede.push(['google-ads', 'Google Ads']);      // V6.124.0: Statistiche > Google Ads (04e9zd), admin only
     if(U && U.ruolo === 'segreteria' && typeof permSchedeSegreteria === 'function'){ caricaPermessiMiei(); schede = permSchedeSegreteria(schede); }      // V6.118.0: the segreteria menu follows the permissions chosen by the admin (04e9zb)
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     if(U && U.ruolo === 'segreteria' && !schede.some(function(s){ return s[0] === S.adm; })){ if(!schede.length){ admVoci(schede, da); put(g('adm-body'), vuoto('Nessuna voce di Amministrazione per te. Chiedi all’admin.')); return; } S.adm = schede[0][0]; }      // V6.118.0
@@ -27093,6 +27221,7 @@ function prmSalva(){
     if(S.adm === 'testi'){ renderTestiEmailAdmin(b); return; }      // V6.116.0: Testi delle email (04e9za)
     if(S.adm === 'permessi'){ renderPermessiAdmin(b); return; }      // V6.118.0: Permessi della segreteria (04e9zb)
     if(S.adm === 'sito'){ renderSitoAdmin(b); return; }      // V6.119.0: Sito (04e9zc)
+    if(S.adm === 'google-ads'){ renderGoogleAdsAdmin(b); return; }      // V6.124.0: Google Ads (04e9zd)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
