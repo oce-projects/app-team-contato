@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 8b6a7682)
+  Guscio app Team Contato - V1.5.0 (build 795e8689)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '8b6a7682', blocco: 'V6.124.0' };
+window.TC_APP = { versione: '1.5.0', build: '795e8689', blocco: 'V6.124.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -24192,7 +24192,7 @@ function stucAzione(a, el){
      Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
      Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
   var AGT = { stato:'idle', dati:[], errore:'', esito:null, chiede:null, modifica:'', spenta:false, giro:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); spenta = 503 (ACCESSI_NATIVI spento); giro = cambia quando l'admin apre un altro agente nel modulo
-  var AGT_CAMPI = [['nome', 'Nome'], ['email', 'Email'], ['sigla', 'Sigla'], ['telefono', 'Telefono'], ['patentino', 'Patentino'], ['codiceGestim', 'Codice Gestim']];
+  var AGT_CAMPI = [['nome', 'Nome'], ['email', 'Email'], ['sigla', 'Codice MAXimizer'], ['telefono', 'Telefono'], ['patentino', 'Patentino'], ['codiceGestim', 'Codice Gestim']];
   function caricaAgenti(forza){
     if(!(U && U.ruolo === 'admin')) return Promise.resolve();
     if(!forza && AGT.stato === 'ok') return Promise.resolve();
@@ -24227,7 +24227,7 @@ function stucAzione(a, el){
     if(AGT.stato === 'errore') return H`<div class="card"><p role="alert">${AGT.errore}</p><p><button class="btn sec t16" type="button" data-agt-riprova="1">Riprova</button></p></div>`;
     if(AGT.stato === 'carico' && !AGT.dati.length) return H`<p class="mut">Caricamento…</p>`;
     if(!AGT.dati.length) return H`<p class="mut">Nessun agente.</p>`;
-    return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Sigla</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Passi mancanti</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
+    return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Codice MAXimizer</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Passi mancanti</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
       var cls = a.accesso === 'attivo' ? 'ok' : a.accesso === 'disattivato' ? 'spento' : 'nessuno';
       var testo = a.accesso === 'attivo' ? 'Attivo' : a.accesso === 'disattivato' ? 'Disattivato' : 'Nessuno';
       return H`<tr><td>${agtVuoto(a.nome)}</td><td class="agt-mono">${a.codice}</td><td class="agt-mono">${agtVuoto(a.sigla)}</td><td>${agtVuoto(a.telefono)}</td><td class="agt-mono">${agtVuoto(a.codiceGestim)}</td><td><span class="agt-stato"><span class="agt-acc agt-acc-${cls}" aria-hidden="true"></span>${testo}</span></td><td>${agtPassiCella(a)}</td><td><div class="gac-az"><button class="btn sec t16" type="button" data-agt-modifica="${a.codice}">Modifica</button><button class="btn sec t16" type="button" data-agt-passi="${a.codice}">Passi</button>${agtStaffBottoni(a)}</div></td></tr>`;
@@ -24241,8 +24241,8 @@ function stucAzione(a, el){
       <p class="mut agt-nota">Deve essere già in Accessi.</p>
       <p><label for="tcag-agt-codice"><b>Codice</b></label><br><input id="tcag-agt-codice" type="text" maxlength="20" autocomplete="off" class="gac-campo"></p>
       <p class="mut agt-nota" id="tcag-agt-codice-nota" hidden>Il codice non si cambia.</p>
-      <p><label for="tcag-agt-sigla"><b>Sigla</b></label><br><input id="tcag-agt-sigla" type="text" maxlength="6" autocomplete="off" class="gac-campo"></p>
-      <p class="mut agt-nota">I contatti sugli immobili con questa sigla arrivano a questo agente.</p>
+      <p><label for="tcag-agt-sigla"><b>Codice MAXimizer (prime 8 cifre)</b></label><br><input id="tcag-agt-sigla" type="text" inputmode="numeric" maxlength="8" autocomplete="off" class="gac-campo" aria-describedby="tcag-agt-sigla-aiuto"></p>
+      <p id="tcag-agt-sigla-aiuto" class="mut agt-nota">Le prime 4 cifre sono il team, le altre 4 la persona. Esempio: 39180000.</p>
       <p><label for="tcag-agt-telefono"><b>Telefono</b></label><br><input id="tcag-agt-telefono" type="text" maxlength="30" autocomplete="off" class="gac-campo"></p>
       <p><label for="tcag-agt-patentino"><b>Patentino</b></label><br><input id="tcag-agt-patentino" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
       <p><label for="tcag-agt-gestim"><b>Codice Gestim</b></label><br><input id="tcag-agt-gestim" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
