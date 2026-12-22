@@ -1,0 +1,41 @@
+{
+  "versione": "1.5.0",
+  "backend": {
+    "endpoint": "https://agenti.prova.teamcontatoremax.com/agenti/azione"
+  },
+  "cancello": {
+    "url": "https://ai.teamcontatoremax.com:8443",
+    "percorsoPush": "/ai/push"
+  },
+  "push": {
+    "attivo": true,
+    "chiavePubblica": ""
+  },
+  "sessione": {
+    "chiaviLocalStorage": [
+      "tcag_sessione_v4"
+    ],
+    "prefissoChiavi": "tcag_sessione"
+  },
+  "badge": {
+    "selettori": [
+      "#tcag-b-notif2",
+      "#tcag-b-notif",
+      "[data-b=rq]"
+    ],
+    "_nota": "Prima la campanella del telefono (#tcag-b-notif2, V6.1), poi quella del computer, poi le richieste non aperte (solo Code Block V6.0). Cosi' il numero dell'icona e' lo stesso che manda la push (notifiche non lette)."
+  },
+  "loginCodice": {
+    "abilitato": false,
+    "azioneRichiedi": "codice-richiedi",
+    "azioneVerifica": "codice-verifica"
+  },
+  "rinnovoSessione": {
+    "abilitato": false,
+    "azione": "dispositivo-rinnova",
+    "sogliaOre": 6
+  },
+  "android": {
+    "apkUrl": ""
+  }
+}
