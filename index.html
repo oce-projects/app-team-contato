@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://agenti.prova.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 24ffea9b)
+  Guscio app Team Contato - V1.5.0 (build bddc44f3)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '24ffea9b', blocco: 'V6.124.0' };
+window.TC_APP = { versione: '1.5.0', build: 'bddc44f3', blocco: 'V6.124.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -479,23 +479,24 @@ html.tc-guscio body{margin:0}
   width:var(--tcag-w,100vw); margin-left:var(--tcag-ml,calc(50% - 50vw)); margin-right:0;}
 #tcag.tcag-dentro.tcag-body{margin:0!important; width:100%!important}
 #tcag .bar{position:sticky;top:0;z-index:1000;height:var(--barra-h);background:var(--nv);border-bottom:1px solid rgba(201,169,97,.35);display:flex;align-items:center;gap:4px;padding:0 16px;color:#fff}
-#tcag .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-right:12px;background:none;border:0;color:#fff;cursor:pointer;font:600 18px var(--serif);padding:4px;border-radius:6px}
+#tcag .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-right:8px;background:none;border:0;color:#fff;cursor:pointer;font:600 18px var(--serif);padding:4px;border-radius:6px}
 #tcag .brand svg{height:32px;width:auto;display:block}
 #tcag #tcag-mainnav{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 #tcag #tcag-mainnav::-webkit-scrollbar{display:none}
-#tcag .nv-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;border:0;background:none;color:rgba(255,255,255,.78);font:500 14px var(--sans);cursor:pointer;white-space:nowrap;flex:0 0 auto}
+#tcag .nv-item{position:relative;display:flex;align-items:center;gap:6px;padding:0 10px;min-height:40px;border-radius:6px;border:0;background:none;color:rgba(255,255,255,.78);font:500 13px var(--sans);cursor:pointer;white-space:nowrap;flex:0 0 auto}
+#tcag .nv-item:focus-visible{outline:2px solid var(--oro);outline-offset:-2px}
 #tcag .nv-item:hover{background:rgba(255,255,255,.08);color:#fff}
 #tcag .nv-item[aria-current=page]{background:rgba(201,169,97,.18);color:var(--oro)}
 #tcag .bdg{background:var(--rosso);color:#fff;font:700 11px/1 var(--sans);min-width:18px;height:18px;padding:0 5px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center}
 #tcag .bdg.abs{position:absolute;top:2px;right:0}
-#tcag .right{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+#tcag .right{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 #tcag .ib{position:relative;width:40px;height:40px;border-radius:8px;border:0;background:none;color:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 #tcag .ib:hover,
 #tcag .acct:hover{background:rgba(255,255,255,.08);color:#fff}
 #tcag .acct{display:flex;align-items:center;gap:8px;border:0;background:none;color:#fff;padding:4px 8px;border-radius:8px;cursor:pointer;font:500 14px var(--sans)}
 #tcag .avatar{width:32px;height:32px;border-radius:50%;background:rgba(201,169,97,.2);color:var(--oro);border:1px solid rgba(201,169,97,.5);display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--sans);flex:0 0 auto}
 #tcag .acct .role{color:rgba(255,255,255,.6);font-weight:400}
-#tcag .out{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font:500 14px var(--sans);margin-left:4px}
+#tcag .out{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;padding:7px 10px;border-radius:8px;cursor:pointer;font:500 14px var(--sans);margin-left:4px}
 #tcag .out:hover{background:rgba(255,255,255,.08)}
 #tcag .dl{position:absolute;left:0;right:0;top:100%;height:3px;background:rgba(10,42,94,.15);display:none}
 #tcag .dl.on{display:block}
@@ -1222,17 +1223,16 @@ html.tc-guscio body{margin:0}
 #tcag .imp-card .fld input:disabled{opacity:.5;background:#f3f1ea}
 #tcag .imp-salva{position:sticky;bottom:12px;z-index:60;margin-top:24px;max-width:520px;padding:0;border-radius:12px;background:transparent;border:0;box-shadow:var(--ombra)}
 #tcag .imp-salva .btn{width:100%}
-@media (max-width:1279px){#tcag .acct .role{display:none}
-#tcag .nv-item{padding:8px 10px}
-#tcag .acct .nm,
+@media (max-width:1499px){#tcag .acct .nm,
+#tcag .acct .role,
 #tcag .brand .bt{display:none}
-#tcag .nv-item{gap:6px;font-size:13px}
+#tcag .nv-item{padding:0 8px}
 }
-@media (max-width:1099px){#tcag .nv-item .lbl,
-#tcag .acct .nm,
-#tcag .brand .bt{display:none}
-#tcag .nv-item{padding:8px 10px}
-#tcag .cnts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1279px){#tcag .nv-item{justify-content:center;min-width:40px;padding:0 10px}
+#tcag .nv-item .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#tcag .nv-item .bdg{position:absolute;top:2px;right:2px;min-width:16px;height:16px;font-size:10px;padding:0 4px}
+}
+@media (max-width:1099px){#tcag .cnts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 #tcag .rq-wrap{grid-template-columns:340px minmax(0,1fr)}
 }
 @media (max-width:899px){#tcag .bar.desk{display:none}
@@ -7820,11 +7820,11 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   function ris(){ return { stato:'idle', ok:false, dati:null, err:'', agg:0, vol:null }; }
   var OGGI = ris();
   var RQ = { stato:'idle', ok:false, lista:[], conteggi:null, troncato:false, totale:0, attive:true, err:'', agg:0, vol:null, srv:null };
-  var IM = { stato:'idle', ok:false, lista:[], ambito:'miei', richiesto:'miei', err:'', agg:0, vol:null, daCache:false };
+  var IM = { stato:'idle', ok:false, lista:[], ambito:'miei', richiesto:'miei', err:'', agg:0, vol:null, daCache:false, scelto:false };
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']).concat(['google-ads']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']).concat(['google-ads']).concat(['regole-lead', 'cruscotto']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -7976,8 +7976,20 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // V6.6: IM.richiesto = l'elenco che l'agente vuole ("miei" / "tutti"), IM.ambito = quello che e' sullo schermo.
   // Prima (V6.5) una chiamata ancora in volo "mangiava" il tocco su "Tutti" e dopo un errore il pulsante restava morto
   // (la guardia confrontava solo IM.richiesto): ora si rilegge finche' i due coincidono, e un errore si vede sempre.
+  // T-MXYSOWK4: la scelta «I miei» / «Tutto il team» resta sul dispositivo (una chiave per utente, se l'impronta c'e')
+  function imAmbitoChiave(){ return 'tcag_im_ambito' + (sessione && sessione.h ? ':' + sessione.h : ''); }
+  function imAmbitoSalvato(){
+    try { var v = localStorage.getItem(imAmbitoChiave()); return v === 'miei' || v === 'tutti' ? v : ''; } catch(e){ return ''; }
+  }
+  function imAmbitoSalva(v){
+    try { localStorage.setItem(imAmbitoChiave(), v); } catch(e){}
+  }
   function caricaImmobili(ambito){
-    if(ambito) IM.richiesto = ambito;
+    if(ambito){ IM.richiesto = ambito; IM.scelto = true; imAmbitoSalva(ambito); }
+    else if(!IM.scelto && IM.stato === 'idle'){
+      var sv = imAmbitoSalvato();
+      if(sv){ IM.richiesto = sv; IM.scelto = true; }
+    }
     var amb = IM.richiesto;
     if(!IM.ok || IM.ambito !== amb) immobiliDaCache(amb);       // V6.6: mentre arriva l'elenco, si vede l'ultimo salvato sul dispositivo (anche passando da "I miei" a "Tutti", anche con una lettura gia' in volo)
     if(IM.vol){ ridisegna(); return IM.vol; }           // in volo: quando finisce, il passo sotto rilegge se l'elenco chiesto e' un altro
@@ -7987,11 +7999,16 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
         // risposta partita PRIMA dell'ultimo tocco (altro elenco) e sullo schermo c'e' gia' la copia di quello voluto: non si copre; si rilegge sotto
         if(amb !== IM.richiesto && IM.daCache && IM.ambito === IM.richiesto){ saltata = true; return; }
         IM.lista = (j.immobili || []).filter(imMostrabile); IM.ambito = j.ambito || amb; IM.daCache = false;          // V6.7: mai le bozze (b2), nemmeno da uno script piu' vecchio
-        if(IM.ambito !== amb && IM.richiesto === amb) IM.richiesto = IM.ambito;   // lo script ha deciso (un agente non vede "tutti"): si smette di chiederlo
+        if(IM.ambito !== amb && IM.richiesto === amb) IM.richiesto = IM.ambito;   // lo script ha deciso (uno script vecchio non da' "tutti" agli agenti): si smette di chiederlo
+        if(!IM.scelto){                                   // T-MXYSOWK4: prima apertura senza scelta salvata: «I miei» se ce n'e' almeno uno, altrimenti «Tutto il team»
+          IM.scelto = true;
+          if(IM.ambito === 'miei' && !IM.lista.length) IM.richiesto = 'tutti';
+        }
         cacheSalva('immobili7:' + IM.ambito, { ok:true, ambito:IM.ambito, totale:j.totale, immobili:IM.lista });
       });
     }).then(function(){
       if(!IM.err && (saltata || IM.richiesto !== IM.ambito)) return caricaImmobili();
+      if(S.sec === 'immobili') caricaCopertine();         // T-MXYSOWK4: il cancello AI solo se la risposta non ha il campo cover (script vecchio)
     });
   }
   // V6.6: l'ultimo elenco immobili salvato sul dispositivo (per utente, 24 h). Vale solo se la lettura di rete non e' ancora arrivata.
@@ -8024,8 +8041,13 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     COP.mappa = mappa; COP.ok = true; COP.agg = t || Date.now();
     if(S.sec === 'immobili') renderImmobili();
   }
+  // T-MXYSOWK4: true quando le foto arrivano dal server (campo cover) o l'elenco sta ancora arrivando: il cancello AI non serve
+  function imCoverDalServer(){
+    if(!IM.ok) return !!IM.vol;
+    return IM.lista.some(function(i){ return Object.prototype.hasOwnProperty.call(i, 'cover'); });
+  }
   function caricaCopertine(){
-    if(COP.vol || !AI_URL || !sessione) return;
+    if(COP.vol || !AI_URL || !sessione || imCoverDalServer()) return;
     if(COP.ok && Date.now() - COP.agg < COP_TTL_MS && !COP.err) return;
     var url = ''; try { url = new URL(AI_URL).origin + '/ai/immobili/copertine'; } catch(e){ return; }
     if(!COP.ok) cacheH().then(function(h){ return h ? cacheLeggi(h, ['copertine']) : {}; }).then(function(c){
@@ -8049,7 +8071,14 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
       .catch(function(e){ COP.err = (e && e.message) || 'errore'; })      // senza foto la pagina funziona lo stesso: restano i segnaposto
       .then(function(){ clearTimeout(timer); COP.vol = null; });
   }
+  // T-MXYSOWK4: foto della VPS data dal server: solo https, senza credenziali
+  function copUrlVps(u){
+    if(typeof u !== 'string' || !u || u.length > 500) return '';
+    var x; try { x = new URL(u); } catch(e){ return ''; }
+    return x.protocol === 'https:' && !x.username && !x.password ? x.href : '';
+  }
   function copertinaDi(i){
+    if(Object.prototype.hasOwnProperty.call(i, 'cover')) return copUrlVps(i.cover);       // il server ha risposto: vale lui, anche vuoto
     if(i.stato !== 'pubblicato') return '';
     var slug = i.slug || (/\/find-your-home\/([^/?#]+)/.exec(i.url || '') || [])[1] || '';
     var u = slug && Object.prototype.hasOwnProperty.call(COP.mappa, slug) ? COP.mappa[slug] : '';      // solo chiavi proprie: uno slug come "constructor" non pesca niente dall'oggetto
@@ -8263,7 +8292,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'statistiche'){ if(STA.stato === 'idle') caricaStatistiche(STA.giorni); }       // V6.112.0: Numeri dell’agenzia has its own state (STA), not ADM
     else if(sec === 'admin' && S.adm === 'sito'){ if(SIT.stato === 'idle') caricaSitoStato(); }       // V6.119.0: Sito has its own state (SIT), not ADM
     else if(sec === 'admin' && S.adm === 'google-ads'){ if(GAD.stato === 'idle') caricaGoogleAds(); }       // V6.124.0: Google Ads has its own state (GAD), not ADM
-    else if(sec === 'admin' && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
+    else if(sec === 'admin' && ADM[S.adm] && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
     if(sec === 'iride') dgApri(sub);
@@ -8927,17 +8956,18 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   }
   var eur = function(n){ return Number(n).toLocaleString('it-IT') + ' €'; };
   function immCard(i){
-    var st = IMSTATI[i.stato] || IMSTATI.pubblicato, rq = i.richieste || { totale:0, nuove:0, aperte:0 };
+    var st = IMSTATI[i.stato] || IMSTATI.pubblicato, rq = i.richieste || null;        // T-MXYSOWK4: i colleghi non hanno richieste: niente pulsante e niente «0 richieste»
     var prezzo = i.prezzoRiservato ? 'Prezzo riservato' : (i.prezzo != null ? eur(i.prezzo) : '');
     var meta = [i.tipo, i.contratto, i.mq ? i.mq + ' m²' : '', i.camere ? i.camere + ' camere' : '', i.bagni ? i.bagni + ' bagni' : ''].filter(Boolean).join(' · ');
-    var n = rq.totale || 0;
-    var foto = copertinaDi(i);        // V6.6: foto di copertina dal sito pubblico, caricamento pigro; se non arriva resta il segnaposto col codice
-    return H`<article class="card im"><div class="ph nofoto">${i.codice}${foto ? H`<img class="cop" src="${foto}" alt="" width="500" height="281" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="pill ${st[1]}">${st[0]}</span></div>
-      <div class="im-b"><div class="im-cod">${i.codice}</div><div class="im-t">${i.titolo}</div><div class="im-p">${prezzo}</div>
+    var n = rq ? rq.totale || 0 : 0;
+    var foto = copertinaDi(i);        // V6.6: foto di copertina, caricamento pigro; se non arriva resta il segnaposto sotto la foto
+    var tit = i.titolo && String(i.titolo).trim().toUpperCase() !== String(i.codice).trim().toUpperCase() ? i.titolo : '';        // T-MXYSOWK4: mai il codice due volte
+    return H`<article class="card im"><div class="ph nofoto"><span class="ph-vuota" style="display:flex;flex-direction:column;align-items:center;gap:8px;font:500 15px var(--sans);letter-spacing:0">${ic('home', 40)}Foto in arrivo</span>${foto ? H`<img class="cop" src="${foto}" alt="${tit || i.codice}" width="500" height="281" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="pill ${st[1]}">${st[0]}</span></div>
+      <div class="im-b"><div class="im-cod">${i.codice}</div>${tit ? H`<div class="im-t">${tit}</div>` : ''}<div class="im-p">${prezzo}</div>
         <div class="im-z">${[i.zona, i.citta && i.citta !== i.zona ? i.citta : ''].filter(Boolean).join(' · ')}</div>
         ${meta ? H`<div class="im-z">${meta}</div>` : ''}
         ${i.agente ? H`<div class="im-z">Agente: ${i.agente.nome || i.agente.sigla}</div>` : ''}
-        <button class="im-req" type="button" data-act="im-req" data-c="${i.codice}">${n} ${n === 1 ? 'richiesta' : 'richieste'}${rq.nuove ? ' (' + rq.nuove + ' nuove)' : ''} &rarr;</button></div>
+        ${rq ? H`<button class="im-req" type="button" data-act="im-req" data-c="${i.codice}">${n} ${n === 1 ? 'richiesta' : 'richieste'}${rq.nuove ? ' (' + rq.nuove + ' nuove)' : ''} &rarr;</button>` : ''}</div>
       <div class="im-f"><button class="btn sec sm" type="button" data-act="ext-url" data-u="${i.url}" ${i.url ? '' : 'disabled'}>${ic('globe', 16)}Sito</button>
         <button class="btn sec sm" type="button" data-act="qr" data-c="${i.codice}" ${i.url ? '' : 'disabled'}>${ic('qr', 16)}QR</button>
         <button class="btn sec sm" type="button" data-act="wa-imm" data-c="${i.codice}" ${i.url ? '' : 'disabled'}><span class="wa">${ic('chat', 16)}</span>WA</button></div></article>`;
@@ -8946,12 +8976,12 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     var qEl = g('im-q'); if(qEl !== document.activeElement) qEl.value = S.im.q;
     var chips = [['pubblicato', 'Pubblicati'], ['archiviato', 'Archiviati'], ['tutti', 'Tutti']];
     put(g('im-chips'), chips.map(function(c){ return H`<button class="chip" type="button" data-act="im-f" data-k="${c[0]}" aria-pressed="${String(S.im.f === c[0])}">${c[1]}</button>`; }));
-    var amb = g('im-ambito'); amb.hidden = !staff();
-    if(staff()) put(amb, [['miei', 'I miei'], ['tutti', 'Tutto il team']].map(function(c){ return H`<button class="chip" type="button" data-act="im-ambito" data-k="${c[0]}" aria-pressed="${String(IM.richiesto === c[0])}">${c[1]}</button>`; }));
+    var amb = g('im-ambito'); amb.hidden = false;        // T-MXYSOWK4: «I miei» e «Tutto il team» per ogni agente
+    put(amb, [['miei', 'I miei'], ['tutti', 'Tutto il team']].map(function(c){ return H`<button class="chip" type="button" data-act="im-ambito" data-k="${c[0]}" aria-pressed="${String(IM.richiesto === c[0])}">${c[1]}</button>`; }));
     var carica = g('im-carica'); carica.hidden = !linkPer('Carica un immobile');
     var box = g('im-grid'), q = S.im.q.trim().toLowerCase();
     var visibili = IM.lista.filter(imMostrabile);        // V6.7: mai le bozze, qualunque cosa arrivi
-    g('im-count').textContent = IM.ok ? visibili.length + (visibili.length === 1 ? ' immobile' : ' immobili') + (staff() ? (IM.ambito === 'tutti' ? ' · tutto il team' : ' · i miei') : '') + (IM.daCache && IM.vol ? ' · aggiorno…' : '') : (IM.stato === 'err' ? 'Immobili' : 'Carico gli immobili…');
+    g('im-count').textContent = IM.ok ? visibili.length + (visibili.length === 1 ? ' immobile' : ' immobili') + (IM.ambito === 'tutti' ? ' · tutto il team' : ' · i miei') + (IM.daCache && IM.vol ? ' · aggiorno…' : '') : (IM.stato === 'err' ? 'Immobili' : 'Carico gli immobili…');
     if(!IM.ok){ put(box, IM.stato === 'err' ? erroreBox('gli immobili', IM.err) : imCaricoHTML()); return; }       // V6.7: scheletri + «Carico gli immobili…», mai «0 immobili» o schermata vuota mentre arrivano
     if(IM.ambito !== IM.richiesto){                      // V6.6: elenco chiesto diverso da quello sullo schermo: o sta arrivando, o e' fallito (mai l'elenco sbagliato sotto il pulsante giusto)
       put(box, IM.vol ? imCaricoHTML() : erroreBox('gli immobili', IM.err));
@@ -8961,7 +8991,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
       return (S.im.f === 'tutti' || i.stato === S.im.f) && (!q || [i.codice, i.titolo, i.zona, i.citta].join(' ').toLowerCase().indexOf(q) >= 0);
     });
     if(!visibili.length){
-      put(box, H`${staleBar(IM)}${vuoto(staff() && IM.ambito === 'miei' ? 'Non hai immobili a tuo nome. Passa a "Tutti" per vedere quelli del team.' : 'Non hai ancora immobili caricati.', linkPer('Carica un immobile') ? 'Carica un immobile' : '', 'link', 'data-l="Carica un immobile"')}`);
+      var admin = !!U && U.ruolo === 'admin';
+      var vuotoMiei = admin ? vuoto('Nessun immobile collegato al tuo codice MAXimizer.', 'Apri Amministrazione › Agenti', 'adm', 'data-t="agenti"') : vuoto('Nessun immobile collegato al tuo codice MAXimizer.', 'Mostra tutto il team', 'im-ambito', 'data-k="tutti"');
+      put(box, H`${staleBar(IM)}${IM.ambito === 'miei' ? vuotoMiei : vuoto('Non hai ancora immobili caricati.', linkPer('Carica un immobile') ? 'Carica un immobile' : '', 'link', 'data-l="Carica un immobile"')}`);
       return;
     }
     if(!lista.length){ put(box, vuoto('Nessun immobile con questo filtro.', 'Mostra tutti', 'im-reset')); return; }
