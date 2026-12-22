@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 795e8689)
+  Guscio app Team Contato - V1.5.0 (build 43d1199f)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '795e8689', blocco: 'V6.124.0' };
+window.TC_APP = { versione: '1.5.0', build: '43d1199f', blocco: 'V6.124.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -249,6 +249,7 @@ html.tc-guscio body{margin:0}
           </div>
           <div class="toolbar" id="tcag-doc-tools">
             <div class="search"><svg class="i" width="16" height="16"><use href="#tci-search"/></svg><input id="tcag-doc-q" type="search" placeholder="Cerca in moduli e file..." aria-label="Cerca in moduli e file" autocomplete="off"></div>
+            <div id="tcag-doc-nc-slot" style="display:contents"></div>
             <div class="chips" id="tcag-doc-chips" role="group" aria-label="Mostra"></div>
           </div>
           <div class="doc-grid" id="tcag-doc-grid">
@@ -9046,6 +9047,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
      quando serve ('scarica'), con la percentuale, e resta sul dispositivo
      (IndexedDB, al massimo 25, rinnovato se su Drive cambia la data).
      La cartella Drive resta PRIVATA: nella pagina non c'e' ne' l'ID ne' alcuna chiave. */
+  var NC_URL = '';        // address of the Nextcloud team folder, read from data-tcag-nextcloud-url (https only); '' = no button
   var DOC = { albero: ris(), nodi:{}, figli:{}, radice:null, cont:{}, salvati:{}, path:[], q:'', f:'tutto', evid:null,
               comp:null,      // V6.8.5: la scelta dell'admin { titolo senza data: true|false } dentro la risposta di 'albero'; null = lo script e' vecchio (niente campo): vale solo il nome del file
               compile:null, pagina:1, pdf:null, byte:null, vals:{}, libPronte:null, nomeFile:'modulo' };
@@ -9189,6 +9191,18 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     return tot ? mb(tot * pc / 100 / 1048576) + ' / ' + mb(tot / 1048576) + ' MB' : pc + '%';
   }
 
+  // principale = the button in the Documenti toolbar. Its flex-basis is calc((560px - 100%) * 999): with a toolbar wider than 560px it is huge and negative
+  // clamps to 0 (button as wide as its text, next to the search); narrower, it becomes a huge positive value and the button takes its own full-width row.
+  function ncBottone(principale){
+    var extra = principale ? raw(' id="tcag-doc-nc" style="flex:0 1 calc((560px - 100%) * 999)"') : '';
+    return H`<a class="btn sec"${extra} href="${NC_URL}" target="_blank" rel="noopener noreferrer">${ic('ext', 16)}Apri Nextcloud</a>`;
+  }
+  // empty team folder: the agent sees one line, the admin also how to fill it
+  function docVuoto(){
+    var admin = !!U && U.ruolo === 'admin';
+    return H`<div class="empty"><svg class="ill" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#c9a961" stroke-width="1.5" aria-hidden="true"><use href="#tci-folder"/></svg><p style="font:600 17px/1.4 var(--sans);color:var(--testo);margin:0 0 8px">La cartella del team è ancora vuota.</p>${admin ? H`<p style="font-size:15px;line-height:1.55;color:var(--tenue);max-width:46ch;margin:0 auto 16px">Carica i documenti su Nextcloud nella cartella Team Contato: compaiono qui da soli.</p>${NC_URL ? ncBottone(false) : ''}` : ''}</div>`;
+  }
+
   /* --- l'albero --- */
   function caricaAlbero(fresco){
     return conRis(DOC.albero, function(){
@@ -9310,6 +9324,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     var vc = viewContainer(), vedi = S.sub === 'vedi' && !!DOC.view;     // V6.10.0: the in-app viewer takes the place of the list
     var cmp = S.sub === 'compilati';
     grid.classList.toggle('compiling', !!comp || vedi);
+    g('doc-tree').style.display = ''; grid.style.gridTemplateColumns = '';      // drawn again below when there are no folders
     g('doc-tools').hidden = !!comp || vedi || cmp;
     main.hidden = !!comp || vedi; cc.hidden = !comp; vc.hidden = !vedi;
     if(comp){
@@ -9320,15 +9335,25 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(vedi){ viewRender(vc); return; }
     if(cmp){ renderCompilati(main); return; }
     var qEl = g('doc-q'); if(qEl !== document.activeElement) qEl.value = DOC.q;
+    put(g('doc-nc-slot'), NC_URL ? ncBottone(true) : '');
     put(g('doc-chips'), [['tutto', 'Tutto'], ['fill', 'Solo moduli da compilare'], ['saved', 'Salvati sul dispositivo']].map(function(c){
       return H`<button class="chip" type="button" data-act="doc-f" data-k="${c[0]}" aria-pressed="${String(DOC.f === c[0])}">${c[1]}</button>`;
     }));
     if(!DOC.albero.ok){
       put(g('doc-tree'), '');
-      gate(main, DOC.albero, 'i documenti', 4);
+      g('doc-tree').style.display = 'none'; grid.style.gridTemplateColumns = 'minmax(0,1fr)';
+      if(DOC.albero.stato === 'err') put(main, erroreBox('i documenti', DOC.albero.err));
+      else gate(main, DOC.albero, 'i documenti', 4);
       return;
     }
-    put(g('doc-tree'), H`<div class="sec-h" style="padding:4px 8px 0">Cartelle</div>${treeHTML(DOC.radice) || H`<p class="note-s" style="padding:0 8px">Nessuna cartella.</p>`}`);
+    var cartelle = treeHTML(DOC.radice), haCartelle = cartelle !== '';
+    put(g('doc-tree'), haCartelle ? H`<div class="sec-h" style="padding:4px 8px 0">Cartelle</div>${cartelle}` : '');
+    g('doc-tree').style.display = haCartelle ? '' : 'none';
+    grid.style.gridTemplateColumns = haCartelle ? '' : 'minmax(0,1fr)';
+    if(!Object.keys(DOC.nodi).length){
+      put(main, H`${staleBar(DOC.albero)}${docVuoto()}`);
+      return;
+    }
     var q = DOC.q.trim().toLowerCase(), piatto = !!q || DOC.f !== 'tutto';
     var crumb = H`<div class="crumbs"><button type="button" data-act="dpath" data-p="">Documenti</button>${DOC.path.map(function(id, i){
       var n = DOC.nodi[id]; return H`${ic('right', 12)}<button type="button" data-act="dpath" data-p="${DOC.path.slice(0, i + 1).join('|')}">${n ? n.nome : ''}</button>`;
@@ -27395,6 +27420,9 @@ function prmSalva(){
     if(AI_URL) AI_URL = aiSuIndirizzoProva(AI_URL, location.hostname, location.origin);
     // V6.121.0: Iride Assistant on the VPS: same rules as data-tcag-ai-url; missing or invalid = '' (chat on AI_URL as before)
     IRIDE_URL = indirizzoIride((dati && dati.getAttribute('data-tcag-iride-url')) || '', location.hostname, location.origin);
+    // Nextcloud team folder: https only, missing or invalid = '' (no button)
+    var ncu = (dati && dati.getAttribute('data-tcag-nextcloud-url')) || '';
+    NC_URL = /^https:\/\//i.test(ncu) && ncu.length <= 300 ? ncu : '';
     // cancello delle notifiche (solo per il pulsante "Manda una notifica di prova"): anche questo sta solo qui, mai nel Code Block pubblico
     var pu = (dati && dati.getAttribute('data-tcag-push-url')) || '';
     PUSH_URL = '';
@@ -27420,9 +27448,9 @@ function prmSalva(){
       return H`<div class="lrow"><span class="g"><b>${m.nome}</b><br><span class="mut" style="font-size:13px">${m.testo}</span></span><button class="btn sec sm" type="button" data-act="copy" data-t="${i}">${ic('copy', 14)}Copia</button></div>`;
     }) : H`<p class="mut">Nessun modello.</p>`);
     var sl = $('[data-tcag-slot=link]');
-    if(sl) put(sl, LINKS.filter(function(l){ return !l.staff || staff(); }).map(function(l){
+    if(sl) put(sl, [NC_URL ? H`<a class="btn sec sm" href="${NC_URL}" target="_blank" rel="noopener noreferrer">${ic('ext', 14)}Apri Nextcloud</a>` : ''].concat(LINKS.filter(function(l){ return !l.staff || staff(); }).map(function(l){
       return H`<button class="btn sec sm" type="button" data-act="link" data-l="${l.nome}">${ic('ext', 14)}${l.nome}</button>`;
-    }));
+    })).filter(Boolean));
   }
 
   /* =========================================================

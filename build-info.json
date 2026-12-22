@@ -1,11 +1,11 @@
 {
   "app": "Team Contato",
   "versione": "1.5.0",
-  "build": "795e8689",
-  "areaAgenti": "area-agenti.795e8689.js",
+  "build": "43d1199f",
+  "areaAgenti": "area-agenti.43d1199f.js",
   "codeBlock": {
     "versione": "V6.124.0",
-    "impronta": "44f84a7bd36e"
+    "impronta": "5198658641e5"
   },
   "programma": "1.6.3"
 }
