@@ -152,8 +152,8 @@
       var d = e.data || {};
       if (d.tipo === 'vai' && d.url) {
         try { var u = new URL(d.url, location.origin); if (u.origin === location.origin) { if (u.hash) location.hash = u.hash; else location.hash = 'oggi'; } } catch (x) { /* url non valido */ }
-      } else if (d.tipo === 'risincronizza') { sincronizzaIscrizione(true); }
-      else if (d.tipo === 'push') { allaPush(d); }
+      } else if (d.tipo === 'risincronizza') { completaRinnovo().then(function () { return sincronizzaIscrizione(true); }); }
+      else if (d.tipo === 'push') { if (attesaProva) attesaProva(d); allaPush(d); }
       else if (d.tipo === 'aggiornamento-pronto') { aggiornamentoPronto = true; mostraPillola(); }
     });
   }
@@ -389,8 +389,10 @@
     return 'da-attivare';
   }
 
+  var chiaveUsata = '', endpointIscritto = '';
   function sottoscrivi(reg) {
     return chiaveVapid().then(function (chiave) {
+      chiaveUsata = chiave;
       var chiaveBin = b64Uint8(chiave);
       return reg.pushManager.getSubscription().then(function (sub) {
         if (sub && sub.options && sub.options.applicationServerKey && !uguali(sub.options.applicationServerKey, chiaveBin.buffer)) {
@@ -402,8 +404,10 @@
   }
   function inviaIscrizione(sub, sess) {
     return gwFetch('POST', '/iscrivi', { subscription: sub.toJSON(), dispositivo: infoDispositivo() }, sess).then(function (j) {
-      if (j.ok) { ls('tc_push_ok', JSON.stringify({ endpoint: sub.endpoint, ts: Date.now(), sess: sess.s.slice(-12) })); }
-      return j;
+      if (!j.ok) return j;
+      ls('tc_push_ok', JSON.stringify({ endpoint: sub.endpoint, ts: Date.now(), sess: sess.s.slice(-12) }));
+      endpointIscritto = sub.endpoint;
+      return salvaCfgPush(sub, chiaveUsata).then(function () { return j; });
     });
   }
 
@@ -413,6 +417,91 @@
     var p = codaIscrizione.catch(function () {}).then(function () { return navigator.serviceWorker.ready.then(sottoscrivi).then(function (sub) { return inviaIscrizione(sub, sess); }); });
     codaIscrizione = p; return p;
   }
+
+  /* ---------- service worker storage (cache 'tc-push') and renewal ---------- */
+  var PUSH_CACHE = 'tc-push';
+  // key and address for the service worker, which cannot read the session; errors are ignored
+  function salvaCfgPush(sub, chiave) {
+    if (!window.caches) return Promise.resolve();
+    return window.caches.open(PUSH_CACHE).then(function (c) {
+      var corpo = { url: urlPush(''), chiave: chiave, endpoint: sub.endpoint, auth: (sub.toJSON().keys || {}).auth || '' };
+      return c.put(location.origin + '/tc-push-cfg.json', new Response(JSON.stringify(corpo), { headers: { 'Content-Type': 'application/json' } }));
+    }).catch(function () {});
+  }
+  function leggiSospeso() {
+    if (!window.caches) return Promise.resolve(null);
+    return window.caches.open(PUSH_CACHE).then(function (c) { return c.match(location.origin + '/tc-push-sospeso.json'); })
+      .then(function (r) { return r ? r.json() : null; })
+      .then(function (o) { return o && typeof o === 'object' ? o : null; })
+      .catch(function () { return null; });
+  }
+  function togliSospeso() {
+    if (!window.caches) return Promise.resolve();
+    return window.caches.open(PUSH_CACHE).then(function (c) { return c.delete(location.origin + '/tc-push-sospeso.json'); }).catch(function () {});
+  }
+  // completes the renewal left pending by the service worker; on any error it tries again at the next opening
+  function completaRinnovo() {
+    if (!SUPPORTO_PUSH || !CFG.push.attivo) return Promise.resolve();
+    return leggiSospeso().then(function (s) {
+      if (!s) return null;
+      var sess = leggiSessione();
+      if (!sess) return null;
+      return iscriviInCoda(sess).then(function (j) {
+        if (!j || !j.ok) return null;
+        var vecchio = (typeof s.vecchio === 'string' && s.vecchio !== endpointIscritto)
+          ? gwFetch('POST', '/disiscrivi', { endpoint: s.vecchio }, sess).catch(function () {}) : null;
+        return Promise.resolve(vecchio).then(function () { return togliSospeso(); });
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- test notification, step by step ---------- */
+  // /prova answers ok:<number of devices that accepted>; a boolean ok means gwFetch filled it in, so it does not count as sent
+  function provaInviataOk(j) { return !!j && j.status === 200 && typeof j.ok === 'number' && isFinite(j.ok) && j.ok > 0; }
+  var PASSI_PROVA = ['permesso', 'iscrizione', 'inviata', 'mostrata'], PROVA_ATTESA_MS = 15000, attesaProva = null;
+  APP.provaNotifiche = function (suPasso) {
+    var risultato = { esito: 'ok', android: ANDROID, limite: false }, sess = null, endpoint = null, arrivata = null;
+    function dire(p, s) { if (typeof suPasso !== 'function') return; try { suPasso(p, s); } catch (e) { /* page callback failed: the test goes on */ } }
+    var passi = {
+      permesso: function () {
+        if (!SUPPORTO_PUSH) return Promise.resolve(false);
+        if (Notification.permission === 'granted') return Promise.resolve(true);
+        if (Notification.permission !== 'default') return Promise.resolve(false);
+        // user gesture: requestPermission starts right here, synchronously
+        return new Promise(function (ok) { ok(Notification.requestPermission()); }).then(function (p) { return p === 'granted'; });
+      },
+      iscrizione: function () {
+        sess = leggiSessione();
+        if (!sess) return Promise.resolve(false);
+        return iscriviInCoda(sess).then(function (j) { endpoint = endpointIscritto; return !!(j && j.ok); });
+      },
+      inviata: function () {
+        arrivata = new Promise(function (ok) {
+          attesaProva = function (d) { if (typeof d.id === 'string' && d.id.indexOf('prova:') === 0) ok(d); };
+        });
+        return gwFetch('POST', '/prova', { endpoint: endpoint }, sess).then(function (j) {
+          if (provaInviataOk(j)) return true;
+          if (j.status === 429) risultato.limite = true;
+          return false;
+        });
+      },
+      mostrata: function () {
+        var t, scaduto = new Promise(function (ok) { t = setTimeout(function () { ok(false); }, PROVA_ATTESA_MS); });
+        return Promise.race([arrivata.then(function (d) { return d.mostrata === true; }), scaduto]).then(function (r) { clearTimeout(t); return r; });
+      }
+    };
+    function giro(i) {
+      if (i >= PASSI_PROVA.length) { attesaProva = null; return Promise.resolve(risultato); }
+      var nome = PASSI_PROVA[i];
+      dire(nome, 'in-corso');
+      return passi[nome]().catch(function () { return false; }).then(function (ok) {
+        dire(nome, ok ? 'ok' : 'ko');
+        if (!ok) { attesaProva = null; risultato.esito = nome; return risultato; }
+        return giro(i + 1);
+      });
+    }
+    return giro(0);
+  };
 
   // chiamata dal gesto dell'utente (pulsante). requestPermission DEVE partire subito, senza attese prima.
   function attivaNotifiche() {
@@ -617,7 +706,7 @@
   function avvia() {
     logoVero();
     osservaAvvio(); osservaRete(); osservaLogin(); osservaBadge(); richiestaInstalla();
-    registraSW().then(function () { aggiornaVoce(); sincronizzaIscrizione(false); });
+    registraSW().then(function () { aggiornaVoce(); return completaRinnovo(); }).then(function () { sincronizzaIscrizione(false); });
     aggiornaVoce(); aggiornaSchede();
     setInterval(aggiornaSchede, 3000);
     window.addEventListener('storage', function () { aggiornaSchede(); aggiornaBadge(); });
@@ -633,6 +722,7 @@
   // appoggi per le prove automatiche (non usati dall'app)
   APP._prova = { modificheInCorso: modificheInCorso, statoDispositivi: aggiornaStatoDispositivi, guidaSblocco: guidaSblocco, aggiornamentoPronto: function () { aggiornamentoPronto = true; nascostoDal = Date.now() - 6 * 60 * 1000; } };
   APP.attivaNotifiche = attivaNotifiche; APP.disattivaNotifiche = disattivaNotifiche; APP.guidaInstallazione = guidaInstallazione; APP.sincronizza = sincronizzaIscrizione;
+  APP._prova.completaRinnovo = completaRinnovo;
 
   fetch('config.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     .then(function (c) { unisci(CFG, c || {}); })

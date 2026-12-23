@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build b4f65831)
+  Guscio app Team Contato - V1.5.0 (build e10f70f8)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.125.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.126.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'b4f65831', blocco: 'V6.125.0' };
+window.TC_APP = { versione: '1.5.0', build: 'e10f70f8', blocco: 'V6.126.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7162,8 +7162,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.125.0';
+  var VERSIONE = 'V6.126.0';
 
+  // V6.126.0: Settings > Notifications: «Prova notifiche» shows every step (permission, subscription, sent, shown) and, on Android, what to check on the phone; Salute VPS: devices by type with the last successful send and a warning when new requests produce no notifications for 24 hours. Needs the platform /ai/push/* routes.
   // V6.125.0: Listings use VPS cover photos and titles with Mine/Whole team for everyone; Documents get an Open Nextcloud button and an empty-folder message; Administration opens Permissions, Email texts, Privacy, Log and Scheduled jobs, adds the MAXimizer code field, fixes Gestim outcomes and repeated titles; MyClass requests.
   // V6.124.0: Administration > Statistiche > Google Ads (04e9zd-admin-google-ads.js, admin only, read only). Needs platform 0.116.0 (action ads-rapporti).
   // V6.122.0: name «Iride Assistant» also in diagnostics messages and label, Altro guide and permissions text; comments renamed. Text only.
@@ -19951,13 +19952,37 @@ function vtEdPannello(i){
     try { d = A.diagnostica(); } catch(e){}
     return { app:true, stato: (d && d.statoNotifiche) || 'non-supportato' };
   }
+  // pura: le 4 righe della «Prova notifiche» e, se la notifica è stata inviata ma non mostrata su Android, i consigli
+  function impProvaVista(passi, esito, android){
+    var NOMI = [['permesso', 'Permesso delle notifiche'], ['iscrizione', 'Iscrizione di questo dispositivo'], ['inviata', 'Notifica inviata'], ['mostrata', 'Notifica mostrata']];
+    var ST = { 'attesa': 'In attesa', 'in-corso': 'In corso…', 'ok': 'Fatto', 'ko': 'Non riuscito' };
+    var p = passi || {};
+    var righe = NOMI.map(function(n){
+      var s = ST.hasOwnProperty(p[n[0]]) ? p[n[0]] : 'attesa';
+      return { k: n[0], t: n[1], s: s, st: ST[s] };
+    });
+    var consigli = (esito === 'mostrata' && android) ? [
+      'Controlla che le notifiche di Chrome siano consentite: Impostazioni › App › Chrome › Notifiche.',
+      'Metti la batteria di Chrome su «Senza restrizioni»: Impostazioni › App › Chrome › Batteria.',
+      'Controlla che «Non disturbare» sia spento.'
+    ] : [];
+    return { righe: righe, consigli: consigli };
+  }
+  function impProvaHTML(){
+    if(!IMP.prova) return '';
+    var v = impProvaVista(IMP.prova.passi, IMP.prova.esito, IMP.prova.android);
+    var lista = H`<ol class="imp-passi" id="tcag-imp-prova-passi">${v.righe.map(function(x){ return H`<li data-s="${x.s}">${x.t}: <b>${x.st}</b></li>`; })}</ol>`;
+    var ok = IMP.prova.esito === 'ok' ? H`<p class="imp-p imp-ok">${ic('check', 18)}La notifica è arrivata su questo dispositivo.</p>` : '';
+    var consigli = v.consigli.length ? H`<p class="imp-p"><b>Inviata ma non mostrata: controlla sul telefono.</b></p><ol class="imp-passi">${v.consigli.map(function(c){ return H`<li>${c}</li>`; })}</ol>` : '';
+    return H`${lista}${ok}${consigli}`;
+  }
   function impDispHTML(){
-    var d = impDisp(), s = d.stato, prova = !!PUSH_URL;
+    var d = impDisp(), s = d.stato, prova = !!PUSH_URL || !!(window.TC_APP && typeof window.TC_APP.provaNotifiche === 'function');
     if(!d.app) return H`<p class="imp-p">Le notifiche funzionano nell’app installata.</p>
       <button class="btn pri big" type="button" data-act="ext-url" data-u="${URL_INSTALLA}">${ic('device', 20)}Installa l’app</button>`;
     if(s === 'attive') return H`<p class="imp-p imp-ok">${ic('check', 18)}Notifiche attive su questo dispositivo</p>${dispRiga()}
       <div class="imp-btns"><button class="btn sec big" type="button" data-act="imp-disattiva">Disattiva</button>
-      ${prova ? H`<button class="btn pri big" type="button" data-act="imp-prova" id="tcag-imp-prova" ${IMP.provando ? 'disabled' : ''}>${ic('bell', 20)}Manda una notifica di prova</button>` : ''}</div>`;
+      ${prova ? H`<button class="btn pri big" type="button" data-act="imp-prova" id="tcag-imp-prova" ${IMP.provando ? 'disabled' : ''}>${ic('bell', 20)}Prova notifiche</button>` : ''}</div>${prova ? impProvaHTML() : ''}`;
     if(s === 'da-attivare' || s === 'concesso') return H`<p class="imp-p">Le notifiche su questo dispositivo sono spente.</p>${dispRiga()}
       <button class="btn pri big" type="button" data-act="imp-attiva">${ic('bell', 20)}Attiva notifiche</button>`;
     if(s === 'negato') return H`<p class="imp-p imp-no">${ic('warn', 18)}Le notifiche sono bloccate su questo dispositivo.</p>${impSbloccoHTML()}`;   // V6.8.1: passi PER DISPOSITIVO (prima: una frase sola)
@@ -20049,7 +20074,23 @@ function vtEdPannello(i){
   }
   // POST <cancello>/prova con la sessione: 3 ogni 10 minuti. La pagina non sa se il cancello accetta la sua origine: non testato dal vero.
   function impProva(){
-    if(IMP.provando || !PUSH_URL || !sessione) return;
+    var A = window.TC_APP, nativa = !!(A && typeof A.provaNotifiche === 'function');
+    if(IMP.provando || !sessione || (!nativa && !PUSH_URL)) return;
+    if(nativa){
+      IMP.provando = true;
+      IMP.prova = { passi: {}, esito: null, android: false };
+      impDispAggiorna();
+      A.provaNotifiche(function(passo, stato){ IMP.prova.passi[passo] = stato; impDispAggiorna(); })
+        .then(function(res){
+          res = res || {};
+          IMP.prova.esito = res.esito;
+          IMP.prova.android = !!res.android || r.getAttribute('data-dev') === 'android';
+          if(res.limite) toast('Hai già provato 3 volte: riprova tra 10 minuti.');
+        })
+        .catch(function(){ toast('Non sono riuscito a mandarla.'); })
+        .then(function(){ IMP.provando = false; impDispAggiorna(); });
+      return;
+    }
     IMP.provando = true; impDispAggiorna();
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 20000) : 0;
@@ -23677,6 +23718,7 @@ function stucAzione(a, el){
       else if(pu.errori_24h == null) add('push', 'attenzione', 'Notifiche push: dati non leggibili');
       else if(Number(pu.errori_24h) > 0) add('push', 'attenzione', 'Errori di invio nelle ultime 24 ore: ' + pu.errori_24h);
       else add('push', 'ok', 'Nessun errore di invio nelle ultime 24 ore');
+      if(pu && pu.attivo === true && Array.isArray(pu.silenziosi) && pu.silenziosi.length > 0) add('push', 'attenzione', 'Dispositivi senza conferma da 30 giorni: ' + pu.silenziosi.length);
     }
     if(!a){
       add('dati', 'grave', 'Nessun dato dalla VPS');
@@ -23734,6 +23776,26 @@ function stucAzione(a, el){
     if(dati.fogli === 'spenta') add('fogli', 'ok', 'Copia dei fogli spenta');
     else if(dati.fogli && Number(dati.fogli.in_errore) > 0) add('fogli', 'attenzione', 'Copia dei fogli: ' + dati.fogli.in_errore + ' in errore');
     else add('fogli', 'ok', 'Copia dei fogli ok');
+    return out;
+  }
+
+  // pure: the lines of the push card: one per device type with the last good send, then the devices silent for 30 days (fmt formats a date)
+  function vpsRighePush(p, fmt){
+    var NOMI = { 'android-chrome': 'Android', apple: 'iPhone e Mac', firefox: 'Firefox', edge: 'Edge' };
+    function etichetta(k){ return NOMI.hasOwnProperty(k) ? NOMI[k] : 'Altro'; }
+    function conta(n){ n = Number(n) || 0; return n + (n === 1 ? ' dispositivo' : ' dispositivi'); }
+    var out = [];
+    var tipi = p && Array.isArray(p.per_piattaforma) ? p.per_piattaforma : [];
+    var sil = p && Array.isArray(p.silenziosi) ? p.silenziosi : [];
+    tipi.forEach(function(t){
+      out.push(etichetta(t.piattaforma) + ': ' + conta(t.dispositivi) + (t.ultimo_invio ? ' · ultimo invio ' + fmt(t.ultimo_invio) : ' · nessun invio riuscito'));
+    });
+    if(sil.length){
+      out.push('Senza conferma da 30 giorni: ' + conta(sil.length));
+      sil.slice(0, 5).forEach(function(s){
+        out.push((s.nome || 'Senza nome') + ' · ' + etichetta(s.piattaforma) + (s.ultima_conferma ? ' · ultima conferma ' + fmt(s.ultima_conferma) : ' · mai confermato'));
+      });
+    }
     return out;
   }
 
@@ -23931,6 +23993,7 @@ function stucAzione(a, el){
       if(!p) return '-';
       var d = [p.ultimo_invio ? 'Ultimo invio: ' + fmt(p.ultimo_invio) : 'Nessun invio riuscito'];
       if(num(p.errori_24h)) d.push('Errori nelle ultime 24 ore: ' + p.errori_24h);
+      d = d.concat(vpsRighePush(p, fmt));
       return { v: p.attivo === true ? 'Accese' : 'Spente', p: null, d: d };
     }
     function cartaDischi(lista){
@@ -27993,6 +28056,6 @@ function prmSalva(){
 </script>
 
 
-<script src="assets/app.db3997d48d.js" defer></script>
+<script src="assets/app.9015a393c4.js" defer></script>
 </body>
 </html>
