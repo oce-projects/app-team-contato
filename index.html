@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 332760cd)
+  Guscio app Team Contato - V1.5.0 (build 808c8639)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.127.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '332760cd', blocco: 'V6.127.0' };
+window.TC_APP = { versione: '1.5.0', build: '808c8639', blocco: 'V6.127.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7030,7 +7030,7 @@ html.tc-guscio body{margin:0}
 #tcag .ind-percorso{overflow-wrap:anywhere;word-break:break-word}
 #tcag .ind-errore{color:var(--rosso)}
 #tcag .ind-ok{color:var(--verde)}
-#tcag .sta-box{max-width:960px;min-width:0}
+#tcag .sta-box{max-width:1120px;min-width:0}
 #tcag .sta-titolo{font:600 34px/1.1 var(--serif);letter-spacing:-0.02em;color:var(--nv);margin:0 0 16px}
 @media (max-width:479px){#tcag .sta-titolo{font-size:28px}
 }
@@ -7088,6 +7088,60 @@ html.tc-guscio body{margin:0}
 #tcag .tem-vuota{color:var(--rosso);font-weight:600}
 #tcag .tem-errore{color:var(--rosso)}
 #tcag .tem-nota{color:var(--tenue);max-width:65ch}
+#tcag .sta-griglia{gap:32px}
+@media (max-width:479px){#tcag .sta-griglia{gap:24px}
+}
+#tcag .sta-tessere{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+@media (min-width:768px){#tcag .sta-tessere{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+#tcag .sta-tessera{padding:16px}
+#tcag .sta-tessera:nth-child(5){grid-column:1/-1}
+@media (min-width:768px){#tcag .sta-tessera:nth-child(5){grid-column:auto}
+}
+#tcag .sta-tessera-etichetta{font:600 13px/1.4 var(--sans);color:var(--tenue);margin:0 0 4px}
+#tcag .sta-tessera-numero{font:600 32px/1.05 var(--serif);letter-spacing:-0.02em;color:var(--nv);font-variant-numeric:tabular-nums;margin:0 0 8px}
+@media (max-width:479px){#tcag .sta-tessera-numero{font-size:28px}
+}
+#tcag .sta-variazione{display:flex;align-items:flex-start;gap:6px;font:13px/1.4 var(--sans);color:var(--tenue);margin:0}
+#tcag .sta-variazione-su{color:var(--verde)}
+#tcag .sta-variazione-giu{color:var(--rosso)}
+#tcag .sta-freccia{flex:0 0 auto;margin-top:3px}
+#tcag .sta-serie{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0 0 16px;padding:0;min-width:0}
+#tcag .sta-serie legend{flex-basis:100%;font:600 13px/1.4 var(--sans);color:var(--tenue);margin:0 0 8px;padding:0}
+#tcag .sta-grafico-box{margin:0 0 16px}
+#tcag .sta-grafico{display:block;width:100%;height:auto;overflow:visible}
+#tcag .sta-griglia-linea{stroke:var(--bordo);stroke-width:1}
+#tcag .sta-asse{font:13px var(--sans);fill:var(--tenue)}
+#tcag .sta-area{fill:var(--nv);opacity:.06;stroke:none}
+#tcag .sta-linea{fill:none;stroke:var(--nv);stroke-width:2}
+#tcag .sta-punto{fill:var(--oro);stroke:var(--nv);stroke-width:2}
+#tcag .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#tcag .sta-filtri{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0 0 12px}
+#tcag .sta-campo{display:flex;flex-direction:column;gap:4px;flex:1 1 16rem;min-width:0}
+#tcag .sta-campo label{font:600 13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .sta-campo input{width:100%;min-height:44px;padding:8px 12px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);background:var(--bianco);color:var(--testo)}
+#tcag .sta-campo input:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
+#tcag .sta-tab .sta-ordina{width:calc(100% + 24px);min-height:44px;margin:-10px -12px;padding:10px 12px;display:flex;align-items:center;gap:6px;font:600 13px/1.4 var(--sans);color:var(--tenue);text-align:left}
+#tcag .sta-ordina:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .sta-triangolo{flex:0 0 auto;transition:transform 180ms}
+#tcag .sta-triangolo-asc{transform:rotate(180deg)}
+#tcag .sta-cod{font-weight:600;color:var(--nv)}
+#tcag .sta-suggerimento{display:block;font:13px/1.4 var(--sans);color:var(--testo);margin:4px 0 0}
+#tcag .sta-tab tr.sta-riga-da-sistemare{box-shadow:inset 3px 0 0 var(--oro)}
+@media (max-width:599px){#tcag .sta-tab tr.sta-riga-da-sistemare{box-shadow:none;border-left:3px solid var(--oro);padding-left:12px}
+}
+#tcag .sta-imbuto{margin:0 0 16px;padding:0}
+#tcag .sta-passo{margin:0 0 16px}
+#tcag .sta-passo-testo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:0 0 6px;font:15px/1.4 var(--sans);color:var(--testo)}
+#tcag .sta-passo-testo .sta-nota{margin:0}
+#tcag .sta-barra-fondo{display:block;height:12px;border-radius:999px;background:var(--bordo);overflow:hidden}
+#tcag .sta-barra{display:block;height:12px;border-radius:999px;background:var(--nv)}
+#tcag .sta-classifica{margin:0 0 16px;padding:0}
+#tcag .sta-classifica li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--bordo);font:15px/1.4 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .sta-lingua{font:13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .sta-percorsi{list-style:decimal;padding:0 0 0 20px;margin:0 0 16px;max-width:65ch;font:15px/1.5 var(--sans);color:var(--testo)}
+#tcag .sta-percorsi li{padding:4px 0}
+#tcag .sta-percorsi .sta-num{color:var(--nv)}
 #tcag .int-btn{min-height:44px;display:inline-flex;align-items:center;margin:8px 8px 0 0}
 #tcag .int-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);background:var(--bianco);color:var(--testo)}
 #tcag .int-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
@@ -27351,92 +27405,261 @@ function prmSalva(){
      Administration page «Visite del sito», group «Statistiche», id 'visite-sito'. One read-only action: statistiche with vista 'visite'.
      Counters of the site only, never a visitor's data. The numbers arrive already computed from the server: here they only get formatted.
      The text goes only through H`` (escaped). Uses the page classes of 04e9w (sta-*) and of 04e9zd (gad-*). */
-  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30 };      // stato: idle, carico, ok, errore; spenta = 503
+  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30, serie:'impressions', ordine:'impressions', verso:'desc', filtro:false, cerca:'' };   // stato: idle, carico, ok, errore; spenta = 503
   var VSI_PERIODI = [30, 90, 365];
-  var VSI_DISPOSITIVI = { phone:'Telefono', tablet:'Tablet', computer:'Computer' };
+  var VSI_SERIE = [['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['visits', 'Visite'], ['contacts', 'Contatti']];
+  var VSI_COLONNE = [['code', 'Codice'], ['title', 'Titolo'], ['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['click_rate', 'Percentuale'], ['median_time', 'Tempo'], ['calls', 'Chiamate'], ['whatsapp', 'WhatsApp'], ['requests', 'Richieste']];
   var VSI_FONTI = { direct:'Diretto', internal:'Dal sito', google:'Google' };
-  var VSI_FILTRI = [['town', 'Comune'], ['type', 'Tipo'], ['contract', 'Contratto'], ['price', 'Prezzo'], ['rooms', 'Locali'], ['feature', 'Caratteristica']];
+  var VSI_TEMPI = { '0-10':'meno di 10 secondi', '10-30':'10-30 secondi', '30-60':'30-60 secondi', '60-180':'da 1 a 3 minuti', '180+':'oltre 3 minuti' };
+  var VSI_TEMPI_ORDINE = ['0-10', '10-30', '30-60', '60-180', '180+'];
+  var VSI_SUGGERIMENTI = {
+    few_clicks: 'Si vede ma non si apre: guarda prima foto, titolo e prezzo',
+    few_contacts: 'Si apre ma nessuno chiama: guarda descrizione, foto e prezzo',
+    not_seen: "Nessuno l'ha vista negli ultimi 14 giorni"
+  };
+  var VSI_LINGUE = { it:'italiano', en:'inglese', de:'tedesco', fr:'francese', es:'spagnolo', ru:'russo', pl:'polacco' };
+  var VSI_DA = { home:'Dalla home', list:"Dall'elenco", town:'Dal comune', listing:'Dalla scheda', top:'Dai top di mercato', other:'Da altre pagine' };
+  var VSI_A = { home:'alla home', list:"all'elenco", town:'al comune', listing:'alla scheda', top:'ai top di mercato', other:'ad altre pagine' };
+  var VSI_GRAFICO = { larghezza:640, altezza:220, sx:48, dx:12, su:12, alto:180 };
   // numero con il punto delle migliaia e la virgola; vuoto o non numero: zero
   function vsiNum(n){
     return n == null || !isFinite(Number(n)) ? '0' : Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2 });
   }
-  function vsiFonte(f){ return Object.prototype.hasOwnProperty.call(VSI_FONTI, f) ? VSI_FONTI[f] : String(f || ''); }
-  function vsiDispositivo(d){ return Object.prototype.hasOwnProperty.call(VSI_DISPOSITIVI, d) ? VSI_DISPOSITIVI[d] : String(d || ''); }
+  // percentuale da un tasso fra 0 e 1; vuoto vale 0
+  function vsiPercento(tasso){
+    return (Number(tasso || 0) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%';
+  }
+  function vsiEuro(n){
+    return '€ ' + Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  // «2026-11-23» diventa «23/11/2026»; senza tre parti: vuoto
+  function vsiData(iso){
+    var pezzi = String(iso || '').split('-');
+    return pezzi.length === 3 ? pezzi[2] + '/' + pezzi[1] + '/' + pezzi[0] : '';
+  }
+  function vsiGiornoCorto(iso){
+    var pezzi = String(iso || '').split('-');
+    return pezzi.length === 3 ? pezzi[2] + '/' + pezzi[1] : '';
+  }
+  function vsiCon(mappa, chiave, altro){
+    return Object.prototype.hasOwnProperty.call(mappa, chiave) ? mappa[chiave] : altro;
+  }
+  function vsiFonte(f){ return vsiCon(VSI_FONTI, f, String(f || '')); }
+  function vsiLingua(l){ return vsiCon(VSI_LINGUE, l, String(l || '')); }
+  function vsiTempo(banda){ return vsiCon(VSI_TEMPI, banda, 'nessun dato'); }
   // il server non manda il numero sotto 5 visite: null vuol dire «meno di 5», mai un numero
   function vsiSoglia(n){
     return n == null ? H`<span class="mut">meno di 5</span>` : vsiNum(n);
   }
-  function vsiVuoto(){ return H`<p class="mut">Nessun dato nel periodo.</p>`; }
-  function vsiCella(etichetta, valore, numero){
-    return H`<td data-etichetta="${etichetta}" class="${numero ? 'sta-num' : ''}">${valore}</td>`;
+  // le frasi dei suggerimenti conosciuti; un suggerimento sconosciuto non si mostra
+  function vsiFrasi(lista){
+    return (lista || []).filter(function(chiave){ return Object.prototype.hasOwnProperty.call(VSI_SUGGERIMENTI, chiave); })
+      .map(function(chiave){ return VSI_SUGGERIMENTI[chiave]; });
   }
-  function vsiTabella(nomi, righe){
-    return H`<div class="gad-tabella-box" tabindex="0"><table class="sta-tab"><thead><tr>${nomi.map(function(n){ return H`<th scope="col">${n}</th>`; })}</tr></thead><tbody>${righe}</tbody></table></div>`;
+  // la variazione rispetto al periodo prima: la parola dice la direzione, il colore la sottolinea soltanto
+  function vsiVariazione(ora, prima, come){
+    var o = Number(ora || 0), p = Number(prima || 0);
+    var dir = o > p ? 'su' : o < p ? 'giu' : 'pari';
+    if(dir === 'pari') return { dir: dir, testo: 'come il periodo prima' };
+    if(!p) return { dir: dir, testo: 'da zero nei ' + VSI.giorni + ' giorni prima' };
+    var misura = come === 'punti' ? Math.abs(o - p) * 100 : Math.abs(o - p) / p * 100;
+    var segno = dir === 'su' ? '+' : '-';
+    var unita = come === 'punti' ? ' punti' : '%';
+    return { dir: dir, testo: segno + misura.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + unita + ' rispetto ai ' + VSI.giorni + ' giorni prima' };
   }
-  function vsiImmobili(righe){
-    if(!righe.length) return vsiVuoto();
-    return vsiTabella(['Codice', 'Titolo', 'Visite', 'Richieste'], righe.map(function(r){
-      return H`<tr>${vsiCella('Codice', r.code)}${vsiCella('Titolo', r.title)}${vsiCella('Visite', vsiNum(r.visits), true)}${vsiCella('Richieste', vsiNum(r.requests), true)}</tr>`;
-    }));
+  // freccia in linea con la forma che dice la direzione; nascosta ai lettori di schermo
+  function vsiFreccia(dir){
+    var forma = dir === 'su' ? 'M6 10V2M2.5 5.5L6 2l3.5 3.5' : dir === 'giu' ? 'M6 2v8M2.5 6.5L6 10l3.5-3.5' : 'M2 6h8';
+    return H`<svg class="sta-freccia" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${forma}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
-  // clic di Google Ads del periodo (totale delle campagne): si mostrano sulla riga Google, altrove «—»
-  function vsiFonti(righe, clic){
-    if(!righe.length) return vsiVuoto();
-    return vsiTabella(['Fonte', 'Visite', 'Moduli avviati', 'Moduli inviati', 'Chiamate', 'WhatsApp', 'Google Ads'], righe.map(function(r){
-      var ads = /^google/.test(String(r.source)) && clic != null ? vsiNum(clic) : '—';
-      return H`<tr>${vsiCella('Fonte', vsiFonte(r.source))}${vsiCella('Visite', vsiNum(r.visits), true)}${vsiCella('Moduli avviati', vsiSoglia(r.form_start), true)}${vsiCella('Moduli inviati', vsiSoglia(r.form_sent), true)}${vsiCella('Chiamate', vsiSoglia(r.call), true)}${vsiCella('WhatsApp', vsiSoglia(r.whatsapp), true)}${vsiCella('Google Ads', ads, true)}</tr>`;
-    }));
+  // i cinque riquadri del periodo, ciascuno con il confronto con il periodo prima
+  function vsiTessere(tot, prima){
+    var riquadri = [['visualizzazioni', 'impressions', false], ['clic', 'clicks', false], ['percentuale di clic', 'click_rate', true], ['visite', 'visits', false], ['contatti', 'contacts', false]];
+    return H`<div class="sta-tessere">${riquadri.map(function(riq){
+      var v = vsiVariazione(tot[riq[1]], prima[riq[1]], riq[2] ? 'punti' : 'numero');
+      return H`<div class="sta-blocco sta-tessera"><p class="sta-tessera-etichetta">${riq[0]}</p><p class="sta-tessera-numero">${riq[2] ? vsiPercento(tot[riq[1]]) : vsiNum(tot[riq[1]])}</p><p class="sta-variazione sta-variazione-${v.dir}">${vsiFreccia(v.dir)}<span>${v.testo}</span></p></div>`;
+    })}</div>`;
   }
-  // elenco «nome: N»; nome (facoltativo) traduce il valore in un'etichetta leggibile
-  function vsiElenco(righe, chiave, numero, nome){
-    if(!righe || !righe.length) return vsiVuoto();
-    return H`<ul class="gad-lista">${righe.map(function(r){
-      return H`<li>${nome ? nome(r[chiave]) : r[chiave]}: ${vsiNum(r[numero])}</li>`;
-    })}</ul>`;
+  function vsiNota(){
+    return H`<p class="sta-nota">Ancora nessuna visita in questo periodo. I numeri compaiono dal primo giorno con visite.</p>`;
   }
-  function vsiRicerche(gruppi){
-    var blocchi = VSI_FILTRI.filter(function(f){ return (gruppi[f[0]] || []).length; });
-    if(!blocchi.length) return vsiVuoto();
-    return H`${blocchi.map(function(f){
-      return H`<h4 class="gad-sotto">${f[1]}</h4>${vsiElenco(gruppi[f[0]], 'value', 'count')}`;
-    })}`;
-  }
-  function vsiAds(a){
-    return H`<dl class="gad-righe">${[
-      gadRiga('Impressioni', vsiNum(a.impressions)),
-      gadRiga('Clic', vsiNum(a.clicks)),
-      gadRiga('Costo', gadEuro(a.cost)),
-      gadRiga('Conversioni', vsiNum(a.conversions))
-    ]}</dl>`;
-  }
-  function vsiIncroci(righe){
-    return vsiElenco(righe.map(function(r){
-      return { nome: vsiFonte(r.source) + ' · ' + vsiDispositivo(r.device), visite: r.visits };
-    }), 'nome', 'visite');
-  }
-  // i periodi 30, 90 e 365 giorni: quello scelto ha aria-pressed true
   function vsiPeriodi(){
     return H`<div role="group" aria-label="Periodo">${VSI_PERIODI.map(function(n){
       return H`<button type="button" class="sta-periodo" data-vsi="giorni" data-g="${n}" aria-pressed="${n === VSI.giorni ? 'true' : 'false'}">${n} giorni</button>`;
     })}</div>`;
   }
-  function vsiBlocco(titolo, largo, corpo){
-    return H`<section class="${largo ? 'sta-blocco sta-largo' : 'sta-blocco'}"><h3 class="gad-sotto">${titolo}</h3>${corpo}</section>`;
+  function vsiSerie(){
+    return H`<fieldset class="sta-serie"><legend>Cosa mostrare nel grafico</legend>${VSI_SERIE.map(function(voce){
+      return H`<button type="button" class="sta-periodo" data-vsi="serie" data-s="${voce[0]}" aria-pressed="${voce[0] === VSI.serie ? 'true' : 'false'}">${voce[1]}</button>`;
+    })}</fieldset>`;
   }
-  // la pagina con dati: periodo, avviso se il conteggio e' spento, poi i blocchi nell'ordine della scheda
+  // il grafico per giorno: area leggera sotto la linea, quattro linee di griglia, il punto dell'ultimo giorno in oro
+  function vsiGrafico(giorni){
+    var cfg = VSI_GRAFICO, serie = VSI.serie;
+    var nome = VSI_SERIE.find(function(voce){ return voce[0] === serie; })[1];
+    var valori = giorni.map(function(riga){ return Number(riga[serie] || 0); });
+    var massimo = Math.max(1, Math.max.apply(null, valori));
+    var totale = valori.reduce(function(a, b){ return a + b; }, 0);
+    var larghezzaPlot = cfg.larghezza - cfg.sx - cfg.dx;
+    var n = valori.length;
+    var punti = valori.map(function(v, i){
+      return [cfg.sx + (n > 1 ? i * larghezzaPlot / (n - 1) : larghezzaPlot / 2), cfg.su + cfg.alto - v / massimo * cfg.alto];
+    });
+    var base = cfg.su + cfg.alto;
+    var linea = punti.map(function(pu, i){ return (i ? 'L' : 'M') + pu[0].toFixed(1) + ' ' + pu[1].toFixed(1); }).join(' ');
+    var area = linea + ' L' + punti[n - 1][0].toFixed(1) + ' ' + base + ' L' + punti[0][0].toFixed(1) + ' ' + base + ' Z';
+    var passo = Math.max(1, Math.ceil(n / 6));
+    var riepilogo = nome + ' per giorno dal ' + vsiData(giorni[0].day) + ' al ' + vsiData(giorni[n - 1].day) + ': totale ' + vsiNum(totale) + ', massimo ' + vsiNum(massimo) + ' in un giorno.';
+    var griglia = [0, 1, 2, 3].map(function(i){
+      var y = cfg.su + i * cfg.alto / 3;
+      return H`<line class="sta-griglia-linea" x1="${cfg.sx}" y1="${y}" x2="${cfg.larghezza - cfg.dx}" y2="${y}"/>`;
+    });
+    var asseY = [0, 2, 3].map(function(i){
+      var y = cfg.su + i * cfg.alto / 3;
+      return H`<text class="sta-asse" x="${cfg.sx - 8}" y="${y + 4}" text-anchor="end">${vsiNum(Math.round(massimo * (3 - i) / 3))}</text>`;
+    });
+    var asseX = giorni.map(function(riga, i){
+      return i % passo === 0 ? H`<text class="sta-asse" x="${punti[i][0]}" y="${base + 20}" text-anchor="middle">${vsiGiornoCorto(riga.day)}</text>` : '';
+    });
+    var ultimo = punti[n - 1];
+    return H`<figure class="sta-grafico-box"><svg class="sta-grafico" viewBox="0 0 ${cfg.larghezza} ${cfg.altezza}" width="100%" height="auto" role="img" aria-label="${riepilogo}">${griglia}${asseY}${asseX}<path class="sta-area" d="${area}"/><path class="sta-linea" d="${linea}" fill="none"/><circle class="sta-punto" cx="${ultimo[0]}" cy="${ultimo[1]}" r="4"/></svg><table class="sta-tab sr-only"><caption>${nome} per giorno</caption><thead><tr><th scope="col">Giorno</th><th scope="col">${nome}</th></tr></thead><tbody>${giorni.map(function(riga, i){
+      return H`<tr><td>${vsiData(riga.day)}</td><td class="sta-num">${vsiNum(valori[i])}</td></tr>`;
+    })}</tbody></table></figure>`;
+  }
+  function vsiGraficoSezione(giorni){
+    var vuoto = giorni.every(function(riga){ return !riga.impressions && !riga.clicks && !riga.visits && !riga.contacts; });
+    if(!giorni.length || vuoto) return vsiNota();
+    return H`${vsiSerie()}${vsiGrafico(giorni)}`;
+  }
+  // il filtro «da sistemare» e la ricerca, con il conteggio degli immobili che hanno un suggerimento
+  function vsiControlli(righe){
+    var da = righe.filter(function(riga){ return vsiFrasi(riga.hints).length > 0; }).length;
+    return H`<div class="sta-filtri"><div class="sta-campo"><label for="vsi-cerca">Cerca per codice o titolo</label><input id="vsi-cerca" type="search" value="${VSI.cerca}"></div><button type="button" class="sta-periodo" data-vsi="sistemare" aria-pressed="${VSI.filtro ? 'true' : 'false'}">Da sistemare (${vsiNum(da)})</button></div>`;
+  }
+  // la ricerca guarda il codice e il titolo, senza distinguere maiuscole; il filtro tiene solo chi ha un suggerimento
+  function vsiFiltra(righe){
+    var cerca = VSI.cerca.trim().toLowerCase();
+    return righe.filter(function(riga){
+      if(VSI.filtro && !vsiFrasi(riga.hints).length) return false;
+      if(!cerca) return true;
+      return String(riga.code || '').toLowerCase().indexOf(cerca) >= 0 || String(riga.title || '').toLowerCase().indexOf(cerca) >= 0;
+    });
+  }
+  // il valore di una riga per la colonna scelta: il tempo si ordina per fascia, il vuoto va in fondo
+  function vsiValore(riga, colonna){
+    if(colonna === 'code' || colonna === 'title') return String(riga[colonna] || '');
+    var valore = riga.current[colonna];
+    if(colonna === 'median_time') return VSI_TEMPI_ORDINE.indexOf(valore);
+    return valore == null ? -1 : Number(valore);
+  }
+  // a parità di valore si guarda il codice
+  function vsiOrdina(righe){
+    var segno = VSI.verso === 'asc' ? 1 : -1;
+    return righe.slice().sort(function(a, b){
+      var va = vsiValore(a, VSI.ordine), vb = vsiValore(b, VSI.ordine);
+      var confronto = typeof va === 'string' ? va.localeCompare(vb, 'it') : va - vb;
+      if(confronto === 0) confronto = String(a.code || '').localeCompare(String(b.code || ''), 'it');
+      return confronto * segno;
+    });
+  }
+  // un clic sulla stessa colonna inverte l'ordine; su una colonna nuova: codice e titolo A-Z, il resto dal più alto
+  function vsiOrdinaPer(colonna){
+    if(!VSI_COLONNE.some(function(voce){ return voce[0] === colonna; })) return;
+    if(VSI.ordine === colonna){ VSI.verso = VSI.verso === 'asc' ? 'desc' : 'asc'; return; }
+    VSI.ordine = colonna;
+    VSI.verso = colonna === 'code' || colonna === 'title' ? 'asc' : 'desc';
+  }
+  function vsiTriangolo(verso){
+    return H`<svg class="sta-triangolo sta-triangolo-${verso}" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 2l4 6H1z" fill="currentColor"/></svg>`;
+  }
+  function vsiIntestazione(voce){
+    var attiva = VSI.ordine === voce[0];
+    var stato = attiva ? (VSI.verso === 'asc' ? 'ascending' : 'descending') : 'none';
+    return H`<th scope="col" aria-sort="${stato}"><button type="button" class="sta-ordina" data-vsi="ordina" data-col="${voce[0]}">${voce[1]}${attiva ? vsiTriangolo(VSI.verso) : ''}</button></th>`;
+  }
+  function vsiRigaImmobile(riga){
+    var c = riga.current, frasi = vsiFrasi(riga.hints);
+    return H`<tr class="${frasi.length ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Codice" class="sta-cod">${riga.code}</td><td data-etichetta="Titolo">${riga.title}${frasi.map(function(frase){ return H`<span class="sta-suggerimento">${frase}</span>`; })}</td><td data-etichetta="Visualizzazioni" class="sta-num">${vsiNum(c.impressions)}</td><td data-etichetta="Clic" class="sta-num">${vsiNum(c.clicks)}</td><td data-etichetta="Percentuale" class="sta-num">${c.click_rate == null ? '—' : vsiPercento(c.click_rate)}</td><td data-etichetta="Tempo" class="sta-num">${vsiTempo(c.median_time)}</td><td data-etichetta="Chiamate" class="sta-num">${vsiNum(c.calls)}</td><td data-etichetta="WhatsApp" class="sta-num">${vsiNum(c.whatsapp)}</td><td data-etichetta="Richieste" class="sta-num">${vsiNum(c.requests)}</td></tr>`;
+  }
+  function vsiTabella(righe){
+    return H`<div class="gad-tabella-box" tabindex="0"><table class="sta-tab"><caption class="sr-only">Immobili pubblicati, con visualizzazioni, clic e richieste</caption><thead><tr>${VSI_COLONNE.map(vsiIntestazione)}</tr></thead><tbody>${righe.map(vsiRigaImmobile)}</tbody></table></div>`;
+  }
+  function vsiVuotoFiltro(){
+    return VSI.filtro && !VSI.cerca.trim() ? 'Nessun immobile da sistemare in questo periodo.' : 'Nessun immobile con questo codice o titolo.';
+  }
+  // la tabella degli immobili: ricerca, filtro e ordinamento sopra le righe
+  function vsiImmobili(righe){
+    if(!righe.length) return vsiNota();
+    var viste = vsiOrdina(vsiFiltra(righe));
+    return H`${vsiControlli(righe)}${viste.length ? vsiTabella(viste) : H`<p class="sta-nota">${vsiVuotoFiltro()}</p>`}`;
+  }
+  // da dove arrivano i visitatori: solo sotto l'imbuto, con i moduli sotto la soglia di 5 visite
+  function vsiFonti(righe){
+    if(!righe.length) return '';
+    return H`<h3 class="gad-sotto">Da dove arrivano</h3><ol class="sta-classifica">${righe.map(function(riga){
+      return H`<li><span>${vsiFonte(riga.source)}</span><span class="sta-num">${vsiNum(riga.visits)} visite</span><span class="sta-nota">moduli inviati: ${vsiSoglia(riga.form_sent)}</span></li>`;
+    })}</ol>`;
+  }
+  function vsiSenzaRichieste(righe){
+    if(!righe.length) return '';
+    return H`<h3 class="gad-sotto">Molte visite e nessuna richiesta</h3><ol class="sta-classifica">${righe.map(function(riga){
+      return H`<li><span>${riga.code} · ${riga.title}</span><span class="sta-num">${vsiNum(riga.visits)} visite</span></li>`;
+    })}</ol>`;
+  }
+  // dal vedere al contattare: quattro barre in sequenza, ognuna con il rapporto con il passo prima
+  function vsiImbuto(fl, fonti, senzaRichieste){
+    var vuoto = !fl.impressions && !fl.clicks && !fl.visits && !fl.contacts && !fl.form_started;
+    if(vuoto) return vsiNota();
+    var passi = [['Visualizzazioni', fl.impressions], ['Clic', fl.clicks], ['Apertura della scheda', fl.visits], ['Contatti', fl.contacts]];
+    var primo = Number(passi[0][1] || 0);
+    return H`<ol class="sta-imbuto">${passi.map(function(passo, i){
+      var v = Number(passo[1] || 0), prima = i ? Number(passi[i - 1][1] || 0) : 0;
+      var larghezza = primo ? Math.max(2, v / primo * 100) : 2;
+      var rapporto = i ? (prima ? vsiPercento(v / prima) + ' del passo prima' : '—') : '';
+      return H`<li class="sta-passo"><p class="sta-passo-testo"><span>${passo[0]}</span><span class="sta-num">${vsiNum(v)}${rapporto ? H` <span class="sta-nota">${rapporto}</span>` : ''}</span></p><span class="sta-barra-fondo"><span class="sta-barra" style="width:${larghezza.toFixed(1)}%"></span></span></li>`;
+    })}</ol>${vsiFonti(fonti)}${vsiSenzaRichieste(senzaRichieste)}`;
+  }
+  // una classifica di parole: parola, lingua in chiaro e numero; quante sono rimaste fuori dalla lista
+  function vsiClassifica(titolo, righe, nascoste){
+    if(!righe.length) return '';
+    return H`<h3 class="gad-sotto">${titolo}</h3><ol class="sta-classifica">${righe.map(function(riga){
+      return H`<li><span>${riga.word}${riga.lang ? H`<span class="sta-lingua"> · ${vsiLingua(riga.lang)}</span>` : ''}</span><span class="sta-num">${vsiNum(riga.count)}</span></li>`;
+    })}</ol>${nascoste ? H`<p class="sta-nota">${vsiNum(nascoste)} parole cercate poche volte non sono mostrate.</p>` : ''}`;
+  }
+  function vsiCercano(parole){
+    var cercate = parole.searched || [], senza = parole.zero_results || [];
+    if(!cercate.length && !senza.length) return vsiNota();
+    return H`<div class="sta-griglia"><div>${vsiClassifica('Le parole più cercate', cercate, parole.hidden)}</div><div>${vsiClassifica('Ricerche senza risultati', senza, parole.zero_results_hidden)}</div></div>`;
+  }
+  // come si muovono: frasi intere, dalla pagina da cui si parte a quella in cui si arriva; al massimo 8
+  function vsiPercorsi(righe){
+    if(!righe.length) return vsiNota();
+    return H`<ol class="sta-percorsi">${righe.slice(0, 8).map(function(riga){
+      var da = vsiCon(VSI_DA, riga.from, null), a = vsiCon(VSI_A, riga.to, null);
+      var frase = da && a ? da + ' ' + a : riga.from + ' → ' + riga.to;
+      return H`<li>${frase}: <strong class="sta-num">${vsiNum(riga.hits)} ${riga.hits === 1 ? 'volta' : 'volte'}</strong></li>`;
+    })}</ol>`;
+  }
+  // Google Ads e sito nello stesso periodo: la colonna «Sul sito» ha gli stessi numeri del riepilogo
+  function vsiAds(ads, tot){
+    return H`<div class="gad-tabella-box" tabindex="0"><table class="gad-tabella"><caption class="sr-only">Google Ads e sito nello stesso periodo</caption><thead><tr><th scope="col">Voce</th><th scope="col">Google Ads</th><th scope="col">Sul sito</th></tr></thead><tbody><tr><th scope="row">Impressioni</th><td class="sta-num">${vsiNum(ads.impressions)}</td><td class="sta-num">${vsiNum(tot.impressions)}</td></tr><tr><th scope="row">Clic</th><td class="sta-num">${vsiNum(ads.clicks)}</td><td class="sta-num">${vsiNum(tot.clicks)}</td></tr><tr><th scope="row">Costo</th><td class="sta-num">${vsiEuro(ads.cost)}</td><td class="sta-num">—</td></tr><tr><th scope="row">Conversioni</th><td class="sta-num">${vsiNum(ads.conversions)}</td><td class="sta-num">${vsiNum(tot.contacts)}</td></tr></tbody></table></div>`;
+  }
+  function vsiSezione(titolo, corpo){
+    return H`<section class="sta-blocco sta-largo"><h2 class="sta-sotto">${titolo}</h2>${corpo}</section>`;
+  }
+  // la pagina con dati: periodo, avviso se il conteggio e' spento, poi le sezioni nell'ordine della scheda
   function vsiPaginaHTML(d){
+    var tot = d.totals.current, prima = d.totals.previous;
     var ads = d.google_ads || {};
-    var vuota = !(d.most_viewed || []).length && !(d.sources || []).length && !(d.towns || []).length;
-    return H`<div id="tcag-vsi" class="narrow gad-box" role="region" aria-label="Visite del sito"><div class="sta-box">${vsiPeriodi()}${d.attivo ? '' : H`<p class="mut">Il conteggio delle visite è spento.</p>`}${vuota ? H`<p class="mut">Nessuna visita in questo periodo. Le statistiche si accendono con STATISTICHE_SITO_ATTIVO.</p>` : ''}${gadData(d.dal) ? H`<p class="sta-riepilogo">Dal ${gadData(d.dal)} a oggi.</p>` : ''}<div class="sta-griglia">${[
-      vsiBlocco('Immobili più visti', true, vsiImmobili(d.most_viewed || [])),
-      vsiBlocco('Molte visite e nessuna richiesta', false, vsiImmobili(d.viewed_no_requests || [])),
-      vsiBlocco('Cosa cercano', false, vsiRicerche(d.searches || {})),
-      vsiBlocco('Ricerche senza risultati', false, vsiElenco(d.zero_result_searches, 'value', 'count')),
-      vsiBlocco('Comuni', false, vsiElenco(d.towns, 'town', 'visits')),
-      vsiBlocco('Da dove arrivano i visitatori', true, vsiFonti(d.sources || [], ads.clicks)),
-      vsiBlocco('Google Ads nello stesso periodo', false, vsiAds(ads)),
-      vsiBlocco('Dispositivi per fonte', false, vsiIncroci(d.devices_by_source || [])),
-      vsiBlocco('Dispositivi e lingue', false, H`<h4 class="gad-sotto">Dispositivi</h4>${vsiElenco(d.devices, 'device', 'visits', vsiDispositivo)}<h4 class="gad-sotto">Lingue</h4>${vsiElenco(d.langs, 'lang', 'visits')}`)
+    var fl = d.funnel || {};
+    return H`<div id="tcag-vsi" class="narrow gad-box" role="region" aria-label="Visite del sito"><div class="sta-box"><h1 class="sta-titolo">Visite del sito</h1>${vsiPeriodi()}${d.attivo ? '' : H`<p class="sta-nota">Il conteggio delle visite è spento.</p>`}${d.dal ? H`<p class="sta-riepilogo">Dal ${vsiData(d.dal)} a oggi.</p>` : ''}<div class="sta-griglia">${[
+      vsiSezione('Riepilogo', vsiTessere(tot, prima)),
+      vsiSezione('Visite al giorno', vsiGraficoSezione(d.daily || [])),
+      vsiSezione('Immobili', vsiImmobili(d.listings || [])),
+      vsiSezione('Dal vedere al contattare', vsiImbuto(fl, d.sources || [], d.viewed_no_requests || [])),
+      vsiSezione('Cosa cercano', vsiCercano(d.words || {})),
+      vsiSezione('Come si muovono', vsiPercorsi(d.paths || [])),
+      vsiSezione('Google Ads nello stesso periodo', vsiAds(ads, tot))
     ]}</div></div></div>`;
   }
   // solo admin; il primo giro legge le statistiche con i giorni scelti. 401 lo gestisce il server, 503 spegne la pagina
@@ -27451,14 +27674,34 @@ function prmSalva(){
       VSI.stato = 'errore'; VSI.errore = (e && e.message) || 'Errore';
     }).then(function(){ if(VSI.stato !== 'idle') renderCorrente(); });
   }
-  // «Riprova» e il cambio di periodo rileggono, se non e' gia' in corso una lettura
+  // i clic della pagina: periodo, filtro, serie del grafico, ordinamento e «Riprova»; ogni cambio ridisegna la pagina
   function vsiClic(ev){
-    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-vsi]') : null;
-    if(!b || VSI.stato === 'carico') return;
-    var azione = b.getAttribute('data-vsi'), n = Number(b.getAttribute('data-g'));
-    if(azione === 'giorni' && VSI_PERIODI.indexOf(n) >= 0 && n !== VSI.giorni) VSI.giorni = n;
-    else if(azione !== 'riprova') return;
-    caricaVisiteSito(); renderCorrente();
+    var bottone = ev && ev.target && ev.target.closest ? ev.target.closest('[data-vsi]') : null;
+    if(!bottone) return;
+    var azione = bottone.getAttribute('data-vsi');
+    if(azione === 'sistemare') VSI.filtro = !VSI.filtro;
+    else if(azione === 'ordina') vsiOrdinaPer(bottone.getAttribute('data-col'));
+    else if(azione === 'serie'){
+      var voce = bottone.getAttribute('data-s');
+      if(!VSI_SERIE.some(function(v){ return v[0] === voce; })) return;
+      VSI.serie = voce;
+    }
+    else if(azione === 'giorni' || azione === 'riprova'){
+      if(VSI.stato === 'carico') return;
+      if(azione === 'giorni'){
+        var n = Number(bottone.getAttribute('data-g'));
+        if(VSI_PERIODI.indexOf(n) < 0 || n === VSI.giorni) return;
+        VSI.giorni = n;
+      }
+      caricaVisiteSito(); renderCorrente(); return;
+    }
+    else return;
+    renderCorrente();
+  }
+  // la ricerca rifa la tabella a ogni lettera
+  function vsiCerca(ev){
+    VSI.cerca = String((ev && ev.target && ev.target.value) || '');
+    renderCorrente();
   }
   // solo admin: la pagina si disegna ogni volta; il primo giro legge le statistiche
   function renderVisiteSitoAdmin(box){
@@ -27466,13 +27709,13 @@ function prmSalva(){
     if(VSI.stato === 'idle') caricaVisiteSito();
     if(VSI.spenta){ put(box, H`<p class="mut">Non disponibile.</p>`); return; }
     if(VSI.stato === 'errore'){
-      put(box, H`<div id="tcag-vsi" class="narrow gad-box"><p role="alert" class="gad-errore">${VSI.errore}</p><p><button type="button" class="btn sec gad-btn" data-vsi="riprova">Riprova</button></p></div>`);
+      put(box, H`<div id="tcag-vsi" class="narrow gad-box"><p role="alert" class="sta-errore">${VSI.errore}</p><p><button type="button" class="btn sec sta-riprova" data-vsi="riprova">Riprova</button></p></div>`);
     } else if(!VSI.dati){
       put(box, H`<p class="mut">Sto leggendo le visite del sito…</p>`);
       return;
     } else put(box, vsiPaginaHTML(VSI.dati));
     var c = box.querySelector('#tcag-vsi');
-    if(c) c.addEventListener('click', vsiClic);
+    if(c){ c.addEventListener('click', vsiClic); c.addEventListener('input', vsiCerca); }
   }
 
   /* =========================================================
