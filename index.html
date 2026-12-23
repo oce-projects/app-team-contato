@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 43d1199f)
+  Guscio app Team Contato - V1.5.0 (build bb1605d3)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '43d1199f', blocco: 'V6.124.0' };
+window.TC_APP = { versione: '1.5.0', build: 'bb1605d3', blocco: 'V6.124.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7850,8 +7850,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     appuntamento:{ l:'Appuntamento', c:'s-app' }, maximizer:{ l:'Passato a MAXimizer', c:'s-max' }, chiusa:{ l:'Chiusa', c:'s-chiusa' }
   };
   var GRUPPO = { nuova:'nuove', daRichiamare:'daRichiamare', inCorso:'inCorso', appuntamento:'inCorso', maximizer:'chiuse', chiusa:'chiuse' };
-  var TIPI = { immobile:'Richiesta su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono' };
-  var TIPI_BREVI = { immobile:'Su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono' };
+  var TIPI = { immobile:'Richiesta su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono', myclass:'MyClass' };
+  var TIPI_BREVI = { immobile:'Su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono', myclass:'MyClass' };
   var gruppoDi = function(x){ return GRUPPO[x.stato] || 'nuove'; };
   var inFiltro = function(x, f){ return f === 'tutte' || gruppoDi(x) === f; };
   var isSoll = function(x){ return x.stato === 'nuova' && !!x.sollecito; };
