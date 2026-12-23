@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 6e8bcd39)
+  Guscio app Team Contato - V1.5.0 (build 1145103a)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '6e8bcd39', blocco: 'V6.124.0' };
+window.TC_APP = { versione: '1.5.0', build: '1145103a', blocco: 'V6.124.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -26018,7 +26018,7 @@ function stucAzione(a, el){
     ];
   }
   function staPaginaHTML(d){
-    return H`<div id="tcag-sta" class="narrow sta-box"><h2 class="sta-titolo">Numeri dell’agenzia</h2>${staPeriodiHTML()}<p class="sta-riepilogo" aria-live="polite">${staRiepilogo(d)}</p><div class="sta-griglia">${staBlocchi(d)}</div></div>`;
+    return H`<div id="tcag-sta" class="narrow sta-box" role="region" aria-label="Numeri dell’agenzia">${staPeriodiHTML()}<p class="sta-riepilogo" aria-live="polite">${staRiepilogo(d)}</p><div class="sta-griglia">${staBlocchi(d)}</div></div>`;
   }
   // il periodo scelto richiama l'azione (solo 30, 90 o 365); «Riprova» rifa l'ultimo periodo
   function statisticheClic(ev){
@@ -26934,7 +26934,7 @@ function renderPermessiAdmin(box){
     ? H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva" disabled>Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla" disabled>Annulla le modifiche</button></div>`
     : H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva">Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla">Annulla le modifiche</button></div>`;
   var vietate = PRM.vietate.map(function(v){ return v.nome; }).join(', ');
-  put(box, H`<div class="prm-box" id="tcag-prm-box"><h2>Permessi della segreteria</h2><p>Scegli cosa vede e cosa può cambiare la segreteria. Vale per tutte le persone con il ruolo segreteria.</p>${PRM.salvati ? '' : H`<p class="int-avviso">Nessuna scelta salvata: la segreteria vede Da assegnare, Accessi, Log accessi ai lead e Problemi.</p>`}<p class="mut">Per ora la pagina della segreteria mostra solo Da assegnare, Accessi, Log accessi ai lead e Problemi. Le altre voci valgono già sul server: la pagina arriva con un prossimo aggiornamento.</p>${gruppi.map(prmGruppoHTML)}<p class="mut">Sempre solo per l’admin: ${vietate}. Restano solo per l’admin anche Salute VPS, Moduli compilabili, Precompila, Business plan, Study Assistant e Iride Assistant.</p>${PRM.esito ? H`<p role="status" class="prm-esito">${PRM.esito}</p>` : ''}${azioni}</div>`);
+  put(box, H`<div class="prm-box" id="tcag-prm-box" role="region" aria-label="Permessi della segreteria"><p>Scegli cosa vede e cosa può cambiare la segreteria. Vale per tutte le persone con il ruolo segreteria.</p>${PRM.salvati ? '' : H`<p class="int-avviso">Nessuna scelta salvata: la segreteria vede Da assegnare, Accessi, Log accessi ai lead e Problemi.</p>`}<p class="mut">Per ora la pagina della segreteria mostra solo Da assegnare, Accessi, Log accessi ai lead e Problemi. Le altre voci valgono già sul server: la pagina arriva con un prossimo aggiornamento.</p>${gruppi.map(prmGruppoHTML)}<p class="mut">Sempre solo per l’admin: ${vietate}. Restano solo per l’admin anche Salute VPS, Moduli compilabili, Precompila, Business plan, Study Assistant e Iride Assistant.</p>${PRM.esito ? H`<p role="status" class="prm-esito">${PRM.esito}</p>` : ''}${azioni}</div>`);
   var c = box.querySelector('#tcag-prm-box');
   if(c) c.addEventListener('click', function(ev){ prmClic(box, ev); });
 }
@@ -27036,7 +27036,7 @@ function prmSalva(){
   }
   function sitPaginaHTML(d){
     var link = sitEditor(d.editor);
-    return H`<div id="tcag-sit" class="narrow sit-box"><h2 class="sit-titolo">Sito</h2><dl class="sit-righe">${sitRighe(d).map(function(r){
+    return H`<div id="tcag-sit" class="narrow sit-box" role="region" aria-label="Sito"><dl class="sit-righe">${sitRighe(d).map(function(r){
       return H`<div class="sit-riga"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`;
     })}</dl>${link ? H`<a class="btn pri sit-btn" href="${link}" target="_blank" rel="noopener">Apri l’editor del sito</a><p class="mut">Si apre in una scheda nuova.</p>` : H`<p class="mut">L’indirizzo dell’editor non è impostato.</p>`}</div>`;
   }
@@ -27146,7 +27146,7 @@ function prmSalva(){
   // la pagina con dati: avviso se lo scarico è spento, poi riepilogo e giorni
   function gadPaginaHTML(d){
     var giorni = Array.isArray(d.giorni) ? d.giorni : [];
-    return H`<div id="tcag-gad" class="narrow gad-box"><h2 class="gad-titolo">Google Ads</h2>${d.attivo ? '' : H`<p class="mut">Lo scarico dei rapporti è spento.</p>`}${gadRiepilogoHTML(d.riepilogo)}${gadGiorniHTML(giorni)}</div>`;
+    return H`<div id="tcag-gad" class="narrow gad-box" role="region" aria-label="Google Ads">${d.attivo ? '' : H`<p class="mut">Lo scarico dei rapporti è spento.</p>`}${gadRiepilogoHTML(d.riepilogo)}${gadGiorniHTML(giorni)}</div>`;
   }
   // solo admin: la pagina si disegna ogni volta; il primo giro legge i rapporti
   function renderGoogleAdsAdmin(box){
