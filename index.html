@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build e10f70f8)
+  Guscio app Team Contato - V1.5.0 (build 332760cd)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.126.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.127.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'e10f70f8', blocco: 'V6.126.0' };
+window.TC_APP = { versione: '1.5.0', build: '332760cd', blocco: 'V6.127.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -127,6 +127,7 @@ html.tc-guscio body{margin:0}
       <symbol id="tci-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
       <symbol id="tci-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
       <symbol id="tci-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="tci-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
       <!-- SEGNAPOSTO del logo negativo (chiaro): sostituire con l'SVG vero ricavato dal PDF -->
       <symbol id="tci-logo" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="#fff" stroke-width="1.6"/><text x="16" y="20" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="14" fill="#fff">TC</text><rect x="7" y="24" width="18" height="2.6" rx="1" fill="#dc1c2e"/></symbol>
     </defs>
@@ -706,6 +707,16 @@ html.tc-guscio body{margin:0}
 #tcag .im-p{font:600 17px var(--sans)}
 #tcag .im-z{font-size:13px;color:var(--tenue)}
 #tcag .im-req{margin-top:8px;align-self:flex-start;border:0;background:none;padding:0;font:600 14px var(--sans);color:var(--nv);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#tcag .im-vis{display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+#tcag .im-vis .i{flex:0 0 16px;color:var(--tenue)}
+#tcag .im-vis-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tcag .im-vis-frase{font:15px/1.5 var(--sans);color:var(--testo);margin:0 0 12px}
+#tcag .im-vis-graf{display:block;width:100%;height:80px;color:var(--nv);margin:0 0 6px;overflow:visible}
+#tcag .im-vis-graf polyline{vector-effect:non-scaling-stroke}
+#tcag .im-vis-base{stroke:var(--bordo);stroke-width:1}
+#tcag .im-vis-date{display:flex;justify-content:space-between;font:13px/1.4 var(--sans);color:var(--tenue);margin:0 0 16px}
+#tcag .im-vis-fonti{margin:0 0 16px}
+#tcag .im-vis-fonti li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--bordo);font:15px/1.4 var(--sans);color:var(--testo);overflow-wrap:anywhere}
 #tcag .im-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 16px}
 #tcag .im-f .btn{padding:0 6px;min-width:0}
 #tcag .note-s{font-size:12px;color:var(--tenue);margin-top:14px}
@@ -1251,7 +1262,8 @@ html.tc-guscio body{margin:0}
 #tcag .chip{min-height:44px}
 #tcag .state-btn{min-height:44px}
 #tcag .lsel select{min-height:48px}
-#tcag .im-req{min-height:44px}
+#tcag .im-req,
+#tcag .im-vis{min-height:44px}
 #tcag .cnts,
 #tcag .cnts.four{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #tcag .cnts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1494,6 +1506,7 @@ html.tc-guscio body{margin:0}
 #tcag .sk-t{width:80%;height:21px;margin-top:3px}
 #tcag .sk-p{width:42%;height:21px;margin-top:5px}
 #tcag .sk-z{width:60%;height:15px;margin-top:5px}
+#tcag .sk-v{width:55%;height:15px;margin-top:6px}
 #tcag .sk-q{width:36%;height:17px;margin-top:10px}
 #tcag .sk-b{display:block;height:48px;border-radius:8px}
 #tcag .im-sk .im-b{min-height:230px}
@@ -7162,8 +7175,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.126.0';
+  var VERSIONE = 'V6.127.0';
 
+  // V6.127.0: site visits on the listing cards and a 30-day sheet; Administration > Statistics > Site visits (admin); request sheet box «Cosa ha guardato» only with the analytics consent.
   // V6.126.0: Settings > Notifications: «Prova notifiche» shows every step (permission, subscription, sent, shown) and, on Android, what to check on the phone; Salute VPS: devices by type with the last successful send and a warning when new requests produce no notifications for 24 hours. Needs the platform /ai/push/* routes.
   // V6.125.0: Listings use VPS cover photos and titles with Mine/Whole team for everyone; Documents get an Open Nextcloud button and an empty-folder message; Administration opens Permissions, Email texts, Privacy, Log and Scheduled jobs, adds the MAXimizer code field, fixes Gestim outcomes and repeated titles; MyClass requests.
   // V6.124.0: Administration > Statistiche > Google Ads (04e9zd-admin-google-ads.js, admin only, read only). Needs platform 0.116.0 (action ads-rapporti).
@@ -7827,7 +7841,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']).concat(['google-ads']).concat(['regole-lead', 'cruscotto']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']).concat(['google-ads']).concat(['visite-sito']).concat(['regole-lead', 'cruscotto']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8554,6 +8568,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     segnaAperta(x);
     put(Dt, schedaHTML(x));
     avviaNoteScheda(x);               // legge il diario senza bloccare la scheda
+    avviaGuardato(x);                 // legge «Cosa ha guardato» senza bloccare la scheda
     aggiornaBarre();
   }
   function segnaAperta(x){
@@ -8950,7 +8965,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   function imMostrabile(i){ return !!i && (i.stato === 'pubblicato' || i.stato === 'archiviato'); }
   // scheletro: stessa forma e stessa altezza della card vera (foto 16:9, codice, titolo, prezzo, zona, richieste, 3 pulsanti)
   function imSkel(n){
-    var h = '', c = '<article class="card im-sk" aria-hidden="true"><div class="ph skel"></div><div class="im-b"><span class="skel sk-r sk-c"></span><span class="skel sk-r sk-t"></span><span class="skel sk-r sk-p"></span><span class="skel sk-r sk-z"></span><span class="skel sk-r sk-q"></span></div><div class="im-f"><span class="skel sk-b"></span><span class="skel sk-b"></span><span class="skel sk-b"></span></div></article>';
+    var h = '', c = '<article class="card im-sk" aria-hidden="true"><div class="ph skel"></div><div class="im-b"><span class="skel sk-r sk-c"></span><span class="skel sk-r sk-t"></span><span class="skel sk-r sk-p"></span><span class="skel sk-r sk-z"></span><span class="skel sk-r sk-v"></span><span class="skel sk-r sk-q"></span></div><div class="im-f"><span class="skel sk-b"></span><span class="skel sk-b"></span><span class="skel sk-b"></span></div></article>';
     for(var k = 0; k < n; k++) h += c;
     return raw(h);
   }
@@ -8958,6 +8973,12 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     return H`<div class="im-carico" id="tcag-im-carico" role="status" aria-live="polite"><span class="agg-sp" aria-hidden="true"></span><b>Carico gli immobili…</b><span class="im-barra" aria-hidden="true"><i></i></span></div>${imSkel(8)}`;
   }
   var eur = function(n){ return Number(n).toLocaleString('it-IT') + ' €'; };
+  // T-MXYSOWK6-S15: la frase delle visite sulla card e nel foglio (singolare «1 visita»; zero visite = frase a parte)
+  function imVisiteTesto(v){
+    var n = Number(v.total) || 0, m = Number(v.last_7) || 0;
+    if(!n) return 'Nessuna visita finora';
+    return n.toLocaleString('it-IT') + (n === 1 ? ' visita' : ' visite') + ', ' + m.toLocaleString('it-IT') + ' negli ultimi 7 giorni';
+  }
   function immCard(i){
     var st = IMSTATI[i.stato] || IMSTATI.pubblicato, rq = i.richieste || null;        // T-MXYSOWK4: i colleghi non hanno richieste: niente pulsante e niente «0 richieste»
     var prezzo = i.prezzoRiservato ? 'Prezzo riservato' : (i.prezzo != null ? eur(i.prezzo) : '');
@@ -8970,7 +8991,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
         <div class="im-z">${[i.zona, i.citta && i.citta !== i.zona ? i.citta : ''].filter(Boolean).join(' · ')}</div>
         ${meta ? H`<div class="im-z">${meta}</div>` : ''}
         ${i.agente ? H`<div class="im-z">Agente: ${i.agente.nome || i.agente.sigla}</div>` : ''}
-        ${rq ? H`<button class="im-req" type="button" data-act="im-req" data-c="${i.codice}">${n} ${n === 1 ? 'richiesta' : 'richieste'}${rq.nuove ? ' (' + rq.nuove + ' nuove)' : ''} &rarr;</button>` : ''}</div>
+        ${rq ? H`<button class="im-req" type="button" data-act="im-req" data-c="${i.codice}">${n} ${n === 1 ? 'richiesta' : 'richieste'}${rq.nuove ? ' (' + rq.nuove + ' nuove)' : ''} &rarr;</button>` : ''}
+        ${i.visits ? H`<button class="im-req im-vis" type="button" data-imvis="${i.codice}">${ic('eye', 16)}${imVisiteTesto(i.visits)}</button>` : ''}</div>
       <div class="im-f"><button class="btn sec sm" type="button" data-act="ext-url" data-u="${i.url}" ${i.url ? '' : 'disabled'}>${ic('globe', 16)}Sito</button>
         <button class="btn sec sm" type="button" data-act="qr" data-c="${i.codice}" ${i.url ? '' : 'disabled'}>${ic('qr', 16)}QR</button>
         <button class="btn sec sm" type="button" data-act="wa-imm" data-c="${i.codice}" ${i.url ? '' : 'disabled'}><span class="wa">${ic('chat', 16)}</span>WA</button></div></article>`;
@@ -9002,6 +9024,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(!lista.length){ put(box, vuoto('Nessun immobile con questo filtro.', 'Mostra tutti', 'im-reset')); return; }
     var n = Math.max(IM_GRUPPO, S.im.n || IM_GRUPPO), agg = IM.daCache && IM.vol ? H`<div class="im-carico im-agg" id="tcag-im-agg" role="status"><span class="agg-sp" aria-hidden="true"></span><b>Aggiornamento in corso…</b><span class="mut">Vedi gli ultimi dati salvati.</span></div>` : '';
     put(box, H`${staleBar(IM)}${agg}${lista.slice(0, n).map(immCard)}${lista.length > n ? imAltriHTML(lista.length - n) : ''}`);
+    if(!box.dataset.imvis){ box.dataset.imvis = '1'; box.addEventListener('click', imVisiteClic); }        // T-MXYSOWK6-S15: un solo ascoltatore sulla griglia (le card cambiano, la griglia resta)
     imOsserva();
   }
   function imAltriHTML(resto){
@@ -9029,6 +9052,39 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(lista.length > a){ s.removeAttribute('id'); put(s, ''); var nuovo = document.createElement('div'); put(nuovo, imAltriHTML(lista.length - a)); box.insertBefore(nuovo.firstChild, s); box.removeChild(s); }
     else box.removeChild(s);
     imOsserva();
+  }
+  // T-MXYSOWK6-S15: foglio «Visite dell'immobile» con la linea dei 30 giorni e le fonti; testi solo con H`` (escape)
+  function imVisiteLinea(giorni){
+    var max = 0, punti = [];
+    giorni.forEach(function(d){ if(d.visits > max) max = d.visits; });
+    giorni.forEach(function(d, k){
+      var x = giorni.length > 1 ? Math.round(k * 300 / (giorni.length - 1)) : 0;
+      var y = max ? Math.round(74 - d.visits / max * 66) : 74;
+      punti.push(x + ',' + y);
+    });
+    return punti.join(' ');
+  }
+  function imVisiteFoglio(codice, v){
+    var giorni = v.days || [], fonti = v.sources || [], tot = 0;
+    var gm = function(s){ return s.slice(8, 10) + '/' + s.slice(5, 7); };
+    giorni.forEach(function(d){ tot += d.visits; });
+    return H`<h2>Visite di ${codice}</h2><p class="im-vis-frase">${imVisiteTesto(v)}</p>
+      ${giorni.length ? H`<svg class="im-vis-graf" viewBox="0 0 300 80" width="100%" height="80" aria-hidden="true" focusable="false"><line class="im-vis-base" x1="0" y1="79" x2="300" y2="79"/><polyline points="${imVisiteLinea(giorni)}" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="im-vis-sr">Ultimi 30 giorni: ${tot} visite</span><div class="im-vis-date"><span>${gm(giorni[0].day)}</span><span>${gm(giorni[giorni.length - 1].day)}</span></div>` : ''}
+      ${fonti.length ? H`<ul class="im-vis-fonti">${fonti.map(function(f){ return H`<li><span>${f.source}</span><b>${f.visits} visite</b></li>`; })}</ul>` : H`<p class="mut">Nessuna fonte con almeno 5 visite.</p>`}
+      <div class="sheet-btns"><button class="btn sec" type="button" data-act="close-modal">Chiudi</button></div>`;
+  }
+  function imVisiteClic(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-imvis]') : null;
+    if(!b) return;
+    var codice = b.getAttribute('data-imvis');
+    apriFoglio(H`<h2>Visite di ${codice}</h2><p class="mut">Carico le visite…</p>`, 'Visite dell\'immobile');
+    chiama('immobile-scheda', { codice: codice }).then(function(j){
+      if(!j || !j.visits) throw new Error('visite assenti');
+      put(g('sheet'), imVisiteFoglio(codice, j.visits));
+    }).catch(function(e){
+      if(e && e.status === 401) return;
+      put(g('sheet'), H`<h2>Visite di ${codice}</h2><p class="mut">Visite non disponibili.</p><div class="sheet-btns"><button class="btn sec" type="button" data-act="close-modal">Chiudi</button></div>`);
+    });
   }
   function apriQR(codice){
     var i = IM.lista.filter(function(x){ return x.codice === codice; })[0];
@@ -11836,7 +11892,7 @@ function cmpTogli(id){
     var storia = H`<div class="sc-sec"><div class="sec-h">Storia</div><ul class="hist" id="tcag-storia">${storiaLi(x)}</ul></div>`;
     return H`<div class="det-head"><h2 class="det-t">${x.id} | Scheda richiesta</h2></div>${bannerScheda(x)}
       <div class="sc-body"><div class="sc-l">${contatto}${richiesta}${stato}${promemoriaHTML(x)}</div>
-        <div class="sc-r">${esiti}${azioni}${TRACCIA ? H`<details class="trace"><summary>Traccia telefonata</summary><ol>${raw(TRACCIA)}</ol></details>` : ''}${noteSezHTML(x)}${sezQuestionari(x)}${storia}</div></div>`;
+        <div class="sc-r">${esiti}${azioni}${TRACCIA ? H`<details class="trace"><summary>Traccia telefonata</summary><ol>${raw(TRACCIA)}</ol></details>` : ''}${noteSezHTML(x)}${sezQuestionari(x)}${guardatoSezHTML(x)}${storia}</div></div>`;
   }
   function storiaLi(x){
     return (x.storia || []).map(function(e){
@@ -12004,6 +12060,59 @@ function cmpTogli(id){
     scaricaBlob(new Blob([vcardTesto(x)], { type:'text/vcard;charset=utf-8' }), 'contatto-' + x.id + '.vcf');
     toast('Contatto pronto: aprilo per aggiungerlo alla rubrica');
   }
+/* === COSA HA GUARDATO (T-MXYSOWK6): request sheet box, only for requests linked to a visitor with the analytics consent. All values go through H`` (text, never HTML). === */
+var GUA = {};
+var GUA_MAX_MS = 300000;
+function guaFonte(s){
+  if(s === 'direct' || s === '' || s == null) return 'diretto';
+  if(s === 'internal') return 'dal sito';
+  return String(s);
+}
+function guaData(iso){
+  var d = new Date(iso);
+  if(isNaN(d)) return '';
+  return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+}
+function guaRicerca(r){
+  var parti = [r.town, r.type, r.contract, r.price_band, r.rooms ? r.rooms + ' locali' : '', (Array.isArray(r.features) ? r.features : []).join(', ')].filter(Boolean);
+  var testo = parti.join(', ');
+  if(typeof r.results === 'number') testo += ' · ' + r.results + (r.results === 1 ? ' risultato' : ' risultati');
+  return testo;
+}
+function guardatoContenuto(v){
+  var fa = v.first_arrival, lis = v.listings || [], cer = v.searches || [];
+  return H`<div class="sc-card">${fa ? H`<p>Primo arrivo: ${guaData(fa.at)} da ${guaFonte(fa.source)}${fa.page ? ' (pagina ' + fa.page + ')' : ''}</p>` : ''}${lis.length ? H`<div class="sc-et">Immobili visti</div><ul class="gua-l">${lis.slice(0, 10).map(function(l){
+    return H`<li>${(l.code || l.slug) + ' · ' + (l.title || '') + ' (' + l.times + (l.times === 1 ? ' volta' : ' volte') + ')'}</li>`;
+  })}${lis.length > 10 ? H`<li>e altri ${lis.length - 10}</li>` : ''}</ul>` : ''}${cer.length ? H`<div class="sc-et">Ricerche fatte</div><ul class="gua-l">${cer.map(function(r){
+    return H`<li>${guaRicerca(r)}</li>`;
+  })}</ul>` : ''}<p>Pagine viste: ${v.pages_seen || 0} · Giorni di visita: ${v.visit_days || 0} · Tempo sul sito: ${Math.round((v.seconds_total || 0) / 60)} min</p><p class="mut">Il cliente ha accettato le statistiche del sito.</p></div>`;
+}
+function guardatoSezHTML(x){
+  var c = GUA[x.id];
+  if(c && c.stato === 'ok' && c.viewed) return H`<div class="sc-sec" id="tcag-guardato"><div class="sec-h">Cosa ha guardato</div><div id="tcag-guardato-c">${guardatoContenuto(c.viewed)}</div></div>`;
+  return H`<div class="sc-sec" id="tcag-guardato" hidden><div class="sec-h">Cosa ha guardato</div><div id="tcag-guardato-c"></div></div>`;
+}
+function guardatoAggiorna(id){
+  if(!(S.sec === 'richieste' && S.sub === id)) return;
+  var box = g('guardato'), c = g('guardato-c');
+  if(!box || !c) return;
+  var d = GUA[id];
+  if(d && d.stato === 'ok' && d.viewed){
+    put(c, guardatoContenuto(d.viewed));
+    box.hidden = false;
+  } else box.hidden = true;
+}
+function avviaGuardato(x){
+  var c = GUA[x.id];
+  if(c && c.stato === 'ok' && Date.now() - c.agg < GUA_MAX_MS){ guardatoAggiorna(x.id); return Promise.resolve(); }
+  return chiama('richiesta-visite', { id: x.id }).then(function(j){
+    GUA[x.id] = { stato: 'ok', viewed: j && j.viewed ? j.viewed : null, agg: Date.now() };
+    guardatoAggiorna(x.id);
+  }).catch(function(){
+    GUA[x.id] = { stato: 'errore', viewed: null, agg: Date.now() };
+    guardatoAggiorna(x.id);
+  });
+}
   /* =========================================================
      NOTIFICHE (campanella su computer e telefono)  —  CONTRATTO-V6.1 par. 5 e 8.4
      =========================================================
@@ -27236,6 +27345,135 @@ function prmSalva(){
     if(!b || b.getAttribute('data-gad') !== 'riprova' || GAD.stato === 'carico') return;
     caricaGoogleAds(); renderCorrente();
   }
+  /* =========================================================
+     VISITE DEL SITO  (V6.127.0, admin only, 04e9ze)
+     =========================================================
+     Administration page «Visite del sito», group «Statistiche», id 'visite-sito'. One read-only action: statistiche with vista 'visite'.
+     Counters of the site only, never a visitor's data. The numbers arrive already computed from the server: here they only get formatted.
+     The text goes only through H`` (escaped). Uses the page classes of 04e9w (sta-*) and of 04e9zd (gad-*). */
+  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30 };      // stato: idle, carico, ok, errore; spenta = 503
+  var VSI_PERIODI = [30, 90, 365];
+  var VSI_DISPOSITIVI = { phone:'Telefono', tablet:'Tablet', computer:'Computer' };
+  var VSI_FONTI = { direct:'Diretto', internal:'Dal sito', google:'Google' };
+  var VSI_FILTRI = [['town', 'Comune'], ['type', 'Tipo'], ['contract', 'Contratto'], ['price', 'Prezzo'], ['rooms', 'Locali'], ['feature', 'Caratteristica']];
+  // numero con il punto delle migliaia e la virgola; vuoto o non numero: zero
+  function vsiNum(n){
+    return n == null || !isFinite(Number(n)) ? '0' : Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2 });
+  }
+  function vsiFonte(f){ return Object.prototype.hasOwnProperty.call(VSI_FONTI, f) ? VSI_FONTI[f] : String(f || ''); }
+  function vsiDispositivo(d){ return Object.prototype.hasOwnProperty.call(VSI_DISPOSITIVI, d) ? VSI_DISPOSITIVI[d] : String(d || ''); }
+  // il server non manda il numero sotto 5 visite: null vuol dire «meno di 5», mai un numero
+  function vsiSoglia(n){
+    return n == null ? H`<span class="mut">meno di 5</span>` : vsiNum(n);
+  }
+  function vsiVuoto(){ return H`<p class="mut">Nessun dato nel periodo.</p>`; }
+  function vsiCella(etichetta, valore, numero){
+    return H`<td data-etichetta="${etichetta}" class="${numero ? 'sta-num' : ''}">${valore}</td>`;
+  }
+  function vsiTabella(nomi, righe){
+    return H`<div class="gad-tabella-box" tabindex="0"><table class="sta-tab"><thead><tr>${nomi.map(function(n){ return H`<th scope="col">${n}</th>`; })}</tr></thead><tbody>${righe}</tbody></table></div>`;
+  }
+  function vsiImmobili(righe){
+    if(!righe.length) return vsiVuoto();
+    return vsiTabella(['Codice', 'Titolo', 'Visite', 'Richieste'], righe.map(function(r){
+      return H`<tr>${vsiCella('Codice', r.code)}${vsiCella('Titolo', r.title)}${vsiCella('Visite', vsiNum(r.visits), true)}${vsiCella('Richieste', vsiNum(r.requests), true)}</tr>`;
+    }));
+  }
+  // clic di Google Ads del periodo (totale delle campagne): si mostrano sulla riga Google, altrove «—»
+  function vsiFonti(righe, clic){
+    if(!righe.length) return vsiVuoto();
+    return vsiTabella(['Fonte', 'Visite', 'Moduli avviati', 'Moduli inviati', 'Chiamate', 'WhatsApp', 'Google Ads'], righe.map(function(r){
+      var ads = /^google/.test(String(r.source)) && clic != null ? vsiNum(clic) : '—';
+      return H`<tr>${vsiCella('Fonte', vsiFonte(r.source))}${vsiCella('Visite', vsiNum(r.visits), true)}${vsiCella('Moduli avviati', vsiSoglia(r.form_start), true)}${vsiCella('Moduli inviati', vsiSoglia(r.form_sent), true)}${vsiCella('Chiamate', vsiSoglia(r.call), true)}${vsiCella('WhatsApp', vsiSoglia(r.whatsapp), true)}${vsiCella('Google Ads', ads, true)}</tr>`;
+    }));
+  }
+  // elenco «nome: N»; nome (facoltativo) traduce il valore in un'etichetta leggibile
+  function vsiElenco(righe, chiave, numero, nome){
+    if(!righe || !righe.length) return vsiVuoto();
+    return H`<ul class="gad-lista">${righe.map(function(r){
+      return H`<li>${nome ? nome(r[chiave]) : r[chiave]}: ${vsiNum(r[numero])}</li>`;
+    })}</ul>`;
+  }
+  function vsiRicerche(gruppi){
+    var blocchi = VSI_FILTRI.filter(function(f){ return (gruppi[f[0]] || []).length; });
+    if(!blocchi.length) return vsiVuoto();
+    return H`${blocchi.map(function(f){
+      return H`<h4 class="gad-sotto">${f[1]}</h4>${vsiElenco(gruppi[f[0]], 'value', 'count')}`;
+    })}`;
+  }
+  function vsiAds(a){
+    return H`<dl class="gad-righe">${[
+      gadRiga('Impressioni', vsiNum(a.impressions)),
+      gadRiga('Clic', vsiNum(a.clicks)),
+      gadRiga('Costo', gadEuro(a.cost)),
+      gadRiga('Conversioni', vsiNum(a.conversions))
+    ]}</dl>`;
+  }
+  function vsiIncroci(righe){
+    return vsiElenco(righe.map(function(r){
+      return { nome: vsiFonte(r.source) + ' · ' + vsiDispositivo(r.device), visite: r.visits };
+    }), 'nome', 'visite');
+  }
+  // i periodi 30, 90 e 365 giorni: quello scelto ha aria-pressed true
+  function vsiPeriodi(){
+    return H`<div role="group" aria-label="Periodo">${VSI_PERIODI.map(function(n){
+      return H`<button type="button" class="sta-periodo" data-vsi="giorni" data-g="${n}" aria-pressed="${n === VSI.giorni ? 'true' : 'false'}">${n} giorni</button>`;
+    })}</div>`;
+  }
+  function vsiBlocco(titolo, largo, corpo){
+    return H`<section class="${largo ? 'sta-blocco sta-largo' : 'sta-blocco'}"><h3 class="gad-sotto">${titolo}</h3>${corpo}</section>`;
+  }
+  // la pagina con dati: periodo, avviso se il conteggio e' spento, poi i blocchi nell'ordine della scheda
+  function vsiPaginaHTML(d){
+    var ads = d.google_ads || {};
+    var vuota = !(d.most_viewed || []).length && !(d.sources || []).length && !(d.towns || []).length;
+    return H`<div id="tcag-vsi" class="narrow gad-box" role="region" aria-label="Visite del sito"><div class="sta-box">${vsiPeriodi()}${d.attivo ? '' : H`<p class="mut">Il conteggio delle visite è spento.</p>`}${vuota ? H`<p class="mut">Nessuna visita in questo periodo. Le statistiche si accendono con STATISTICHE_SITO_ATTIVO.</p>` : ''}${gadData(d.dal) ? H`<p class="sta-riepilogo">Dal ${gadData(d.dal)} a oggi.</p>` : ''}<div class="sta-griglia">${[
+      vsiBlocco('Immobili più visti', true, vsiImmobili(d.most_viewed || [])),
+      vsiBlocco('Molte visite e nessuna richiesta', false, vsiImmobili(d.viewed_no_requests || [])),
+      vsiBlocco('Cosa cercano', false, vsiRicerche(d.searches || {})),
+      vsiBlocco('Ricerche senza risultati', false, vsiElenco(d.zero_result_searches, 'value', 'count')),
+      vsiBlocco('Comuni', false, vsiElenco(d.towns, 'town', 'visits')),
+      vsiBlocco('Da dove arrivano i visitatori', true, vsiFonti(d.sources || [], ads.clicks)),
+      vsiBlocco('Google Ads nello stesso periodo', false, vsiAds(ads)),
+      vsiBlocco('Dispositivi per fonte', false, vsiIncroci(d.devices_by_source || [])),
+      vsiBlocco('Dispositivi e lingue', false, H`<h4 class="gad-sotto">Dispositivi</h4>${vsiElenco(d.devices, 'device', 'visits', vsiDispositivo)}<h4 class="gad-sotto">Lingue</h4>${vsiElenco(d.langs, 'lang', 'visits')}`)
+    ]}</div></div></div>`;
+  }
+  // solo admin; il primo giro legge le statistiche con i giorni scelti. 401 lo gestisce il server, 503 spegne la pagina
+  function caricaVisiteSito(){
+    if(!(U && U.ruolo === 'admin')) return Promise.resolve();
+    VSI.stato = 'carico';
+    return chiama('statistiche', { giorni: VSI.giorni, vista: 'visite' }).then(function(j){
+      VSI.dati = j; VSI.stato = 'ok'; VSI.errore = ''; VSI.spenta = false;
+    }).catch(function(e){
+      if(e && e.status === 401){ VSI.stato = 'idle'; return; }      // sessione scaduta: il controllo di accesso ha gia' riportato al login
+      if(e && e.status === 503) VSI.spenta = true;
+      VSI.stato = 'errore'; VSI.errore = (e && e.message) || 'Errore';
+    }).then(function(){ if(VSI.stato !== 'idle') renderCorrente(); });
+  }
+  // «Riprova» e il cambio di periodo rileggono, se non e' gia' in corso una lettura
+  function vsiClic(ev){
+    var t = ev && ev.target, b = t && t.closest ? t.closest('[data-vsi]') : null;
+    if(!b || VSI.stato === 'carico') return;
+    var azione = b.getAttribute('data-vsi'), n = Number(b.getAttribute('data-g'));
+    if(azione === 'giorni' && VSI_PERIODI.indexOf(n) >= 0 && n !== VSI.giorni) VSI.giorni = n;
+    else if(azione !== 'riprova') return;
+    caricaVisiteSito(); renderCorrente();
+  }
+  // solo admin: la pagina si disegna ogni volta; il primo giro legge le statistiche
+  function renderVisiteSitoAdmin(box){
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(VSI.stato === 'idle') caricaVisiteSito();
+    if(VSI.spenta){ put(box, H`<p class="mut">Non disponibile.</p>`); return; }
+    if(VSI.stato === 'errore'){
+      put(box, H`<div id="tcag-vsi" class="narrow gad-box"><p role="alert" class="gad-errore">${VSI.errore}</p><p><button type="button" class="btn sec gad-btn" data-vsi="riprova">Riprova</button></p></div>`);
+    } else if(!VSI.dati){
+      put(box, H`<p class="mut">Sto leggendo le visite del sito…</p>`);
+      return;
+    } else put(box, vsiPaginaHTML(VSI.dati));
+    var c = box.querySelector('#tcag-vsi');
+    if(c) c.addEventListener('click', vsiClic);
+  }
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -27249,7 +27487,7 @@ function prmSalva(){
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti'], ['testi', 'Testi delle email']]],
     ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito'], ['sito', 'Sito']]],
     ['Assistenti AI', [['iride', 'Iride Assistant'], ['studio', 'Study Assistant']]],
-    ['Statistiche', [['statistiche', 'Numeri dell’agenzia'], ['google-ads', 'Google Ads']]],
+    ['Statistiche', [['statistiche', 'Numeri dell’agenzia'], ['google-ads', 'Google Ads'], ['visite-sito', 'Visite del sito']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
   ];
   var admMenuAperto = false, admVoceVista = '', admFocus = false, ADM_STRETTO = '(max-width:1023px)';      // V6.95.0: admFocus = rimettere il focus dopo la scelta di una voce
@@ -27315,6 +27553,7 @@ function prmSalva(){
     if(U && U.ruolo === 'admin') schede.push(['permessi', 'Permessi della segreteria']);      // V6.118.0: Persone e accessi > Permessi della segreteria (04e9zb), admin only
     if(U && U.ruolo === 'admin') schede.push(['sito', 'Sito']);      // V6.119.0: Annunci e sito > Sito (04e9zc), admin only
     if(U && U.ruolo === 'admin') schede.push(['google-ads', 'Google Ads']);      // V6.124.0: Statistiche > Google Ads (04e9zd), admin only
+    if(U && U.ruolo === 'admin') schede.push(['visite-sito', 'Visite del sito']);      // V6.127.0: Statistiche > Visite del sito (04e9ze), admin only
     if(U && U.ruolo === 'segreteria' && typeof permSchedeSegreteria === 'function'){ caricaPermessiMiei(); schede = permSchedeSegreteria(schede); }      // V6.118.0: the segreteria menu follows the permissions chosen by the admin (04e9zb)
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
     if(U && U.ruolo === 'segreteria' && !schede.some(function(s){ return s[0] === S.adm; })){ if(!schede.length){ admVoci(schede, da); put(g('adm-body'), vuoto('Nessuna voce di Amministrazione per te. Chiedi all’admin.')); return; } S.adm = schede[0][0]; }      // V6.118.0
@@ -27348,6 +27587,7 @@ function prmSalva(){
     if(S.adm === 'permessi'){ renderPermessiAdmin(b); return; }      // V6.118.0: Permessi della segreteria (04e9zb)
     if(S.adm === 'sito'){ renderSitoAdmin(b); return; }      // V6.119.0: Sito (04e9zc)
     if(S.adm === 'google-ads'){ renderGoogleAdsAdmin(b); return; }      // V6.124.0: Google Ads (04e9zd)
+    if(S.adm === 'visite-sito'){ renderVisiteSitoAdmin(b); return; }      // V6.127.0: Visite del sito (04e9ze)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
       h = R.dati.length ? R.dati.map(function(q){
