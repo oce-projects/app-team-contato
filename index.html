@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 95e11d5c)
+  Guscio app Team Contato - V1.5.0 (build b4f65831)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.125.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '95e11d5c', blocco: 'V6.124.0' };
+window.TC_APP = { versione: '1.5.0', build: 'b4f65831', blocco: 'V6.125.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7162,8 +7162,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.124.0';
+  var VERSIONE = 'V6.125.0';
 
+  // V6.125.0: Listings use VPS cover photos and titles with Mine/Whole team for everyone; Documents get an Open Nextcloud button and an empty-folder message; Administration opens Permissions, Email texts, Privacy, Log and Scheduled jobs, adds the MAXimizer code field, fixes Gestim outcomes and repeated titles; MyClass requests.
   // V6.124.0: Administration > Statistiche > Google Ads (04e9zd-admin-google-ads.js, admin only, read only). Needs platform 0.116.0 (action ads-rapporti).
   // V6.122.0: name «Iride Assistant» also in diagnostics messages and label, Altro guide and permissions text; comments renamed. Text only.
   // V6.123.0: Candidature shows the application source and the office profile.
