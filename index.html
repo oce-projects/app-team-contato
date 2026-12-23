@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 808c8639)
+  Guscio app Team Contato - V1.5.0 (build 8c5dc01b)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.127.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '808c8639', blocco: 'V6.127.0' };
+window.TC_APP = { versione: '1.5.0', build: '8c5dc01b', blocco: 'V6.127.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -27405,7 +27405,7 @@ function prmSalva(){
      Administration page «Visite del sito», group «Statistiche», id 'visite-sito'. One read-only action: statistiche with vista 'visite'.
      Counters of the site only, never a visitor's data. The numbers arrive already computed from the server: here they only get formatted.
      The text goes only through H`` (escaped). Uses the page classes of 04e9w (sta-*) and of 04e9zd (gad-*). */
-  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30, serie:'impressions', ordine:'impressions', verso:'desc', filtro:false, cerca:'' };   // stato: idle, carico, ok, errore; spenta = 503
+  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30, serie:'impressions', ordine:'impressions', verso:'desc', filtro:false, cerca:'', cursore:null };   // stato: idle, carico, ok, errore; spenta = 503
   var VSI_PERIODI = [30, 90, 365];
   var VSI_SERIE = [['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['visits', 'Visite'], ['contacts', 'Contatti']];
   var VSI_COLONNE = [['code', 'Codice'], ['title', 'Titolo'], ['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['click_rate', 'Percentuale'], ['median_time', 'Tempo'], ['calls', 'Chiamate'], ['whatsapp', 'WhatsApp'], ['requests', 'Richieste']];
@@ -27495,8 +27495,9 @@ function prmSalva(){
   }
   // il grafico per giorno: area leggera sotto la linea, quattro linee di griglia, il punto dell'ultimo giorno in oro
   function vsiGrafico(giorni){
-    var cfg = VSI_GRAFICO, serie = VSI.serie;
-    var nome = VSI_SERIE.find(function(voce){ return voce[0] === serie; })[1];
+    var cfg = VSI_GRAFICO;
+    var scelta = VSI_SERIE.find(function(voce){ return voce[0] === VSI.serie; }) || VSI_SERIE[0];
+    var serie = scelta[0], nome = scelta[1];
     var valori = giorni.map(function(riga){ return Number(riga[serie] || 0); });
     var massimo = Math.max(1, Math.max.apply(null, valori));
     var totale = valori.reduce(function(a, b){ return a + b; }, 0);
@@ -27522,7 +27523,7 @@ function prmSalva(){
       return i % passo === 0 ? H`<text class="sta-asse" x="${punti[i][0]}" y="${base + 20}" text-anchor="middle">${vsiGiornoCorto(riga.day)}</text>` : '';
     });
     var ultimo = punti[n - 1];
-    return H`<figure class="sta-grafico-box"><svg class="sta-grafico" viewBox="0 0 ${cfg.larghezza} ${cfg.altezza}" width="100%" height="auto" role="img" aria-label="${riepilogo}">${griglia}${asseY}${asseX}<path class="sta-area" d="${area}"/><path class="sta-linea" d="${linea}" fill="none"/><circle class="sta-punto" cx="${ultimo[0]}" cy="${ultimo[1]}" r="4"/></svg><table class="sta-tab sr-only"><caption>${nome} per giorno</caption><thead><tr><th scope="col">Giorno</th><th scope="col">${nome}</th></tr></thead><tbody>${giorni.map(function(riga, i){
+    return H`<figure class="sta-grafico-box"><svg class="sta-grafico" viewBox="0 0 ${cfg.larghezza} ${cfg.altezza}" width="100%" role="img" aria-label="${riepilogo}">${griglia}${asseY}${asseX}<path class="sta-area" d="${area}"/><path class="sta-linea" d="${linea}" fill="none"/><circle class="sta-punto" cx="${ultimo[0]}" cy="${ultimo[1]}" r="4"/></svg><table class="sta-tab sr-only"><caption>${nome} per giorno</caption><thead><tr><th scope="col">Giorno</th><th scope="col">${nome}</th></tr></thead><tbody>${giorni.map(function(riga, i){
       return H`<tr><td>${vsiData(riga.day)}</td><td class="sta-num">${vsiNum(valori[i])}</td></tr>`;
     })}</tbody></table></figure>`;
   }
@@ -27548,7 +27549,7 @@ function prmSalva(){
   // il valore di una riga per la colonna scelta: il tempo si ordina per fascia, il vuoto va in fondo
   function vsiValore(riga, colonna){
     if(colonna === 'code' || colonna === 'title') return String(riga[colonna] || '');
-    var valore = riga.current[colonna];
+    var valore = (riga.current || {})[colonna];
     if(colonna === 'median_time') return VSI_TEMPI_ORDINE.indexOf(valore);
     return valore == null ? -1 : Number(valore);
   }
@@ -27578,7 +27579,7 @@ function prmSalva(){
     return H`<th scope="col" aria-sort="${stato}"><button type="button" class="sta-ordina" data-vsi="ordina" data-col="${voce[0]}">${voce[1]}${attiva ? vsiTriangolo(VSI.verso) : ''}</button></th>`;
   }
   function vsiRigaImmobile(riga){
-    var c = riga.current, frasi = vsiFrasi(riga.hints);
+    var c = riga.current || {}, frasi = vsiFrasi(riga.hints);
     return H`<tr class="${frasi.length ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Codice" class="sta-cod">${riga.code}</td><td data-etichetta="Titolo">${riga.title}${frasi.map(function(frase){ return H`<span class="sta-suggerimento">${frase}</span>`; })}</td><td data-etichetta="Visualizzazioni" class="sta-num">${vsiNum(c.impressions)}</td><td data-etichetta="Clic" class="sta-num">${vsiNum(c.clicks)}</td><td data-etichetta="Percentuale" class="sta-num">${c.click_rate == null ? '—' : vsiPercento(c.click_rate)}</td><td data-etichetta="Tempo" class="sta-num">${vsiTempo(c.median_time)}</td><td data-etichetta="Chiamate" class="sta-num">${vsiNum(c.calls)}</td><td data-etichetta="WhatsApp" class="sta-num">${vsiNum(c.whatsapp)}</td><td data-etichetta="Richieste" class="sta-num">${vsiNum(c.requests)}</td></tr>`;
   }
   function vsiTabella(righe){
@@ -27614,7 +27615,7 @@ function prmSalva(){
     var primo = Number(passi[0][1] || 0);
     return H`<ol class="sta-imbuto">${passi.map(function(passo, i){
       var v = Number(passo[1] || 0), prima = i ? Number(passi[i - 1][1] || 0) : 0;
-      var larghezza = primo ? Math.max(2, v / primo * 100) : 2;
+      var larghezza = primo ? Math.min(100, Math.max(2, v / primo * 100)) : 2;
       var rapporto = i ? (prima ? vsiPercento(v / prima) + ' del passo prima' : '—') : '';
       return H`<li class="sta-passo"><p class="sta-passo-testo"><span>${passo[0]}</span><span class="sta-num">${vsiNum(v)}${rapporto ? H` <span class="sta-nota">${rapporto}</span>` : ''}</span></p><span class="sta-barra-fondo"><span class="sta-barra" style="width:${larghezza.toFixed(1)}%"></span></span></li>`;
     })}</ol>${vsiFonti(fonti)}${vsiSenzaRichieste(senzaRichieste)}`;
@@ -27698,9 +27699,12 @@ function prmSalva(){
     else return;
     renderCorrente();
   }
-  // la ricerca rifa la tabella a ogni lettera
+  // la ricerca rifa la tabella a ogni lettera e ridà il fuoco al campo
   function vsiCerca(ev){
-    VSI.cerca = String((ev && ev.target && ev.target.value) || '');
+    var campo = ev && ev.target;
+    if(!campo || campo.id !== 'vsi-cerca') return;          // solo il campo di ricerca
+    VSI.cerca = String(campo.value || '');
+    VSI.cursore = typeof campo.selectionStart === 'number' ? campo.selectionStart : VSI.cerca.length;
     renderCorrente();
   }
   // solo admin: la pagina si disegna ogni volta; il primo giro legge le statistiche
@@ -27714,6 +27718,11 @@ function prmSalva(){
       put(box, H`<p class="mut">Sto leggendo le visite del sito…</p>`);
       return;
     } else put(box, vsiPaginaHTML(VSI.dati));
+    if(VSI.cursore != null){
+      var campo = box.querySelector('#vsi-cerca'), pos = VSI.cursore;
+      VSI.cursore = null;
+      if(campo && campo.focus){ campo.focus(); if(campo.setSelectionRange) campo.setSelectionRange(pos, pos); }
+    }
     var c = box.querySelector('#tcag-vsi');
     if(c){ c.addEventListener('click', vsiClic); c.addEventListener('input', vsiCerca); }
   }
