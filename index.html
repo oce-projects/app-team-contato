@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://agenti.prova.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build bddc44f3)
+  Guscio app Team Contato - V1.5.0 (build d785aba9)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.124.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'bddc44f3', blocco: 'V6.124.0' };
+window.TC_APP = { versione: '1.5.0', build: 'd785aba9', blocco: 'V6.124.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -249,6 +249,7 @@ html.tc-guscio body{margin:0}
           </div>
           <div class="toolbar" id="tcag-doc-tools">
             <div class="search"><svg class="i" width="16" height="16"><use href="#tci-search"/></svg><input id="tcag-doc-q" type="search" placeholder="Cerca in moduli e file..." aria-label="Cerca in moduli e file" autocomplete="off"></div>
+            <div id="tcag-doc-nc-slot" style="display:contents"></div>
             <div class="chips" id="tcag-doc-chips" role="group" aria-label="Mostra"></div>
           </div>
           <div class="doc-grid" id="tcag-doc-grid">
@@ -7849,8 +7850,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     appuntamento:{ l:'Appuntamento', c:'s-app' }, maximizer:{ l:'Passato a MAXimizer', c:'s-max' }, chiusa:{ l:'Chiusa', c:'s-chiusa' }
   };
   var GRUPPO = { nuova:'nuove', daRichiamare:'daRichiamare', inCorso:'inCorso', appuntamento:'inCorso', maximizer:'chiuse', chiusa:'chiuse' };
-  var TIPI = { immobile:'Richiesta su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono' };
-  var TIPI_BREVI = { immobile:'Su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono' };
+  var TIPI = { immobile:'Richiesta su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono', myclass:'MyClass' };
+  var TIPI_BREVI = { immobile:'Su immobile', valutazione:'Valutazione', offmarket:'Off Market', generale:'Contatto generale', telefono:'Telefono', myclass:'MyClass' };
   var gruppoDi = function(x){ return GRUPPO[x.stato] || 'nuove'; };
   var inFiltro = function(x, f){ return f === 'tutte' || gruppoDi(x) === f; };
   var isSoll = function(x){ return x.stato === 'nuova' && !!x.sollecito; };
@@ -9046,6 +9047,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
      quando serve ('scarica'), con la percentuale, e resta sul dispositivo
      (IndexedDB, al massimo 25, rinnovato se su Drive cambia la data).
      La cartella Drive resta PRIVATA: nella pagina non c'e' ne' l'ID ne' alcuna chiave. */
+  var NC_URL = '';        // address of the Nextcloud team folder, read from data-tcag-nextcloud-url (https only); '' = no button
   var DOC = { albero: ris(), nodi:{}, figli:{}, radice:null, cont:{}, salvati:{}, path:[], q:'', f:'tutto', evid:null,
               comp:null,      // V6.8.5: la scelta dell'admin { titolo senza data: true|false } dentro la risposta di 'albero'; null = lo script e' vecchio (niente campo): vale solo il nome del file
               compile:null, pagina:1, pdf:null, byte:null, vals:{}, libPronte:null, nomeFile:'modulo' };
@@ -9189,6 +9191,18 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     return tot ? mb(tot * pc / 100 / 1048576) + ' / ' + mb(tot / 1048576) + ' MB' : pc + '%';
   }
 
+  // principale = the button in the Documenti toolbar. Its flex-basis is calc((560px - 100%) * 999): with a toolbar wider than 560px it is huge and negative
+  // clamps to 0 (button as wide as its text, next to the search); narrower, it becomes a huge positive value and the button takes its own full-width row.
+  function ncBottone(principale){
+    var extra = principale ? raw(' id="tcag-doc-nc" style="flex:0 1 calc((560px - 100%) * 999)"') : '';
+    return H`<a class="btn sec"${extra} href="${NC_URL}" target="_blank" rel="noopener noreferrer">${ic('ext', 16)}Apri Nextcloud</a>`;
+  }
+  // empty team folder: the agent sees one line, the admin also how to fill it
+  function docVuoto(){
+    var admin = !!U && U.ruolo === 'admin';
+    return H`<div class="empty"><svg class="ill" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#c9a961" stroke-width="1.5" aria-hidden="true"><use href="#tci-folder"/></svg><p style="font:600 17px/1.4 var(--sans);color:var(--testo);margin:0 0 8px">La cartella del team è ancora vuota.</p>${admin ? H`<p style="font-size:15px;line-height:1.55;color:var(--tenue);max-width:46ch;margin:0 auto 16px">Carica i documenti su Nextcloud nella cartella Team Contato: compaiono qui da soli.</p>${NC_URL ? ncBottone(false) : ''}` : ''}</div>`;
+  }
+
   /* --- l'albero --- */
   function caricaAlbero(fresco){
     return conRis(DOC.albero, function(){
@@ -9310,6 +9324,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     var vc = viewContainer(), vedi = S.sub === 'vedi' && !!DOC.view;     // V6.10.0: the in-app viewer takes the place of the list
     var cmp = S.sub === 'compilati';
     grid.classList.toggle('compiling', !!comp || vedi);
+    g('doc-tree').style.display = ''; grid.style.gridTemplateColumns = '';      // drawn again below when there are no folders
     g('doc-tools').hidden = !!comp || vedi || cmp;
     main.hidden = !!comp || vedi; cc.hidden = !comp; vc.hidden = !vedi;
     if(comp){
@@ -9320,15 +9335,25 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(vedi){ viewRender(vc); return; }
     if(cmp){ renderCompilati(main); return; }
     var qEl = g('doc-q'); if(qEl !== document.activeElement) qEl.value = DOC.q;
+    put(g('doc-nc-slot'), NC_URL ? ncBottone(true) : '');
     put(g('doc-chips'), [['tutto', 'Tutto'], ['fill', 'Solo moduli da compilare'], ['saved', 'Salvati sul dispositivo']].map(function(c){
       return H`<button class="chip" type="button" data-act="doc-f" data-k="${c[0]}" aria-pressed="${String(DOC.f === c[0])}">${c[1]}</button>`;
     }));
     if(!DOC.albero.ok){
       put(g('doc-tree'), '');
-      gate(main, DOC.albero, 'i documenti', 4);
+      g('doc-tree').style.display = 'none'; grid.style.gridTemplateColumns = 'minmax(0,1fr)';
+      if(DOC.albero.stato === 'err') put(main, erroreBox('i documenti', DOC.albero.err));
+      else gate(main, DOC.albero, 'i documenti', 4);
       return;
     }
-    put(g('doc-tree'), H`<div class="sec-h" style="padding:4px 8px 0">Cartelle</div>${treeHTML(DOC.radice) || H`<p class="note-s" style="padding:0 8px">Nessuna cartella.</p>`}`);
+    var cartelle = treeHTML(DOC.radice), haCartelle = cartelle !== '';
+    put(g('doc-tree'), haCartelle ? H`<div class="sec-h" style="padding:4px 8px 0">Cartelle</div>${cartelle}` : '');
+    g('doc-tree').style.display = haCartelle ? '' : 'none';
+    grid.style.gridTemplateColumns = haCartelle ? '' : 'minmax(0,1fr)';
+    if(!Object.keys(DOC.nodi).length){
+      put(main, H`${staleBar(DOC.albero)}${docVuoto()}`);
+      return;
+    }
     var q = DOC.q.trim().toLowerCase(), piatto = !!q || DOC.f !== 'tutto';
     var crumb = H`<div class="crumbs"><button type="button" data-act="dpath" data-p="">Documenti</button>${DOC.path.map(function(id, i){
       var n = DOC.nodi[id]; return H`${ic('right', 12)}<button type="button" data-act="dpath" data-p="${DOC.path.slice(0, i + 1).join('|')}">${n ? n.nome : ''}</button>`;
@@ -24192,7 +24217,7 @@ function stucAzione(a, el){
      Lo script controlla il ruolo a ogni chiamata: qui si nasconde solo la scheda agli altri ruoli.
      Il testo passa da H`` o da textContent: mai HTML scritto a mano. */
   var AGT = { stato:'idle', dati:[], errore:'', esito:null, chiede:null, modifica:'', spenta:false, giro:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); spenta = 503 (ACCESSI_NATIVI spento); giro = cambia quando l'admin apre un altro agente nel modulo
-  var AGT_CAMPI = [['nome', 'Nome'], ['email', 'Email'], ['sigla', 'Sigla'], ['telefono', 'Telefono'], ['patentino', 'Patentino'], ['codiceGestim', 'Codice Gestim']];
+  var AGT_CAMPI = [['nome', 'Nome'], ['email', 'Email'], ['sigla', 'Codice MAXimizer'], ['telefono', 'Telefono'], ['patentino', 'Patentino'], ['codiceGestim', 'Codice Gestim']];
   function caricaAgenti(forza){
     if(!(U && U.ruolo === 'admin')) return Promise.resolve();
     if(!forza && AGT.stato === 'ok') return Promise.resolve();
@@ -24227,7 +24252,7 @@ function stucAzione(a, el){
     if(AGT.stato === 'errore') return H`<div class="card"><p role="alert">${AGT.errore}</p><p><button class="btn sec t16" type="button" data-agt-riprova="1">Riprova</button></p></div>`;
     if(AGT.stato === 'carico' && !AGT.dati.length) return H`<p class="mut">Caricamento…</p>`;
     if(!AGT.dati.length) return H`<p class="mut">Nessun agente.</p>`;
-    return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Sigla</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Passi mancanti</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
+    return H`<table class="camp-tab gac-tab agt-tab"><thead><tr><th scope="col">Nome</th><th scope="col">Codice</th><th scope="col">Codice MAXimizer</th><th scope="col">Telefono</th><th scope="col">Codice Gestim</th><th scope="col">Accesso</th><th scope="col">Passi mancanti</th><th scope="col">Azione</th></tr></thead><tbody>${AGT.dati.map(function(a){
       var cls = a.accesso === 'attivo' ? 'ok' : a.accesso === 'disattivato' ? 'spento' : 'nessuno';
       var testo = a.accesso === 'attivo' ? 'Attivo' : a.accesso === 'disattivato' ? 'Disattivato' : 'Nessuno';
       return H`<tr><td>${agtVuoto(a.nome)}</td><td class="agt-mono">${a.codice}</td><td class="agt-mono">${agtVuoto(a.sigla)}</td><td>${agtVuoto(a.telefono)}</td><td class="agt-mono">${agtVuoto(a.codiceGestim)}</td><td><span class="agt-stato"><span class="agt-acc agt-acc-${cls}" aria-hidden="true"></span>${testo}</span></td><td>${agtPassiCella(a)}</td><td><div class="gac-az"><button class="btn sec t16" type="button" data-agt-modifica="${a.codice}">Modifica</button><button class="btn sec t16" type="button" data-agt-passi="${a.codice}">Passi</button>${agtStaffBottoni(a)}</div></td></tr>`;
@@ -24241,8 +24266,8 @@ function stucAzione(a, el){
       <p class="mut agt-nota">Deve essere già in Accessi.</p>
       <p><label for="tcag-agt-codice"><b>Codice</b></label><br><input id="tcag-agt-codice" type="text" maxlength="20" autocomplete="off" class="gac-campo"></p>
       <p class="mut agt-nota" id="tcag-agt-codice-nota" hidden>Il codice non si cambia.</p>
-      <p><label for="tcag-agt-sigla"><b>Sigla</b></label><br><input id="tcag-agt-sigla" type="text" maxlength="6" autocomplete="off" class="gac-campo"></p>
-      <p class="mut agt-nota">I contatti sugli immobili con questa sigla arrivano a questo agente.</p>
+      <p><label for="tcag-agt-sigla"><b>Codice MAXimizer (prime 8 cifre)</b></label><br><input id="tcag-agt-sigla" type="text" inputmode="numeric" maxlength="8" autocomplete="off" class="gac-campo" aria-describedby="tcag-agt-sigla-aiuto"></p>
+      <p id="tcag-agt-sigla-aiuto" class="mut agt-nota">Le prime 4 cifre sono il team, le altre 4 la persona. Esempio: 39180000.</p>
       <p><label for="tcag-agt-telefono"><b>Telefono</b></label><br><input id="tcag-agt-telefono" type="text" maxlength="30" autocomplete="off" class="gac-campo"></p>
       <p><label for="tcag-agt-patentino"><b>Patentino</b></label><br><input id="tcag-agt-patentino" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
       <p><label for="tcag-agt-gestim"><b>Codice Gestim</b></label><br><input id="tcag-agt-gestim" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
@@ -25017,9 +25042,10 @@ function stucAzione(a, el){
     return d ? F_DATA.format(d) + ' alle ' + F_ORA.format(d) : 'data sconosciuta';
   }
   function gestimEsito(esito){
-    if(esito === 'ok') return 'ok';
-    if(esito === 'errore') return 'errore';
+    if(esito === 'ok' || esito === 'fatto') return 'ok';
+    if(esito === 'errore' || esito === 'fallito') return 'errore';
     if(esito === 'bloccato') return 'fermato';
+    if(esito === 'in_corso') return 'in corso';
     return 'sconosciuto';
   }
   function gestimRigaStato(dati){
@@ -25027,16 +25053,16 @@ function stucAzione(a, el){
     return 'Ultimo invio: ' + gestimQuando(dati.invii[0].quando) + ', esito ' + gestimEsito(dati.invii[0].esito);
   }
   function gestimRigaTabella(x){
-    var esito = gestimEsito(x.esito), classe = esito === 'ok' ? 's-app' : esito === 'fermato' ? 's-corso' : 's-chiusa';
+    var esito = gestimEsito(x.esito), classe = esito === 'ok' ? 's-app' : (esito === 'fermato' || esito === 'in corso') ? 's-corso' : 's-chiusa';
     return H`<tr><td>${gestimQuando(x.quando)}</td><td><span class="pill ${classe}">${esito}</span></td><td><span class="gst-et">Nuovi: </span>${x.nuovi}</td><td><span class="gst-et">Aggiornati: </span>${x.aggiornati}</td><td><span class="gst-et">Ritirati: </span>${x.ritirati}</td><td><span class="gst-et">Foto non scaricate: </span>${x.foto_fallite == null ? '-' : x.foto_fallite}</td></tr>`;
   }
   function gestimHTML(){
     if(GST.stato === 'errore') return H`<div class="card"><p role="alert">${GST.errore}</p></div>`;
     if(!GST.dati && (GST.stato === 'carico' || GST.stato === 'idle' || GST.stato === 'uscito')) return H`<p class="mut">Caricamento…</p>`;
     var d = GST.dati || {}, invii = d.invii || [], errori = d.errori || [], fallite = d.foto_fallite || [], interruttori = d.interruttori || [];
-    var ultimo = invii[0], buono = !!ultimo && ultimo.esito === 'ok';
+    var ultimo = invii[0], esitoUltimo = ultimo ? gestimEsito(ultimo.esito) : '', buono = esitoUltimo === 'ok', neutro = esitoUltimo !== 'errore' && esitoUltimo !== 'sconosciuto';
     return H`<div class="narrow">
-      <div class="card gst-stato ${!ultimo ? '' : buono ? 'gst-ok' : 'gst-ko'}"><p class="gst-riga">${gestimRigaStato(d)}</p><p class="mut">Da qui si legge soltanto: nessun invio si rilancia.</p></div>
+      <div class="card gst-stato ${!ultimo ? '' : buono ? 'gst-ok' : neutro ? '' : 'gst-ko'}"><p class="gst-riga">${gestimRigaStato(d)}</p><p class="mut">Da qui si legge soltanto: nessun invio si rilancia.</p></div>
       <div class="sec-h">Ultimi invii</div>
       ${invii.length ? H`<table class="camp-tab gac-tab gst-tab"><thead><tr><th scope="col">Quando</th><th scope="col">Esito</th><th scope="col">Nuovi</th><th scope="col">Aggiornati</th><th scope="col">Ritirati</th><th scope="col">Foto non scaricate</th></tr></thead><tbody>${invii.map(gestimRigaTabella)}</tbody></table>` : H`<p class="mut">Nessun invio da mostrare.</p>`}
       <div class="sec-h">Foto non scaricate</div>
@@ -25992,7 +26018,7 @@ function stucAzione(a, el){
     ];
   }
   function staPaginaHTML(d){
-    return H`<div id="tcag-sta" class="narrow sta-box"><h2 class="sta-titolo">Numeri dell’agenzia</h2>${staPeriodiHTML()}<p class="sta-riepilogo" aria-live="polite">${staRiepilogo(d)}</p><div class="sta-griglia">${staBlocchi(d)}</div></div>`;
+    return H`<div id="tcag-sta" class="narrow sta-box" role="region" aria-label="Numeri dell’agenzia">${staPeriodiHTML()}<p class="sta-riepilogo" aria-live="polite">${staRiepilogo(d)}</p><div class="sta-griglia">${staBlocchi(d)}</div></div>`;
   }
   // il periodo scelto richiama l'azione (solo 30, 90 o 365); «Riprova» rifa l'ultimo periodo
   function statisticheClic(ev){
@@ -26908,7 +26934,7 @@ function renderPermessiAdmin(box){
     ? H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva" disabled>Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla" disabled>Annulla le modifiche</button></div>`
     : H`<div class="prm-azioni"><button class="btn pri t16 prm-btn" type="button" data-prm="salva">Salva</button><button class="btn sec t16 prm-btn" type="button" data-prm="annulla">Annulla le modifiche</button></div>`;
   var vietate = PRM.vietate.map(function(v){ return v.nome; }).join(', ');
-  put(box, H`<div class="prm-box" id="tcag-prm-box"><h2>Permessi della segreteria</h2><p>Scegli cosa vede e cosa può cambiare la segreteria. Vale per tutte le persone con il ruolo segreteria.</p>${PRM.salvati ? '' : H`<p class="int-avviso">Nessuna scelta salvata: la segreteria vede Da assegnare, Accessi, Log accessi ai lead e Problemi.</p>`}<p class="mut">Per ora la pagina della segreteria mostra solo Da assegnare, Accessi, Log accessi ai lead e Problemi. Le altre voci valgono già sul server: la pagina arriva con un prossimo aggiornamento.</p>${gruppi.map(prmGruppoHTML)}<p class="mut">Sempre solo per l’admin: ${vietate}. Restano solo per l’admin anche Salute VPS, Moduli compilabili, Precompila, Business plan, Study Assistant e Iride Assistant.</p>${PRM.esito ? H`<p role="status" class="prm-esito">${PRM.esito}</p>` : ''}${azioni}</div>`);
+  put(box, H`<div class="prm-box" id="tcag-prm-box" role="region" aria-label="Permessi della segreteria"><p>Scegli cosa vede e cosa può cambiare la segreteria. Vale per tutte le persone con il ruolo segreteria.</p>${PRM.salvati ? '' : H`<p class="int-avviso">Nessuna scelta salvata: la segreteria vede Da assegnare, Accessi, Log accessi ai lead e Problemi.</p>`}<p class="mut">Per ora la pagina della segreteria mostra solo Da assegnare, Accessi, Log accessi ai lead e Problemi. Le altre voci valgono già sul server: la pagina arriva con un prossimo aggiornamento.</p>${gruppi.map(prmGruppoHTML)}<p class="mut">Sempre solo per l’admin: ${vietate}. Restano solo per l’admin anche Salute VPS, Moduli compilabili, Precompila, Business plan, Study Assistant e Iride Assistant.</p>${PRM.esito ? H`<p role="status" class="prm-esito">${PRM.esito}</p>` : ''}${azioni}</div>`);
   var c = box.querySelector('#tcag-prm-box');
   if(c) c.addEventListener('click', function(ev){ prmClic(box, ev); });
 }
@@ -27010,7 +27036,7 @@ function prmSalva(){
   }
   function sitPaginaHTML(d){
     var link = sitEditor(d.editor);
-    return H`<div id="tcag-sit" class="narrow sit-box"><h2 class="sit-titolo">Sito</h2><dl class="sit-righe">${sitRighe(d).map(function(r){
+    return H`<div id="tcag-sit" class="narrow sit-box" role="region" aria-label="Sito"><dl class="sit-righe">${sitRighe(d).map(function(r){
       return H`<div class="sit-riga"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`;
     })}</dl>${link ? H`<a class="btn pri sit-btn" href="${link}" target="_blank" rel="noopener">Apri l’editor del sito</a><p class="mut">Si apre in una scheda nuova.</p>` : H`<p class="mut">L’indirizzo dell’editor non è impostato.</p>`}</div>`;
   }
@@ -27120,7 +27146,7 @@ function prmSalva(){
   // la pagina con dati: avviso se lo scarico è spento, poi riepilogo e giorni
   function gadPaginaHTML(d){
     var giorni = Array.isArray(d.giorni) ? d.giorni : [];
-    return H`<div id="tcag-gad" class="narrow gad-box"><h2 class="gad-titolo">Google Ads</h2>${d.attivo ? '' : H`<p class="mut">Lo scarico dei rapporti è spento.</p>`}${gadRiepilogoHTML(d.riepilogo)}${gadGiorniHTML(giorni)}</div>`;
+    return H`<div id="tcag-gad" class="narrow gad-box" role="region" aria-label="Google Ads">${d.attivo ? '' : H`<p class="mut">Lo scarico dei rapporti è spento.</p>`}${gadRiepilogoHTML(d.riepilogo)}${gadGiorniHTML(giorni)}</div>`;
   }
   // solo admin: la pagina si disegna ogni volta; il primo giro legge i rapporti
   function renderGoogleAdsAdmin(box){
@@ -27395,6 +27421,9 @@ function prmSalva(){
     if(AI_URL) AI_URL = aiSuIndirizzoProva(AI_URL, location.hostname, location.origin);
     // V6.121.0: Iride Assistant on the VPS: same rules as data-tcag-ai-url; missing or invalid = '' (chat on AI_URL as before)
     IRIDE_URL = indirizzoIride((dati && dati.getAttribute('data-tcag-iride-url')) || '', location.hostname, location.origin);
+    // Nextcloud team folder: https only, missing or invalid = '' (no button)
+    var ncu = (dati && dati.getAttribute('data-tcag-nextcloud-url')) || '';
+    NC_URL = /^https:\/\//i.test(ncu) && ncu.length <= 300 ? ncu : '';
     // cancello delle notifiche (solo per il pulsante "Manda una notifica di prova"): anche questo sta solo qui, mai nel Code Block pubblico
     var pu = (dati && dati.getAttribute('data-tcag-push-url')) || '';
     PUSH_URL = '';
@@ -27420,9 +27449,9 @@ function prmSalva(){
       return H`<div class="lrow"><span class="g"><b>${m.nome}</b><br><span class="mut" style="font-size:13px">${m.testo}</span></span><button class="btn sec sm" type="button" data-act="copy" data-t="${i}">${ic('copy', 14)}Copia</button></div>`;
     }) : H`<p class="mut">Nessun modello.</p>`);
     var sl = $('[data-tcag-slot=link]');
-    if(sl) put(sl, LINKS.filter(function(l){ return !l.staff || staff(); }).map(function(l){
+    if(sl) put(sl, [NC_URL ? H`<a class="btn sec sm" href="${NC_URL}" target="_blank" rel="noopener noreferrer">${ic('ext', 14)}Apri Nextcloud</a>` : ''].concat(LINKS.filter(function(l){ return !l.staff || staff(); }).map(function(l){
       return H`<button class="btn sec sm" type="button" data-act="link" data-l="${l.nome}">${ic('ext', 14)}${l.nome}</button>`;
-    }));
+    })).filter(Boolean));
   }
 
   /* =========================================================
