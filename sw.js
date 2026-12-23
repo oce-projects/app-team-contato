@@ -1,5 +1,5 @@
 /*
- * Service worker dell'app Team Contato - V1.5.0 (build d785aba9)
+ * Service worker dell'app Team Contato - V1.5.0 (build 15d1bddc)
  * Generato da strumenti/costruisci-app.cjs. Non modificare a mano: modificare sorgenti/shell/sw.template.js.
  *
  * Regole:
@@ -14,25 +14,35 @@
  *  - Cache versionata: tc-app-<build>; le vecchie si cancellano in 'activate'.
  *  - Dati dell'agenzia: MAI in cache. Le chiamate verso script.google.com e verso il cancello AI non passano da qui.
  *  - Push: mostra SEMPRE una notifica (obbligo di Apple), poi avvisa le finestre aperte con
- *    {tipo:'push', id, badge, ts} (nessun testo): la pagina aggiorna la campanella subito. Accetta il formato
+ *    {tipo:'push', id, badge, ts, mostrata} (nessun testo): la pagina aggiorna la campanella subito. Accetta il formato
  *    semplice e quello dichiarativo (RFC 8030 + Apple 8030).
+ *    Rinnovo nel service worker: 'pushsubscriptionchange' iscrive di nuovo il dispositivo con la chiave salvata nella
+ *    cache 'tc-push' e chiama POST <url>/rinnova; se fallisce lascia una voce in sospeso che la pagina completa.
+ *    Messaggio 'mostrata': true se showNotification e' riuscita, false se rifiutata (la prova notifiche lo usa).
+ *    Notification options (ticket CA8): renotify true when the push has a tag (one tag per request, so a new request rings again),
+ *    requireInteraction false, vibrate [200,100,200] for Android except for silent pushes (Chrome refuses vibrate with silent).
+ *    /rinnova carries no session: the server accepts it only when the old endpoint AND its old auth secret match a stored
+ *    subscription (piattaforma/app/piattaforma/push/rotte.py), 5 calls per 10 minutes.
  *
  * CHANGELOG
  * V1.0.0 (09/10/2026) - prima versione.
  * V1.1.0 (09/10/2026) - velocita' e tempo reale: pagina con scadenza 1,5 s e copia in cache (index.html nel precache),
  *   avviso 'aggiornamento-pronto' alle finestre quando la copia viene rinnovata, config/manifest con scadenza 1,5 s,
  *   push -> postMessage {tipo:'push'} a tutte le finestre, risposta a {tipo:'versione'} per le prove.
+ * V1.2.0 (23/12/2026) - Renewal inside pushsubscriptionchange with the 'tc-push' cache and POST /rinnova (10 s limit,
+ *   an abort counts as a failure and leaves the pending entry), 'mostrata' in the message to the windows,
+ *   renotify and vibrate notification options.
  */
 'use strict';
 const VERSIONE = '1.5.0';
-const BUILD = 'd785aba9';
+const BUILD = '15d1bddc';
 const CACHE = 'tc-app-' + BUILD;
 const PRECACHE = [
   "offline.html",
   "index.html",
   "manifest.webmanifest",
   "assets/app.f7685afec5.css",
-  "assets/app.db3997d48d.js",
+  "assets/app.9015a393c4.js",
   "icone/logo-chiaro.png",
   "icone/icon-96.png",
   "icone/icon-192.png",
@@ -43,8 +53,13 @@ const PAGINA = 'index.html';             // chiave unica della pagina in cache (
 const TIMEOUT_PAGINA_MS = 1500;          // oltre: si serve la copia (se c'e')
 const TIMEOUT_CONFIG_MS = 1500;
 const TIMEOUT_RETE_MS = 10000;           // senza copia: attesa massima prima della pagina offline
+const TIMEOUT_RINNOVO_MS = 10000;        // POST /rinnova: oltre, e' un fallimento (voce in sospeso)
 const ICONA = 'icone/icon-192.png';
 const BADGE = 'icone/badge-96.png';
+const PUSH_CACHE = 'tc-push';            // NON inizia con 'tc-app-': 'activate' non la cancella
+const PUSH_CFG = '/tc-push-cfg.json';
+const PUSH_SOSPESO = '/tc-push-sospeso.json';
+const VIBRAZIONE = [200, 100, 200];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -174,6 +189,29 @@ self.addEventListener('fetch', (e) => {
 });
 
 /* ---------- Notifiche push ---------- */
+async function leggiPush(nome) {
+  try {
+    const c = await caches.open(PUSH_CACHE);
+    const r = await c.match(self.location.origin + nome);
+    return r ? await r.json() : null;
+  } catch (_) { return null; }
+}
+async function scriviPush(nome, oggetto) {
+  const c = await caches.open(PUSH_CACHE);
+  await c.put(self.location.origin + nome, new Response(JSON.stringify(oggetto), { headers: { 'Content-Type': 'application/json' } }));
+}
+async function togliPush(nome) {
+  const c = await caches.open(PUSH_CACHE);
+  await c.delete(self.location.origin + nome);
+}
+function chiaveBin(b64url) {
+  const pad = '='.repeat((4 - b64url.length % 4) % 4);
+  const s = atob((b64url + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  const o = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) o[i] = s.charCodeAt(i);
+  return o;
+}
+
 function leggiPayload(ev) {
   let d = null;
   if (ev.data) { try { d = ev.data.json(); } catch (_) { try { d = { notification: { title: 'Team Contato', body: ev.data.text() } }; } catch (__) { d = null; } } }
@@ -203,13 +241,15 @@ self.addEventListener('push', (ev) => {
   const p = normalizza(leggiPayload(ev));
   ev.waitUntil((async () => {
     // nota: su iPhone ogni push DEVE mostrare una notifica, anche se la finestra e' aperta
-    const mostra = self.registration.showNotification(p.titolo, {
-      body: p.corpo, icon: ICONA, badge: BADGE, tag: p.tag, renotify: false, silent: p.silenzioso,
+    const opzioni = {
+      body: p.corpo, icon: ICONA, badge: BADGE, tag: p.tag, renotify: !!p.tag, requireInteraction: false, silent: p.silenzioso,
       lang: 'it', data: { url: urlSicuro(p.url) },
-    });
-    // V1.1.0: le finestre aperte lo sanno SUBITO (campanella): solo id, numero e ora, MAI il testo
-    const avviso = avvisaFinestre({ tipo: 'push', id: p.tag || null, badge: p.badge, ts: Date.now() });
-    await Promise.all([mostra.catch(() => {}), avviso.catch(() => {})]);
+    };
+    if (!p.silenzioso) opzioni.vibrate = VIBRAZIONE;      // Chrome rifiuta vibrate insieme a silent
+    let mostrata = true;
+    try { await self.registration.showNotification(p.titolo, opzioni); } catch (_) { mostrata = false; }
+    // le finestre aperte lo sanno SUBITO (campanella), dopo la notifica: solo id, numero, ora ed esito, MAI il testo
+    try { await avvisaFinestre({ tipo: 'push', id: p.tag || null, badge: p.badge, ts: Date.now(), mostrata }); } catch (_) { /* nessuna finestra */ }
     if (p.badge !== null && self.navigator && 'setAppBadge' in self.navigator) {
       try { if (p.badge > 0) await self.navigator.setAppBadge(p.badge); else await self.navigator.clearAppBadge(); } catch (_) { /* non supportato */ }
     }
@@ -234,9 +274,41 @@ self.addEventListener('notificationclick', (ev) => {
   ev.waitUntil(portaInPrimoPiano(urlSicuro((ev.notification.data && ev.notification.data.url) || '/')));
 });
 
+async function rinnovaIscrizione(ev) {
+  const cfg = await leggiPush(PUSH_CFG);
+  if (!cfg || !cfg.chiave || !cfg.url) return;
+  const vecchio = ev.oldSubscription ? ev.oldSubscription.toJSON() : null;
+  const vecchioEp = (vecchio && vecchio.endpoint) || cfg.endpoint || null;
+  const vecchioAuth = (vecchio && vecchio.keys && vecchio.keys.auth) || cfg.auth || null;
+  // se subscribe rifiuta non si scrive nulla: la pagina si rimette in pari con il messaggio 'risincronizza'
+  const nuova = ev.newSubscription || await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chiaveBin(cfg.chiave) });
+  const nuovaJ = nuova.toJSON() || {};
+  const nuovaAuth = (nuovaJ.keys && nuovaJ.keys.auth) || null;
+  let ok = false;
+  const controllo = new AbortController();
+  const timer = setTimeout(() => controllo.abort(), TIMEOUT_RINNOVO_MS);
+  try {
+    const r = await fetch(cfg.url + '/rinnova', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vecchio: { endpoint: vecchioEp, auth: vecchioAuth }, subscription: nuovaJ }),
+      signal: controllo.signal,
+    });
+    ok = !!(r && r.ok);
+  } catch (_) { ok = false; } finally { clearTimeout(timer); }
+  if (ok) {
+    await scriviPush(PUSH_CFG, Object.assign({}, cfg, { endpoint: nuova.endpoint, auth: nuovaAuth }));
+    await togliPush(PUSH_SOSPESO);
+  } else {
+    await scriviPush(PUSH_SOSPESO, { vecchio: vecchioEp, nuovo: nuova.endpoint, ts: Date.now() });   // la pagina lo completa con la sessione
+  }
+}
+
 self.addEventListener('pushsubscriptionchange', (ev) => {
-  // il browser ha cambiato iscrizione: la pagina, che ha la sessione, la rimanda al cancello
-  ev.waitUntil(avvisaFinestre({ tipo: 'risincronizza' }));
+  // il browser ha cambiato iscrizione: si rinnova qui (anche con l'app chiusa), poi la pagina, che ha la sessione, si rimette in pari
+  ev.waitUntil((async () => {
+    try { await rinnovaIscrizione(ev); } catch (_) { /* l'evento non si rompe mai */ }
+    try { await avvisaFinestre({ tipo: 'risincronizza' }); } catch (_) { /* nessuna finestra */ }
+  })());
 });
 
 self.addEventListener('message', (ev) => {
