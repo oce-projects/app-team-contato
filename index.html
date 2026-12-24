@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 50920b1d)
+  Guscio app Team Contato - V1.5.0 (build 75abdb7b)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.131.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '50920b1d', blocco: 'V6.131.0' };
+window.TC_APP = { versione: '1.5.0', build: '75abdb7b', blocco: 'V6.131.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -408,7 +408,7 @@ html.tc-guscio body{margin:0}
   --oro:#c9a961; --oro-s:#a8873f; --oro-t:#8a6d1f;   
   --rosso:#dc1c2e; --verde:#2e7d5c;
   --avorio:#faf9f6; --bianco:#fff;
-  --bordo:#e3e0d8; --testo:#22222a; --tenue:#6b6b75;
+  --bordo:#e3e0d8; --as-bordo-campo:#85858f; --testo:#22222a; --tenue:#6b6b75;
   --barra-h:56px; --barra-bassa-h:60px;
   --raggio:10px; --ombra:0 1px 2px rgba(10,42,94,.06),0 4px 12px rgba(10,42,94,.06);
   --serif:var(--tc-serif,'Playfair Display',Georgia,serif);
@@ -999,11 +999,19 @@ html.tc-guscio body{margin:0}
 #tcag .as-az{display:flex;gap:2px;margin-top:2px}
 #tcag .as-az .az-b{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:var(--tenue);transition:background-color 150ms,color 150ms}
 #tcag .as-az .az-b:hover{background:var(--avorio);color:var(--nv)}
-#tcag .as-vuoto{margin:auto;max-width:520px;text-align:center;color:var(--tenue);font-size:16px;display:grid;gap:10px;justify-items:stretch;padding:8px 0}
-#tcag .as-vuoto h2{font:600 22px var(--serif);color:var(--nv);margin:0 0 4px}
-#tcag .as-form{display:flex;gap:10px;padding:12px;border-top:1px solid var(--bordo);background:#fff;align-items:flex-end;flex:0 0 auto}
-#tcag .as-form textarea{flex:1 1 auto;min-width:0;min-height:48px;max-height:132px;border:1px solid var(--bordo);border-radius:12px;padding:12px 14px;font:var(--as-fs,16px)/1.4 var(--sans);resize:none;background:#fff;color:var(--testo);box-shadow:none;display:block}
-#tcag .as-form .btn{min-height:48px;min-width:96px;flex:0 0 auto;white-space:nowrap}
+#tcag .as-vuoto{margin:auto;max-width:34ch;text-align:center;font:16px/1.6 var(--sans);color:var(--tenue);display:grid;gap:8px;justify-items:stretch;padding:8px 0}
+#tcag .as-vuoto h2{font:600 22px/1.15 var(--serif);color:var(--nv);margin:0}
+#tcag .as-form{display:flex;gap:10px;padding:8px 12px 4px;background:var(--bianco);align-items:flex-end;flex:0 0 auto}
+#tcag .as-campo{flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;gap:4px;padding:4px 4px 4px 16px;border:1px solid var(--as-bordo-campo);border-radius:24px;background:var(--bianco)}
+#tcag .as-campo:focus-within{border-color:var(--oro-t);box-shadow:0 0 0 2px var(--oro-t)}
+#tcag .as-form textarea{flex:1 1 auto;min-width:0;min-height:44px;max-height:136px;border:0;border-radius:0;padding:10px 0;font:max(16px,var(--as-fs,16px))/1.4 var(--sans);resize:none;outline:0;background:transparent;color:var(--testo);box-shadow:none;display:block}
+#tcag .as-form textarea::placeholder{color:var(--tenue)}
+#tcag .as-posto-mic{flex:0 0 44px;width:44px;height:44px}
+#tcag .as-invia{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:var(--nv);color:var(--bianco);transition:background-color 150ms}
+#tcag .as-invia svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tcag .as-invia:hover:not(:disabled){background:var(--nv2)}
+#tcag .as-invia:disabled{background:var(--avorio);color:var(--tenue);box-shadow:inset 0 0 0 1px var(--bordo);cursor:default}
+#tcag .as-invia:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 #tcag .as-nota{margin:0;padding:0 14px 10px;font-size:12px;color:var(--tenue);background:#fff;flex:0 0 auto}
 #tcag .as-lim{margin:0;padding:6px 14px 0;font-size:13px;color:#8f0f1b;background:#fff;flex:0 0 auto}
 #tcag .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1377,9 +1385,16 @@ html.tc-guscio body{margin:0}
 #tcag .as-legale{padding:8px 14px 10px;font-size:13px;line-height:1.4;color:#4a4a54;background:#fff;border-top:1px solid var(--bordo);flex:0 0 auto;max-height:34vh;overflow-y:auto}
 #tcag .as-legale p{margin:0}
 #tcag .as-leg-r+.as-leg-r{margin-top:3px}
-#tcag .as-ai{display:block;padding:2px 12px 8px;min-height:auto;font-size:clamp(11px,3.4vw,13px);line-height:1.35;color:var(--tenue);text-align:center;white-space:nowrap;background:#fff;flex:0 0 auto}
-#tcag .as-ai-t{display:block}
-@media (max-width:340px){#tcag .as-ai{padding:2px 8px 8px}
+#tcag .as-ai{margin:0;padding:2px 12px 8px;font:12px/1.4 var(--sans);color:var(--tenue);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bianco);flex:0 0 auto}
+#tcag .as-ai-t{display:block;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:379px){#tcag .as-ai{font-size:11px;padding-inline:8px}
+}
+#tcag .as-m.a.as-pensa{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+#tcag .as-pensa-r{display:flex;align-items:center;gap:10px;min-height:24px}
+#tcag .as-pensa-segno{flex:0 0 24px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2px solid var(--nv);border-top-color:var(--oro);animation:as-gira 1.6s linear infinite}
+#tcag .as-pensa-t{font:14px/1.4 var(--sans);color:var(--tenue)}
+@keyframes as-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#tcag .as-pensa-segno{animation:none}
 }
 #tcag .as-avvisi .as-leg-r{font-size:16px;line-height:1.5;margin:0 0 12px;color:#2a2a33}
 #tcag .as-guida p{margin:0 0 6px;font-size:16px}
@@ -12400,7 +12415,7 @@ function avviaGuardato(x){
   var IRIDE_NOME = 'Iride Assistant';
   var IRIDE_MANUT = 'Iride Assistant è in manutenzione: riprova più tardi.';
   var RENDER_MANUT = 'Il Render è in manutenzione: riprova più tardi.';
-  var IRIDE_BENV = { titolo:'Chiedimi qualcosa', testo:"Sono Iride Assistant. Rispondo con i documenti dell'agenzia. Scrivi una domanda oppure toccane una." };
+  var IRIDE_BENV = { titolo:'Chiedimi qualcosa', testo:"Scrivi una domanda e ti rispondo con i documenti dell'agenzia. Lavoro solo con il testo: non ricevo e non invio documenti." };
   // TESTO LEGALE APPROVATO DA OSCAR (09/10/2026): si usa parola per parola, mai riscritto. Le 4 righe vanno a capo con \n.
   var IRIDE_LEGALE = [
     "🔒 **Iride Assistant lavora su un server dell'agenzia, in sede.** Domande e documenti **non vengono mandati a servizi esterni** e non servono ad addestrare altre AI.",
@@ -12751,6 +12766,7 @@ function avviaGuardato(x){
     avvisiAperti:false, avvisoMem:false };       // V6.7.2: finestra degli avvisi (aperta adesso / vista in questa sessione, copia in memoria se sessionStorage non va)       // V6.7: auto-scorrimento (segui = la chat va in fondo da sola)
   var AI_T_PRIMO = 120000, AI_T_PAUSA = 45000;     // nessun byte dopo l'invio / pausa dopo il primo byte
   var AI_SYNC_MS = 8000, AI_SYNC_REMOTO_MS = 4000, AI_REMOTO_MAX_MS = 180000;
+  var AI_PENSA_LENTA_MS = 12000;                   // dopo 12 s l'attesa dice «Ci vuole ancora un attimo» (un solo timer, niente contatore)
   var occupata = function(){ return AI.stato === 'attesa' || AI.stato === 'scrittura'; };
   var inChat = function(){ return S.sec === 'strumenti' && S.sub === 'assistente'; };
   var chatBloccata = function(){ return occupata() || AI.remoto || AI.lavoro; };
@@ -12845,8 +12861,11 @@ function avviaGuardato(x){
             <button class="btn pri as-nuovi" type="button" id="tcag-as-nuovi" data-act="ai-nuovi" aria-live="polite" hidden>Nuovi messaggi ↓</button></div>
           <p class="as-lim" id="tcag-as-lim" role="alert" hidden></p>
           <div class="as-form">
-            <textarea id="tcag-as-q" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Scrivi la tua domanda..." aria-label="La tua domanda a Iride Assistant"></textarea>
-            <button class="btn pri" type="button" id="tcag-as-send" data-act="ai-invia">Invia</button>
+            <div class="as-campo">
+              <textarea id="tcag-as-q" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Scrivi a Iride" aria-label="La tua domanda a Iride Assistant"></textarea>
+              <span class="as-posto-mic" aria-hidden="true"></span>
+              <button class="as-invia" type="button" id="tcag-as-send" data-act="ai-invia" aria-label="Invia"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+            </div>
           </div>
           <div class="as-ai" id="tcag-as-ai" role="note" aria-label="Avviso su Iride Assistant"><span class="as-ai-t" id="tcag-as-ai-t">🤖 Iride è un'intelligenza artificiale</span></div>
           <span class="sr" id="tcag-as-sr" role="status" aria-live="polite"></span>
@@ -12860,7 +12879,7 @@ function avviaGuardato(x){
         // Invio invia, Maiusc+Invio va a capo; su schermo tattile Invio va a capo (si invia col pulsante)
         if(e.key === 'Enter' && !e.shiftKey && !e.isComposing && !window.matchMedia('(pointer: coarse)').matches){ e.preventDefault(); inviaDalForm(); }
       });
-      q.addEventListener('input', function(){ cresciCasella(q); });
+      q.addEventListener('input', function(){ cresciCasella(q); aggiornaInvio(); });
       var lg = g('as-log');
       lg.addEventListener('scroll', logScroll, { passive:true });
       ['wheel', 'touchstart', 'touchmove', 'mousedown', 'pointerdown', 'keydown'].forEach(function(ev){ lg.addEventListener(ev, logGesto, { passive:true }); });
@@ -12901,7 +12920,7 @@ function avviaGuardato(x){
   // riga compatta in fondo alla chat: sempre visibile, mai nascosta (nemmeno con la tastiera aperta)
   function disegnaRigaAi(){
     var t = g('as-ai-t'); if(!t) return;
-    var s = '🤖 ' + iridePrimoNome() + " è un'intelligenza artificiale";
+    var s = '🤖 Intelligenza artificiale: può sbagliare. Solo testo.';
     if(t.textContent !== s) t.textContent = s;
   }
   // testo legale (approvato): ogni riga in un blocco suo; renderer sicuro (solo nodi DOM). Sta dentro la finestra (#tcag-as-legale).
@@ -12959,13 +12978,18 @@ function avviaGuardato(x){
       <div class="as-conf-b"><button class="btn pri big" type="button" data-act="ai-conferma" data-k="${AI.conferma}" ${AI.lavoro ? 'disabled' : ''}>${nuova ? 'Sì, riparti da zero' : 'Sì, cancella'}</button>
       <button class="btn sec big" type="button" data-act="ai-annulla">No, lascia</button></div>`);
   }
-  function aggiornaFormAi(){
+  // il pulsante Invia e' spento con la casella vuota, con la chat occupata o con l'assistente spento
+  function aggiornaInvio(){
     var q = g('as-q'), b = g('as-send'); if(!q || !b) return;
-    var oc = occupata(), bl = chatBloccata();
+    b.disabled = chatBloccata() || !assistenteUrl() || irideSpenta() || !q.value.trim();
+  }
+  function aggiornaFormAi(){
+    var q = g('as-q'); if(!q || !g('as-send')) return;
+    var oc = occupata();
     var spenta = irideSpenta(), indirizzo = !!assistenteUrl();
-    b.disabled = bl || !indirizzo || spenta; b.textContent = oc ? 'Attendi…' : 'Invia';
+    aggiornaInvio();
     q.disabled = !indirizzo || spenta;
-    q.placeholder = spenta ? IRIDE_NOME + ' è in manutenzione' : 'Scrivi la tua domanda...';
+    q.placeholder = spenta ? IRIDE_NOME + ' è in manutenzione' : 'Scrivi a Iride';
     var mn = g('as-manut'); if(mn){ mn.hidden = !spenta; mn.textContent = spenta ? irideMessaggioSpento() : ''; }
     disegnaRigaAi(); if(AI.avvisiAperti) disegnaLegale();
     g('as-log').setAttribute('aria-busy', String(oc || AI.remoto));
@@ -13014,22 +13038,24 @@ function avviaGuardato(x){
     contenutoBolla(d, m);
     return d;
   }
+  // il lettore di schermo legge l'attesa una volta sola: il testo va in #tcag-as-sr (la riga nel log e' nascosta)
+  function annunciaAttesa(testo){ var sr = g('as-sr'); if(sr && sr.textContent !== testo) sr.textContent = testo; }
   function contenutoBolla(d, m){
     d.textContent = '';
-    if(m.s === 'attesa' && !m.t){
-      var pt = mdEl('span'); pt.className = 'pt';
+    var attesa = m.s === 'attesa' && !m.t;
+    d.classList.toggle('as-pensa', attesa);
+    d.removeAttribute('aria-hidden');
+    if(attesa){
+      // niente bolla: un segno che gira e una riga di testo
+      d.setAttribute('aria-hidden', 'true');
+      var riga = mdEl('span'); riga.className = 'as-pensa-r';
+      var segno = mdEl('span'); segno.className = 'as-pensa-segno'; segno.setAttribute('aria-hidden', 'true');
+      var testo = mdEl('span'); testo.className = 'as-pensa-t';
       if(m.remoto){
-        pt.appendChild(document.createTextNode('Iride Assistant sta rispondendo (da un altro dispositivo)... '));
-        for(var j = 0; j < 3; j++) pt.appendChild(mdEl('i'));
-        d.appendChild(pt);
-        return;
-      }
-      var sec = Math.floor((Date.now() - AI.t0) / 1000);
-      pt.appendChild(document.createTextNode('Sto cercando nei documenti... '));
-      for(var k = 0; k < 3; k++) pt.appendChild(mdEl('i'));
-      if(sec >= 10) pt.appendChild(document.createTextNode(' ' + sec + ' s'));
-      if(sec > 40){ var br = mdEl('div'); br.textContent = "Ci vuole ancora un po'."; pt.appendChild(br); }
-      d.appendChild(pt);
+        testo.textContent = 'Iride sta rispondendo su un altro dispositivo';
+        annunciaAttesa(testo.textContent);
+      } else testo.textContent = AI.lento ? 'Ci vuole ancora un attimo' : 'Iride sta pensando';
+      riga.appendChild(segno); riga.appendChild(testo); d.appendChild(riga);
       return;
     }
     if(m.t) d.appendChild(renderSicuro(m.t));
@@ -13118,13 +13144,14 @@ function avviaGuardato(x){
     AI.timer = setTimeout(function(){ AI.scaduto = true; if(AI.ctl) AI.ctl.abort(); }, ms);
   }
   function aggiungiTesto(m, c){
-    if(m.s === 'attesa'){ m.s = 'scrittura'; AI.stato = 'scrittura'; clearInterval(AI.tick); AI.tick = 0; }
+    if(m.s === 'attesa'){ m.s = 'scrittura'; AI.stato = 'scrittura'; clearInterval(AI.tick); AI.tick = 0; clearTimeout(AI.pensaT); AI.pensaT = 0; }
     m.t += c;
     programmaRender();
   }
   function fineChat(m, errore){
     fermaTimer();
     clearTimeout(AI.pend); AI.pend = 0;
+    clearTimeout(AI.pensaT); AI.pensaT = 0;
     if(errore){ m.err = errore; m.stop = !!m.t; m.s = 'errore'; AI.stato = 'errore'; }
     else { m.s = 'fine'; AI.stato = 'pronto'; }
     AI.ctl = null;
@@ -13195,9 +13222,11 @@ function avviaGuardato(x){
     AI.msgs.push(m); AI.cur = m; AI.ultima = testo;
     var q = g('as-q'); if(q && !riprova){ q.value = ''; cresciCasella(q); }
     AI.stato = 'attesa'; AI.t0 = Date.now(); AI.scaduto = false;
+    AI.lento = false; clearTimeout(AI.pensaT);
+    AI.pensaT = setTimeout(function(){ AI.pensaT = 0; AI.lento = true; aggiornaUltima(); }, AI_PENSA_LENTA_MS);
     var ctl = window.AbortController ? new AbortController() : null; AI.ctl = ctl;
     disegnaChat(); aggiornaFormAi();
-    var sr = g('as-sr'); if(sr) sr.textContent = '';
+    annunciaAttesa('Iride sta pensando');
     clearInterval(AI.tick); AI.tick = setInterval(function(){ if(AI.stato === 'attesa') aggiornaUltima(); }, 1000);
     armaTimer(AI_T_PRIMO);
     var corpo = { message: testo, stream: true };
