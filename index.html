@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build cede64e6)
+  Guscio app Team Contato - V1.5.0 (build 694fda01)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.132.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.133.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'cede64e6', blocco: 'V6.132.0' };
+window.TC_APP = { versione: '1.5.0', build: '694fda01', blocco: 'V6.133.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -1012,6 +1012,25 @@ html.tc-guscio body{margin:0}
 #tcag .as-invia:hover:not(:disabled){background:var(--nv2)}
 #tcag .as-invia:disabled{background:var(--avorio);color:var(--tenue);box-shadow:inset 0 0 0 1px var(--bordo);cursor:default}
 #tcag .as-invia:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .as-mic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--tenue);transition:background-color 150ms,color 150ms}
+#tcag .as-mic svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tcag .as-mic:hover:not(:disabled){background:var(--avorio);color:var(--nv)}
+#tcag .as-mic:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .as-mic:disabled{background:var(--avorio);color:var(--tenue);box-shadow:inset 0 0 0 1px var(--bordo);cursor:default}
+#tcag .as-mic.as-mic-stop{background:var(--nv);color:var(--bianco)}
+#tcag .as-mic.as-mic-stop:hover:not(:disabled){background:var(--nv2);color:var(--bianco)}
+#tcag .as-invia.as-annulla,
+#tcag .as-invia.as-annulla:hover:not(:disabled){background:transparent;color:var(--testo);box-shadow:inset 0 0 0 1px var(--bordo)}
+#tcag .as-reg-riga{display:flex;align-items:center;gap:10px;min-height:44px;flex:1 1 auto;min-width:0}
+#tcag .as-reg-punto{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--rosso)}
+#tcag .as-reg-t{flex:0 0 auto;min-width:4ch;font:600 15px/1 var(--sans);color:var(--testo);font-variant-numeric:tabular-nums}
+#tcag .as-reg-barra{flex:1 1 auto;min-width:24px;height:4px;border-radius:2px;background:var(--bordo);overflow:hidden}
+#tcag .as-reg-liv{display:block;width:100%;height:100%;background:var(--nv);transform:scaleX(0);transform-origin:left}
+#tcag .as-reg-pallini{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+#tcag .as-reg-pallini i{display:block;width:6px;height:6px;border-radius:50%;background:var(--tenue)}
+#tcag .as-reg-tra{font:14px/1.4 var(--sans);color:var(--tenue)}
+@media (prefers-reduced-motion:reduce){#tcag .as-reg-liv{transform:scaleX(.3)}
+}
 #tcag .as-nota{margin:0;padding:0 14px 10px;font-size:12px;color:var(--tenue);background:#fff;flex:0 0 auto}
 #tcag .as-lim{margin:0;padding:6px 14px 0;font-size:13px;color:#8f0f1b;background:#fff;flex:0 0 auto}
 #tcag .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -7257,8 +7276,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.132.0';
+  var VERSIONE = 'V6.133.0';
 
+  // V6.133.0: Iride Assistant: the microphone in the chat dictates the question (the text is added to the box, never sent by itself); the chat bar is lighter.
   // V6.132.0: the Agents page accepts MyClass request codes (BUY and digits) in the list, the request card, notifications and diagnostics.
   // V6.131.0: Immobili: the upload button is gone (homes come from Gestim); the empty state says so.
   // V6.130.0: Immobili: the «Mostra altri» button wraps on phones and the grid cannot push the page; Gestim switches show a note under the name.
@@ -12770,7 +12790,7 @@ function avviaGuardato(x){
   var AI_PENSA_LENTA_MS = 12000;                   // dopo 12 s l'attesa dice «Ci vuole ancora un attimo» (un solo timer, niente contatore)
   var occupata = function(){ return AI.stato === 'attesa' || AI.stato === 'scrittura'; };
   var inChat = function(){ return S.sec === 'strumenti' && S.sub === 'assistente'; };
-  var chatBloccata = function(){ return occupata() || AI.remoto || AI.lavoro; };
+  var chatBloccata = function(){ return occupata() || AI.remoto || AI.lavoro || voceOcc(); };   // V6.133.0: mentre si detta la chat e' bloccata
 
   /* Tastiera del telefono: su iOS la chat e' "fixed" e la casella finirebbe sotto la tastiera.
      visualViewport dice quanto spazio copre la tastiera: la chat si alza di tanto. Non testato su telefono vero. */
@@ -12864,7 +12884,7 @@ function avviaGuardato(x){
           <div class="as-form">
             <div class="as-campo">
               <textarea id="tcag-as-q" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Scrivi a Iride" aria-label="La tua domanda a Iride Assistant"></textarea>
-              <span class="as-posto-mic" aria-hidden="true"></span>
+              <span class="as-posto-mic"><button class="as-mic" type="button" id="tcag-as-mic" aria-label="Detta la domanda" hidden></button></span>
               <button class="as-invia" type="button" id="tcag-as-send" data-act="ai-invia" aria-label="Invia"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
             </div>
           </div>
@@ -12881,6 +12901,7 @@ function avviaGuardato(x){
         if(e.key === 'Enter' && !e.shiftKey && !e.isComposing && !window.matchMedia('(pointer: coarse)').matches){ e.preventDefault(); inviaDalForm(); }
       });
       q.addEventListener('input', function(){ cresciCasella(q); aggiornaInvio(); });
+      voceLega();                                                    // V6.133.0: microfono e riga di registrazione (04e4c2-voce.js)
       var lg = g('as-log');
       lg.addEventListener('scroll', logScroll, { passive:true });
       ['wheel', 'touchstart', 'touchmove', 'mousedown', 'pointerdown', 'keydown'].forEach(function(ev){ lg.addEventListener(ev, logGesto, { passive:true }); });
@@ -12983,6 +13004,7 @@ function avviaGuardato(x){
   function aggiornaInvio(){
     var q = g('as-q'), b = g('as-send'); if(!q || !b) return;
     b.disabled = chatBloccata() || !assistenteUrl() || irideSpenta() || !q.value.trim();
+    voceForma(q, b);                                               // V6.133.0: microfono, «Ferma e scrivi» e «Annulla» (04e4c2-voce.js)
   }
   function aggiornaFormAi(){
     var q = g('as-q'); if(!q || !g('as-send')) return;
@@ -15040,6 +15062,276 @@ function avviaGuardato(x){
     Promise.resolve(bpCaricaVista(true)).then(function(){
       if(bpServeGiro() && !BP.poll) BP.poll = setTimeout(bpGiro, BP_POLL_MS);
     });
+  }
+  /* ---------- DETTATURA DELLA DOMANDA (V6.133.0, Iride Assistant) ----------
+     Il microfono accanto alla casella: si detta, il server di Iride (POST <origine>/ai/iride/voce, stesso Bearer della chat) scrive il testo,
+     e il testo si AGGIUNGE alla casella. Non si invia da solo. L'audio va solo al server di Iride e non si salva sul dispositivo.
+     Il testo che arriva dal server e' DATO: si scrive con textContent. Il tempo si conta in passi di 100 ms (non con l'orologio),
+     cosi' la prova lo fa scorrere senza aspettare. */
+  var VOCE_MAX_MS = 60000, VOCE_SILENZIO_MS = 2500, VOCE_VOCE_MIN_MS = 1000, VOCE_TICK_MS = 100;
+  var VOCE_SOGLIA_RMS = 0.03, VOCE_BIT = 32000, VOCE_TESTO_MAX = 2000, VOCE_TIMEOUT_MS = 60000;
+  var VOCE_TIPI = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  var VOCE_MSG_NON_SENTO = 'Non ho sentito niente. Riprova.';
+  var VOCE_MSG_NON_DISP = 'La dettatura non è disponibile adesso. Scrivi la domanda.';
+  var VOCE_MSG_BLOCCATO = 'Il microfono è bloccato. Sbloccalo nelle impostazioni del telefono.';
+  var VOCE_MSG_NO_MIC = 'Non trovo il microfono.';
+  var VOCE_NS = 'http://www.w3.org/2000/svg';
+  // icone a linee della chat: nodi SVG creati a mano, mai innerHTML
+  var VOCE_ICONE = {
+    mic: [['rect', { x: 9, y: 3, width: 6, height: 11, rx: 3 }], ['path', { d: 'M5 11a7 7 0 0 0 14 0M12 18v3' }]],
+    stop: [['rect', { x: 7, y: 7, width: 10, height: 10, rx: 2, fill: 'currentColor', stroke: 'none' }]],
+    freccia: [['path', { d: 'M12 19V5M5 12l7-7 7 7' }]],
+    croce: [['path', { d: 'M6 6l12 12M18 6L6 18' }]]
+  };
+  // st: '' = ferma | 'registra' = microfono acceso (anche in attesa del permesso) | 'trascrive' = audio inviato
+  var VOCE = { st: '', n: 0, rec: null, flusso: null, ctx: null, an: null, buf: null, pezzi: [], tipo: '', ms: 0, voceMs: 0, silenzioMs: 0, livello: 0, tick: 0, raf: 0, ctl: null, legato: false, riga: null, parti: null };
+
+  function voceSupportata(){
+    var md = navigator.mediaDevices;
+    return !!IRIDE_URL && !!md && typeof md.getUserMedia === 'function' && typeof MediaRecorder === 'function';
+  }
+  function voceOcc(){ return !!VOCE && VOCE.st !== ''; }
+  function voceRidotto(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function vocePercorso(){ try { return new URL(IRIDE_URL).origin + '/ai/iride/voce'; } catch(e){ return ''; } }
+  function voceTipo(){
+    if(typeof MediaRecorder !== 'function' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+    for(var i = 0; i < VOCE_TIPI.length; i++) if(MediaRecorder.isTypeSupported(VOCE_TIPI[i])) return VOCE_TIPI[i];
+    return '';
+  }
+  function voceIcona(el, tipo, px){
+    if(el.getAttribute('data-icona') === tipo) return;
+    el.setAttribute('data-icona', tipo);
+    el.textContent = '';
+    var svg = document.createElementNS(VOCE_NS, 'svg');
+    svg.setAttribute('width', String(px));
+    svg.setAttribute('height', String(px));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    VOCE_ICONE[tipo].forEach(function(p){
+      var f = document.createElementNS(VOCE_NS, p[0]);
+      Object.keys(p[1]).forEach(function(k){ f.setAttribute(k, String(p[1][k])); });
+      svg.appendChild(f);
+    });
+    el.appendChild(svg);
+  }
+  function voceClicMic(){
+    if(VOCE.st === '') voceAvvia();
+    else if(VOCE.st === 'registra') voceFerma();
+  }
+  function voceAvvia(){
+    if(VOCE.st !== '' || !voceSupportata() || chatBloccata() || !inChat()) return;
+    var n = ++VOCE.n;
+    VOCE.st = 'registra'; VOCE.pezzi = []; VOCE.ms = 0; VOCE.voceMs = 0; VOCE.silenzioMs = 0; VOCE.livello = 0;
+    voceForma(g('as-q'), g('as-send'));
+    navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }).then(function(flusso){
+      if(n !== VOCE.n){ voceFermaTracce(flusso); return; }
+      voceInizia(flusso);
+    }, function(e){
+      if(n !== VOCE.n) return;
+      var manca = !!e && (e.name === 'NotFoundError' || e.name === 'DevicesNotFoundError' || e.name === 'OverconstrainedError');
+      voceFine(manca ? VOCE_MSG_NO_MIC : VOCE_MSG_BLOCCATO);
+    });
+  }
+  function voceInizia(flusso){
+    var opz = { audioBitsPerSecond: VOCE_BIT }, rec = null;
+    VOCE.flusso = flusso;
+    VOCE.tipo = voceTipo();
+    if(VOCE.tipo) opz.mimeType = VOCE.tipo;
+    try { rec = new MediaRecorder(flusso, opz); }
+    catch(e){ console.warn('[Iride voce] registratore: ' + (e && e.name)); voceFine(VOCE_MSG_NON_DISP); return; }
+    VOCE.rec = rec;
+    rec.ondataavailable = function(ev){ if(ev && ev.data && ev.data.size) VOCE.pezzi.push(ev.data); };
+    rec.onstop = voceAlStop;
+    try { rec.start(250); }
+    catch(e){ console.warn('[Iride voce] avvio: ' + (e && e.name)); voceFine(VOCE_MSG_NON_DISP); return; }
+    voceAnalisi(flusso);
+    VOCE.tick = setInterval(voceTick, VOCE_TICK_MS);
+    VOCE.raf = requestAnimationFrame(voceDisegna);
+  }
+  function voceAnalisi(flusso){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try {
+      VOCE.ctx = new AC();
+      VOCE.an = VOCE.ctx.createAnalyser();
+      VOCE.an.fftSize = 1024;
+      VOCE.ctx.createMediaStreamSource(flusso).connect(VOCE.an);
+      VOCE.buf = new Uint8Array(VOCE.an.fftSize);
+    } catch(e){ console.warn('[Iride voce] livello del microfono non disponibile: ' + (e && e.name)); }
+  }
+  function voceRms(){
+    if(!VOCE.an || !VOCE.buf) return 0;
+    VOCE.an.getByteTimeDomainData(VOCE.buf);
+    var s = 0;
+    for(var i = 0; i < VOCE.buf.length; i++){ var x = (VOCE.buf[i] - 128) / 128; s += x * x; }
+    return Math.sqrt(s / VOCE.buf.length);
+  }
+  // un passo di 100 ms: ferma a 60 s, oppure dopo 2,5 s di silenzio con almeno 1 s di voce
+  function voceTick(){
+    if(VOCE.st !== 'registra' || !VOCE.rec) return;
+    var rms = voceRms();
+    VOCE.ms += VOCE_TICK_MS;
+    VOCE.livello = Math.min(1, rms * 4);
+    if(rms >= VOCE_SOGLIA_RMS){ VOCE.voceMs += VOCE_TICK_MS; VOCE.silenzioMs = 0; }
+    else VOCE.silenzioMs += VOCE_TICK_MS;
+    if(VOCE.ms >= VOCE_MAX_MS || (VOCE.voceMs >= VOCE_VOCE_MIN_MS && VOCE.silenzioMs >= VOCE_SILENZIO_MS)) voceFerma();
+  }
+  function voceFerma(){
+    if(VOCE.st !== 'registra') return;
+    if(!VOCE.rec){ voceAnnulla(); return; }
+    clearInterval(VOCE.tick); VOCE.tick = 0;
+    try { VOCE.rec.stop(); }
+    catch(e){ console.warn('[Iride voce] stop: ' + (e && e.name)); if(VOCE.rec) voceAlStop(); }
+  }
+  function voceAlStop(){
+    if(VOCE.st !== 'registra') return;
+    var rec = VOCE.rec, blob = new Blob(VOCE.pezzi, { type: (rec && rec.mimeType) || VOCE.tipo || 'audio/webm' });
+    voceChiudi();
+    if(!blob.size){ voceFine(VOCE_MSG_NON_SENTO); return; }
+    voceInvia(blob);
+  }
+  // spegne timer, animazione, registratore (senza ascoltatori), tracce del microfono e contesto audio
+  function voceChiudi(){
+    clearInterval(VOCE.tick); VOCE.tick = 0;
+    cancelAnimationFrame(VOCE.raf); VOCE.raf = 0;
+    var rec = VOCE.rec, fl = VOCE.flusso, ctx = VOCE.ctx;
+    VOCE.rec = null; VOCE.flusso = null; VOCE.ctx = null; VOCE.an = null; VOCE.buf = null;
+    if(rec){
+      rec.ondataavailable = null;
+      rec.onstop = null;
+      if(rec.state !== 'inactive'){
+        try { rec.stop(); }
+        catch(e){ console.warn('[Iride voce] chiusura: ' + (e && e.name)); }
+      }
+    }
+    if(fl) voceFermaTracce(fl);
+    if(ctx && ctx.close) ctx.close().catch(function(e){ console.warn('[Iride voce] contesto audio: ' + (e && e.name)); });
+  }
+  function voceFermaTracce(fl){
+    (fl.getTracks ? fl.getTracks() : []).forEach(function(t){
+      try { t.stop(); }
+      catch(e){ console.warn('[Iride voce] traccia: ' + (e && e.name)); }
+    });
+  }
+  function voceAnnulla(){
+    if(VOCE.st !== 'registra') return;
+    VOCE.pezzi = [];
+    voceFine('');
+  }
+  // fine di una dettatura: si torna alla casella; VOCE.n cambia, cosi' una risposta arrivata dopo non conta
+  function voceFine(msg){
+    voceChiudi();
+    VOCE.st = '';
+    VOCE.n++;
+    aggiornaFormAi();
+    if(msg) limAi(msg);
+  }
+  function voceInvia(blob){
+    var url = vocePercorso();
+    if(!url || !sessione){ voceFine(VOCE_MSG_NON_DISP); return; }
+    VOCE.st = 'trascrive';
+    voceForma(g('as-q'), g('as-send'));
+    var n = VOCE.n, ctl = window.AbortController ? new AbortController() : null, timer = 0;
+    VOCE.ctl = ctl;
+    if(ctl) timer = setTimeout(function(){ ctl.abort(); }, VOCE_TIMEOUT_MS);
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + sessione.s, 'Content-Type': blob.type || 'application/octet-stream' },
+      body: blob,
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(risp){
+      clearTimeout(timer);
+      return risp.json().catch(function(){ return null; }).then(function(j){ return { ok: risp.ok, status: risp.status, j: j }; });
+    }, function(){ clearTimeout(timer); return null; })
+      .then(function(x){
+        if(n !== VOCE.n) return;
+        VOCE.ctl = null;
+        if(!x) voceFine(VOCE_MSG_NON_DISP); else voceRisposta(x);
+      });
+  }
+  function voceRisposta(x){
+    if(x.status === 401){ voceFine(''); esci(MSG_SCADUTA); return; }
+    var j = x.j && typeof x.j === 'object' ? x.j : {};
+    if(!x.ok){
+      var err = typeof j.error === 'string' ? j.error : (typeof j.detail === 'string' ? j.detail : '');
+      voceFine(err && err.length <= 200 ? err : VOCE_MSG_NON_DISP);
+      return;
+    }
+    var testo = typeof j.testo === 'string' ? j.testo.replace(/\s+/g, ' ').trim() : '';
+    if(!testo){ voceFine(VOCE_MSG_NON_SENTO); return; }
+    voceFine('');
+    voceAggiungi(testo);
+  }
+  // il testo si aggiunge dopo quello gia' scritto (uno spazio in mezzo); non si invia. Sul telefono la tastiera non si apre.
+  function voceAggiungi(testo){
+    var q = g('as-q'); if(!q) return;
+    var prima = String(q.value || '').replace(/\s+$/, '');
+    q.value = (prima ? prima + ' ' : '') + testo;
+    if(q.value.length > VOCE_TESTO_MAX) q.value = q.value.slice(0, VOCE_TESTO_MAX);
+    cresciCasella(q); aggiornaInvio();
+    if(!isPhone()){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  }
+  function voceAbbandona(){
+    if(VOCE.st === 'registra') voceAnnulla();
+    else if(VOCE.st === 'trascrive'){ if(VOCE.ctl) VOCE.ctl.abort(); voceFine(''); }
+  }
+  // stato della casella: microfono (a riposo, «Ferma e scrivi», spento in trascrizione), invio («Annulla» in registrazione), riga
+  function voceForma(q, b){
+    var mic = g('as-mic'), campo = q && q.parentNode;
+    if(!mic || !b || !campo || !VOCE.riga) return;
+    var reg = VOCE.st === 'registra', tra = VOCE.st === 'trascrive', occ = reg || tra, p = VOCE.parti;
+    mic.hidden = !voceSupportata();
+    mic.disabled = reg ? false : (tra || chatBloccata() || !assistenteUrl() || irideSpenta());
+    mic.classList.toggle('as-mic-stop', reg);
+    mic.setAttribute('aria-label', reg ? 'Ferma e scrivi' : 'Detta la domanda');
+    voceIcona(mic, reg ? 'stop' : 'mic', 22);
+    b.classList.toggle('as-annulla', reg);
+    b.setAttribute('aria-label', reg ? 'Annulla' : 'Invia');
+    voceIcona(b, reg ? 'croce' : 'freccia', 20);
+    if(reg) b.disabled = false;
+    else if(tra) b.disabled = true;
+    q.hidden = occ;
+    campo.classList.toggle('as-reg', occ);
+    VOCE.riga.hidden = !occ;
+    p.punto.hidden = p.tempo.hidden = p.barra.hidden = !reg;
+    p.pallini.hidden = p.tra.hidden = !tra;
+  }
+  // tempo e livello con requestAnimationFrame; con movimento ridotto la barra resta a scaleX(.3) (CSS)
+  function voceDisegna(){
+    VOCE.raf = 0;
+    if(VOCE.st !== 'registra' || !VOCE.parti) return;
+    var p = VOCE.parti, sec = Math.floor(VOCE.ms / 1000), t = Math.floor(sec / 60) + ':' + pad(sec % 60);
+    if(p.tempo.textContent !== t) p.tempo.textContent = t;
+    if(!voceRidotto()) p.liv.style.transform = 'scaleX(' + VOCE.livello.toFixed(2) + ')';
+    VOCE.raf = requestAnimationFrame(voceDisegna);
+  }
+  // riga di registrazione e collegamenti: una volta sola
+  function voceLega(){
+    if(VOCE.legato) return;
+    var q = g('as-q'), mic = g('as-mic'), b = g('as-send'), campo = q && q.parentNode;
+    if(!q || !mic || !b || !campo) return;
+    VOCE.legato = true;
+    var riga = document.createElement('div'); riga.className = 'as-reg-riga'; riga.hidden = true;
+    var punto = document.createElement('span'); punto.className = 'as-reg-punto';
+    var tempo = document.createElement('span'); tempo.className = 'as-reg-t'; tempo.textContent = '0:00';
+    var liv = document.createElement('span'); liv.className = 'as-reg-liv';
+    var barra = document.createElement('span'); barra.className = 'as-reg-barra'; barra.appendChild(liv);
+    var pallini = document.createElement('span'); pallini.className = 'as-reg-pallini';
+    for(var i = 0; i < 3; i++) pallini.appendChild(document.createElement('i'));
+    var tra = document.createElement('span'); tra.className = 'as-reg-tra'; tra.textContent = 'Scrivo quello che hai detto';
+    [punto, tempo, barra, pallini, tra].forEach(function(x){ riga.appendChild(x); });
+    campo.insertBefore(riga, q.nextSibling);
+    VOCE.riga = riga;
+    VOCE.parti = { punto: punto, tempo: tempo, barra: barra, liv: liv, pallini: pallini, tra: tra };
+    mic.addEventListener('click', voceClicMic);
+    // «Annulla» sta al posto dell'invio: il clic non arriva alla chat, che invierebbe la casella
+    b.addEventListener('click', function(e){
+      if(VOCE.st === '') return;
+      e.stopPropagation();
+      if(VOCE.st === 'registra') voceAnnulla();
+    });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) voceAbbandona(); });
+    window.addEventListener('hashchange', function(){ if(!inChat()) voceAbbandona(); });
   }
   /* =========================================================
      STUDY ASSISTANT FOR AGENTS (V6.17.0, epic T-MVXP2UWS, part 1)
