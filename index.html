@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 694fda01)
+  Guscio app Team Contato - V1.5.0 (build beca0eaf)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.133.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '694fda01', blocco: 'V6.133.0' };
+window.TC_APP = { versione: '1.5.0', build: 'beca0eaf', blocco: 'V6.133.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -15153,6 +15153,7 @@ function avviaGuardato(x){
     if(!AC) return;
     try {
       VOCE.ctx = new AC();
+      if(VOCE.ctx.state === 'suspended' && typeof VOCE.ctx.resume === 'function') VOCE.ctx.resume().catch(function(e){ console.warn('[Iride voce] contesto audio sospeso: ' + (e && e.name)); });
       VOCE.an = VOCE.ctx.createAnalyser();
       VOCE.an.fftSize = 1024;
       VOCE.ctx.createMediaStreamSource(flusso).connect(VOCE.an);
@@ -15179,6 +15180,7 @@ function avviaGuardato(x){
   function voceFerma(){
     if(VOCE.st !== 'registra') return;
     if(!VOCE.rec){ voceAnnulla(); return; }
+    if(VOCE.rec.state === 'inactive') return;   // stop already requested: wait for onstop
     clearInterval(VOCE.tick); VOCE.tick = 0;
     try { VOCE.rec.stop(); }
     catch(e){ console.warn('[Iride voce] stop: ' + (e && e.name)); if(VOCE.rec) voceAlStop(); }
