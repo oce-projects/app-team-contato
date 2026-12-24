@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build d96a2ad3)
+  Guscio app Team Contato - V1.5.0 (build 50920b1d)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.131.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'd96a2ad3', blocco: 'V6.131.0' };
+window.TC_APP = { versione: '1.5.0', build: '50920b1d', blocco: 'V6.131.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -966,12 +966,12 @@ html.tc-guscio body{margin:0}
 }
 @media (prefers-reduced-motion:reduce){#tcag .ren-barra.ind i{width:100%;transform:none}
 }
-#tcag .as-wrap{max-width:1800px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+#tcag .as-wrap{--as-col:860px;max-width:1800px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 #tcag .as-main{display:flex;flex-direction:column;height:calc(100dvh - var(--barra-h) - 140px);min-height:440px;padding:0;overflow:hidden}
 #tcag .as-avviso{background:#fff8e1;border-bottom:1px solid #ecd68a;color:#6b5314;padding:10px 16px;font:600 14px/1.4 var(--sans)}
 #tcag .as-logwrap{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 #tcag .as-nuovi{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;min-height:48px;padding:0 20px;border-radius:99px;box-shadow:0 4px 16px rgba(10,42,94,.35);white-space:nowrap}
-#tcag .as-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px max(16px,calc((100% - 1000px) / 2));display:flex;flex-direction:column;gap:12px;background:var(--avorio)}
+#tcag .as-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px max(16px,calc((100% - var(--as-col)) / 2));display:flex;flex-direction:column;gap:12px;background:var(--avorio)}
 #tcag .as-m{max-width:min(78%,760px);padding:10px 14px;border-radius:14px;font-size:var(--as-fs,16px);line-height:1.5;overflow-wrap:anywhere}
 #tcag .as-m.as-v{content-visibility:auto;contain-intrinsic-size:auto 160px}
 #tcag .as-m.u{align-self:flex-end;background:var(--nv);color:#fff;white-space:pre-wrap;border-bottom-right-radius:4px}
@@ -996,29 +996,19 @@ html.tc-guscio body{margin:0}
 #tcag .as-m .pt i:nth-child(3){animation-delay:.4s}
 @keyframes tcag-pt{0%,80%,100%{opacity:.25}40%{opacity:1}}
 #tcag .as-m .riprova{margin-top:8px}
+#tcag .as-az{display:flex;gap:2px;margin-top:2px}
+#tcag .as-az .az-b{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:var(--tenue);transition:background-color 150ms,color 150ms}
+#tcag .as-az .az-b:hover{background:var(--avorio);color:var(--nv)}
 #tcag .as-vuoto{margin:auto;max-width:520px;text-align:center;color:var(--tenue);font-size:16px;display:grid;gap:10px;justify-items:stretch;padding:8px 0}
 #tcag .as-vuoto h2{font:600 22px var(--serif);color:var(--nv);margin:0 0 4px}
-#tcag .as-sugg-b{display:flex;align-items:center;justify-content:flex-start;min-height:48px;padding:10px 16px;border:1px solid var(--bordo);border-radius:12px;background:#fff;color:var(--nv);font:600 var(--as-fs,16px)/1.3 var(--sans);text-align:left;cursor:pointer;width:100%}
-#tcag .as-sugg-b:hover{border-color:var(--oro)}
-#tcag .as-sugg-b:disabled{opacity:.5;cursor:not-allowed}
-#tcag .as-riga{display:none;gap:8px;overflow-x:auto;padding:8px 12px 0;background:#fff;scrollbar-width:none;flex:0 0 auto}
-#tcag .as-riga::-webkit-scrollbar{display:none}
-#tcag .as-riga .as-sugg-b{width:auto;flex:0 0 auto;white-space:nowrap;border-radius:99px;min-height:48px}
 #tcag .as-form{display:flex;gap:10px;padding:12px;border-top:1px solid var(--bordo);background:#fff;align-items:flex-end;flex:0 0 auto}
 #tcag .as-form textarea{flex:1 1 auto;min-width:0;min-height:48px;max-height:132px;border:1px solid var(--bordo);border-radius:12px;padding:12px 14px;font:var(--as-fs,16px)/1.4 var(--sans);resize:none;background:#fff;color:var(--testo);box-shadow:none;display:block}
 #tcag .as-form .btn{min-height:48px;min-width:96px;flex:0 0 auto;white-space:nowrap}
 #tcag .as-nota{margin:0;padding:0 14px 10px;font-size:12px;color:var(--tenue);background:#fff;flex:0 0 auto}
 #tcag .as-lim{margin:0;padding:6px 14px 0;font-size:13px;color:#8f0f1b;background:#fff;flex:0 0 auto}
-#tcag .as-side{display:none;align-self:stretch}
-#tcag .as-side h2{margin:0 0 10px}
-#tcag .as-side .as-sugg-b{margin-bottom:10px}
-#tcag .as-side .btn{width:100%;margin-top:6px}
 #tcag .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (min-width:1100px){#tcag .as-wrap{grid-template-columns:minmax(0,1fr) clamp(300px,calc(var(--tcag-w,100vw) * .22),380px)}
-#tcag .as-side{display:block}
-}
-@media (max-width:1099px){#tcag .as-riga{display:flex}
-}
+#tcag .as-form,
+#tcag .as-ai{max-width:var(--as-col);margin-inline:auto;width:100%}
 #tcag .altro-grid{display:block;column-width:520px;column-gap:20px}
 #tcag .camp-ricerche{margin-top:24px;padding-top:24px;border-top:1px solid var(--bordo)}
 #tcag .camp-ric-t{font:600 20px var(--serif);color:var(--nv);margin:0 0 12px;line-height:1.15}
@@ -1366,8 +1356,6 @@ html.tc-guscio body{margin:0}
 }
 #tcag .ph img.cop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #tcag .ph.nofoto .pill{z-index:1}
-#tcag .as-cmd{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-bottom:1px solid var(--bordo);flex:0 0 auto}
-#tcag .as-cmd .cmd{min-height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
 #tcag .as-conf{background:#fff8e1;border-bottom:1px solid #ecd68a;padding:12px 16px;flex:0 0 auto;color:#4a3a0c;font:500 15px/1.45 var(--sans)}
 #tcag .as-conf p{margin:0 0 10px}
 #tcag .as-conf-b{display:flex;gap:10px;flex-wrap:wrap}
@@ -1378,9 +1366,6 @@ html.tc-guscio body{margin:0}
 #tcag .nt-banner-t{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 var(--sans);color:var(--nv)}
 #tcag .nt-banner-b{display:flex;gap:10px;flex-wrap:wrap}
 #tcag .nt-banner-b .btn{flex:1 1 160px}
-@media (max-width:899px){#tcag .as-cmd{gap:6px;padding:6px 10px;flex-wrap:nowrap}
-#tcag .as-cmd .cmd{flex:1 1 0;min-width:0;padding:2px 6px;font-size:13.5px;line-height:1.15;white-space:normal}
-}
 @media (min-width:900px){#tcag .nt-banner{grid-template-columns:1fr auto;align-items:center}
 #tcag .nt-banner-b .btn{flex:0 0 auto;min-width:150px}
 }
@@ -1392,20 +1377,11 @@ html.tc-guscio body{margin:0}
 #tcag .as-legale{padding:8px 14px 10px;font-size:13px;line-height:1.4;color:#4a4a54;background:#fff;border-top:1px solid var(--bordo);flex:0 0 auto;max-height:34vh;overflow-y:auto}
 #tcag .as-legale p{margin:0}
 #tcag .as-leg-r+.as-leg-r{margin-top:3px}
-#tcag .as-ai{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;padding:0 14px;min-height:44px;font-size:14px;line-height:1.35;color:#4a4a54;background:#fff;border-top:1px solid var(--bordo);flex:0 0 auto}
-#tcag .as-ai-t{padding:4px 0}
-#tcag .as-ai-s{color:var(--tenue)}
-#tcag .as-ai-b{min-height:44px;min-width:44px;padding:0 6px;background:none;border:0;color:var(--nv);font:700 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#tcag .as-ai-b:focus-visible{outline:3px solid var(--oro,#c9a961);outline-offset:-3px;border-radius:6px}
-@media (max-width:340px){#tcag .as-ai{padding:0 8px;gap:0 4px;font-size:13px}
-#tcag .as-ai-b{padding:0 4px;font-size:13px}
+#tcag .as-ai{display:block;padding:2px 12px 8px;min-height:auto;font-size:clamp(11px,3.4vw,13px);line-height:1.35;color:var(--tenue);text-align:center;white-space:nowrap;background:#fff;flex:0 0 auto}
+#tcag .as-ai-t{display:block}
+@media (max-width:340px){#tcag .as-ai{padding:2px 8px 8px}
 }
 #tcag .as-avvisi .as-leg-r{font-size:16px;line-height:1.5;margin:0 0 12px;color:#2a2a33}
-#tcag.as-kb .as-cmd,
-#tcag.as-kb .as-riga{display:none}
-@media (max-width:899px) and (max-height:560px){#tcag .as-cmd,
-#tcag .as-riga{display:none}
-}
 #tcag .as-guida p{margin:0 0 6px;font-size:16px}
 #tcag .as-guida ul{margin:0 0 12px;padding-left:22px;list-style:disc}
 #tcag .as-guida li{margin:0 0 4px;font-size:16px;line-height:1.45}
@@ -1615,8 +1591,11 @@ html.tc-guscio body{margin:0}
 #tcag .dg-mod-med-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 @media (max-width:699px){#tcag .dg-mod-due{grid-template-columns:minmax(0,1fr)}
 }
-#tcag .as-testa{display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:#fff;border-bottom:1px solid var(--bordo);flex:0 0 auto}
-#tcag .as-testa .as-nuova-top{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 14px;font-size:16px;white-space:nowrap}
+#tcag .as-testa{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 8px;background:var(--bianco);border-bottom:1px solid var(--bordo);flex:0 0 auto}
+#tcag .as-nuova-top{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:8px;font:600 15px var(--sans);color:var(--nv);white-space:nowrap}
+#tcag .as-nuova-top:hover{background:var(--avorio)}
+#tcag .as-nuova-top:disabled{color:var(--tenue);cursor:not-allowed}
+#tcag .as-nuova-top .as-ico{flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 #tcag .imp-passi{list-style:decimal;margin:0 0 6px;padding:0 0 0 26px}
 #tcag .imp-passi li{margin:0 0 8px;font-size:16px;line-height:1.5;padding-left:2px}
 #tcag .np-testo{margin:0 0 10px;font-size:16px;line-height:1.5}
@@ -1766,22 +1745,26 @@ html.tc-guscio body{margin:0}
 #tcag.as-full .as-main{position:fixed;inset:0;bottom:var(--as-kb,0px);z-index:1100;height:auto;min-height:0;border-radius:0;border:0;box-shadow:none}
 #tcag.as-full .fab{display:none!important}
 #tcag.chat-open #tcag-as-full{display:none}
-@media (min-width:1100px){#tcag .as-wrap.as-noside{grid-template-columns:minmax(0,1fr)}
-#tcag .as-noside .as-side{display:none}
-}
-@media (max-width:1099px){#tcag #tcag-as-side-on{display:none}
-}
+#tcag.chat-open .tc-scheda{display:none}
 @media (max-width:899px){#tcag .as-form textarea{font-size:max(16px,var(--as-fs,16px))}
 }
-#tcag .as-tbtn{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 12px;font-size:16px;white-space:nowrap;margin-right:8px}
-#tcag .as-fs-w{position:relative;display:inline-flex}
-#tcag .as-fs-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:5;display:flex;flex-direction:column;gap:2px;min-width:140px;max-width:calc(100vw - 24px);padding:6px;background:#fff;border:1px solid var(--bordo);border-radius:10px;box-shadow:0 10px 30px rgba(10,42,94,.22)}
-#tcag .as-fs-o{min-height:44px;padding:0 12px;border-radius:8px;text-align:left;font:600 16px var(--sans);color:var(--nv)}
-#tcag .as-fs-o[aria-pressed="true"]{background:var(--avorio);box-shadow:inset 3px 0 0 var(--oro)}
-#tcag .as-side-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
-#tcag .as-side-h h2{margin:0}
-#tcag .as-side-x{flex:0 0 auto;min-width:44px;min-height:44px;border-radius:8px;font-size:18px;color:var(--tenue)}
-#tcag .as-side-x:hover{background:var(--avorio);color:var(--nv)}
+@media (max-width:899px){#tcag #tcag-as-full{display:none}
+}
+#tcag .as-menu-w{position:relative;display:inline-flex}
+#tcag .as-menu-b{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--nv)}
+#tcag .as-menu-b:hover,
+#tcag .as-menu-b[aria-expanded="true"]{background:var(--avorio)}
+#tcag .as-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:5;display:flex;flex-direction:column;gap:2px;min-width:240px;max-width:calc(100vw - 24px);padding:6px;background:#fff;border:1px solid var(--bordo);border-radius:12px;box-shadow:0 10px 30px rgba(10,42,94,.22)}
+#tcag .as-menu-h{margin:6px 14px 4px;font:600 13px/1.3 var(--sans);color:var(--tenue)}
+#tcag .as-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 8px 6px;padding:2px;border:1px solid var(--bordo);border-radius:8px}
+#tcag .as-seg button{min-height:44px;border-radius:6px;font:600 15px var(--sans);color:var(--nv)}
+#tcag .as-seg button[aria-pressed="true"]{background:var(--nv);color:#fff}
+#tcag .as-menu-o{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:8px;font:500 16px var(--sans);color:var(--testo);text-align:left;white-space:nowrap}
+#tcag .as-menu-o:hover,
+#tcag .as-menu-o:focus-visible{background:var(--avorio)}
+#tcag .as-menu-x{display:flex;flex-direction:column;gap:2px}
+#tcag .as-menu-x:not(:empty){margin-top:4px;padding-top:4px;border-top:1px solid var(--bordo)}
+#tcag .as-menu-rosso{color:#8f0f1b}
 #tcag .st-pagina{display:flex;flex-direction:column;gap:16px;max-width:1800px}
 #tcag .st-avviso{margin:0;padding:12px 14px;border:1px solid #ecd68a;border-radius:10px;background:#fff8e1;color:#6b5314;font-size:16px;line-height:1.5}
 #tcag .st-arg{padding:12px 14px;border:1px solid var(--bordo);border-radius:12px;background:#fff}
@@ -12805,32 +12788,19 @@ function avviaGuardato(x){
   r.addEventListener('pointerdown', function(e){ var t = e.target; if(t && t.closest && t.closest('.as-main')) toccoInizio(); }, true);
   document.addEventListener('click', toccoFine, true);
   document.addEventListener('pointercancel', toccoFine, true);
-  // V6.16.0: chat text size, full screen inside the window, hideable suggestions (only these two preferences stay on the device)
+  // V6.16.0: chat text size and full screen inside the window (the only preferences that stay on the device)
   var AI_FS_KEY = 'tcag-as-size';
-  var AI_SIDE_KEY = 'tcag-as-side';
   function aiMisuraLeggi(){
     try { var m = localStorage.getItem(AI_FS_KEY); return m === 's' || m === 'l' ? m : 'm'; }
     catch(e){ return 'm'; }
   }
-  function aiSuggerimentiLeggi(){
-    try { return localStorage.getItem(AI_SIDE_KEY) !== '0'; }
-    catch(e){ return true; }
-  }
-  // m = 's' (Piccolo) | 'm' (Medio) | 'l' (Grande): the class sits on .as-wrap, so the suggestions in the aside get the size too
+  // m = 's' (Piccolo) | 'm' (Medio) | 'l' (Grande): the class sits on .as-wrap
   function aiMisura(m){
     if(m !== 's' && m !== 'l') m = 'm';
     var w = g('as-wrap');
     if(w) ['s', 'm', 'l'].forEach(function(k){ w.classList.toggle('as-fs-' + k, k === m); });
-    $$('#tcag-as-fs-menu [data-m]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === m)); });
+    $$('#tcag-as-menu [data-m]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === m)); });
     try { localStorage.setItem(AI_FS_KEY, m); }
-    catch(e){ /* no memory on this device: the choice lasts until reload */ }
-  }
-  // vis = false hides the suggestions column (wide screens) and shows the «Suggerimenti» button in the header
-  function aiSuggerimenti(vis){
-    vis = vis !== false;
-    var w = g('as-wrap'); if(w) w.classList.toggle('as-noside', !vis);
-    var on = g('as-side-on'); if(on) on.hidden = vis;
-    try { localStorage.setItem(AI_SIDE_KEY, vis ? '1' : '0'); }
     catch(e){ /* no memory on this device: the choice lasts until reload */ }
   }
   // full screen inside the window: the card covers the page, the page itself is not touched
@@ -12838,16 +12808,21 @@ function avviaGuardato(x){
     on = !!on;
     r.classList.toggle('as-full', on);
     var b = g('as-full');
-    if(b){ b.textContent = on ? 'Riduci' : '⛶ Schermo intero'; b.setAttribute('aria-pressed', String(on)); }
+    if(b){ b.textContent = on ? 'Riduci' : 'Schermo intero'; b.setAttribute('aria-pressed', String(on)); }
     if(AI.segui) scorriFondo();
   }
-  // the Aa menu: opens it (no argument = toggle), closes it with false
-  function aiMenuMisura(open){
-    var m = g('as-fs-menu'), b = g('as-fs');
+  // il menu «⋯» della chat: si apre e si chiude (senza argomento = inverte); il fuoco non si sposta
+  function aiMenu(open){
+    var m = g('as-menu'), b = g('as-menu-b');
     if(!m) return;
     if(open === undefined) open = m.hidden;
     m.hidden = !open;
-    if(b) b.setAttribute('aria-expanded', String(open));
+    if(b) b.setAttribute('aria-expanded', String(!!open));
+  }
+  // una voce del menu è stata scelta: il menu si chiude e il fuoco torna sul pulsante «⋯»
+  function aiMenuChiudi(){
+    aiMenu(false);
+    var b = g('as-menu-b'); if(b && b.focus) b.focus();
   }
   function renderAssistente(){
     var box = g('str-assistente');
@@ -12856,24 +12831,28 @@ function avviaGuardato(x){
       box.setAttribute('data-ok', '1');
       put(box, H`<div class="as-wrap" id="tcag-as-wrap">
         <div class="card as-main" id="tcag-as-main">
-          <div class="as-testa" id="tcag-as-testa"><button class="btn sec as-tbtn" type="button" id="tcag-as-side-on" data-act="ai-side-on" hidden>Suggerimenti</button><span class="as-fs-w"><button class="btn sec as-tbtn" type="button" id="tcag-as-fs" data-act="ai-fs-menu" aria-haspopup="true" aria-expanded="false" aria-controls="tcag-as-fs-menu" aria-label="Misura del testo">Aa</button><div class="as-fs-menu" id="tcag-as-fs-menu" role="group" aria-label="Misura del testo" hidden><button type="button" class="as-fs-o" data-act="ai-fs" data-m="s" aria-pressed="false">Piccolo</button><button type="button" class="as-fs-o" data-act="ai-fs" data-m="m" aria-pressed="false">Medio</button><button type="button" class="as-fs-o" data-act="ai-fs" data-m="l" aria-pressed="false">Grande</button></div></span><button class="btn sec as-tbtn" type="button" id="tcag-as-full" data-act="ai-full" aria-pressed="false">⛶ Schermo intero</button><button class="btn sec as-nuova-top" type="button" id="tcag-as-nuova-top" data-act="ai-nuova"><span aria-hidden="true">✚</span> Nuova chat</button></div>
+          <div class="as-testa" id="tcag-as-testa"><button class="as-nuova-top" type="button" id="tcag-as-nuova-top" data-act="ai-nuova"><svg class="as-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nuova chat</button><span class="as-menu-w"><button class="as-menu-b" type="button" id="tcag-as-menu-b" data-act="ai-menu" aria-haspopup="true" aria-expanded="false" aria-controls="tcag-as-menu" aria-label="Altre azioni"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button><div class="as-menu" id="tcag-as-menu" role="group" aria-label="Altre azioni" hidden>
+            <p class="as-menu-h" id="tcag-as-misura-h">Misura del testo</p>
+            <div class="as-seg" role="group" aria-labelledby="tcag-as-misura-h"><button type="button" data-act="ai-fs" data-m="s" aria-pressed="false">Piccolo</button><button type="button" data-act="ai-fs" data-m="m" aria-pressed="false">Medio</button><button type="button" data-act="ai-fs" data-m="l" aria-pressed="false">Grande</button></div>
+            <button class="as-menu-o" type="button" id="tcag-as-full" data-act="ai-full" aria-pressed="false">Schermo intero</button>
+            <button class="as-menu-o" type="button" id="tcag-as-guida" data-act="ai-guida" aria-haspopup="dialog">Come funziona</button>
+            <button class="as-menu-o" type="button" id="tcag-as-avvisi" data-act="ai-avvisi" aria-haspopup="dialog">Avvisi</button>
+            <div class="as-menu-x" id="tcag-as-menu-x"></div>
+          </div></span></div>
           <div class="as-manut" id="tcag-as-manut" role="alert" hidden></div>
-          <div class="as-cmd" id="tcag-as-cmd" role="group" aria-label="Comandi della chat"></div>
           <div class="as-conf" id="tcag-as-conf" role="alertdialog" aria-label="Conferma" hidden></div>
           <div class="as-logwrap"><div class="as-log" id="tcag-as-log" role="log" aria-live="polite" aria-busy="false"></div>
             <button class="btn pri as-nuovi" type="button" id="tcag-as-nuovi" data-act="ai-nuovi" aria-live="polite" hidden>Nuovi messaggi ↓</button></div>
-          <div class="as-riga" id="tcag-as-riga"></div>
           <p class="as-lim" id="tcag-as-lim" role="alert" hidden></p>
           <div class="as-form">
             <textarea id="tcag-as-q" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Scrivi la tua domanda..." aria-label="La tua domanda a Iride Assistant"></textarea>
             <button class="btn pri" type="button" id="tcag-as-send" data-act="ai-invia">Invia</button>
           </div>
-          <div class="as-ai" id="tcag-as-ai" role="note" aria-label="Avviso su Iride Assistant"><span class="as-ai-t" id="tcag-as-ai-t">🤖 Iride è un'intelligenza artificiale</span><span class="as-ai-s" aria-hidden="true"> · </span><button class="as-ai-b" type="button" id="tcag-as-avvisi" data-act="ai-avvisi" aria-haspopup="dialog">Avvisi</button></div>
+          <div class="as-ai" id="tcag-as-ai" role="note" aria-label="Avviso su Iride Assistant"><span class="as-ai-t" id="tcag-as-ai-t">🤖 Iride è un'intelligenza artificiale</span></div>
           <span class="sr" id="tcag-as-sr" role="status" aria-live="polite"></span>
         </div>
-        <aside class="card as-side"><div class="as-side-h"><h2>Domande suggerite</h2><button class="as-side-x" type="button" data-act="ai-side-off" aria-label="Nascondi le domande suggerite">✕</button></div><div id="tcag-as-sugg"></div></aside>
       </div>`);
-      aiMisura(aiMisuraLeggi()); aiSuggerimenti(aiSuggerimentiLeggi());
+      aiMisura(aiMisuraLeggi());
       var q = g('as-q');
       q.addEventListener('focus', tastieraAi);                                              // V6.8.1: la tastiera conta solo a casella a fuoco
       q.addEventListener('blur', function(){ tastieraAi(); setTimeout(tastieraAi, 400); });
@@ -12962,17 +12941,14 @@ function avviaGuardato(x){
     apriFoglio(H`<h2>${irideGuidaTitolo()}</h2><div class="as-guida" id="tcag-as-guida-t"></div><div class="sheet-btns"><button class="btn pri" type="button" data-act="close-modal">Ho capito</button></div>`);
     var c = g('as-guida-t'); if(c) c.appendChild(renderSicuro(irideGuida()));
   }
-  function bottoniDomande(){
-    var spenta = irideSpenta();
-    return irideDomande().map(function(d, i){ return H`<button class="as-sugg-b" type="button" data-act="ai-domanda" data-i="${i}" ${chatBloccata() || !assistenteUrl() || spenta ? 'disabled' : ''}>${d}</button>`; });
-  }
+  // le voci del menu «⋯» che cambiano con il ruolo e con il cancello: «Cancella cronologia» (col cancello nuovo) e «Gestione» (solo admin)
   function comandiAi(){
-    var bl = chatBloccata() || !assistenteUrl(), guida = H`<button class="btn sec cmd" type="button" id="tcag-as-guida" data-act="ai-guida" aria-haspopup="dialog">${irideGuidaTitolo()}</button>`;
-    // V6.7.2: solo l'admin vede «⚙ Gestione» (porta a Gestione Iride Assistant, scheda Conoscenza; Indietro riporta alla chat). Agenti e segreteria: niente.
-    var gest = U && U.ruolo === 'admin' ? H`<button class="btn sec cmd" type="button" id="tcag-as-gestione" data-act="iride-vai" data-gest="1" data-h="iride/conoscenza" data-da="strumenti/assistente" aria-label="Gestione di Iride Assistant (solo amministratore)" title="Gestione di Iride Assistant">⚙ Gestione</button>` : '';
-    // V6.8.2: «Nuova chat» (col cancello vecchio «Svuota schermo») sta SOLO nella testata (#tcag-as-nuova-top, sempre visibile): nella barra restano gli altri comandi, niente doppioni
-    if(AI.srv === false) return H`${guida}${gest}`;
-    return H`<button class="btn sec cmd" type="button" id="tcag-as-svuota" data-act="ai-svuota" ${bl ? 'disabled' : ''}>Cancella cronologia</button>${guida}${gest}`;
+    var bl = chatBloccata() || !assistenteUrl();
+    // V6.7.2: solo l'admin vede «Gestione» (porta a Gestione Iride Assistant, scheda Conoscenza; Indietro riporta alla chat). Agenti e segreteria: niente.
+    var gest = U && U.ruolo === 'admin' ? H`<button class="as-menu-o" type="button" id="tcag-as-gestione" data-act="iride-vai" data-gest="1" data-h="iride/conoscenza" data-da="strumenti/assistente" aria-label="Gestione di Iride Assistant (solo amministratore)">Gestione</button>` : '';
+    // V6.8.2: «Nuova chat» (col cancello vecchio «Svuota schermo») sta SOLO nella barra: qui niente doppioni
+    if(AI.srv === false) return H`${gest}`;
+    return H`<button class="as-menu-o as-menu-rosso" type="button" id="tcag-as-svuota" data-act="ai-svuota" ${bl ? 'disabled' : ''}>Cancella cronologia</button>${gest}`;
   }
   function confermaAi(){
     var c = g('as-conf'); if(!c) return;
@@ -12994,7 +12970,8 @@ function avviaGuardato(x){
     disegnaRigaAi(); if(AI.avvisiAperti) disegnaLegale();
     g('as-log').setAttribute('aria-busy', String(oc || AI.remoto));
     if(!indirizzo) limAi('Iride Assistant non è configurata.');
-    put(g('as-cmd'), comandiAi());
+    put(g('as-menu-x'), comandiAi());
+    var gd = g('as-guida'); if(gd && gd.textContent !== irideGuidaTitolo()) gd.textContent = irideGuidaTitolo();
     var nt = g('as-nuova-top');
     if(nt){                                                      // V6.8.2: «✚ Nuova chat» e' sempre in testa ed e' l'UNICO pulsante per ripartire da zero (la barra dei comandi non ha piu' «Nuova conversazione»)
       var vecchio = AI.srv === false;                            // cancello vecchio: il pulsante in testa diventa «✚ Svuota schermo» (solo lo schermo, senza conferma, come da sempre) e lo dice
@@ -13003,8 +12980,6 @@ function avviaGuardato(x){
       if(nt.lastChild) nt.lastChild.textContent = vecchio ? ' Svuota schermo' : ' Nuova chat';
     }
     confermaAi();
-    put(g('as-sugg'), bottoniDomande());
-    put(g('as-riga'), AI.msgs.length ? bottoniDomande() : '');
   }
   /* ---------- AUTO-SCORRIMENTO (V6.7, richiesta d) ----------
      Prima (V6.6) si scorreva da soli solo se, al momento del disegno, la chat era a meno di 40 px dal fondo: bastava aprirla mentre era nascosta
@@ -13067,10 +13042,11 @@ function avviaGuardato(x){
     }
   }
   // Copia e Riprova stanno sotto la risposta (riga a parte, fuori dal fumetto). Riprova solo sotto l'ULTIMA risposta, e mai con la chat bloccata.
+  // Copia e Riprova sono icone da 44 px con aria-label (il testo dice a chi usa lo schermo cosa fanno)
   function bottoneAz(testo, act, i){
-    var b = mdEl('button'); b.type = 'button'; b.className = 'btn sec sm az-b'; b.setAttribute('data-act', act); b.setAttribute('data-i', String(i)); b.textContent = testo;
-    if(act === 'ai-riprova' && chatBloccata()) b.disabled = true;
-    return b;
+    var d = mdEl('div');
+    put(d, H`<button class="az-b" type="button" data-act="${act}" data-i="${String(i)}" aria-label="${testo}" title="${testo}" ${act === 'ai-riprova' && chatBloccata() ? 'disabled' : ''}>${ic(act === 'ai-copia' ? 'copy' : 'refresh', 18)}</button>`);
+    return d.firstChild;
   }
   function azioniRisposta(m, i){
     if(m.r !== 'a' || m.s === 'attesa' || m.s === 'scrittura') return null;
@@ -13109,8 +13085,6 @@ function avviaGuardato(x){
       var v = mdEl('div'), be = irideBenvenuto(); v.className = 'as-vuoto';
       var h = mdEl('h2'); h.textContent = be.titolo; v.appendChild(h);
       var p = mdEl('p'); p.textContent = be.testo; v.appendChild(p);
-      var dom = mdEl('div'); dom.style.display = 'grid'; dom.style.gap = '10px';
-      put(dom, bottoniDomande()); v.appendChild(dom);
       log.appendChild(v);
     } else {
       /* V6.7.1: con la chat lunga (fino a 300 messaggi) il browser rifaceva il layout di TUTTE le bolle a ogni apertura e a ogni invio (misurato, telefono con CPU x4:
@@ -21691,6 +21665,7 @@ function altroGuida(){
       <section class="card dg-card" aria-labelledby="tcag-dg-dom-h">
         <h2 id="tcag-dg-dom-h">Domande suggerite</h2>
         <p class="mut">Al massimo 8, una per riga. L’agente le tocca per farle a Iride.</p>
+        <p class="mut">Le domande suggerite non si vedono più nella chat.</p>
         <div class="dg-doms">${B.domande.map(function(d, i){
           var k = d.trim().toLowerCase(), dop = !!k && visti[k]; visti[k] = true;
           return H`<div class="dg-dom"><label class="sr" for="tcag-dg-dom-${i}">Domanda ${i + 1}</label><input id="tcag-dg-dom-${i}" maxlength="120" autocomplete="off" value="${d}" ${!k || dop ? raw('aria-invalid="true"') : ''}>
@@ -28432,6 +28407,7 @@ function renderSeoAdmin(b){
   }
   function onClick(e){
     var el = e.target.closest('[data-act]');
+    if(!(el && el.getAttribute('data-act') === 'ai-menu') && !e.target.closest('#tcag-as-menu')) aiMenu(false);      // il menu «⋯» della chat si chiude con un clic fuori
     if(!el){ if(openPopId && !e.target.closest('.pop')) closePops(); return; }
     var a = el.getAttribute('data-act'), id = el.getAttribute('data-id');
     if(el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
@@ -28485,19 +28461,17 @@ function renderSeoAdmin(b){
       case 'maximizer-segna': closeModals(); impostaStato(id, 'maximizer'); break;
       case 'ai-invia': inviaDalForm(); break;
       case 'ai-domanda': inviaDomanda(irideDomande()[+el.getAttribute('data-i')]); break;
-      case 'ai-guida': apriGuidaIride(); break;
-      case 'ai-avvisi': apriAvvisiIride(); break;                                   // V6.7.2: «Avvisi» nella riga in fondo alla chat
+      case 'ai-menu': aiMenu(); break;
+      case 'ai-guida': aiMenu(false); apriGuidaIride(); break;
+      case 'ai-avvisi': aiMenu(false); apriAvvisiIride(); break;                                   // V6.7.2: «Avvisi» nella riga in fondo alla chat
       case 'iride-vai':                                                              // V6.7.2: link a Gestione Iride Assistant da Impostazioni, Amministrazione e chat (solo admin; la rotta lo controlla comunque)
-        if(U && U.ruolo === 'admin'){ closePops(); GD.da = el.getAttribute('data-da') || ''; go(el.getAttribute('data-h')); }
+        if(U && U.ruolo === 'admin'){ closePops(); aiMenu(false); GD.da = el.getAttribute('data-da') || ''; go(el.getAttribute('data-h')); }
         break;
       case 'ai-nuovi': seguiOra(); break;                                          // V6.7: «Nuovi messaggi ↓»                                    // V6.7: «Come funziona»
-      case 'ai-svuota': chiediComandoChat('cancella'); break;                      // V6.6: Cancella cronologia (con conferma); col cancello vecchio svuota solo lo schermo
+      case 'ai-svuota': aiMenu(false); chiediComandoChat('cancella'); break;                      // V6.6: Cancella cronologia (con conferma); col cancello vecchio svuota solo lo schermo
       case 'ai-nuova': chiediComandoChat('nuova'); break;
-      case 'ai-fs-menu': aiMenuMisura(); break;                                       // V6.16.0
-      case 'ai-fs': aiMisura(el.getAttribute('data-m')); aiMenuMisura(false); break;   // V6.16.0
-      case 'ai-full': aiSchermoIntero(!r.classList.contains('as-full')); break;       // V6.16.0
-      case 'ai-side-off': aiSuggerimenti(false); break;                               // V6.16.0
-      case 'ai-side-on': aiSuggerimenti(true); break;                                 // V6.16.0
+      case 'ai-fs': aiMisura(el.getAttribute('data-m')); aiMenuChiudi(); break;
+      case 'ai-full': aiMenuChiudi(); aiSchermoIntero(!r.classList.contains('as-full')); break;
       case 'ai-conferma': comandoChat(el.getAttribute('data-k') === 'nuova' ? 'nuova' : 'cancella'); break;
       case 'ai-annulla': AI.conferma = ''; aggiornaFormAi(); break;
       case 'ai-copia': copiaRispostaChat(+el.getAttribute('data-i')); break;
@@ -28639,8 +28613,8 @@ function renderSeoAdmin(b){
     if(brEdTasto(e)) return;
     if(vtEdTasto(e)) return;
     if(e.key === 'Escape'){
-      var fsm = g('as-fs-menu');
-      if(fsm && !fsm.hidden && !openPopId && !$$('.modal-bg').some(function(m){ return !m.hidden; })){ aiMenuMisura(false); var fsb = g('as-fs'); if(fsb && fsb.focus) fsb.focus(); return; }   // V6.16.0
+      var fsm = g('as-menu');
+      if(fsm && !fsm.hidden && !openPopId && !$$('.modal-bg').some(function(m){ return !m.hidden; })){ aiMenuChiudi(); return; }   // V6.16.0
       if(r.classList.contains('as-full') && !openPopId && !$$('.modal-bg').some(function(m){ return !m.hidden; })){ aiSchermoIntero(false); return; }   // V6.16.0
       if(PRE.aperto && !openPopId && !$$('.modal-bg').some(function(m){ return !m.hidden; })){ preChiudi(); return; }       // V6.8
       if(openPopId){ var an = popAnchor; closePops(); if(an && an.focus) an.focus(); return; }
