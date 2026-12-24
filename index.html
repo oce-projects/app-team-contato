@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 7e54fb6a)
+  Guscio app Team Contato - V1.5.0 (build d96a2ad3)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.131.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '7e54fb6a', blocco: 'V6.131.0' };
+window.TC_APP = { versione: '1.5.0', build: 'd96a2ad3', blocco: 'V6.131.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -8314,7 +8314,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var STR_TITOLI = { '':'Strumenti AI', precompila:'Precompila con AI', render:'Render rustici', assistente:'Iride Assistant', bp:'Business plan', studio:'Study Assistant' };
   var MK_SUB = ['brochure', 'vetrine', 'campagne'];
   var MK_TITOLI = { '':'Marketing', brochure:'Brochure', vetrine:'Vetrine', campagne:'Campagne' };
-  var RE_ID = /^(RC|OM|CG|VA|TE)-\d{4,6}$/;
+  // same rule as piattaforma/app/piattaforma/agenti/richieste_base.py (RE_ID)
+  var RE_ID = /^(?:(?:RC|OM|CG|VA|TE|MC)-\d{4,6}|W\d{9})$/;
   function buildNav(){
     put(g('mainnav'), NAV.map(function(n){
       return H`<button class="nv-item" type="button" data-act="go" data-h="${n[0]}" data-s="${n[0]}" title="${n[1]}" aria-label="${n[1]}">${ic(n[2], 16)}<span class="lbl">${n[1]}</span>${n[0] === 'richieste' ? raw('<span class="bdg" data-b="rq" hidden></span>') : ''}</button>`;
@@ -12212,7 +12213,7 @@ function avviaGuardato(x){
      scritte a mano nel foglio "Notifiche Portale". */
   var NT_ICONE = { richiesta:'inbox', sollecito:'bell', promemoria:'bell', appuntamento:'calendar', assegnata:'user', daAssegnare:'user', questionario:'chat', documento:'file', novita:'sparkles' };
   var RE_LINK_HASH = /^(oggi|richieste|immobili|documenti|strumenti|altro|admin)(\/[A-Za-z0-9_-]{1,40}){0,1}$/;
-  var RE_ID_RICH = /^richieste\/((?:RC|OM|CG|VA|TE)-\d{4,6})$/;
+  var RE_ID_RICH = /^richieste\/((?:RC|OM|CG|VA|TE|MC)-\d{4,6}|W\d{9})$/;
   var F_GIORNO = fmtDT({ day:'numeric', month:'long' });
   var notifAperta = function(){ return openPopId === 'pop-notif'; };
 
@@ -20950,6 +20951,8 @@ function altroGuida(){
     // codice fiscale (anche con omocodia) e codici richiesta/immobile (RC-0001, MR-0003, anche piu' lunghi): collegano a un cliente
     s = s.replace(/\b[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]\b/gi, '[cf]');
     s = s.replace(/\b[A-Z]{2,3}-\d{4,}\b/g, '[id]');
+    // request codes of the native forms (W + 9 digits), masked like RC/MC/OM/CG/VA/TE
+    s = s.replace(/\bW\d{9}\b/g, '[id]');
     // telefoni e numeri lunghi: 7 cifre o piu' (anche con spazi, punti, trattini, parentesi, + iniziale)
     s = s.replace(/(?:\+|00)?\d[\d ()./-]{5,}\d/g, function(m){ return m.replace(/\D/g, '').length >= 7 ? '[tel]' : m; });
     // testo tra virgolette: resta solo un nome di campo (identificatore, al massimo 24 caratteri) dopo le parole della lista.
