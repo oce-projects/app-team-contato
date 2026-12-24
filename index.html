@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 8c5dc01b)
+  Guscio app Team Contato - V1.5.0 (build 3911eb84)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.127.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.128.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '8c5dc01b', blocco: 'V6.127.0' };
+window.TC_APP = { versione: '1.5.0', build: '3911eb84', blocco: 'V6.128.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7229,8 +7229,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.127.0';
+  var VERSIONE = 'V6.128.0';
 
+  // V6.128.0: on agenti.teamcontatoremax.com the page talks to the VPS on the same address (actions on /agenti/azione, AI on /ai/*); elsewhere no change.
   // V6.127.0: site visits on the listing cards and a 30-day sheet; Administration > Statistics > Site visits (admin); request sheet box «Cosa ha guardato» only with the analytics consent.
   // V6.126.0: Settings > Notifications: «Prova notifiche» shows every step (permission, subscription, sent, shown) and, on Android, what to check on the phone; Salute VPS: devices by type with the last successful send and a warning when new requests produce no notifications for 24 hours. Needs the platform /ai/push/* routes.
   // V6.125.0: Listings use VPS cover photos and titles with Mine/Whole team for everyone; Documents get an Open Nextcloud button and an empty-folder message; Administration opens Permissions, Email texts, Privacy, Log and Scheduled jobs, adds the MAXimizer code field, fixes Gestim outcomes and repeated titles; MyClass requests.
@@ -7258,8 +7259,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // V6.103.0: Documenti: «Salva sulla VPS» nel compilatore PDF e in Precompila con AI, con il campo «Nome del documento» (proposto: modulo e data) e conferma; voce «I miei documenti compilati» con nome, data, «Si cancella il», «Apri», «Stampa» e «Togli» (con conferma); ogni documento si cancella da solo dopo 60 giorni. L'admin vede solo quanti documenti e quanto spazio ha ogni agente. Richiede la piattaforma 0.80.0 con ACCESSI_NATIVI=1 e COMPILATI_ATTIVO=1 (azioni compilati-*); senza, il pulsante non c'è.
 
   // V6.89.0: sull'indirizzo di prova (agenti.prova) le azioni passano dalla piattaforma e l'AI dal tunnel, sullo stesso indirizzo; altrove nessun cambio
+  // V6.128.0: "served by the platform" (the name stays). Exact match of the two hosts listed inside the function, no suffix match
   function suIndirizzoProva(host){
-    return host === 'agenti.prova.teamcontatoremax.com';
+    return ['agenti.teamcontatoremax.com', 'agenti.prova.teamcontatoremax.com'].indexOf(host) >= 0;
   }
   function endpointPortale(host, origin, meta, base){
     if(suIndirizzoProva(host)) return origin + '/agenti/azione';
