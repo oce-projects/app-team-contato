@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build beca0eaf)
+  Guscio app Team Contato - V1.5.0 (build 0091c7e1)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.133.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'beca0eaf', blocco: 'V6.133.0' };
+window.TC_APP = { versione: '1.5.0', build: '0091c7e1', blocco: 'V6.133.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -409,7 +409,7 @@ html.tc-guscio body{margin:0}
   --rosso:#dc1c2e; --verde:#2e7d5c;
   --avorio:#faf9f6; --bianco:#fff;
   --bordo:#e3e0d8; --as-bordo-campo:#85858f; --testo:#22222a; --tenue:#6b6b75;
-  --barra-h:56px; --barra-bassa-h:60px;
+  --barra-h:56px; --barra-bassa-h:60px; --barra-az-h:52px; --wa-testo:#075e54; --avviso:#e8590c; --esito-blu:#2a6fc9;
   --raggio:10px; --ombra:0 1px 2px rgba(10,42,94,.06),0 4px 12px rgba(10,42,94,.06);
   --serif:var(--tc-serif,'Playfair Display',Georgia,serif);
   --sans:var(--tc-sans,'Inter',-apple-system,'Segoe UI',Roboto,sans-serif);
@@ -1301,20 +1301,23 @@ html.tc-guscio body{margin:0}
 #tcag .only-phone-flex{display:flex}
 #tcag .sc-nome{font-size:22px}
 #tcag .sc-btns .btn{white-space:normal;padding:0 8px;font-size:16px}
-#tcag.detail-open .wrap{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+#tcag.detail-open .wrap{padding-bottom:calc(var(--barra-az-h) + env(safe-area-inset-bottom) + 24px)}
 #tcag.detail-open .bottom{display:none}
 #tcag.detail-open .sec-head,
 #tcag.detail-open .toolbar,
 #tcag.detail-open #tcag-rq-imm-chip{display:none}
 #tcag.detail-open .fab{display:none!important}
 #tcag #tcag-toast{bottom:calc(var(--barra-bassa-h) + env(safe-area-inset-bottom) + 12px)}
-#tcag.detail-open #tcag-toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+#tcag.detail-open #tcag-toast{bottom:calc(var(--barra-az-h) + env(safe-area-inset-bottom) + 12px)}
+#tcag.detail-open .sc-barra{position:fixed;left:0;right:0;bottom:0;z-index:1001;max-width:none;margin:0;height:calc(var(--barra-az-h) + env(safe-area-inset-bottom));padding:0 calc(12px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(12px + env(safe-area-inset-left));background:var(--bianco);border-top:1px solid var(--bordo);box-shadow:none;align-items:center}
+#tcag .sc-b{font-size:14px}
+#tcag .sc-segna{width:100%}
 #tcag .det-t{font-size:22px}
 #tcag .doc-grid{grid-template-columns:minmax(0,1fr)}
 #tcag .doc-tree{display:none}
 #tcag .comp-bar{top:52px}
 #tcag .comp-bar .btn.dl-main{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1000;box-shadow:0 6px 18px rgba(10,42,94,.35)}
-#tcag.detail-open .comp-bar .btn.dl-main{bottom:calc(10px + env(safe-area-inset-bottom))}
+#tcag.detail-open .comp-bar .btn.dl-main{bottom:calc(var(--barra-az-h) + env(safe-area-inset-bottom) + 10px)}
 #tcag .im-grid{grid-template-columns:minmax(0,1fr)}
 #tcag .im-f .btn{min-height:48px}
 #tcag .acc-link{display:block}
@@ -1343,6 +1346,11 @@ html.tc-guscio body{margin:0}
 #tcag .imp-card .fld input{min-height:48px}
 #tcag .imp-salva{max-width:none;position:static;bottom:auto;box-shadow:none;background:none;border:0;padding:0}
 #tcag .imp-salva.attivo{position:sticky;bottom:calc(var(--barra-bassa-h) + env(safe-area-inset-bottom) + 8px);padding:10px;border-radius:12px;background:rgba(250,249,246,.96);border:1px solid var(--bordo);box-shadow:var(--ombra)}
+}
+@media (max-width:419px){#tcag.detail-open .sc-barra{grid-template-columns:auto auto auto;gap:6px}
+#tcag.detail-open .sc-b{gap:4px;padding:0 4px}
+#tcag.detail-open .sc-b .i{width:18px;height:18px}
+#tcag.detail-open .sc-pallino{top:2px;right:2px}
 }
 @media (min-width:900px){#tcag details.acc>summary{pointer-events:none}
 #tcag details.acc>summary .chev{display:none}
@@ -7241,6 +7249,54 @@ html.tc-guscio body{margin:0}
 #tcag .gad-btn{min-height:44px;white-space:normal}
 #tcag .gad-btn:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 #tcag .gad-errore{color:var(--rosso);font-weight:600}
+#tcag .sc-barra{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:8px;margin:0 0 20px;align-items:center}
+#tcag .sc-b{position:relative;height:44px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border-radius:var(--raggio);border:1px solid var(--bordo);background:var(--bianco);color:var(--nv);font:600 15px var(--sans);white-space:nowrap;cursor:pointer}
+#tcag .sc-b:hover{border-color:var(--nv)}
+#tcag .sc-b:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .sc-b .i{width:20px;height:20px;stroke-width:2}
+#tcag .sc-b-chiama{background:var(--nv);border-color:var(--nv);color:var(--bianco)}
+#tcag .sc-b-chiama:hover{background:var(--nv2)}
+#tcag .sc-b-wa{border:1.5px solid var(--wa-testo);color:var(--wa-testo)}
+#tcag .sc-b[disabled]{opacity:.45;cursor:not-allowed}
+#tcag .sc-pallino{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--avviso);border:2px solid var(--bianco)}
+#tcag .sc-sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tcag .sc-esito-att{font:600 16px/1.4 var(--sans);color:var(--testo);margin:0 0 10px}
+#tcag .sc-esito-att b{font-weight:600}
+#tcag .sc-segna{min-height:48px}
+#tcag .esito-testa{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start;margin:0 0 12px}
+#tcag .esito-testa h2,
+#tcag .esito-passo-t{font:600 22px/1.2 var(--serif);color:var(--nv);margin:0}
+#tcag .esito-rif{font-size:14px;color:var(--tenue);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcag .esito-x{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--raggio);color:var(--nv)}
+#tcag .esito-x:hover{background:var(--avorio)}
+#tcag .esito-x:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .esito-righe{display:grid;gap:8px}
+#tcag .esito-riga{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;align-items:center;min-height:64px;padding:10px 12px;border:1px solid var(--bordo);border-radius:12px;background:var(--bianco);color:var(--testo);text-align:left;transition:border-color 150ms}
+#tcag .esito-riga:hover,
+#tcag .esito-riga:focus-visible{border-color:var(--nv)}
+#tcag .esito-riga:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .esito-riga>.i{width:20px;height:20px;color:var(--tenue)}
+#tcag .esito-testo{display:grid;min-width:0}
+#tcag .esito-testo b{font:600 17px/1.3 var(--sans);color:var(--testo)}
+#tcag .esito-testo small{font:400 14px/1.4 var(--sans);color:var(--tenue)}
+#tcag .esito-ico{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--bianco)}
+#tcag .esito-ico .i{width:22px;height:22px;stroke-width:2}
+#tcag .esito-ico-verde{background:var(--verde)}
+#tcag .esito-ico-blu{background:var(--esito-blu)}
+#tcag .esito-ico-rosso{background:var(--rosso)}
+#tcag .esito-decido{width:100%;margin-top:12px;color:var(--nv);border:0;background:none}
+#tcag .esito-date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#tcag .esito-data{min-height:48px;height:auto;display:grid;justify-items:start;text-align:left;padding:8px 12px;white-space:normal}
+#tcag .esito-data b{font:600 15px/1.3 var(--sans)}
+#tcag .esito-data small{font:400 13px/1.3 var(--sans);color:var(--tenue)}
+#tcag .esito-data.on{border:2px solid var(--nv);padding:7px 11px}
+#tcag .esito-tutta{grid-column:1/-1}
+#tcag .esito-altra{grid-column:1/-1;display:grid}
+#tcag .esito-altra input{min-height:48px}
+#tcag .esito-cont{font-size:13px;color:var(--tenue);margin:4px 0 12px;text-align:right}
+#tcag .esito-salva{width:100%;min-height:52px;margin-top:8px}
+#tcag .esito-senzadata{display:flex;width:100%;margin:8px auto 0;min-height:44px;color:var(--nv);font-size:14px;justify-content:center;border:0;background:none}
+#tcag .esito-altri{width:100%;margin-top:12px;color:var(--nv);border:0;background:none}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -8805,6 +8861,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
       apriLink('mailto:' + x.email, true);
     }
     registraContatto(x, tipo);
+    if(tipo !== 'email') aspettaRitorno(x.id);                       // T-MY1MKXTB: la domanda «com'è andata?» al ritorno
   }
   function menuStato(id, anchor){
     var x = trova(id); if(!x) return;
@@ -11924,11 +11981,23 @@ function cmpTogli(id){
      SCHEDA RICHIESTA (come MyClass)  —  CONTRATTO-V6.1 par. 8.3, 8.5, 8.6, 6 + CONTRATTO-V6.2 par. 8.2-8.4
      =========================================================
      Intestazione "<ID> | Scheda richiesta", poi: INFO CONTATTO, INFO RICHIESTA,
-     STATO RICHIESTA, PROMEMORIA (Rimanda), SELEZIONA UN ESITO (4 pulsanti grandi,
-     il secondo e' "Chiudi richiesta" con motivo), AZIONI (questionario, WhatsApp,
+     STATO RICHIESTA, PROMEMORIA (Rimanda), ESITO (barra fissa Chiama/WhatsApp/Esito e
+     foglio «Com'è andata?»), AZIONI (questionario, WhatsApp,
      MAXimizer, email), NOTE DEL CLIENTE (diario), questionario, storia.
      Tutti i valori scritti qui dentro passano da H`` (testo, mai HTML). */
   var ESITI = [['appuntamento', 'Appuntamento fissato'], ['chiudi', 'Chiudi richiesta'], ['inAttesa', 'In attesa'], ['nonRisponde', 'Cliente non risponde']];
+  // icone a linee del foglio «Com'è andata?» (stesso stile: classe i, stroke 2, currentColor)
+  function esitoSvg(p, n){ return '<svg class="i" viewBox="0 0 24 24" width="' + n + '" height="' + n + '" aria-hidden="true">' + p + '</svg>'; }
+  var ESITO_ICO_X = esitoSvg('<path d="M6 6l12 12M18 6L6 18"/>', 20);
+  var ESITO_ICO_FRECCIA = esitoSvg('<path d="M9 6l6 6-6 6"/>', 20);
+  var ESITO_ICO_INDIETRO = esitoSvg('<path d="M15 6l-6 6 6 6"/>', 20);
+  var ESITO_ICO_BANDIERA = esitoSvg('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>', 20);
+  var ESITO_RIGHE = [
+    ['appuntamento', 'Appuntamento fissato', 'verde', esitoSvg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', 22), 'Scegli giorno e ora'],
+    ['inAttesa', 'In attesa', 'blu', esitoSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 22), 'Deve pensarci: fissi quando risentirlo'],
+    ['nonRisponde', 'Non risponde', 'rosso', esitoSvg('<path d="M3 3l18 18"/><path d="M6.5 3.5h3l2 4.5-2.2 1.6a11 11 0 0 0 5.1 5.1l1.6-2.2 4.5 2v3A2 2 0 0 1 16.5 20 17 17 0 0 1 4 7.5 2 2 0 0 1 6.5 3.5z"/>', 22), 'Poi fissi quando richiamarlo'],
+    ['nonAdatto', 'Non adatto', 'rosso', esitoSvg('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', 22), 'Immobile o cliente']
+  ];
   var F_APP = fmtDT({ weekday:'short', day:'numeric', month:'short' });
   var PREZZO_ET = { giusto:'giusto', alto:'alto', basso:'basso' };
   var PROSEGUE_ET = { proposta:'fare una proposta', secondaVisita:'seconda visita', nonInteressato:'non interessato' };
@@ -11990,16 +12059,16 @@ function cmpTogli(id){
         <textarea id="tcag-r-notaesito" maxlength="300" placeholder="Es. vuole rivedere la cucina">${x.notaEsito || ''}</textarea>
         <button class="btn sec" type="button" data-act="save-nota-esito" data-id="${x.id}">Salva nota esito</button>
       </div></div>`;
-    var esiti = H`<div class="sc-sec"><div class="sec-h">Seleziona un esito</div><div class="esiti">${ESITI.map(function(e){
-      return H`<button class="btn esito ${cur === e[0] ? 'on' : ''}" type="button" data-act="esito" data-k="${e[0]}" data-id="${x.id}" aria-pressed="${String(cur === e[0])}">${e[1]}</button>`;
-    })}</div></div>`;
+    var esiti = H`<div class="sc-sec"><div class="sec-h">Esito</div>
+      <p class="sc-esito-att"><b>${esitoTesto(x)}</b></p>
+      <button class="btn sec sc-segna" type="button" data-act="esito-foglio" data-id="${x.id}">Segna l'esito</button></div>`;
     var azioni = H`<div class="sc-sec"><div class="sec-h">Azioni</div><div class="azioni">
       <button class="btn azione" type="button" data-act="questionario" data-id="${x.id}">${ic('chat', 20)}Invia questionario post-visita</button>
       <button class="btn azione az-wa" type="button" data-act="wa-sheet" data-id="${x.id}" ${x.wa ? '' : 'disabled'}>${ic('chat', 20)}Invia WhatsApp</button>
       <button class="btn azione az-max" type="button" data-act="maximizer" data-id="${x.id}">${ic('ext', 20)}Invia a MAXimizer</button>
       <button class="btn azione" type="button" data-act="mail" data-id="${x.id}" ${x.email ? '' : 'disabled'}>${ic('mail', 20)}Email</button></div></div>`;
     var storia = H`<div class="sc-sec"><div class="sec-h">Storia</div><ul class="hist" id="tcag-storia">${storiaLi(x)}</ul></div>`;
-    return H`<div class="det-head"><h2 class="det-t">${x.id} | Scheda richiesta</h2></div>${bannerScheda(x)}
+    return H`${barraAzioni(x)}<div class="det-head"><h2 class="det-t">${x.id} | Scheda richiesta</h2></div>${bannerScheda(x)}
       <div class="sc-body"><div class="sc-l">${contatto}${richiesta}${stato}${promemoriaHTML(x)}</div>
         <div class="sc-r">${esiti}${azioni}${TRACCIA ? H`<details class="trace"><summary>Traccia telefonata</summary><ol>${raw(TRACCIA)}</ol></details>` : ''}${noteSezHTML(x)}${sezQuestionari(x)}${guardatoSezHTML(x)}${storia}</div></div>`;
   }
@@ -12013,6 +12082,156 @@ function cmpTogli(id){
     var u = g('storia'), x = trova(id);
     if(u && x && S.sec === 'richieste' && S.sub === id) put(u, storiaLi(x));
   }
+
+  /* --- ESITO (T-MY1MKXTB): barra fissa sul telefono, foglio «Com'è andata?», domanda dopo Chiama o WhatsApp --- */
+  var ESITO_PAROLE = { appuntamento:'Appuntamento fissato', inCorso:'In attesa', daRichiamare:'Cliente non risponde', chiusa:'Chiusa', maximizer:'Passato a MAXimizer' };
+  var attesaRitorno = null, RITORNO_MIN_MS = 3000, RITORNO_MAX_MS = 30 * 60 * 1000;   // dopo Chiama o WhatsApp: la domanda torna una sola volta
+  // c'e' un esito dopo l'ultimo contatto (o nessun contatto: basta un esito)
+  function esitoDopoContatto(x){
+    var ult = x.ultimoContatto ? Date.parse(x.ultimoContatto) : 0;
+    return (x.storia || []).some(function(e){ return e.tipo === 'esito' && Date.parse(e.quando) >= ult; });
+  }
+  // il pallino dice «da segnare»: nuova, oppure contattata senza un esito dopo l'ultimo contatto
+  function daSegnare(x){
+    if(x.stato === 'chiusa' || x.stato === 'maximizer') return false;
+    return x.stato === 'nuova' || (!!x.ultimoContatto && !esitoDopoContatto(x));
+  }
+  // la riga «a parole» della scheda: esito, data
+  function esitoTesto(x){
+    if(!esitoDopoContatto(x)) return 'Nessun esito dopo l’ultimo contatto';
+    var ult = (x.storia || []).filter(function(e){ return e.tipo === 'esito'; }).slice(-1)[0];
+    var parole = ESITO_PAROLE[x.stato] || 'Esito';
+    if(x.risentire && (x.stato === 'inCorso' || x.stato === 'daRichiamare')) return parole + ', da risentire ' + fmtApp(x.risentire);
+    if(x.stato === 'appuntamento' && x.appuntamento) return parole + ', ' + fmtApp(x.appuntamento);
+    return ult && fmtApp(ult.quando) ? parole + ', ' + fmtApp(ult.quando) : parole;
+  }
+  // barra Chiama / WhatsApp / Esito: fissa sul telefono (classe detail-open), in cima alla scheda sul computer
+  function barraAzioni(x){
+    var senzaTel = !x.telefono, senzaWa = !x.wa, da = daSegnare(x);
+    return H`<div class="sc-barra">
+      <button class="sc-b sc-b-chiama" type="button" data-act="call" data-id="${x.id}" ${senzaTel ? 'disabled' : ''}>${ic('phone', 20)}Chiama</button>
+      <button class="sc-b sc-b-wa" type="button" data-act="wa" data-id="${x.id}" ${senzaWa ? 'disabled' : ''}>${ic('chat', 20)}WhatsApp</button>
+      <button class="sc-b sc-b-esito" type="button" data-act="esito-foglio" data-id="${x.id}">${raw(ESITO_ICO_BANDIERA)}Esito${da ? H`<span class="sc-pallino" aria-hidden="true"></span><span class="sc-sr">, da segnare</span>` : ''}</button>
+    </div>`;
+  }
+  // primo passo: quattro righe grandi e «Decido dopo»
+  function esitoPrimoHTML(x){
+    var im = x.immobile, rif = im && im.codice ? 'Rif. ' + im.codice + (im.titolo ? ' · ' + im.titolo : '') : '';
+    return H`<div class="esito-testa"><div><h2>Com'è andata con ${x.nome || 'il cliente'}?</h2>${rif ? H`<p class="esito-rif">${rif}</p>` : ''}</div><button class="esito-x" type="button" data-act="close-modal" aria-label="Chiudi">${raw(ESITO_ICO_X)}</button></div>
+      <div class="esito-righe">${ESITO_RIGHE.map(function(r){
+        return H`<button class="esito-riga" type="button" data-es="scelta" data-k="${r[0]}" data-id="${x.id}"><span class="esito-ico esito-ico-${r[2]}" aria-hidden="true">${raw(r[3])}</span><span class="esito-testo"><b>${r[1]}</b><small>${r[4]}</small></span>${raw(ESITO_ICO_FRECCIA)}</button>`;
+      })}</div>
+      <button class="btn esito-decido" type="button" data-act="close-modal">Decido dopo</button>`;
+  }
+  // secondo passo per «In attesa» e «Non risponde»: date rapide, «Scegli giorno e ora», nota, Salva
+  function esitoTempoHTML(x, k){
+    var q = [[1, 'Domani'], [3, 'Tra 3 giorni'], [7, 'Tra una settimana'], [14, 'Tra 2 settimane']];
+    return H`<div class="esito-testa"><div><h2>${k === 'inAttesa' ? 'In attesa' : 'Cliente non risponde'}</h2></div><button class="esito-x" type="button" data-es="indietro" data-id="${x.id}" aria-label="Indietro">${raw(ESITO_ICO_INDIETRO)}</button></div>
+      <div class="esito-date">${q.map(function(d){
+        var iso = esitoGiorno(d[0]).toISOString();
+        return H`<button class="btn sec esito-data" type="button" data-es="data" data-iso="${iso}" aria-pressed="false"><b>${d[1]}</b><small>${fmtApp(iso)}</small></button>`;
+      })}<button class="btn sec esito-data esito-tutta" type="button" data-es="altra" aria-pressed="false">Scegli giorno e ora</button>
+        <label class="fld esito-altra" hidden>Giorno e ora<input type="datetime-local" id="tcag-esito-dt" min="${dtLocale(nowS())}"></label></div>
+      <label class="fld" for="tcag-esito-nota">Nota (facoltativa)</label>
+      <textarea id="tcag-esito-nota" maxlength="300"></textarea>
+      <p class="esito-cont" id="tcag-esito-cont">0 / 300</p>
+      <button class="btn pri esito-salva" type="button" data-es="salva" data-k="${k}" data-id="${x.id}">Salva</button>
+      <button class="btn esito-senzadata" type="button" data-es="senza-data" data-k="${k}" data-id="${x.id}">Senza data</button>`;
+  }
+  // secondo passo per «Non adatto»: le due ragioni e «Altri motivi»
+  function esitoNonAdattoHTML(x){
+    return H`<div class="esito-testa"><div><h2>Non adatto</h2></div><button class="esito-x" type="button" data-es="indietro" data-id="${x.id}" aria-label="Indietro">${raw(ESITO_ICO_INDIETRO)}</button></div>
+      <p class="esito-rif">Che cosa non va?</p>
+      <div class="sheet-btns"><button class="btn sec" type="button" data-es="immobile-no" data-id="${x.id}">L’immobile non va bene</button><button class="btn sec" type="button" data-es="cliente-no" data-id="${x.id}">Il cliente non è adatto</button></div>
+      <button class="btn esito-altri" type="button" data-es="altri" data-id="${x.id}">Altri motivi</button>`;
+  }
+  // 1, 3, 7 e 14 giorni dopo, alle 10:00; una domenica slitta a lunedi'
+  function esitoGiorno(giorni){
+    var d = new Date(nowS().getTime() + giorni * 864e5);
+    d.setHours(10, 0, 0, 0);
+    if(d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function esitoNota(){
+    var ta = g('esito-nota');
+    return ta ? ta.value.trim().slice(0, 300) : '';
+  }
+  function esitoInvia(id, k, extra){
+    closeModals();
+    inviaEsito(id, k, extra);
+  }
+  function esitoScelta(id, k){
+    var x = trova(id); if(!x) return;
+    if(k === 'appuntamento') return esito(id, k);                       // data e ora: il foglio di sempre
+    put(g('sheet'), k === 'nonAdatto' ? esitoNonAdattoHTML(x) : esitoTempoHTML(x, k));
+  }
+  function esitoIndietro(id){
+    var x = trova(id); if(x) put(g('sheet'), esitoPrimoHTML(x));
+  }
+  function esitoSeleziona(el){
+    $$('[data-es="data"]', g('sheet')).forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    el.classList.add('on'); el.setAttribute('aria-pressed', 'true');
+    var altra = $('[data-es="altra"]', g('sheet')), lab = $('.esito-altra', g('sheet'));
+    if(altra) altra.setAttribute('aria-pressed', 'false');
+    if(lab) lab.hidden = true;
+  }
+  function esitoAltra(el){
+    var lab = $('.esito-altra', g('sheet')), aperto = !!lab && lab.hidden;
+    $$('[data-es="data"]', g('sheet')).forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    if(lab) lab.hidden = !aperto;
+    el.setAttribute('aria-pressed', String(aperto));
+  }
+  function esitoSalva(id, k){
+    var on = $('[data-es="data"].on', g('sheet')), dt = g('esito-dt'), iso = on ? on.getAttribute('data-iso') : '';
+    if(!iso && dt && !dt.parentNode.hidden && dt.value){ var d = new Date(dt.value); if(!isNaN(d)) iso = d.toISOString(); }
+    if(!iso){ toast('Scegli una data'); return; }
+    var extra = { risentire: iso }, n = esitoNota();
+    if(n) extra.notaEsito = n;
+    esitoInvia(id, k, extra);
+  }
+  function esitoSenzaData(id, k){
+    var n = esitoNota();
+    esitoInvia(id, k, n ? { notaEsito: n } : null);
+  }
+  function foglioEsito(id){
+    var x = trova(id); if(!x) return;
+    closePops();
+    apriFoglio(esitoPrimoHTML(x), "Com'è andata?");
+  }
+  // domanda dopo Chiama o WhatsApp: quando la pagina torna visibile, una sola volta, dopo 3 s e entro 30 minuti
+  function aspettaRitorno(id){ attesaRitorno = { id: id, t: Date.now() }; }
+  function controllaRitorno(){
+    var r = attesaRitorno; if(!r) return;
+    var passati = Date.now() - r.t;
+    if(passati < RITORNO_MIN_MS) return;                               // il telefono stava aprendo l'app di chiamata
+    attesaRitorno = null;
+    if(passati > RITORNO_MAX_MS) return;
+    if(openPopId || $$('.modal-bg').some(function(m){ return !m.hidden; }) || campoDiTesto(document.activeElement)) return;
+    if(!trova(r.id)) return;
+    foglioEsito(r.id);
+  }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) controllaRitorno(); });
+  window.addEventListener('focus', controllaRitorno);
+  // i pulsanti del foglio e della barra non hanno data-act della lista: li legge questo gestore
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-act="esito-foglio"],[data-es]') : null;
+    if(!t) return;
+    var id = t.getAttribute('data-id') || '', k = t.getAttribute('data-k') || '', a = t.getAttribute('data-es') || 'foglio';
+    if(a === 'foglio') foglioEsito(id);
+    else if(a === 'scelta') esitoScelta(id, k);
+    else if(a === 'indietro') esitoIndietro(id);
+    else if(a === 'data') esitoSeleziona(t);
+    else if(a === 'altra') esitoAltra(t);
+    else if(a === 'salva') esitoSalva(id, k);
+    else if(a === 'senza-data') esitoSenzaData(id, k);
+    else if(a === 'immobile-no') esitoInvia(id, 'chiudi', { motivo: 'non interessato' });
+    else if(a === 'cliente-no') esitoInvia(id, 'nonAdatto');
+    else if(a === 'altri') foglioChiudi(id);
+  });
+  // il contatore dei caratteri della nota
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.id === 'tcag-esito-nota'){ var c = g('esito-cont'); if(c) c.textContent = e.target.value.length + ' / 300'; }
+  });
 
   /* --- fogli (dal basso su telefono, finestra al centro su computer) --- */
   function apriFoglio(html, etichetta, descrId){
