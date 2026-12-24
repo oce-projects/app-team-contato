@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 7ebf05e2)
+  Guscio app Team Contato - V1.5.0 (build 39029cf1)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.128.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.129.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '7ebf05e2', blocco: 'V6.128.0' };
+window.TC_APP = { versione: '1.5.0', build: '39029cf1', blocco: 'V6.129.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6901,7 +6901,31 @@ html.tc-guscio body{margin:0}
 #tcag .gst-errori{margin:0;padding-left:20px}
 #tcag .gst-errori li{margin:0 0 8px;overflow-wrap:anywhere}
 #tcag .gst-int{min-height:44px}
+#tcag .gst-proc{min-width:0}
+#tcag .gst-run{margin:0 0 12px;padding:0}
+#tcag .gst-run-s{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-height:44px;padding:12px 16px;cursor:pointer}
+#tcag .gst-run-s:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .gst-run-d{font:600 16px/1.4 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .gst-run-c{font-size:15px}
+#tcag .gst-run-b{padding:0 16px 16px;border-top:1px solid var(--bordo);min-width:0}
+#tcag .gst-passi{list-style:none;margin:12px 0 0;padding:0;counter-reset:p}
+#tcag .gst-passo{margin:0 0 6px;padding:10px 0 10px 12px;border-left:4px solid var(--bordo);min-width:0}
+#tcag .gst-p-fatto{border-left-color:var(--verde)}
+#tcag .gst-p-errore{border-left-color:var(--rosso)}
+#tcag .gst-p-corso{border-left-color:var(--nv)}
+#tcag .gst-p-saltato,
+#tcag .gst-p-np{border-left-color:var(--bordo)}
+#tcag .gst-p-t{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0;font:600 16px/1.4 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .gst-p-t .mut{font:400 14px/1.4 var(--sans)}
+#tcag .gst-p-c{margin:0;font:400 14px/1.5 var(--sans);overflow-wrap:anywhere}
+#tcag .gst-p-err{margin:4px 0 0;font:600 15px/1.5 var(--sans);color:var(--rosso);overflow-wrap:anywhere}
+#tcag .gst-sub{margin:16px 0 0;font:600 15px/1.4 var(--sans);color:var(--testo)}
+#tcag .gst-avv li{color:var(--testo)}
+#tcag .gst-azioni{display:flex;justify-content:flex-end;margin:16px 0 0}
+#tcag .gst-azioni .btn{min-height:44px}
 @media (max-width:479px){#tcag .gst-et{display:inline}
+#tcag .gst-run-c{flex-basis:100%}
+#tcag .gst-azioni .btn{width:100%}
 }
 #tcag .cmp-salva{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;max-width:100%}
 #tcag .cmp-salva label{flex:1 1 100%;font-size:13px}
@@ -7229,8 +7253,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.128.0';
+  var VERSIONE = 'V6.129.0';
 
+  // V6.129.0: Administration > Annunci e sito > Flusso Gestim: step-by-step view of every run (04e9p, admin only, read only).
   // V6.128.0: on agenti.teamcontatoremax.com the page talks to the VPS on the same address (actions on /agenti/azione, AI on /ai/*); elsewhere no change.
   // V6.127.0: site visits on the listing cards and a 30-day sheet; Administration > Statistics > Site visits (admin); request sheet box «Cosa ha guardato» only with the analytics consent.
   // V6.126.0: Settings > Notifications: «Prova notifiche» shows every step (permission, subscription, sent, shown) and, on Android, what to check on the phone; Salute VPS: devices by type with the last successful send and a warning when new requests produce no notifications for 24 hours. Needs the platform /ai/push/* routes.
@@ -25251,7 +25276,7 @@ function stucAzione(a, el){
      ADMINISTRATION > GESTIM FLOW (V6.102.0): admin only, read only, action 'gestim-flusso'.
      Scheda «Flusso Gestim» in Amministrazione, sezione Annunci e sito. Lo script controlla il ruolo a ogni chiamata:
      qui si nasconde solo la scheda agli altri ruoli. Questa pagina legge soltanto: nessun invio parte da qui. */
-  var GST = { stato:'idle', dati:null, errore:'', agg:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg: Date.now() of the last good read
+  var GST = { stato:'idle', dati:null, errore:'', agg:0, aperti:{}, ascolto:false, timer:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg: Date.now() of the last good read
   function caricaGestim(forza){
     if(!(U && U.ruolo === 'admin')) return Promise.resolve();
     if(GST.stato === 'carico') return Promise.resolve();      // a read is already running: no second request
@@ -25283,8 +25308,143 @@ function stucAzione(a, el){
     return 'Ultimo invio: ' + gestimQuando(dati.invii[0].quando) + ', esito ' + gestimEsito(dati.invii[0].esito);
   }
   function gestimRigaTabella(x){
-    var esito = gestimEsito(x.esito), classe = esito === 'ok' ? 's-app' : (esito === 'fermato' || esito === 'in corso') ? 's-corso' : 's-chiusa';
+    var esito = gestimEsito(x.esito), classe = gestimClasseEsito(esito);
     return H`<tr><td>${gestimQuando(x.quando)}</td><td><span class="pill ${classe}">${esito}</span></td><td><span class="gst-et">Nuovi: </span>${x.nuovi}</td><td><span class="gst-et">Aggiornati: </span>${x.aggiornati}</td><td><span class="gst-et">Ritirati: </span>${x.ritirati}</td><td><span class="gst-et">Foto non scaricate: </span>${x.foto_fallite == null ? '-' : x.foto_fallite}</td></tr>`;
+  }
+  /* V6.129.0: «Cosa è successo, passo per passo». procedura (azione gestim-flusso) = le ultime 10 esecuzioni, la piu' recente prima.
+     Nessun pulsante invia: solo «Copia il rapporto», che copia un testo. */
+  var GST_PASSI = ['File arrivato', 'File aperto', 'Annunci letti', 'Solo il nostro team', 'Annunci salvati', 'Foto copiate', 'Controllo degli annunci', 'Sito aggiornato', 'Chiusura'];
+  var GST_ESITO_PASSO = { fatto:'fatto', errore:'errore', saltato:'saltato', in_corso:'in corso' };
+  var GST_CLASSE_PASSO = { fatto:'gst-p-fatto', errore:'gst-p-errore', in_corso:'gst-p-corso', saltato:'gst-p-saltato' };
+  var GST_MOTIVI = { senza_foto:'mancano le foto', senza_copertina:'manca la foto di copertina', senza_tipo:'manca il tipo di immobile', senza_comune:'manca il comune', senza_prezzo:'manca il prezzo', senza_descrizione:'manca la descrizione' };
+  var GST_VIVO_MS = 15000;
+  function gestimDi(mappa, k){ return Object.prototype.hasOwnProperty.call(mappa, k) ? mappa[k] : ''; }
+  function gestimTesto(v){ return typeof v === 'string' ? v : ''; }
+  function gestimLista(v){ return Array.isArray(v) ? v : []; }
+  function gestimBloccati(run){ return gestimLista(run.bloccati).filter(function(b){ return !!b && typeof b === 'object'; }); }
+  function gestimChiave(x, i){ return String(x.id != null ? x.id : 'n' + i); }
+  function gestimClasseEsito(esito){ return esito === 'ok' ? 's-app' : (esito === 'fermato' || esito === 'in corso') ? 's-corso' : 's-chiusa'; }
+  // 1234 ms -> «1,2 s», 80000 ms -> «1 min 20 s»; niente se il dato manca
+  function gestimDurata(ms){
+    if(typeof ms !== 'number' || !isFinite(ms)) return '';
+    var n = Math.max(0, ms);
+    if(n < 60000) return (Math.round(n / 100) / 10).toFixed(1).replace('.', ',') + ' s';
+    var s = Math.round(n / 1000), m = Math.floor(s / 60);
+    return m + ' min ' + (s - m * 60) + ' s';
+  }
+  // «nome: numero», gli underscore diventano spazi; solo i valori numerici
+  function gestimConteggi(c){
+    if(!c || typeof c !== 'object') return [];
+    return Object.keys(c).filter(function(k){ return typeof c[k] === 'number'; }).map(function(k){ return k.replace(/_/g, ' ') + ': ' + c[k]; });
+  }
+  // «Nuovi 2, Aggiornati 5, Ritirati 0» per la riga della scheda
+  function gestimBreve(c){
+    if(!c || typeof c !== 'object') return '';
+    return [['nuovi', 'Nuovi'], ['aggiornati', 'Aggiornati'], ['ritirati', 'Ritirati']].filter(function(k){ return typeof c[k[0]] === 'number'; }).map(function(k){ return k[1] + ' ' + c[k[0]]; }).join(', ');
+  }
+  function gestimPassoDi(run, n){
+    var lista = gestimLista(run.passi);
+    for(var i = 0; i < lista.length; i++) if(lista[i] && Number(lista[i].numero) === n) return lista[i];
+    return null;
+  }
+  // l'elenco dei codici sta nel conteggio del passo 5; se manca la pagina funziona lo stesso
+  function gestimElenco(run){
+    var lista = gestimLista(run.passi);
+    for(var i = 0; i < lista.length; i++){
+      var e = lista[i] && lista[i].conteggi && lista[i].conteggi.elenco;
+      if(e && typeof e === 'object') return e;
+    }
+    return {};
+  }
+  function gestimMotivo(m){
+    var t = gestimDi(GST_MOTIVI, m);
+    return t || String(m == null ? '' : m);
+  }
+  function gestimPasso(p, n){
+    var nome = GST_PASSI[n - 1];
+    if(!p) return H`<li class="gst-passo gst-p-np"><p class="gst-p-t"><b>${n}. ${nome}</b><span class="mut">non partito</span></p></li>`;
+    var esito = gestimTesto(p.esito), durata = gestimDurata(p.durata_ms), conta = gestimConteggi(p.conteggi).join(', '), errore = gestimTesto(p.errore_testo) || gestimTesto(p.errore);
+    return H`<li class="gst-passo ${gestimDi(GST_CLASSE_PASSO, esito)}"><p class="gst-p-t"><b>${n}. ${nome}</b><span class="mut">${gestimDi(GST_ESITO_PASSO, esito) || esito}</span>${durata ? H`<span class="mut">${durata}</span>` : ''}</p>${conta ? H`<p class="mut gst-p-c">${conta}</p>` : ''}${errore ? H`<p class="gst-p-err">${errore}</p>` : ''}</li>`;
+  }
+  function gestimCorpo(run, chiave){
+    var passi = [];
+    for(var n = 1; n <= GST_PASSI.length; n++) passi.push(gestimPasso(gestimPassoDi(run, n), n));
+    var el = gestimElenco(run), bloccati = gestimBloccati(run);
+    var liste = [['nuovi', 'Nuovi'], ['aggiornati', 'Aggiornati'], ['ritirati', 'Ritirati']].filter(function(k){ return gestimLista(el[k[0]]).length > 0; });
+    var avvisi = gestimLista(el.avvisi);
+    return H`<ol class="gst-passi">${passi}</ol>${liste.map(function(k){
+      return H`<h4 class="gst-sub">${k[1]}</h4><ul class="gst-codici">${gestimLista(el[k[0]]).map(function(c){ return H`<li>${c}</li>`; })}</ul>`;
+    })}${avvisi.length ? H`<h4 class="gst-sub">Avvisi</h4><ul class="gst-errori gst-avv">${avvisi.map(function(t){ return H`<li>${t}</li>`; })}</ul>` : ''}${bloccati.length ? H`<h4 class="gst-sub">Annunci non pubblicati</h4><ul class="gst-errori">${bloccati.map(function(b){ return H`<li><b>${b.codice || b.immobile_id}</b> ${gestimMotivo(b.motivo)}</li>`; })}</ul>` : ''}<div class="gst-azioni"><button type="button" class="btn sec" data-act="gst-copia" data-gst-run="${chiave}">Copia il rapporto</button></div>`;
+  }
+  function gestimProcedura(d){
+    var lista = gestimLista(d.procedura).filter(function(x){ return !!x && typeof x === 'object'; });
+    if(!lista.length) return '';
+    return H`<div class="sec-h">Cosa è successo, passo per passo</div><div class="gst-proc">${lista.map(function(run, i){
+      var chiave = gestimChiave(run, i), sa = Object.prototype.hasOwnProperty.call(GST.aperti, chiave) ? GST.aperti[chiave] : undefined;
+      var aperto = sa === undefined ? i === 0 : !!sa, breve = gestimBreve(run.conteggi);
+      return H`<details class="card gst-run" data-gst-run="${chiave}" ${raw(aperto ? 'open' : '')}><summary class="gst-run-s"><span class="gst-run-d">${gestimQuando(run.creato_il)}</span><span class="pill ${gestimClasseEsito(gestimEsito(run.stato))}">${gestimEsito(run.stato)}</span>${breve ? H`<span class="gst-run-c mut">${breve}</span>` : ''}</summary><div class="gst-run-b">${gestimCorpo(run, chiave)}</div></details>`;
+    })}</div>`;
+  }
+  // il rapporto in testo semplice di un invio (copiato con «Copia il rapporto»)
+  function gestimRapporto(chiave){
+    var run = null;
+    gestimLista(GST.dati && GST.dati.procedura).forEach(function(x, i){ if(!run && x && typeof x === 'object' && gestimChiave(x, i) === String(chiave)) run = x; });
+    if(!run) return '';
+    var righe = [
+      'Flusso Gestim, invio ' + chiave + '. Esito: ' + gestimEsito(run.stato),
+      'Iniziato: ' + gestimQuando(run.creato_il),
+      'Aggiornato: ' + gestimQuando(run.aggiornato_il)
+    ];
+    var conta = gestimConteggi(run.conteggi).join(', ');
+    if(conta) righe.push('Conteggi: ' + conta);
+    righe.push('Passi:');
+    for(var n = 1; n <= GST_PASSI.length; n++){
+      var p = gestimPassoDi(run, n), nome = n + '. ' + GST_PASSI[n - 1];
+      if(!p){ righe.push(nome + ': non partito'); continue; }
+      var durata = gestimDurata(p.durata_ms), c = gestimConteggi(p.conteggi).join(', ');
+      var errore = gestimTesto(p.errore_testo) || gestimTesto(p.errore);
+      righe.push(nome + ': ' + (gestimDi(GST_ESITO_PASSO, p.esito) || gestimTesto(p.esito)) + (durata ? ', ' + durata : '') + (c ? ' (' + c + ')' : ''));
+      if(errore) righe.push('   Errore: ' + errore);
+      if(gestimTesto(p.errore) && gestimTesto(p.errore_testo)) righe.push('   Errore tecnico: ' + p.errore);
+    }
+    var el = gestimElenco(run);
+    [['nuovi', 'Nuovi'], ['aggiornati', 'Aggiornati'], ['ritirati', 'Ritirati']].forEach(function(k){
+      var lista = gestimLista(el[k[0]]);
+      if(lista.length) righe.push(k[1] + ': ' + lista.map(String).join(', '));
+    });
+    var avvisi = gestimLista(el.avvisi);
+    if(avvisi.length) righe.push('Avvisi: ' + avvisi.map(String).join('; '));
+    var bloccati = gestimBloccati(run);
+    if(bloccati.length){
+      righe.push('Annunci non pubblicati:');
+      bloccati.forEach(function(b){ righe.push('- ' + String(b.codice || b.immobile_id || '') + ': ' + gestimMotivo(b.motivo)); });
+    }
+    return righe.join('\n');
+  }
+  // un solo ascolto per la pagina (il contenitore resta lo stesso): ricorda i passi aperti e copia il rapporto
+  function gestimAscolto(box){
+    if(GST.ascolto || !box || typeof box.addEventListener !== 'function') return;
+    GST.ascolto = true;
+    box.addEventListener('toggle', function(e){
+      var t = e.target;
+      if(t && t.getAttribute && t.getAttribute('data-gst-run') != null) GST.aperti[t.getAttribute('data-gst-run')] = !!t.open;
+    }, true);
+    box.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-act="gst-copia"]') : null;
+      if(b) copiaTesto(gestimRapporto(b.getAttribute('data-gst-run')), 'Rapporto copiato');
+    });
+  }
+  function gestimPaginaAperta(){ return S.sec === 'admin' && S.adm === 'gestim' && !(typeof document !== 'undefined' && document.hidden); }
+  function gestimFerma(){ if(GST.timer) clearInterval(GST.timer); GST.timer = 0; }
+  // un solo timer, solo mentre l'ultimo invio e' in corso, la pagina e' aperta e visibile
+  function gestimVivo(){
+    var testa = gestimLista(GST.dati && GST.dati.procedura)[0];
+    if(testa && testa.stato === 'in_corso' && gestimPaginaAperta()){ if(!GST.timer) GST.timer = setInterval(gestimTic, GST_VIVO_MS); }
+    else gestimFerma();
+  }
+  function gestimTic(){
+    if(!gestimPaginaAperta()){ gestimFerma(); return; }
+    caricaGestim(true);
   }
   function gestimHTML(){
     if(GST.stato === 'errore') return H`<div class="card"><p role="alert">${GST.errore}</p></div>`;
@@ -25297,6 +25457,7 @@ function stucAzione(a, el){
     var classeCard = !ultimo ? '' : buono ? 'gst-ok' : esitoNeutro ? '' : 'gst-ko';
     return H`<div class="narrow">
       <div class="card gst-stato ${classeCard}"><p class="gst-riga">${gestimRigaStato(d)}</p><p class="mut">Da qui si legge soltanto: nessun invio si rilancia.</p></div>
+      ${gestimProcedura(d)}
       <div class="sec-h">Ultimi invii</div>
       ${invii.length ? H`<table class="camp-tab gac-tab gst-tab"><thead><tr><th scope="col">Quando</th><th scope="col">Esito</th><th scope="col">Nuovi</th><th scope="col">Aggiornati</th><th scope="col">Ritirati</th><th scope="col">Foto non scaricate</th></tr></thead><tbody>${invii.map(gestimRigaTabella)}</tbody></table>` : H`<p class="mut">Nessun invio da mostrare.</p>`}
       <div class="sec-h">Foto non scaricate</div>
@@ -25308,9 +25469,11 @@ function stucAzione(a, el){
     </div>`;
   }
   function renderGestimAdmin(box){
-    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); gestimFerma(); return; }
+    gestimAscolto(box);
     if(GST.stato === 'idle') caricaGestim(false);
     put(box, gestimHTML());
+    gestimVivo();
   }
   /* =========================================================
      REGISTRO E LAVORI AUTOMATICI  (V6.106.0, admin only)
