@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.1 (build 578491d9)
+  Guscio app Team Contato - V1.5.1 (build bc26bd0c)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.129.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.130.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.1', build: '578491d9', blocco: 'V6.129.0' };
+window.TC_APP = { versione: '1.5.1', build: 'bc26bd0c', blocco: 'V6.130.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -532,6 +532,7 @@ html.tc-guscio body{margin:0}
 #tcag .card h3{font:600 18px var(--serif);color:var(--nv);margin:0 0 10px}
 #tcag .sec-h{font:600 13px var(--sans);text-transform:uppercase!important;letter-spacing:.06em!important;color:var(--tenue);margin:0 0 10px}
 #tcag .btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid transparent;font:600 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none!important;white-space:nowrap;background:none}
+#tcag .btn{max-width:100%}
 #tcag .btn.pri{background:var(--nv);color:#fff!important;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;min-height:44px}
 #tcag .btn.pri:hover{background:var(--nv2)}
 #tcag .btn.sec{background:#fff;border-color:var(--bordo);color:var(--nv)!important}
@@ -695,6 +696,7 @@ html.tc-guscio body{margin:0}
 #tcag .sc-l>.sc-prom-sec{order:-1}
 }
 #tcag .im-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+#tcag .im-grid>*{min-width:0}
 #tcag .im,
 #tcag .im-sk{padding:0;overflow:hidden;display:flex;flex-direction:column}
 #tcag .im:hover{border-color:var(--oro)}
@@ -1517,6 +1519,8 @@ html.tc-guscio body{margin:0}
 #tcag .im-agg{background:#fff8e1;border-color:#ecd68a;color:#6b5314}
 #tcag .im-agg .mut{font:400 14px var(--sans);color:#6b5314}
 #tcag .im-altri{grid-column:1/-1;text-align:center;padding:6px 0}
+#tcag .im-altri .btn{max-width:100%;white-space:normal;line-height:1.3;padding-top:10px;padding-bottom:10px}
+#tcag .im-altri-n{margin:6px 0 0;font-size:13px;line-height:1.4}
 @media (prefers-reduced-motion:reduce){#tcag .im-barra i{animation:none;width:100%}
 #tcag .im-sk .ph.skel{animation:none}
 }
@@ -6901,6 +6905,9 @@ html.tc-guscio body{margin:0}
 #tcag .gst-errori{margin:0;padding-left:20px}
 #tcag .gst-errori li{margin:0 0 8px;overflow-wrap:anywhere}
 #tcag .gst-int{min-height:44px}
+#tcag .gst-int-n{display:block}
+#tcag .gst-int-nota{display:block;margin-top:2px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#tcag .gst-int .pill{align-self:center;flex:0 0 auto}
 #tcag .gst-proc{min-width:0}
 #tcag .gst-run{margin:0 0 12px;padding:0}
 #tcag .gst-run-s{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-height:44px;padding:12px 16px;cursor:pointer}
@@ -7253,8 +7260,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.129.0';
+  var VERSIONE = 'V6.130.0';
 
+  // V6.130.0: Immobili: the «Mostra altri» button wraps on phones and the grid cannot push the page; Gestim switches show a note under the name.
   // V6.129.0: Administration > Annunci e sito > Flusso Gestim: step-by-step view of every run (04e9p, admin only, read only).
   // V6.128.0: on agenti.teamcontatoremax.com the page talks to the VPS on the same address (actions on /agenti/azione, AI on /ai/*); elsewhere no change.
   // V6.127.0: site visits on the listing cards and a 30-day sheet; Administration > Statistics > Site visits (admin); request sheet box «Cosa ha guardato» only with the analytics consent.
@@ -9110,7 +9118,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     imOsserva();
   }
   function imAltriHTML(resto){
-    return H`<div class="im-altri" id="tcag-im-altri"><button class="btn sec big" type="button" data-act="im-altri">Mostra altri ${Math.min(resto, IM_GRUPPO)} immobili (ne mancano ${resto})</button></div>`;
+    return H`<div class="im-altri" id="tcag-im-altri"><button class="btn sec big" type="button" data-act="im-altri">Mostra altri ${Math.min(resto, IM_GRUPPO)} immobili</button><p class="mut im-altri-n">Ne mancano ${resto}</p></div>`;
   }
   // le altre card si disegnano scorrendo (sentinella vicina allo schermo) o col pulsante: la pagina non si blocca a disegnare 100 card insieme
   function imOsserva(){
@@ -25465,7 +25473,7 @@ function stucAzione(a, el){
       <div class="sec-h">Ultimi errori</div>
       <div class="card">${errori.length ? H`<ul class="gst-errori">${errori.map(function(e){ return H`<li><b>${gestimQuando(e.quando)}</b> ${e.testo}</li>`; })}</ul>` : H`<p class="mut">Nessun errore.</p>`}</div>
       <div class="sec-h">Interruttori di Gestim</div>
-      <div class="card"><p class="mut">Si cambiano sulla VPS, nel file .env.</p>${interruttori.map(function(i){ return H`<div class="lrow gst-int"><span class="g">${i.nome}</span><span class="pill ${i.stato === 'Acceso' ? 's-app' : 's-chiusa'}">${i.stato}</span></div>`; })}</div>
+      <div class="card"><p class="mut">Per cambiarli scrivi a chi gestisce il server.</p>${interruttori.map(function(i){ var nota = gestimTesto(i.nota).trim(); return H`<div class="lrow gst-int">${nota ? H`<span class="g"><span class="gst-int-n">${i.nome}</span><span class="mut gst-int-nota">${nota}</span></span>` : H`<span class="g">${i.nome}</span>`}<span class="pill ${i.stato === 'Acceso' ? 's-app' : 's-chiusa'}">${i.stato}</span></div>`; })}</div>
     </div>`;
   }
   function renderGestimAdmin(box){
