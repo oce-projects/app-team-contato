@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.1 (build 889e7872)
+  Guscio app Team Contato - V1.5.1 (build 578491d9)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.128.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.129.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.1', build: '889e7872', blocco: 'V6.128.0' };
+window.TC_APP = { versione: '1.5.1', build: '578491d9', blocco: 'V6.129.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6901,7 +6901,31 @@ html.tc-guscio body{margin:0}
 #tcag .gst-errori{margin:0;padding-left:20px}
 #tcag .gst-errori li{margin:0 0 8px;overflow-wrap:anywhere}
 #tcag .gst-int{min-height:44px}
+#tcag .gst-proc{min-width:0}
+#tcag .gst-run{margin:0 0 12px;padding:0}
+#tcag .gst-run-s{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-height:44px;padding:12px 16px;cursor:pointer}
+#tcag .gst-run-s:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .gst-run-d{font:600 16px/1.4 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .gst-run-c{font-size:15px}
+#tcag .gst-run-b{padding:0 16px 16px;border-top:1px solid var(--bordo);min-width:0}
+#tcag .gst-passi{list-style:none;margin:12px 0 0;padding:0;counter-reset:p}
+#tcag .gst-passo{margin:0 0 6px;padding:10px 0 10px 12px;border-left:4px solid var(--bordo);min-width:0}
+#tcag .gst-p-fatto{border-left-color:var(--verde)}
+#tcag .gst-p-errore{border-left-color:var(--rosso)}
+#tcag .gst-p-corso{border-left-color:var(--nv)}
+#tcag .gst-p-saltato,
+#tcag .gst-p-np{border-left-color:var(--bordo)}
+#tcag .gst-p-t{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0;font:600 16px/1.4 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .gst-p-t .mut{font:400 14px/1.4 var(--sans)}
+#tcag .gst-p-c{margin:0;font:400 14px/1.5 var(--sans);overflow-wrap:anywhere}
+#tcag .gst-p-err{margin:4px 0 0;font:600 15px/1.5 var(--sans);color:var(--rosso);overflow-wrap:anywhere}
+#tcag .gst-sub{margin:16px 0 0;font:600 15px/1.4 var(--sans);color:var(--testo)}
+#tcag .gst-avv li{color:var(--testo)}
+#tcag .gst-azioni{display:flex;justify-content:flex-end;margin:16px 0 0}
+#tcag .gst-azioni .btn{min-height:44px}
 @media (max-width:479px){#tcag .gst-et{display:inline}
+#tcag .gst-run-c{flex-basis:100%}
+#tcag .gst-azioni .btn{width:100%}
 }
 #tcag .cmp-salva{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;max-width:100%}
 #tcag .cmp-salva label{flex:1 1 100%;font-size:13px}
@@ -7229,8 +7253,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.128.0';
+  var VERSIONE = 'V6.129.0';
 
+  // V6.129.0: Administration > Annunci e sito > Flusso Gestim: step-by-step view of every run (04e9p, admin only, read only).
   // V6.128.0: on agenti.teamcontatoremax.com the page talks to the VPS on the same address (actions on /agenti/azione, AI on /ai/*); elsewhere no change.
   // V6.127.0: site visits on the listing cards and a 30-day sheet; Administration > Statistics > Site visits (admin); request sheet box «Cosa ha guardato» only with the analytics consent.
   // V6.126.0: Settings > Notifications: «Prova notifiche» shows every step (permission, subscription, sent, shown) and, on Android, what to check on the phone; Salute VPS: devices by type with the last successful send and a warning when new requests produce no notifications for 24 hours. Needs the platform /ai/push/* routes.
@@ -7897,7 +7922,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var ADM = { assegna: ris(), accessi: ris(), log: ris(), problemi: ris() };
   // V6.8.5: la scheda «Moduli compilabili» e' SOLO dell'admin (non ha un suo ADM[...]: usa l'albero dei Documenti, DOC.albero, e la scelta DOC.comp)
   var ADM_SCHEDE = ['assegna', 'accessi', 'log', 'problemi'];
-  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']).concat(['google-ads']).concat(['visite-sito']).concat(['regole-lead', 'cruscotto']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
+  function admSchede(){ return U && U.ruolo === 'admin' ? ADM_SCHEDE.concat(['strumenti', 'moduli', 'precompila', 'avvisi', 'bp', 'studio']).concat(['vps']).concat(['utenti']).concat(['interruttori']).concat(['agenti']).concat(['annunci']).concat(['contenuti']).concat(['gestim']).concat(['privacy']).concat(['registro', 'lavori']).concat(['agenzia']).concat(['posta']).concat(['newsletter']).concat(['candidature']).concat(['indirizzi']).concat(['statistiche']).concat(['testi']).concat(['permessi']).concat(['sito']).concat(['google-ads']).concat(['visite-sito']).concat(['seo']).concat(['regole-lead', 'cruscotto']) : (U && U.ruolo === 'segreteria' && typeof permChiaviSegreteria === 'function' ? permChiaviSegreteria(ADM_SCHEDE) : ADM_SCHEDE); }
   var S = {
     sec:'oggi', sub:'', oggiF:'',
     rq:{ f:'tutte', q:'', tipo:'', imm:'' }, im:{ f:'pubblicato', q:'', n:0 },
@@ -8364,6 +8389,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && S.adm === 'indirizzi'){ if(IND.stato === 'idle') caricaIndirizzi(); }       // V6.111.0: Indirizzi del sito has its own state (IND), not ADM
     else if(sec === 'admin' && S.adm === 'statistiche'){ if(STA.stato === 'idle') caricaStatistiche(STA.giorni); }       // V6.112.0: Numeri dell’agenzia has its own state (STA), not ADM
     else if(sec === 'admin' && S.adm === 'sito'){ if(SIT.stato === 'idle') caricaSitoStato(); }       // V6.119.0: Sito has its own state (SIT), not ADM
+    else if(sec === 'admin' && S.adm === 'seo'){ if(SEO.stato === 'idle' || SEO.stato === 'err' || (SEO.stato === 'ok' && Date.now() - SEO.agg > 60000)) caricaSeo(); }       // Annunci e sito > Google e SEO (04e9zf): ricarica dopo un errore o dopo un minuto
     else if(sec === 'admin' && S.adm === 'google-ads'){ if(GAD.stato === 'idle') caricaGoogleAds(); }       // V6.124.0: Google Ads has its own state (GAD), not ADM
     else if(sec === 'admin' && ADM[S.adm] && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
@@ -25250,7 +25276,7 @@ function stucAzione(a, el){
      ADMINISTRATION > GESTIM FLOW (V6.102.0): admin only, read only, action 'gestim-flusso'.
      Scheda «Flusso Gestim» in Amministrazione, sezione Annunci e sito. Lo script controlla il ruolo a ogni chiamata:
      qui si nasconde solo la scheda agli altri ruoli. Questa pagina legge soltanto: nessun invio parte da qui. */
-  var GST = { stato:'idle', dati:null, errore:'', agg:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg: Date.now() of the last good read
+  var GST = { stato:'idle', dati:null, errore:'', agg:0, aperti:{}, ascolto:false, timer:0 };      // stato: idle, carico, ok, errore, uscito (401: la pagina torna all'accesso); agg: Date.now() of the last good read
   function caricaGestim(forza){
     if(!(U && U.ruolo === 'admin')) return Promise.resolve();
     if(GST.stato === 'carico') return Promise.resolve();      // a read is already running: no second request
@@ -25282,8 +25308,143 @@ function stucAzione(a, el){
     return 'Ultimo invio: ' + gestimQuando(dati.invii[0].quando) + ', esito ' + gestimEsito(dati.invii[0].esito);
   }
   function gestimRigaTabella(x){
-    var esito = gestimEsito(x.esito), classe = esito === 'ok' ? 's-app' : (esito === 'fermato' || esito === 'in corso') ? 's-corso' : 's-chiusa';
+    var esito = gestimEsito(x.esito), classe = gestimClasseEsito(esito);
     return H`<tr><td>${gestimQuando(x.quando)}</td><td><span class="pill ${classe}">${esito}</span></td><td><span class="gst-et">Nuovi: </span>${x.nuovi}</td><td><span class="gst-et">Aggiornati: </span>${x.aggiornati}</td><td><span class="gst-et">Ritirati: </span>${x.ritirati}</td><td><span class="gst-et">Foto non scaricate: </span>${x.foto_fallite == null ? '-' : x.foto_fallite}</td></tr>`;
+  }
+  /* V6.129.0: «Cosa è successo, passo per passo». procedura (azione gestim-flusso) = le ultime 10 esecuzioni, la piu' recente prima.
+     Nessun pulsante invia: solo «Copia il rapporto», che copia un testo. */
+  var GST_PASSI = ['File arrivato', 'File aperto', 'Annunci letti', 'Solo il nostro team', 'Annunci salvati', 'Foto copiate', 'Controllo degli annunci', 'Sito aggiornato', 'Chiusura'];
+  var GST_ESITO_PASSO = { fatto:'fatto', errore:'errore', saltato:'saltato', in_corso:'in corso' };
+  var GST_CLASSE_PASSO = { fatto:'gst-p-fatto', errore:'gst-p-errore', in_corso:'gst-p-corso', saltato:'gst-p-saltato' };
+  var GST_MOTIVI = { senza_foto:'mancano le foto', senza_copertina:'manca la foto di copertina', senza_tipo:'manca il tipo di immobile', senza_comune:'manca il comune', senza_prezzo:'manca il prezzo', senza_descrizione:'manca la descrizione' };
+  var GST_VIVO_MS = 15000;
+  function gestimDi(mappa, k){ return Object.prototype.hasOwnProperty.call(mappa, k) ? mappa[k] : ''; }
+  function gestimTesto(v){ return typeof v === 'string' ? v : ''; }
+  function gestimLista(v){ return Array.isArray(v) ? v : []; }
+  function gestimBloccati(run){ return gestimLista(run.bloccati).filter(function(b){ return !!b && typeof b === 'object'; }); }
+  function gestimChiave(x, i){ return String(x.id != null ? x.id : 'n' + i); }
+  function gestimClasseEsito(esito){ return esito === 'ok' ? 's-app' : (esito === 'fermato' || esito === 'in corso') ? 's-corso' : 's-chiusa'; }
+  // 1234 ms -> «1,2 s», 80000 ms -> «1 min 20 s»; niente se il dato manca
+  function gestimDurata(ms){
+    if(typeof ms !== 'number' || !isFinite(ms)) return '';
+    var n = Math.max(0, ms);
+    if(n < 60000) return (Math.round(n / 100) / 10).toFixed(1).replace('.', ',') + ' s';
+    var s = Math.round(n / 1000), m = Math.floor(s / 60);
+    return m + ' min ' + (s - m * 60) + ' s';
+  }
+  // «nome: numero», gli underscore diventano spazi; solo i valori numerici
+  function gestimConteggi(c){
+    if(!c || typeof c !== 'object') return [];
+    return Object.keys(c).filter(function(k){ return typeof c[k] === 'number'; }).map(function(k){ return k.replace(/_/g, ' ') + ': ' + c[k]; });
+  }
+  // «Nuovi 2, Aggiornati 5, Ritirati 0» per la riga della scheda
+  function gestimBreve(c){
+    if(!c || typeof c !== 'object') return '';
+    return [['nuovi', 'Nuovi'], ['aggiornati', 'Aggiornati'], ['ritirati', 'Ritirati']].filter(function(k){ return typeof c[k[0]] === 'number'; }).map(function(k){ return k[1] + ' ' + c[k[0]]; }).join(', ');
+  }
+  function gestimPassoDi(run, n){
+    var lista = gestimLista(run.passi);
+    for(var i = 0; i < lista.length; i++) if(lista[i] && Number(lista[i].numero) === n) return lista[i];
+    return null;
+  }
+  // l'elenco dei codici sta nel conteggio del passo 5; se manca la pagina funziona lo stesso
+  function gestimElenco(run){
+    var lista = gestimLista(run.passi);
+    for(var i = 0; i < lista.length; i++){
+      var e = lista[i] && lista[i].conteggi && lista[i].conteggi.elenco;
+      if(e && typeof e === 'object') return e;
+    }
+    return {};
+  }
+  function gestimMotivo(m){
+    var t = gestimDi(GST_MOTIVI, m);
+    return t || String(m == null ? '' : m);
+  }
+  function gestimPasso(p, n){
+    var nome = GST_PASSI[n - 1];
+    if(!p) return H`<li class="gst-passo gst-p-np"><p class="gst-p-t"><b>${n}. ${nome}</b><span class="mut">non partito</span></p></li>`;
+    var esito = gestimTesto(p.esito), durata = gestimDurata(p.durata_ms), conta = gestimConteggi(p.conteggi).join(', '), errore = gestimTesto(p.errore_testo) || gestimTesto(p.errore);
+    return H`<li class="gst-passo ${gestimDi(GST_CLASSE_PASSO, esito)}"><p class="gst-p-t"><b>${n}. ${nome}</b><span class="mut">${gestimDi(GST_ESITO_PASSO, esito) || esito}</span>${durata ? H`<span class="mut">${durata}</span>` : ''}</p>${conta ? H`<p class="mut gst-p-c">${conta}</p>` : ''}${errore ? H`<p class="gst-p-err">${errore}</p>` : ''}</li>`;
+  }
+  function gestimCorpo(run, chiave){
+    var passi = [];
+    for(var n = 1; n <= GST_PASSI.length; n++) passi.push(gestimPasso(gestimPassoDi(run, n), n));
+    var el = gestimElenco(run), bloccati = gestimBloccati(run);
+    var liste = [['nuovi', 'Nuovi'], ['aggiornati', 'Aggiornati'], ['ritirati', 'Ritirati']].filter(function(k){ return gestimLista(el[k[0]]).length > 0; });
+    var avvisi = gestimLista(el.avvisi);
+    return H`<ol class="gst-passi">${passi}</ol>${liste.map(function(k){
+      return H`<h4 class="gst-sub">${k[1]}</h4><ul class="gst-codici">${gestimLista(el[k[0]]).map(function(c){ return H`<li>${c}</li>`; })}</ul>`;
+    })}${avvisi.length ? H`<h4 class="gst-sub">Avvisi</h4><ul class="gst-errori gst-avv">${avvisi.map(function(t){ return H`<li>${t}</li>`; })}</ul>` : ''}${bloccati.length ? H`<h4 class="gst-sub">Annunci non pubblicati</h4><ul class="gst-errori">${bloccati.map(function(b){ return H`<li><b>${b.codice || b.immobile_id}</b> ${gestimMotivo(b.motivo)}</li>`; })}</ul>` : ''}<div class="gst-azioni"><button type="button" class="btn sec" data-act="gst-copia" data-gst-run="${chiave}">Copia il rapporto</button></div>`;
+  }
+  function gestimProcedura(d){
+    var lista = gestimLista(d.procedura).filter(function(x){ return !!x && typeof x === 'object'; });
+    if(!lista.length) return '';
+    return H`<div class="sec-h">Cosa è successo, passo per passo</div><div class="gst-proc">${lista.map(function(run, i){
+      var chiave = gestimChiave(run, i), sa = Object.prototype.hasOwnProperty.call(GST.aperti, chiave) ? GST.aperti[chiave] : undefined;
+      var aperto = sa === undefined ? i === 0 : !!sa, breve = gestimBreve(run.conteggi);
+      return H`<details class="card gst-run" data-gst-run="${chiave}" ${raw(aperto ? 'open' : '')}><summary class="gst-run-s"><span class="gst-run-d">${gestimQuando(run.creato_il)}</span><span class="pill ${gestimClasseEsito(gestimEsito(run.stato))}">${gestimEsito(run.stato)}</span>${breve ? H`<span class="gst-run-c mut">${breve}</span>` : ''}</summary><div class="gst-run-b">${gestimCorpo(run, chiave)}</div></details>`;
+    })}</div>`;
+  }
+  // il rapporto in testo semplice di un invio (copiato con «Copia il rapporto»)
+  function gestimRapporto(chiave){
+    var run = null;
+    gestimLista(GST.dati && GST.dati.procedura).forEach(function(x, i){ if(!run && x && typeof x === 'object' && gestimChiave(x, i) === String(chiave)) run = x; });
+    if(!run) return '';
+    var righe = [
+      'Flusso Gestim, invio ' + chiave + '. Esito: ' + gestimEsito(run.stato),
+      'Iniziato: ' + gestimQuando(run.creato_il),
+      'Aggiornato: ' + gestimQuando(run.aggiornato_il)
+    ];
+    var conta = gestimConteggi(run.conteggi).join(', ');
+    if(conta) righe.push('Conteggi: ' + conta);
+    righe.push('Passi:');
+    for(var n = 1; n <= GST_PASSI.length; n++){
+      var p = gestimPassoDi(run, n), nome = n + '. ' + GST_PASSI[n - 1];
+      if(!p){ righe.push(nome + ': non partito'); continue; }
+      var durata = gestimDurata(p.durata_ms), c = gestimConteggi(p.conteggi).join(', ');
+      var errore = gestimTesto(p.errore_testo) || gestimTesto(p.errore);
+      righe.push(nome + ': ' + (gestimDi(GST_ESITO_PASSO, p.esito) || gestimTesto(p.esito)) + (durata ? ', ' + durata : '') + (c ? ' (' + c + ')' : ''));
+      if(errore) righe.push('   Errore: ' + errore);
+      if(gestimTesto(p.errore) && gestimTesto(p.errore_testo)) righe.push('   Errore tecnico: ' + p.errore);
+    }
+    var el = gestimElenco(run);
+    [['nuovi', 'Nuovi'], ['aggiornati', 'Aggiornati'], ['ritirati', 'Ritirati']].forEach(function(k){
+      var lista = gestimLista(el[k[0]]);
+      if(lista.length) righe.push(k[1] + ': ' + lista.map(String).join(', '));
+    });
+    var avvisi = gestimLista(el.avvisi);
+    if(avvisi.length) righe.push('Avvisi: ' + avvisi.map(String).join('; '));
+    var bloccati = gestimBloccati(run);
+    if(bloccati.length){
+      righe.push('Annunci non pubblicati:');
+      bloccati.forEach(function(b){ righe.push('- ' + String(b.codice || b.immobile_id || '') + ': ' + gestimMotivo(b.motivo)); });
+    }
+    return righe.join('\n');
+  }
+  // un solo ascolto per la pagina (il contenitore resta lo stesso): ricorda i passi aperti e copia il rapporto
+  function gestimAscolto(box){
+    if(GST.ascolto || !box || typeof box.addEventListener !== 'function') return;
+    GST.ascolto = true;
+    box.addEventListener('toggle', function(e){
+      var t = e.target;
+      if(t && t.getAttribute && t.getAttribute('data-gst-run') != null) GST.aperti[t.getAttribute('data-gst-run')] = !!t.open;
+    }, true);
+    box.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-act="gst-copia"]') : null;
+      if(b) copiaTesto(gestimRapporto(b.getAttribute('data-gst-run')), 'Rapporto copiato');
+    });
+  }
+  function gestimPaginaAperta(){ return S.sec === 'admin' && S.adm === 'gestim' && !(typeof document !== 'undefined' && document.hidden); }
+  function gestimFerma(){ if(GST.timer) clearInterval(GST.timer); GST.timer = 0; }
+  // un solo timer, solo mentre l'ultimo invio e' in corso, la pagina e' aperta e visibile
+  function gestimVivo(){
+    var testa = gestimLista(GST.dati && GST.dati.procedura)[0];
+    if(testa && testa.stato === 'in_corso' && gestimPaginaAperta()){ if(!GST.timer) GST.timer = setInterval(gestimTic, GST_VIVO_MS); }
+    else gestimFerma();
+  }
+  function gestimTic(){
+    if(!gestimPaginaAperta()){ gestimFerma(); return; }
+    caricaGestim(true);
   }
   function gestimHTML(){
     if(GST.stato === 'errore') return H`<div class="card"><p role="alert">${GST.errore}</p></div>`;
@@ -25296,6 +25457,7 @@ function stucAzione(a, el){
     var classeCard = !ultimo ? '' : buono ? 'gst-ok' : esitoNeutro ? '' : 'gst-ko';
     return H`<div class="narrow">
       <div class="card gst-stato ${classeCard}"><p class="gst-riga">${gestimRigaStato(d)}</p><p class="mut">Da qui si legge soltanto: nessun invio si rilancia.</p></div>
+      ${gestimProcedura(d)}
       <div class="sec-h">Ultimi invii</div>
       ${invii.length ? H`<table class="camp-tab gac-tab gst-tab"><thead><tr><th scope="col">Quando</th><th scope="col">Esito</th><th scope="col">Nuovi</th><th scope="col">Aggiornati</th><th scope="col">Ritirati</th><th scope="col">Foto non scaricate</th></tr></thead><tbody>${invii.map(gestimRigaTabella)}</tbody></table>` : H`<p class="mut">Nessun invio da mostrare.</p>`}
       <div class="sec-h">Foto non scaricate</div>
@@ -25307,9 +25469,11 @@ function stucAzione(a, el){
     </div>`;
   }
   function renderGestimAdmin(box){
-    if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
+    if(!(U && U.ruolo === 'admin')){ put(box, ''); gestimFerma(); return; }
+    gestimAscolto(box);
     if(GST.stato === 'idle') caricaGestim(false);
     put(box, gestimHTML());
+    gestimVivo();
   }
   /* =========================================================
      REGISTRO E LAVORI AUTOMATICI  (V6.106.0, admin only)
@@ -27728,6 +27892,130 @@ function prmSalva(){
     var c = box.querySelector('#tcag-vsi');
     if(c){ c.addEventListener('click', vsiClic); c.addEventListener('input', vsiCerca); }
   }
+/* =========================================================
+   GOOGLE E SEO (solo admin, Annunci e sito): le pagine del sito con i problemi che Google vede (azione seo-controllo)
+   ========================================================= */
+// ogni problema ha un nome per il filtro e una frase per chi lavora; una chiave che non si conosce non si mostra
+var SEO_PROBLEMI = {
+  titolo_lungo: { nome: 'Titolo troppo lungo', frase: 'Il titolo è troppo lungo: Google lo taglia. Accorcialo sotto i 65 caratteri' },
+  titolo_mancante: { nome: 'Titolo mancante', frase: 'Il titolo manca: Google non sa come chiamare la pagina. Scrivilo' },
+  descrizione_lunga: { nome: 'Descrizione troppo lunga', frase: 'La descrizione è troppo lunga: Google la taglia. Accorciala sotto i 155 caratteri' },
+  descrizione_mancante: { nome: 'Descrizione mancante', frase: 'La descrizione manca: Google ne sceglie un pezzo da solo. Scrivila' },
+  non_in_sitemap: { nome: 'Non nella sitemap', frase: 'La pagina non è nella sitemap: Google potrebbe non trovarla. Controlla che sia pubblicata' }
+};
+var SEO_LINGUE = { it: 'italiano', en: 'inglese', de: 'tedesco', fr: 'francese', es: 'spagnolo', ru: 'russo', pl: 'polacco' };
+var SEO = { stato: 'idle', ok: false, dati: null, err: '', codice: 0, agg: 0, vol: null, fProblema: '', fLingua: '', sel: '' };
+
+// il testo tagliato a n caratteri in tutto, con «…» in fondo
+function seoTaglia(s, n){
+  s = String(s || '');
+  return s.length <= n ? s : s.slice(0, n - 1).trimEnd() + '…';
+}
+// solo https, senza credenziali: gli indirizzi arrivano dal server e dalle pagine del sito
+function seoHttps(u){
+  if(typeof u !== 'string' || u.length > 500) return '';
+  try { var x = new URL(u); return x.protocol === 'https:' && !x.username && !x.password ? x.href : ''; } catch(e){ return ''; }
+}
+function seoPercorso(u){
+  try { var x = new URL(u); return x.pathname + x.search; } catch(e){ return String(u || ''); }
+}
+function seoDominio(u){
+  try { return new URL(u).hostname; } catch(e){ return ''; }
+}
+// le frasi dei problemi di una pagina; sulle schede immobili si dice dove si corregge il testo
+function seoFrasi(p){
+  var fine = p.tipo === 'scheda' ? '. Correggi il testo in Gestim: il sito lo riprende da lì' : '';
+  return (p.problemi || []).filter(function(k){ return Object.prototype.hasOwnProperty.call(SEO_PROBLEMI, k); })
+    .map(function(k){ return SEO_PROBLEMI[k].frase + fine + '.'; });
+}
+// solo le pagine con almeno un problema, filtrate per problema e per lingua ('' = tutti)
+function seoFiltra(lista, problema, lingua){
+  return lista.filter(function(p){
+    var pr = p.problemi || [];
+    if(!pr.length) return false;
+    if(problema && pr.indexOf(problema) < 0) return false;
+    return !lingua || p.lingua === lingua;
+  });
+}
+
+// l'elenco arriva dallo script (azione seo-controllo): si legge una volta, poi con «Riprova» o dopo un minuto
+function caricaSeo(){
+  if(SEO.vol) return SEO.vol;
+  if(!SEO.ok) SEO.stato = 'car';
+  SEO.vol = chiama('seo-controllo', {}).then(function(j){
+    SEO.dati = j || {}; SEO.ok = true; SEO.stato = 'ok'; SEO.err = ''; SEO.codice = 0; SEO.agg = Date.now();
+  }).catch(function(e){
+    SEO.codice = (e && e.status) || 0; SEO.err = (e && e.message) || 'Errore'; SEO.stato = 'err';
+  }).then(function(){ SEO.vol = null; ridisegna(); });
+  ridisegna();
+  return SEO.vol;
+}
+function seoScegli(u){ SEO.sel = u || ''; ridisegna(); }
+function seoFiltro(t){
+  if(t.getAttribute('data-k') === 'problema') SEO.fProblema = t.value;
+  else SEO.fLingua = t.value;
+  ridisegna();
+}
+function seoTessera(etichetta, numero){
+  return H`<div class="sta-blocco sta-tessera"><p class="sta-tessera-etichetta">${etichetta}</p><p class="sta-tessera-numero">${numero}</p></div>`;
+}
+function seoOpzioni(coppie, scelto){
+  return coppie.map(function(c){ return H`<option value="${c[0]}" ${raw(c[0] === scelto ? 'selected' : '')}>${c[1]}</option>`; });
+}
+function seoLink(u, testo){
+  return H`<a class="btn sec" href="${u}" target="_blank" rel="noopener noreferrer">${testo}${ic('ext', 16)}<span class="sr-only"> (si apre in una nuova scheda)</span></a>`;
+}
+function seoRiga(p, sel){
+  var att = p === sel;
+  return H`<tr class="${att ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Pagina">${seoPercorso(p.url)}${raw('<br>')}<span class="sta-lingua">${SEO_LINGUE[p.lingua] || ''}</span></td><td data-etichetta="Problema">${seoFrasi(p).map(function(f){ return H`<span class="sta-suggerimento">${f}</span>`; })}</td><td data-etichetta="Anteprima"><button class="btn sec" type="button" data-act="seo-anteprima" data-u="${p.url}" aria-pressed="${att ? 'true' : 'false'}">Vedi anteprima</button></td></tr>`;
+}
+
+function renderSeoAdmin(b){
+  if(!SEO.ok){
+    if(SEO.stato === 'err' && SEO.codice === 503){ put(b, H`<p class="mut">Non disponibile.</p>`); return; }
+    if(SEO.stato === 'err'){ put(b, H`<p class="sta-errore" role="alert">Non riesco a controllare il sito. ${SEO.err}</p><button class="btn sec sta-riprova" type="button" data-act="seo-riprova">Riprova</button>`); return; }
+    put(b, H`<p class="mut">Sto controllando le pagine del sito…</p>`);
+    return;
+  }
+  var d = SEO.dati || {}, pagine = Array.isArray(d.pagine) ? d.pagine : [];
+  var fix = seoFiltra(pagine, '', '');
+  var lista = seoFiltra(pagine, SEO.fProblema, SEO.fLingua);
+  var sel = lista.filter(function(p){ return p.url === SEO.sel; })[0] || lista[0] || null;
+  var titolo = sel ? seoTaglia(sel.titolo, 60) : '';
+  var descr = sel ? seoTaglia(sel.descrizione, 155) : '';
+  var img = sel ? seoHttps(sel.immagine) : '';
+  var linkSc = seoHttps(d.linkSearchConsole), linkEd = seoHttps(d.linkEditor);
+  var leggibile = !!d.leggibile;
+  var manca = H`<span class="mut">(manca)</span>`;
+  var segno = leggibile
+    ? H`<span class="sta-variazione-su" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span>`
+    : H`<span class="sta-variazione-giu" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 10M15 5L5 15"/></svg></span>`;
+  var opzProblemi = [['', 'Tutti i problemi']].concat(Object.keys(SEO_PROBLEMI).map(function(k){ return [k, SEO_PROBLEMI[k].nome]; }));
+  var opzLingue = [['', 'Tutte le lingue']].concat(Object.keys(SEO_LINGUE).map(function(k){ return [k, SEO_LINGUE[k]]; }));
+  var anteprima = !sel ? '' : [
+    H`<div class="sta-blocco"><h3 class="sta-sotto">Su Google</h3><p><strong>${titolo || manca}</strong></p><p class="sta-nota">${sel.url}</p><p>${descr || manca}</p></div>`,
+    H`<div class="sta-blocco"><h3 class="sta-sotto">Su WhatsApp</h3>${img ? H`<img src="${img}" alt="${titolo}" style="display:block;width:100%;height:auto;aspect-ratio:1.91/1;object-fit:cover;border-radius:var(--raggio)">` : H`<p class="mut">Nessuna immagine: WhatsApp mostrerà solo il testo</p>`}<p><strong>${titolo || manca}</strong></p><p class="sta-nota">${descr || manca}</p><p class="sta-nota">${seoDominio(sel.url)}</p></div>`
+  ];
+  put(b, H`<div id="tcag-seo" class="sta-box" role="region" aria-label="Google e SEO">
+    <h2 class="sta-titolo">Google e SEO</h2>
+    <p class="sta-riepilogo">${segno}<span>${leggibile ? 'Google può leggere il sito' : 'Google NON può leggere il sito'}</span></p>
+    <p class="sta-nota">Motivo: ${d.motivo || '(manca)'} · ${Number(d.sitemap) || 0} pagine nella sitemap</p>
+    <div class="sta-tessere" style="grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))">${seoTessera('pagine controllate', pagine.length)}${seoTessera('pagine in ordine', pagine.length - fix.length)}${seoTessera('pagine da sistemare', fix.length)}</div>
+    ${linkSc || linkEd ? H`<div class="sta-periodi">${linkSc ? seoLink(linkSc, 'Apri Search Console') : ''}${linkEd ? seoLink(linkEd, 'Apri l\'editor del sito') : ''}</div>` : ''}
+    <div class="sta-griglia">
+      <div class="sta-blocco sta-largo">
+        <h3 class="sta-sotto">Pagine da sistemare</h3>
+        <div class="sta-filtri">
+          <label class="lsel">Problema<select data-act="seo-filtro" data-k="problema">${seoOpzioni(opzProblemi, SEO.fProblema)}</select></label>
+          <label class="lsel">Lingua<select data-act="seo-filtro" data-k="lingua">${seoOpzioni(opzLingue, SEO.fLingua)}</select></label>
+        </div>
+        ${fix.length ? H`<p class="sta-nota">${lista.length} pagine su ${pagine.length}</p>` : ''}
+        ${!fix.length ? H`<p class="sta-nota">Tutte le pagine sono in ordine: non c'è niente da correggere</p>` : lista.length ? H`<table class="sta-tab"><caption class="sr-only">Pagine da sistemare</caption><thead><tr><th scope="col">Pagina</th><th scope="col">Problema</th><th scope="col"><span class="sr-only">Anteprima</span></th></tr></thead><tbody>${lista.map(function(p){ return seoRiga(p, sel); })}</tbody></table>` : H`<p class="mut">Nessuna pagina con questo problema in questa lingua</p>`}
+      </div>
+      ${anteprima}
+    </div>
+  </div>`);
+}
 
   /* =========================================================
      AMMINISTRAZIONE  (solo segreteria e admin: azioni 'richieste' con assegnatoA, 'amministrazione')
@@ -27739,7 +28027,7 @@ function prmSalva(){
     ['Lavoro di ogni giorno', [['cruscotto', 'Cruscotto'], ['assegna', 'Da assegnare'], ['avvisi', 'Avvisi'], ['regole-lead', 'Regole di assegnazione'], ['problemi', 'Problemi']]],
     ['Persone e accessi', [['accessi', 'Accessi'], ['log', 'Log accessi ai lead'], ['utenti', 'Gestione accessi'], ['agenti', 'Agenti'], ['candidature', 'Candidature'], ['permessi', 'Permessi della segreteria']]],
     ['Documenti e moduli', [['moduli', 'Moduli compilabili'], ['precompila', 'Precompila'], ['bp', 'Business plan'], ['contenuti', 'Contenuti per gli agenti'], ['testi', 'Testi delle email']]],
-    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito'], ['sito', 'Sito']]],
+    ['Annunci e sito', [['annunci', 'Annunci'], ['gestim', 'Flusso Gestim'], ['newsletter', 'Newsletter'], ['indirizzi', 'Indirizzi del sito'], ['sito', 'Sito'], ['seo', 'Google e SEO']]],
     ['Assistenti AI', [['iride', 'Iride Assistant'], ['studio', 'Study Assistant']]],
     ['Statistiche', [['statistiche', 'Numeri dell’agenzia'], ['google-ads', 'Google Ads'], ['visite-sito', 'Visite del sito']]],
     ['Sistema', [['strumenti', 'Strumenti e interruttori'], ['vps', 'Salute VPS'], ['interruttori', 'Interruttori della piattaforma'], ['privacy', 'Privacy'], ['registro', 'Registro'], ['lavori', 'Lavori automatici'], ['agenzia', 'Impostazioni dell’agenzia'], ['posta', 'Posta']]]
@@ -27807,6 +28095,7 @@ function prmSalva(){
     if(U && U.ruolo === 'admin') schede.push(['permessi', 'Permessi della segreteria']);      // V6.118.0: Persone e accessi > Permessi della segreteria (04e9zb), admin only
     if(U && U.ruolo === 'admin') schede.push(['sito', 'Sito']);      // V6.119.0: Annunci e sito > Sito (04e9zc), admin only
     if(U && U.ruolo === 'admin') schede.push(['google-ads', 'Google Ads']);      // V6.124.0: Statistiche > Google Ads (04e9zd), admin only
+    if(U && U.ruolo === 'admin') schede.push(['seo', 'Google e SEO']);      // Annunci e sito > Google e SEO (04e9zf), admin only
     if(U && U.ruolo === 'admin') schede.push(['visite-sito', 'Visite del sito']);      // V6.127.0: Statistiche > Visite del sito (04e9ze), admin only
     if(U && U.ruolo === 'segreteria' && typeof permSchedeSegreteria === 'function'){ caricaPermessiMiei(); schede = permSchedeSegreteria(schede); }      // V6.118.0: the segreteria menu follows the permissions chosen by the admin (04e9zb)
     if(S.adm === 'accessi' && admAccessiUnica()) S.adm = 'utenti';
@@ -27841,6 +28130,7 @@ function prmSalva(){
     if(S.adm === 'permessi'){ renderPermessiAdmin(b); return; }      // V6.118.0: Permessi della segreteria (04e9zb)
     if(S.adm === 'sito'){ renderSitoAdmin(b); return; }      // V6.119.0: Sito (04e9zc)
     if(S.adm === 'google-ads'){ renderGoogleAdsAdmin(b); return; }      // V6.124.0: Google Ads (04e9zd)
+    if(S.adm === 'seo'){ renderSeoAdmin(b); return; }                                          // Annunci e sito > Google e SEO (04e9zf)
     if(S.adm === 'visite-sito'){ renderVisiteSitoAdmin(b); return; }      // V6.127.0: Visite del sito (04e9ze)
     if(gate(b, R, 'i dati di amministrazione', 3)) return;
     if(S.adm === 'assegna'){
@@ -28229,6 +28519,8 @@ function prmSalva(){
       case 'acct': apriAccount(el); break;
       case 'adm': closePops(); admMenuAperto = false; admFocus = true; S.adm = el.getAttribute('data-t'); go('admin/' + S.adm); admMenuMostra(); break;      // V6.95.0: scelta una voce il menu si chiude; admVoci rimette il focus (pulsante sul telefono, voce attiva sul computer)
       case 'adm-apri': admMenuAperto = !admMenuAperto; admMenuMostra(); break;                 // V6.95.0: apre e chiude solo il menu, senza ridisegnare la scheda (un modulo a meta' non si perde)
+      case 'seo-anteprima': seoScegli(el.getAttribute('data-u')); break;
+      case 'seo-riprova': caricaSeo(); break;
       case 'disc': disconnettiChiedi(el.getAttribute('data-e')); break;                    // V6.8.2
       case 'mc-salva': mcSalva(); break;                                                   // V6.8.5: Salva i moduli compilabili (solo admin)
       case 'avv-invia': avvisiInvia(el); break;
@@ -28364,6 +28656,7 @@ function prmSalva(){
     else if(act && act.indexOf('vt-ed-') === 0){ vtEdSmista(act, t, 'change'); }
     else if(act === 'vt-categoria'){ vtAzione(act, t); }
     else if(act && act.indexOf('stua-') === 0){ if(U && U.ruolo === 'admin') stuaAzione(act, t); }
+    else if(act === 'seo-filtro'){ seoFiltro(t); }
     else if(act === 'mc-casella'){ mcCasella(t); }                                              // V6.8.5: casella «Compilabile» (solo admin)
     else if(act === 'open-local' && t.files && t.files[0]){
       var f = t.files[0]; t.value = '';
