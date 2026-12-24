@@ -1,10 +1,10 @@
 {
-  "versione": "1.5.1",
+  "versione": "1.5.2",
   "backend": {
     "endpoint": "https://agenti.teamcontatoremax.com/agenti/azione"
   },
   "cancello": {
-    "url": "https://ai.teamcontatoremax.com:8443",
+    "url": "https://agenti.teamcontatoremax.com",
     "percorsoPush": "/ai/push"
   },
   "push": {
