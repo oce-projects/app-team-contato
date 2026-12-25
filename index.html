@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.2 (build 10b7426a)
+  Guscio app Team Contato - V1.5.2 (build e07425da)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.139.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.140.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.2', build: '10b7426a', blocco: 'V6.139.0' };
+window.TC_APP = { versione: '1.5.2', build: 'e07425da', blocco: 'V6.140.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -4092,6 +4092,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-foto{position:relative;min-width:0;min-height:0;overflow:hidden}
 #tcag .vt-img{display:block;width:100%;height:100%;object-fit:cover}
 #tcag .vt-titolo{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-family:var(--mt-font-titolo,var(--br-serif));overflow-wrap:anywhere}
+#tcag .vt-titolo{padding-bottom:.14em;margin-bottom:-.14em}
 #tcag .vt-prezzo{font-family:var(--br-serif)}
 #tcag .vt-testa,
 #tcag .vt-zona,
@@ -4099,10 +4100,19 @@ html.tc-guscio body{margin:0}
 #tcag .vt-cifra{min-width:0}
 #tcag .vt-zona,
 #tcag .vt-codice{overflow-wrap:anywhere}
-#tcag .vt-cifre{display:flex;flex-wrap:wrap}
+#tcag .vt-cifre{display:flex;flex-wrap:wrap;gap:calc(1 * var(--vt-u)) calc(3 * var(--vt-u))}
 #tcag .vt-cifra{display:flex;flex-direction:column}
 #tcag .vt-qr{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;gap:calc(1 * var(--vt-u));padding:calc(1.5 * var(--vt-u))}
 #tcag .vt-qr .br-qr-svg{display:block;width:var(--vt-qr);height:var(--vt-qr)}
+#tcag .vt-qr .br-qr-svg{flex:0 0 auto}
+#tcag .vt-foglio .vt-qr{flex-shrink:0;min-height:min-content}
+#tcag .vt-foglio .vt-qr>span{max-width:var(--vt-qr);text-align:center}
+#tcag .vt-foglio .vt-prezzo,
+#tcag .vt-foglio .vt-cifra b{white-space:nowrap}
+#tcag .vt-foglio .vt-titolo{flex-shrink:0}
+#tcag .vt-foglio.vt-qr-sotto .vt-corpo{grid-template-columns:minmax(0,1fr)}
+#tcag .vt-foglio.vt-qr-sotto .vt-corpo>*{grid-column:1}
+#tcag .vt-foglio.vt-qr-sotto .vt-corpo>.vt-qr{grid-row:auto;justify-self:start}
 #tcag .vt-logo{display:flex;align-items:center;gap:calc(1.2 * var(--vt-u));font-family:var(--br-serif);font-weight:600}
 #tcag .vt-logo-ico{flex:0 0 auto;width:calc(6 * var(--vt-u));height:calc(6 * var(--vt-u))}
 #tcag .vt-m1{grid-template-columns:minmax(0,1fr);grid-template-rows:60% minmax(0,1fr)}
@@ -4643,7 +4653,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m23 .vt-qr span{color:var(--mt-testo,var(--testo));font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
 #tcag .vt-m23 .vt-frase,
 #tcag .vt-m23 .vt-contatti{color:var(--mt-testo,var(--testo))}
-#tcag .vt-m24.vt-A3v{grid-template-rows:calc(14 * var(--vt-u)) 54% minmax(0,1fr);padding:0}
+#tcag .vt-m24.vt-A3v{grid-template-rows:calc(14 * var(--vt-u)) 48% minmax(0,1fr);padding:0}
 #tcag .vt-m24.vt-A3o{grid-template-rows:calc(14 * var(--vt-u)) minmax(0,1fr);grid-template-columns:56% minmax(0,1fr);padding:0}
 #tcag .vt-m24::before{content:'';grid-row:1;grid-column:1 / -1;background:var(--mt-fascia,var(--nv));border-bottom:.8mm solid var(--mt-accento,var(--oro))}
 #tcag .vt-m24 .vt-logo{grid-row:1;grid-column:1 / -1;justify-content:center;color:var(--mt-sfondo,var(--bianco));font-size:calc(var(--vt-k) * 12pt);letter-spacing:.2em;text-transform:uppercase}
@@ -5068,7 +5078,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m41.vt-A3o .vt-frase,
 #tcag .vt-m41.vt-A3o .vt-contatti{grid-column:2;padding-left:calc(4 * var(--vt-u))}
 #tcag .vt-m41.vt-A3o .vt-qr{grid-column:3;grid-row:2 / span 5}
-#tcag .vt-m42.vt-A3v{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:50% auto minmax(0,1fr) repeat(3,auto);padding:calc(8 * var(--vt-u));column-gap:calc(6 * var(--vt-u));row-gap:calc(3 * var(--vt-u))}
+#tcag .vt-m42.vt-A3v{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) repeat(3,auto);padding:calc(8 * var(--vt-u));column-gap:calc(6 * var(--vt-u));row-gap:calc(3 * var(--vt-u))}
 #tcag .vt-m42.vt-A3o{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) repeat(5,auto);padding:calc(8 * var(--vt-u));column-gap:calc(6 * var(--vt-u));row-gap:calc(3 * var(--vt-u))}
 #tcag .vt-m42 .vt-corpo,
 #tcag .vt-m42 .vt-testa{display:contents}
@@ -5250,7 +5260,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m48.vt-A3o .vt-qr{grid-column:3;grid-row:4 / span 2}
 #tcag .vt-m49{background:var(--mt-sfondo,var(--bianco))}
 #tcag .vt-m49.vt-A3v{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:60% auto auto auto auto;padding:0;column-gap:calc(5 * var(--vt-u));row-gap:calc(2 * var(--vt-u))}
-#tcag .vt-m49.vt-A3o{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-rows:62% auto auto auto auto;padding:0;column-gap:calc(5 * var(--vt-u));row-gap:calc(2 * var(--vt-u))}
+#tcag .vt-m49.vt-A3o{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-rows:50% auto auto auto auto;padding:0;column-gap:calc(5 * var(--vt-u));row-gap:calc(2 * var(--vt-u))}
 #tcag .vt-m49 .vt-corpo,
 #tcag .vt-m49 .vt-testa{display:contents}
 #tcag .vt-m49 .vt-foto{grid-column:1 / -1;grid-row:1;box-sizing:border-box;min-height:0;clip-path:polygon(0 0,100% 0,100% 88%,91.7% 92%,83.3% 95%,75% 92%,66.7% 88%,58.3% 85%,50% 88%,41.7% 92%,33.3% 95%,25% 92%,16.7% 88%,8.3% 85%,0 88%)}
@@ -5376,7 +5386,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m54.vt-A3o .vt-qr{grid-column:3;grid-row:2;align-self:end;justify-self:center;margin:0}
 #tcag .vt-m54 .vt-qr span{color:var(--testo);font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
 #tcag .vt-m55{background:var(--mt-fascia,var(--nv))}
-#tcag .vt-m55.vt-A3v{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:calc(100 * var(--vt-u)) auto auto auto minmax(0,1fr);padding:0 calc(5 * var(--vt-u)) calc(5 * var(--vt-u));column-gap:0;row-gap:calc(1.5 * var(--vt-u))}
+#tcag .vt-m55.vt-A3v{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:calc(86 * var(--vt-u)) repeat(5,auto) minmax(0,1fr);padding:0 calc(5 * var(--vt-u)) calc(5 * var(--vt-u));column-gap:0;row-gap:calc(1.5 * var(--vt-u))}
 #tcag .vt-m55.vt-A3o{grid-template-columns:calc(70.71 * var(--vt-u)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;padding:0;column-gap:0;row-gap:calc(1.5 * var(--vt-u))}
 #tcag .vt-m55 .vt-corpo,
 #tcag .vt-m55 .vt-testa{display:contents}
@@ -5441,7 +5451,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m57 .vt-qr span{color:var(--testo);font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
 #tcag .vt-m58{background:var(--mt-sfondo,var(--bianco))}
 #tcag .vt-m58.vt-A3v{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr);padding:0;column-gap:0;row-gap:0}
-#tcag .vt-m58.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr);padding:0;column-gap:0;row-gap:0}
+#tcag .vt-m58.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);padding:0;column-gap:0;row-gap:0}
 #tcag .vt-m58 .vt-foto{grid-column:1;grid-row:1 / -1;box-sizing:border-box;min-height:0}
 #tcag .vt-m58 .vt-corpo{grid-column:1;grid-row:2;position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:end;gap:calc(2.5 * var(--vt-u)) calc(4 * var(--vt-u));box-sizing:border-box;min-height:0;padding:calc(6 * var(--vt-u));border-top:.4mm solid var(--mt-accento,var(--oro));background:color-mix(in srgb,var(--mt-fascia,var(--nv)) 75%,transparent)}
 #tcag .vt-m58 .vt-testa,
@@ -5562,23 +5572,24 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m63 .vt-qr{grid-column:2;grid-row:2 / span 3;align-self:end;z-index:2;background:var(--bianco)}
 #tcag .vt-m63 .vt-qr span{color:var(--testo);font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
 #tcag .vt-m64{background:var(--mt-sfondo,var(--bianco))}
-#tcag .vt-m64.vt-A3v{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto 1fr;align-content:center;padding:calc(12 * var(--vt-u)) 0;row-gap:0;column-gap:0}
-#tcag .vt-m64.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto 1fr;align-content:center;padding:calc(12 * var(--vt-u)) 0;row-gap:0;column-gap:0}
-#tcag .vt-m64 .vt-foto{grid-column:1 / -1;grid-row:2;aspect-ratio:2 / 1;box-sizing:border-box;min-height:0;padding:0}
-#tcag .vt-m64.vt-A3o .vt-foto{aspect-ratio:3 / 1}
+#tcag .vt-m64.vt-A3v{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) repeat(6,auto) minmax(0,.35fr);align-items:center;gap:calc(2 * var(--vt-u)) calc(5 * var(--vt-u));padding:calc(8 * var(--vt-u)) calc(12 * var(--vt-u))}
+#tcag .vt-m64.vt-A3o{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) repeat(6,auto) minmax(0,.35fr);align-items:center;gap:calc(2 * var(--vt-u)) calc(5 * var(--vt-u));padding:calc(8 * var(--vt-u)) calc(12 * var(--vt-u))}
+#tcag .vt-m64 .vt-foto{grid-column:1 / -1;grid-row:2;aspect-ratio:2 / 1;box-sizing:border-box;min-height:0;padding:0;width:calc(100% + 24 * var(--vt-u));margin:calc(2 * var(--vt-u)) calc(-12 * var(--vt-u))}
+#tcag .vt-m64.vt-A3o .vt-foto{aspect-ratio:4 / 1}
+#tcag .vt-m64.vt-A3o .vt-titolo{text-align:right}
 #tcag .vt-m64 .vt-img{width:100%;height:100%;object-fit:cover;display:block}
-#tcag .vt-m64 .vt-testa{grid-row:1;align-self:end;display:grid;gap:calc(2 * var(--vt-u));padding:0 calc(12 * var(--vt-u)) calc(6 * var(--vt-u))}
-#tcag .vt-m64 .vt-titolo{grid-row:1;margin:0;font-family:var(--mt-font-titolo,var(--br-serif));font-size:calc(var(--vt-k) * 40pt);font-weight:300;letter-spacing:-0.02em;line-height:1.05;color:var(--mt-titolo,var(--nv));overflow-wrap:anywhere;min-width:0}
-#tcag .vt-m64 .vt-frase{color:var(--mt-testo,var(--testo))}
-#tcag .vt-m64 .vt-contatti{grid-column:1 / -1;color:var(--mt-testo,var(--testo))}
-#tcag .vt-m64 .vt-corpo{grid-row:3;align-self:start;box-sizing:border-box;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:calc(2 * var(--vt-u)) calc(5 * var(--vt-u));padding:calc(6 * var(--vt-u)) calc(12 * var(--vt-u)) 0}
-#tcag .vt-m64 .vt-prezzo{grid-column:1;grid-row:1;margin:0;font-family:var(--mt-font-titolo,var(--br-serif));font-size:calc(var(--vt-k) * 26pt);font-weight:700;color:var(--mt-testo,var(--testo));overflow-wrap:anywhere;min-width:0}
-#tcag .vt-m64 .vt-cifre{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;gap:calc(5 * var(--vt-u));color:var(--mt-testo,var(--testo))}
+#tcag .vt-m64 .vt-corpo,
+#tcag .vt-m64 .vt-testa{display:contents}
+#tcag .vt-m64 .vt-titolo{grid-column:1 / -1;grid-row:1;align-self:end;margin:0;font-family:var(--mt-font-titolo,var(--br-serif));font-size:calc(var(--vt-k) * 40pt);font-weight:300;letter-spacing:-0.02em;line-height:1.05;color:var(--mt-titolo,var(--nv));overflow-wrap:anywhere;min-width:0}
+#tcag .vt-m64 .vt-frase{grid-column:1 / 3;grid-row:6;color:var(--mt-testo,var(--testo))}
+#tcag .vt-m64 .vt-contatti{grid-column:1 / -1;grid-row:7;color:var(--mt-testo,var(--testo))}
+#tcag .vt-m64 .vt-prezzo{grid-column:1;grid-row:3;margin:0;font-family:var(--mt-font-titolo,var(--br-serif));font-size:calc(var(--vt-k) * 26pt);font-weight:700;color:var(--mt-testo,var(--testo));overflow-wrap:anywhere;min-width:0}
+#tcag .vt-m64 .vt-cifre{grid-column:2;grid-row:3;display:flex;flex-wrap:nowrap;gap:calc(5 * var(--vt-u));color:var(--mt-testo,var(--testo))}
 #tcag .vt-m64 .vt-cifra b{color:var(--mt-testo,var(--testo));font-size:calc(var(--vt-k) * 18pt);font-weight:600}
 #tcag .vt-m64 .vt-cifra span{color:var(--mt-testo,var(--testo));font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
-#tcag .vt-m64 .vt-zona{grid-column:1 / -1;margin:0;color:var(--mt-testo,var(--testo));font-size:calc(var(--vt-k) * 12pt)}
-#tcag .vt-m64 .vt-codice{grid-column:1 / -1;margin:0;color:var(--mt-testo,var(--testo));font-size:calc(var(--vt-k) * 10pt)}
-#tcag .vt-m64 .vt-qr{grid-column:3;grid-row:1;align-self:center;z-index:2;background:var(--bianco)}
+#tcag .vt-m64 .vt-zona{grid-column:1 / 3;grid-row:4;margin:0;color:var(--mt-testo,var(--testo));font-size:calc(var(--vt-k) * 12pt)}
+#tcag .vt-m64 .vt-codice{grid-column:1 / 3;grid-row:5;margin:0;color:var(--mt-testo,var(--testo));font-size:calc(var(--vt-k) * 10pt)}
+#tcag .vt-m64 .vt-qr{grid-column:3;grid-row:3 / span 3;align-self:center;z-index:2;background:var(--bianco)}
 #tcag .vt-m64 .vt-qr span{color:var(--testo);font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
 #tcag .vt-m65{background:var(--mt-fascia,var(--nv))}
 #tcag .vt-m65.vt-A3v{grid-template-columns:minmax(0,1fr);grid-template-rows:58% minmax(0,1fr);padding:0;row-gap:0;column-gap:0}
@@ -5603,7 +5614,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m65 .vt-qr span{color:var(--testo);font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
 #tcag .vt-m66{background:var(--mt-sfondo,var(--bianco))}
 #tcag .vt-m66.vt-A3v{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:calc(12 * var(--vt-u));row-gap:0;column-gap:0}
-#tcag .vt-m66.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:calc(12 * var(--vt-u));row-gap:0;column-gap:0}
+#tcag .vt-m66.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:calc(6 * var(--vt-u)) calc(12 * var(--vt-u)) calc(3 * var(--vt-u));row-gap:0;column-gap:0}
 #tcag .vt-m66 .vt-foto{grid-column:1;grid-row:1;box-sizing:border-box;min-height:0}
 #tcag .vt-m66 .vt-img{width:100%;height:100%;object-fit:cover;display:block}
 #tcag .vt-m66 .vt-corpo{grid-column:1;grid-row:2;box-sizing:border-box;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:calc(2 * var(--vt-u)) calc(4 * var(--vt-u));padding-top:calc(12 * var(--vt-u));padding-bottom:calc(12 * var(--vt-u))}
@@ -5640,7 +5651,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m67 .vt-qr{position:absolute;right:calc(5 * var(--vt-u));bottom:calc(5 * var(--vt-u));z-index:2;background:var(--bianco)}
 #tcag .vt-m67 .vt-qr span{color:var(--testo);font-size:calc(var(--vt-k) * 10pt);text-transform:uppercase;letter-spacing:.12em}
 #tcag .vt-m68{background:var(--mt-sfondo,var(--bianco))}
-#tcag .vt-m68.vt-A3v{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:calc(8 * var(--vt-u))}
+#tcag .vt-m68.vt-A3v{grid-template-columns:minmax(0,1fr);grid-template-rows:52% minmax(0,1fr);padding:calc(8 * var(--vt-u))}
 #tcag .vt-m68.vt-A3o{grid-template-columns:50% minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:calc(6 * var(--vt-u));padding:calc(8 * var(--vt-u))}
 #tcag .vt-m68 .vt-foto{grid-column:1;grid-row:1;width:70%;aspect-ratio:1 / 1;border-radius:50%;overflow:hidden;justify-self:center;align-self:start;margin-top:calc(6 * var(--vt-u));box-sizing:border-box;outline:.4mm solid var(--mt-accento,var(--oro));outline-offset:3mm}
 #tcag .vt-m68.vt-A3o .vt-foto{align-self:center;margin-top:0}
@@ -5684,7 +5695,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m70.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:0}
 #tcag .vt-m70 .vt-foto{grid-column:1;grid-row:1;overflow:hidden;box-sizing:border-box;min-height:0}
 #tcag .vt-m70 .vt-img{width:100%;height:100%;object-fit:cover;display:block}
-#tcag .vt-m70 .vt-corpo{grid-row:1;z-index:2;align-self:end;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(2 * var(--vt-u));box-sizing:border-box;min-width:0;padding:calc(26 * var(--vt-u)) calc(8 * var(--vt-u)) calc(8 * var(--vt-u));background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.65) calc(26 * var(--vt-u)),rgba(0,0,0,.72))}
+#tcag .vt-m70 .vt-corpo{grid-column:1;grid-row:1;z-index:2;align-self:end;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(2 * var(--vt-u));box-sizing:border-box;min-width:0;padding:calc(26 * var(--vt-u)) calc(8 * var(--vt-u)) calc(8 * var(--vt-u));background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.65) calc(26 * var(--vt-u)),rgba(0,0,0,.72))}
 #tcag .vt-m70 .vt-testa{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:calc(2 * var(--vt-u));max-width:60%;min-width:0}
 #tcag .vt-m70 .vt-titolo{text-align:left;color:var(--mt-sfondo,var(--bianco));text-shadow:0 .5mm 2mm rgba(0,0,0,.45);margin:0;font-size:calc(var(--vt-k) * 36pt);line-height:1.1;overflow-wrap:anywhere;min-width:0}
 #tcag .vt-m70 .vt-titolo{font-family:var(--mt-font-titolo,var(--br-serif))}
@@ -5702,7 +5713,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-foglio.mt-logo.vt-m70[data-logo="fascia"] .vt-logo .vt-logo-ico{width:calc(10 * var(--vt-u));height:calc(10 * var(--vt-u))}
 #tcag .vt-m71{background:var(--mt-sfondo,var(--bianco))}
 #tcag .vt-m71.vt-A3v{grid-template-columns:60% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-#tcag .vt-m71.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:66% minmax(0,1fr)}
+#tcag .vt-m71.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:60% minmax(0,1fr)}
 #tcag .vt-m71 .vt-foto{grid-column:1;grid-row:1;overflow:hidden;box-sizing:border-box;min-height:0}
 #tcag .vt-m71 .vt-img{width:100%;height:100%;object-fit:cover;display:block}
 #tcag .vt-m71 .vt-corpo{box-sizing:border-box;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:calc(2 * var(--vt-u)) calc(4 * var(--vt-u));padding:calc(6 * var(--vt-u))}
@@ -6656,7 +6667,9 @@ html.tc-guscio body{margin:0}
 #tcag .vt-no-qr .vt-qr,
 #tcag .vt-no-logo .vt-logo{display:none}
 #tcag .vt-frase{margin:0;overflow-wrap:anywhere;font-size:calc(var(--vt-k) * 14pt);line-height:1.3}
-#tcag .vt-contatti{display:flex;flex-direction:column;gap:calc(.5 * var(--vt-u));overflow-wrap:anywhere;font-size:calc(var(--vt-k) * 10pt)}
+#tcag .vt-contatti b{display:block}
+#tcag .vt-contatti span:not(:last-child)::after{content:' \00b7  '}
+#tcag .vt-contatti{line-height:1.35;font-size:calc(var(--vt-k) * 10pt)}
 #tcag .vt-m1 .vt-frase,
 #tcag .vt-m1 .vt-contatti,
 #tcag .vt-m3 .vt-frase,
@@ -6799,6 +6812,66 @@ html.tc-guscio body{margin:0}
 #tcag .vt-foglio.mt-font-testo .vt-frase{font-family:var(--mt-font-testo)}
 #tcag .br-foglio.br-tit-lungo .br-titolo{zoom:.8}
 #tcag .br-foglio.br-o.br-tit-lungo .br-titolo{zoom:.7}
+#tcag .vt-m1.vt-A3o{grid-template-rows:54% minmax(0,1fr)}
+#tcag .vt-m4.vt-A3o,
+#tcag .vt-m8.vt-A3o,
+#tcag .vt-m82.vt-A3o,
+#tcag .vt-m94.vt-A3o,
+#tcag .vt-m22.vt-A3o,
+#tcag .vt-m23.vt-A3o,
+#tcag .vt-m26.vt-A3o,
+#tcag .vt-m27.vt-A3o,
+#tcag .vt-m29.vt-A3o,
+#tcag .vt-m45.vt-A3o,
+#tcag .vt-m79.vt-A3o,
+#tcag .vt-m84.vt-A3o{column-gap:calc(5 * var(--vt-u))}
+#tcag .vt-m4.vt-A3o .vt-cifre{flex-wrap:wrap}
+#tcag .vt-m106.vt-A3o .vt-corpo{max-width:none}
+#tcag .vt-m5.vt-A3v{grid-template-rows:28% 28% minmax(0,1fr)}
+#tcag .vt-m5.vt-A3v .vt-corpo{padding-bottom:calc(13 * var(--vt-u))}
+#tcag .vt-m5.vt-A3v .vt-logo{left:50%;transform:translateX(-50%)}
+#tcag .vt-m5.vt-A3o{grid-template-rows:48% minmax(0,1fr)}
+#tcag .vt-m5.vt-A3o .vt-corpo{row-gap:calc(1.6 * var(--vt-u))}
+#tcag .vt-m5.vt-A3o .vt-qr{grid-row:2 / span 4}
+#tcag .vt-m5.vt-A3o .vt-logo{left:50%;transform:translateX(-50%)}
+#tcag .vt-m31.vt-A3o .vt-corpo{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:calc(1.5 * var(--vt-u));padding:calc(8 * var(--vt-u)) calc(5 * var(--vt-u))}
+#tcag .vt-m31.vt-A3o .vt-qr{grid-column:1;grid-row:auto;justify-self:end;margin-top:calc(2 * var(--vt-u))}
+#tcag .vt-m41.vt-A3v .vt-titolo,
+#tcag .vt-m41.vt-A3v .vt-prezzo{padding:0}
+#tcag .vt-m42.vt-A3o .vt-titolo{grid-row:1;align-self:center}
+#tcag .vt-m46.vt-A3o{align-content:center}
+#tcag .vt-m48.vt-A3o .vt-titolo{max-width:none;padding-right:0}
+#tcag .vt-m61 .vt-corpo{gap:calc(2.5 * var(--vt-u)) calc(6 * var(--vt-u))}
+#tcag .vt-m66.vt-A3o .vt-corpo{padding-top:calc(4 * var(--vt-u));padding-bottom:calc(8 * var(--vt-u))}
+#tcag .vt-m68.vt-A3v .vt-foto{width:auto;height:calc(100% - 6 * var(--vt-u))}
+#tcag .vt-m71.vt-A3o .vt-qr{grid-row:1 / span 5}
+#tcag .vt-m74.vt-A3o .vt-qr{position:absolute;right:calc(5 * var(--vt-u));bottom:calc(5 * var(--vt-u))}
+#tcag .vt-m23 .vt-corpo{padding:calc(5 * var(--vt-u)) calc(4 * var(--vt-u)) calc(4 * var(--vt-u))}
+#tcag .vt-m31.vt-A3o .vt-qr{order:1}
+#tcag .vt-m42 .vt-contatti{margin-bottom:calc(9 * var(--vt-u))}
+#tcag .vt-m48 .vt-contatti,
+#tcag .vt-m49 .vt-contatti{grid-column:1 / -1;grid-row:7;margin:0 calc(8 * var(--vt-u)) calc(4 * var(--vt-u))}
+#tcag .vt-m48.vt-A3o .vt-contatti,
+#tcag .vt-m49.vt-A3o .vt-contatti{grid-row:6}
+#tcag .vt-m50 .vt-contatti{grid-column:1 / -1;grid-row:7;margin-top:calc(3 * var(--vt-u))}
+#tcag .vt-m50.vt-A3o .vt-contatti{grid-column:2;grid-row:5;align-self:end;margin:0;padding:calc(2 * var(--vt-u)) calc(3 * var(--vt-u)) calc(4 * var(--vt-u))}
+#tcag .vt-m52 .vt-contatti{grid-column:1 / -1;grid-row:7;padding:0 calc(6 * var(--vt-u)) calc(4 * var(--vt-u))}
+#tcag .vt-m52.vt-A3o .vt-contatti{grid-row:6}
+#tcag .vt-m54 .vt-contatti{grid-column:2;grid-row:5;align-self:start;margin-top:calc(2 * var(--vt-u));text-align:center}
+#tcag .vt-m55.vt-A3v .vt-codice{grid-row:6;align-self:start;padding-bottom:0}
+#tcag .vt-m55.vt-A3v .vt-contatti{grid-column:1;grid-row:7;align-self:start;padding:0 calc(5 * var(--vt-u))}
+#tcag .vt-m55.vt-A3o .vt-contatti{grid-column:2;grid-row:6;padding:0 calc(4 * var(--vt-u))}
+#tcag .vt-m49 .vt-titolo,
+#tcag .vt-m61 .vt-titolo,
+#tcag .vt-m82 .vt-titolo,
+#tcag .vt-m90 .vt-titolo{-webkit-line-clamp:3}
+#tcag .vt-m49 .vt-titolo{align-self:start}
+#tcag .vt-m2.vt-A3o .vt-corpo{gap:calc(1.5 * var(--vt-u))}
+#tcag .vt-m5 .vt-titolo,
+#tcag .vt-m8 .vt-titolo{flex-shrink:1}
+#tcag .vt-m22.vt-A3o .vt-titolo{letter-spacing:.1em;font-size:calc(var(--vt-k) * 20pt);-webkit-line-clamp:3}
+#tcag .vt-m52.vt-A3o .vt-qr{margin:0 calc(6 * var(--vt-u)) calc(6 * var(--vt-u)) 0}
+#tcag .vt-m55.vt-A3o .vt-titolo{padding-top:calc(6 * var(--vt-u))}
 #tcag .cru-pagina{display:grid;gap:24px}
 #tcag .cru-riquadri{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr))}
 #tcag .cru-riquadro{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:16px;text-align:left;background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);color:var(--testo);cursor:pointer}
@@ -7511,8 +7584,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.139.0';
+  var VERSIONE = 'V6.140.0';
 
+  // V6.140.0: Vetrine: the sheet adapts itself when a long title, the QR code or the contact lines do not fit (04e4l); the logo has its place; the tails of the letters are not cut; the right fonts load also when the page is opened first.
   // V6.139.0: Brochure: the logo has its place in every model (it was one more column or row of the sheet) and is coloured on light backgrounds; a long title is smaller instead of cut; the QR code stays square.
   // V6.138.0: Brochure: printed from a computer it fills the paper; the logo is in the saved image too; zero rooms and baths are not printed; thousands with the dot; on the phone the photo fills the card; the choice card shows «N camere» (bedrooms) instead of «N locali».
   // V6.137.0: Visits of the site readable on the phone (12 homes at the start and 24 more at every «Mostra altri», three numbers, one sentence when empty); the dashboard of the Administration works and is in the menu.
@@ -20126,8 +20200,9 @@ function vtEdApplica(f){
     img.style.transform = 'scale(' + (r.zoom / 100) + ')';
   });
   mtFontApplica(f, VT.mod.font);
-  vtEdLogoFoglio(f);
   mtApplicaRiga(f, mtModello('vt', VT.modello), VT.mod);
+  vtEdLogoFoglio(f);
+  vtMisura(f, MT_LOGO.indexOf(VT.mod.logo) >= 0);
   vtEdAvviso();
   vtEdCampioni(f);
 }
@@ -20137,7 +20212,9 @@ function vtEdLogoFoglio(f){
   if(!f || !VT.mod) return;
   var sfondo = VT.mod.colori ? VT.mod.colori.sfondo : (typeof getComputedStyle === 'function' ? brRgbHex(getComputedStyle(f).backgroundColor) : null) || '#ffffff';
   var fascia = VT.mod.colori ? VT.mod.colori.fascia : '#0a2a5e';
-  mtLogoApplica(f, VT.mod.logo, 'vt', sfondo, fascia);
+  var logo = f.querySelector('.vt-logo');
+  mtLogoApplica(f, mtLogoScelta(VT.mod.logo, mtModello('vt', VT.modello), f, f, logo), 'vt', sfondo, fascia);
+  mtLogoDisegno(logo);
 }
 
 // the warning under the colours when the text is hard to read on its background
@@ -20926,6 +21003,150 @@ function vtEdPannello(i){
     el.setAttribute('data-logo', s.logo);
     if(riga.tavolozza !== 'modello') mtApplica(el, s);
   }
+/* SHOWCASE SHEETS THAT FIT (V6.140.0). A showcase has a fixed size, its texts do not: a long title, a large QR code or a narrow column can push a text
+   under the photo, over another text or out of the paper. After every drawing vtMisura looks at the sheet as it is drawn and, only when something does not fit,
+   tries in order: the QR code under the texts, another place for the logo (when nobody chose it), a smaller photo, smaller texts. The first try that fits stays. */
+var VT_PASSI = 9;                     // tries from the sheet of the model to the smallest one
+var VT_QR_MIN = 0.8;                  // the QR code never goes below this part of its size: it is read from a distance
+var VT_PEZZI = ['titolo', 'frase', 'prezzo', 'cifra', 'zona', 'codice', 'qr', 'contatti', 'logo'];
+
+// true when the element or one of its boxes inside the sheet is rotated: its rectangle is larger than what is drawn
+function vtGirato(e, f){
+  for(var q = e; q && q !== f; q = q.parentElement){
+    var m = /^matrix\(([^,]+),\s*([^,]+)/.exec(getComputedStyle(q).transform || '');
+    if(m && Math.abs(Number(m[2])) > 0.01) return true;
+  }
+  return false;
+}
+// true when the browser paints the element above the photo: it, or a box around it, has a position or a level of its own
+function vtSopra(e, f){
+  for(var q = e; q && q !== f; q = q.parentElement){
+    var s = getComputedStyle(q);
+    if(s.position !== 'static' || (s.zIndex !== 'auto' && Number(s.zIndex) > 0)) return true;
+  }
+  return false;
+}
+// true when a word is split on two lines
+function vtSpezzato(e){
+  var giro = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), nodo, r = document.createRange();
+  while((nodo = giro.nextNode())){
+    var re = /\S+/g, m;
+    while((m = re.exec(nodo.data))){
+      r.setStart(nodo, m.index);
+      r.setEnd(nodo, m.index + m[0].length);
+      var L = r.getClientRects();
+      if(L.length > 1 && L[L.length - 1].top - L[0].top > L[0].height * 0.4) return true;
+    }
+  }
+  return false;
+}
+// the pieces of text of the sheet as they are drawn: the rectangle of the letters, not of the box
+function vtPezzi(f){
+  var out = [], box = f.querySelector('.vt-corpo');
+  VT_PEZZI.forEach(function(c){
+    $$('.vt-' + c, f).forEach(function(e){
+      var s = getComputedStyle(e), suo = e.getBoundingClientRect(), b = suo;
+      if(s.display === 'none' || s.visibility === 'hidden' || suo.width < 1) return;
+      if(c !== 'qr' && c !== 'logo'){
+        var r = document.createRange();
+        r.selectNodeContents(e);
+        b = r.getBoundingClientRect();
+        if(b.width < 1) return;
+      }
+      var scala = e.offsetWidth ? suo.width / e.offsetWidth : 1, corpo = c === 'qr' || c === 'logo' ? 0 : parseFloat(s.fontSize) * scala;
+      out.push({ c: c, l: b.left, r: b.right, t: b.top + corpo * 0.25, b: Math.min(b.bottom, c === 'titolo' ? suo.bottom : b.bottom) - corpo * 0.05,
+        girato: vtGirato(e, f), sopra: vtSopra(e, f), rotto: corpo > 0 && c !== 'contatti' && vtSpezzato(e),
+        fuori: c === 'logo' || vtSopra(e, box || f), tagliato: c === 'titolo' && (e.scrollHeight - e.clientHeight) * scala > corpo * 0.25 });
+    });
+  });
+  return out;
+}
+// how much does not fit: 0 = all in its place
+function vtDifetti(f){
+  var F = f.getBoundingClientRect(), P = vtPezzi(f), tol = F.width * 0.004, filo = F.width * 0.012, n = 0;       // filo: a text this near to the edge of the paper is as good as cut
+  function sovra(a, x){ return Math.min(a.r, x.r) - Math.max(a.l, x.l) > tol && Math.min(a.b, x.b) - Math.max(a.t, x.t) > tol; }
+  // the box of the texts, when it is a box: what leaves it ends on the photo or is cut
+  var box = f.querySelector('.vt-corpo'), C = box && getComputedStyle(box).display !== 'contents' ? box.getBoundingClientRect() : null;
+  var foto = $$('.vt-foto', f).map(function(e){ var b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; });
+  P.forEach(function(p, i){
+    if(!p.girato && (p.l < F.left - tol || p.r > F.right + tol || p.t < F.top - tol || p.b > F.bottom + tol)) n += 3;
+    else if(!p.girato && p.c !== 'logo' && (p.l < F.left + filo || p.r > F.right - filo || p.t < F.top + filo || p.b > F.bottom - filo)) n += 1;
+    if(C && !p.fuori && (p.l < C.left - tol || p.r > C.right + tol || p.t < C.top - tol || p.b > C.bottom + tol)) n += 1;
+    if(p.rotto) n += 2;
+    if(p.tagliato) n += 1;
+    if(!p.sopra && foto.some(function(x){ return sovra(p, x); })) n += 3;
+    for(var k = i + 1; k < P.length; k++) if(!(p.girato || P[k].girato) && sovra(p, P[k])) n += 2;
+  });
+  return n;
+}
+// one try on the sheet: passo 0 is the sheet of the model
+function vtProva(f, base, passo, sotto, logo){
+  var k = 1 - passo * 0.055, q = Math.max(0.76, 1 - passo * 0.045);
+  f.classList.toggle('vt-qr-sotto', sotto);
+  if(logo) f.setAttribute('data-logo', logo);
+  f.style.setProperty('--vt-k', passo ? String(Math.round(base.k * k * 10000) / 10000) : '');
+  f.style.setProperty('--vt-qr', passo ? 'calc(' + base.qr + ' * ' + Math.max(VT_QR_MIN, k) + ')' : '');
+  f.style.gridTemplateRows = passo && base.righe ? base.righe(q) : '';
+  f.style.gridTemplateColumns = passo && base.colonne ? base.colonne(q) : '';
+}
+// the two tracks of the sheet with the one of the photo smaller; null when the sheet is not made of photo and texts side by side (centro = the middle of the texts)
+function vtTracce(tracce, foto, inizio, fine, centro){
+  var t = String(tracce || '').split(' ').map(parseFloat);
+  if(t.length !== 2 || !(t[0] > 0) || !(t[1] > 0) || foto[1] - foto[0] > (fine - inizio) * 0.92 || (centro > foto[0] && centro < foto[1])) return null;
+  var prima = (foto[0] - inizio) < (fine - foto[1]);
+  return function(q){ return prima ? Math.round(t[0] * q) + 'px minmax(0,1fr)' : 'minmax(0,1fr) ' + Math.round(t[1] * q) + 'px'; };
+}
+// the contact lines take the colour of the property code, that every model sets for its own background; a code with its own label (a background) is left out
+function vtContattiColore(f){
+  var ct = f.querySelector('.vt-contatti'), da = [].filter.call(f.querySelectorAll('.vt-codice,.vt-zona'), function(e){
+    var s = getComputedStyle(e);
+    return s.display !== 'none' && brRgbHex(s.backgroundColor) === null;
+  })[0];
+  if(ct) ct.style.color = da && !f.classList.contains('vt-colori') ? getComputedStyle(da).color : '';
+}
+// adapts the drawn sheet; scelto = true when the agent chose where the logo goes, so it stays there;
+// logo = the place of the logo before any try (vtMisura passes it, so the second measure starts from it); when missing it is read from the sheet
+function vtAdatta(f, scelto, logo){
+  if(!f || !f.classList || typeof getComputedStyle !== 'function' || !f.offsetWidth) return;
+  vtContattiColore(f);
+  if(logo === undefined) logo = f.classList.contains('mt-logo') ? f.getAttribute('data-logo') : null;
+  vtProva(f, {}, 0, false, logo);
+  if(vtDifetti(f) === 0){ f.removeAttribute('data-misura'); return; }
+  var s = getComputedStyle(f), F = f.getBoundingClientRect(), foto = f.querySelector('.vt-foto'), A = foto ? foto.getBoundingClientRect() : F;
+  var box = f.querySelector('.vt-corpo'), T = box && box.offsetWidth ? box.getBoundingClientRect() : (f.querySelector('.vt-titolo') || f).getBoundingClientRect();
+  var base = {
+    k: parseFloat(s.getPropertyValue('--vt-k')) || 1,
+    qr: s.getPropertyValue('--vt-qr').trim() || '50mm',
+    righe: vtTracce(s.gridTemplateRows, [A.top, A.bottom], F.top, F.bottom, (T.top + T.bottom) / 2),
+    colonne: vtTracce(s.gridTemplateColumns, [A.left, A.right], F.left, F.right, (T.left + T.right) / 2)
+  };
+  var loghi = logo && !scelto ? [logo].concat(MT_LOGO.filter(function(x){ return x !== logo && x !== 'fascia'; })) : [logo];
+  var meglio = null;
+  for(var passo = 0; passo < VT_PASSI && !(meglio && meglio.n === 0); passo++){
+    [false, true].forEach(function(sotto){
+      loghi.forEach(function(lg){
+        if(meglio && meglio.n === 0) return;
+        vtProva(f, base, passo, sotto, lg);
+        var n = vtDifetti(f);
+        if(!meglio || n < meglio.n) meglio = { n: n, passo: passo, sotto: sotto, logo: lg };
+      });
+    });
+  }
+  if(!meglio) return;
+  vtProva(f, base, meglio.passo, meglio.sotto, meglio.logo);
+  f.setAttribute('data-misura', meglio.passo + (meglio.sotto ? 's' : '') + (meglio.n ? '!' + meglio.n : ''));
+}
+// after every drawing: now, and once more when the fonts of the sheet arrive (they change the size of every text)
+// The page Vetrine asks for the fonts here too: before, only the page Brochure did it, and a showcase printed first came out in Times
+function vtMisura(f, scelto){
+  if(typeof document === 'undefined') return;
+  brFontCarica(BR.lingua);
+  // the place of the logo before any try: the measure after the fonts starts from it, not from the place the first measure chose
+  var logo = f && f.classList && typeof f.classList.contains === 'function' && f.classList.contains('mt-logo') ? f.getAttribute('data-logo') : null;
+  vtAdatta(f, scelto, logo);
+  if(!document.fonts || document.fonts.status !== 'loading') return;
+  document.fonts.ready.then(function(){ if(g('vt-foglio') === f) vtAdatta(f, scelto, logo); }).catch(function(e){ if(typeof console !== 'undefined') console.warn('vtMisura: fonts', e); });
+}
   /* =========================================================
      ALTRO: "Preferenze cookie"  (V6.4)
      =========================================================
