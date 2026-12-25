@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 761276b6)
+  Guscio app Team Contato - V1.5.0 (build 12eb6bf3)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.134.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.135.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '761276b6', blocco: 'V6.134.0' };
+window.TC_APP = { versione: '1.5.0', build: '12eb6bf3', blocco: 'V6.135.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7372,6 +7372,31 @@ html.tc-guscio body{margin:0}
 #tcag .sc-r{display:block}
 }
 #tcag .sc-cli-btn .btn svg{width:18px;height:18px}
+@media (min-width:1024px){#tcag .adm-contenuto>*,
+#tcag .adm-contenuto .narrow,
+#tcag .adm-contenuto .adm-largo,
+#tcag .adm-contenuto .sta-box,
+#tcag .adm-contenuto .gad-box,
+#tcag .adm-contenuto [class$="-box"],
+#tcag .adm-contenuto [class$="-pagina"]{max-width:none!important}
+#tcag .adm-contenuto p,
+#tcag .adm-contenuto .mut{max-width:80ch}
+#tcag .adm-contenuto input:not([type=checkbox]):not([type=radio]),
+#tcag .adm-contenuto select,
+#tcag .adm-contenuto textarea{width:100%;max-width:720px}
+#tcag .adm-contenuto .sta-tab{width:100%}
+#tcag #tcag-seo .sta-griglia{margin-top:16px}
+#tcag #tcag-seo .sta-tab th:last-child{width:172px}
+#tcag #tcag-seo .sta-tab td:last-child{text-align:right}
+#tcag #tcag-seo .sta-tab td .btn{white-space:nowrap;overflow-wrap:normal}
+#tcag .agz-riquadro{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:24px}
+#tcag .agz-riquadro>:not(.agz-voce){grid-column:1/-1}
+#tcag .agt-modulo{column-count:2;column-gap:32px}
+#tcag .agt-modulo p{break-inside:avoid}
+#tcag .agt-modulo .agt-nota{break-before:avoid}
+#tcag .sta-griglia{grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:24px;align-items:start}
+#tcag .sta-griglia>.sta-largo{grid-column:auto;grid-row:1/span 2}
+}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7407,7 +7432,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.134.0';
+  var VERSIONE = 'V6.135.0';
 
   // V6.133.0: Iride Assistant: the microphone in the chat dictates the question (the text is added to the box, never sent by itself); the chat bar is lighter.
   // V6.132.0: the Agents page accepts MyClass request codes (BUY and digits) in the list, the request card, notifications and diagnostics.
@@ -25231,6 +25256,7 @@ function stucAzione(a, el){
   // il modulo si disegna una volta sola: i campi restano com'erano quando l'elenco si aggiorna
   function agentiModuloHTML(){
     return H`<h2 id="tcag-agt-titolo">Nuovo agente</h2>
+      <div class="agt-modulo">
       <p><label for="tcag-agt-nome"><b>Nome</b></label><br><input id="tcag-agt-nome" type="text" maxlength="80" autocomplete="off" class="gac-campo"></p>
       <p><label for="tcag-agt-email"><b>Email</b></label><br><input id="tcag-agt-email" type="email" maxlength="254" autocomplete="off" class="gac-campo"></p>
       <p class="mut agt-nota">Deve essere già in Accessi.</p>
@@ -25242,6 +25268,7 @@ function stucAzione(a, el){
       <p><label for="tcag-agt-patentino"><b>Patentino</b></label><br><input id="tcag-agt-patentino" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
       <p><label for="tcag-agt-gestim"><b>Codice Gestim</b></label><br><input id="tcag-agt-gestim" type="text" maxlength="40" autocomplete="off" class="gac-campo"></p>
       <p class="mut agt-nota">Il codice di questo agente in Gestim.</p>
+      </div>
       <p><button class="btn pri t16" type="button" id="tcag-agt-salva">Salva</button> <button class="btn sec t16" type="button" id="tcag-agt-nuovo">Nuovo agente</button></p>`;
   }
   function agentiDatiModulo(box){
@@ -28615,8 +28642,22 @@ var SEO_PROBLEMI = {
   titolo_mancante: { nome: 'Titolo mancante', frase: 'Il titolo manca: Google non sa come chiamare la pagina. Scrivilo' },
   descrizione_lunga: { nome: 'Descrizione troppo lunga', frase: 'La descrizione è troppo lunga: Google la taglia. Accorciala sotto i 155 caratteri' },
   descrizione_mancante: { nome: 'Descrizione mancante', frase: 'La descrizione manca: Google ne sceglie un pezzo da solo. Scrivila' },
-  non_in_sitemap: { nome: 'Non nella sitemap', frase: 'La pagina non è nella sitemap: Google potrebbe non trovarla. Controlla che sia pubblicata' }
+  non_in_sitemap: { nome: 'Non nella sitemap', frase: 'La pagina non è nella sitemap: Google potrebbe non trovarla. Controlla che sia pubblicata' },
+  title_missing: { nome: 'Titolo mancante', frase: 'Il titolo manca: Google non sa come chiamare la pagina. Scrivilo' },
+  title_long: { nome: 'Titolo troppo lungo', frase: 'Il titolo è troppo lungo: Google lo taglia. Accorcialo sotto i 65 caratteri' },
+  title_double: { nome: 'Titolo doppio', frase: 'Due pagine hanno lo stesso titolo: Google non sa quale mostrare. Cambia il titolo di questa' },
+  description_missing: { nome: 'Descrizione mancante', frase: 'La descrizione manca: Google ne sceglie un pezzo da solo. Scrivila' },
+  description_short: { nome: 'Descrizione corta', frase: 'La descrizione è troppo corta: Google ne mostra un pezzo a caso. Allungala sopra i 70 caratteri' },
+  description_long: { nome: 'Descrizione troppo lunga', frase: 'La descrizione è troppo lunga: Google la taglia. Accorciala sotto i 165 caratteri' },
+  h1_missing: { nome: 'Senza H1', frase: 'La pagina non ha il titolo principale (H1). Aggiungilo' },
+  h1_many: { nome: 'Più H1', frase: 'La pagina ha più di un titolo principale (H1). Lasciane uno solo' },
+  no_preview: { nome: 'Nessuna anteprima', frase: 'La pagina non ha l’immagine di anteprima: su WhatsApp e sui social appare solo il testo. Aggiungi la foto' },
+  noindex_unexpected: { nome: 'Noindex inatteso', frase: 'La pagina dice a Google di non indicizzarla, ma dovrebbe comparire. Togli il noindex' },
+  not_in_sitemap: { nome: 'Fuori dalla sitemap', frase: 'La pagina non è nella sitemap: Google potrebbe non trovarla. Controlla che sia pubblicata' }
 };
+// i codici che manda il server (seo_controllo.py), nell'ordine del filtro
+var SEO_CODICI = ['title_missing', 'title_long', 'title_double', 'description_missing', 'description_short', 'description_long', 'h1_missing', 'h1_many', 'no_preview', 'noindex_unexpected', 'not_in_sitemap'];
+var SEO_SITO = 'https://www.teamcontatoremax.com';
 var SEO_LINGUE = { it: 'italiano', en: 'inglese', de: 'tedesco', fr: 'francese', es: 'spagnolo', ru: 'russo', pl: 'polacco' };
 var SEO = { stato: 'idle', ok: false, dati: null, err: '', codice: 0, agg: 0, vol: null, fProblema: '', fLingua: '', sel: '' };
 
@@ -28679,9 +28720,13 @@ function seoOpzioni(coppie, scelto){
 function seoLink(u, testo){
   return H`<a class="btn sec" href="${u}" target="_blank" rel="noopener noreferrer">${testo}${ic('ext', 16)}<span class="sr-only"> (si apre in una nuova scheda)</span></a>`;
 }
+// i codici che il pannello non conosce: si mostrano col codice come nome, mai una riga vuota
+function seoSconosciuti(p){
+  return (p.problemi || []).filter(function(k){ return !Object.prototype.hasOwnProperty.call(SEO_PROBLEMI, k); });
+}
 function seoRiga(p, sel){
   var att = p === sel;
-  return H`<tr class="${att ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Pagina">${seoPercorso(p.url)}${raw('<br>')}<span class="sta-lingua">${SEO_LINGUE[p.lingua] || ''}</span></td><td data-etichetta="Problema">${seoFrasi(p).map(function(f){ return H`<span class="sta-suggerimento">${f}</span>`; })}</td><td data-etichetta="Anteprima"><button class="btn sec" type="button" data-act="seo-anteprima" data-u="${p.url}" aria-pressed="${att ? 'true' : 'false'}">Vedi anteprima</button></td></tr>`;
+  return H`<tr class="${att ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Pagina">${seoPercorso(p.indirizzo)}${raw('<br>')}<span class="sta-lingua">${SEO_LINGUE[p.lingua] || ''}</span></td><td data-etichetta="Problema">${seoFrasi(p).map(function(f){ return H`<span class="sta-suggerimento">${f}</span>`; })}${seoSconosciuti(p).map(function(k){ return H`<span class="sta-suggerimento"><b>${k}</b> Problema non riconosciuto dal pannello</span>`; })}</td><td data-etichetta="Anteprima"><button class="btn sec" type="button" data-act="seo-anteprima" data-u="${p.indirizzo}" aria-pressed="${att ? 'true' : 'false'}">Vedi anteprima</button></td></tr>`;
 }
 
 function renderSeoAdmin(b){
@@ -28694,26 +28739,27 @@ function renderSeoAdmin(b){
   var d = SEO.dati || {}, pagine = Array.isArray(d.pagine) ? d.pagine : [];
   var fix = seoFiltra(pagine, '', '');
   var lista = seoFiltra(pagine, SEO.fProblema, SEO.fLingua);
-  var sel = lista.filter(function(p){ return p.url === SEO.sel; })[0] || lista[0] || null;
+  var sel = lista.filter(function(p){ return p.indirizzo === SEO.sel; })[0] || lista[0] || null;
   var titolo = sel ? seoTaglia(sel.titolo, 60) : '';
   var descr = sel ? seoTaglia(sel.descrizione, 155) : '';
-  var img = sel ? seoHttps(sel.immagine) : '';
+  var indirizzoCompleto = sel ? SEO_SITO + sel.indirizzo : '';
   var linkSc = seoHttps(d.linkSearchConsole), linkEd = seoHttps(d.linkEditor);
-  var leggibile = !!d.leggibile;
+  var st = d.stato || {};
+  var leggibile = !!(st.seo_attivo && st.robots_aperto && String(st.robots || '').indexOf('noindex') < 0);
+  var motivo = leggibile ? 'Il sito è aperto ai motori di ricerca.' : !st.seo_attivo ? 'Il controllo SEO del sito è spento.' : !st.robots_aperto ? 'Il file robots.txt chiude il sito ai motori di ricerca.' : 'Il robots impostato dice noindex: Google non entra.';
   var manca = H`<span class="mut">(manca)</span>`;
   var segno = leggibile
     ? H`<span class="sta-variazione-su" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span>`
     : H`<span class="sta-variazione-giu" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 10M15 5L5 15"/></svg></span>`;
-  var opzProblemi = [['', 'Tutti i problemi']].concat(Object.keys(SEO_PROBLEMI).map(function(k){ return [k, SEO_PROBLEMI[k].nome]; }));
+  var opzProblemi = [['', 'Tutti i problemi']].concat(SEO_CODICI.map(function(k){ return [k, SEO_PROBLEMI[k].nome]; }));
   var opzLingue = [['', 'Tutte le lingue']].concat(Object.keys(SEO_LINGUE).map(function(k){ return [k, SEO_LINGUE[k]]; }));
   var anteprima = !sel ? '' : [
-    H`<div class="sta-blocco"><h3 class="sta-sotto">Su Google</h3><p><strong>${titolo || manca}</strong></p><p class="sta-nota">${sel.url}</p><p>${descr || manca}</p></div>`,
-    H`<div class="sta-blocco"><h3 class="sta-sotto">Su WhatsApp</h3>${img ? H`<img src="${img}" alt="${titolo}" style="display:block;width:100%;height:auto;aspect-ratio:1.91/1;object-fit:cover;border-radius:var(--raggio)">` : H`<p class="mut">Nessuna immagine: WhatsApp mostrerà solo il testo</p>`}<p><strong>${titolo || manca}</strong></p><p class="sta-nota">${descr || manca}</p><p class="sta-nota">${seoDominio(sel.url)}</p></div>`
+    H`<div class="sta-blocco"><h3 class="sta-sotto">Su Google</h3><p><strong>${titolo || manca}</strong></p><p class="sta-nota">${indirizzoCompleto}</p><p>${descr || manca}</p></div>`,
+    H`<div class="sta-blocco"><h3 class="sta-sotto">Su WhatsApp</h3>${sel.anteprima ? '' : H`<p class="sta-nota">Nessuna immagine: WhatsApp mostrerà solo il testo</p>`}<p><strong>${titolo || manca}</strong></p><p class="sta-nota">${descr || manca}</p><p class="sta-nota">${seoDominio(SEO_SITO)}</p></div>`
   ];
   put(b, H`<div id="tcag-seo" class="sta-box" role="region" aria-label="Google e SEO">
-    <h2 class="sta-titolo">Google e SEO</h2>
     <p class="sta-riepilogo">${segno}<span>${leggibile ? 'Google può leggere il sito' : 'Google NON può leggere il sito'}</span></p>
-    <p class="sta-nota">Motivo: ${d.motivo || '(manca)'} · ${Number(d.sitemap) || 0} pagine nella sitemap</p>
+    <p class="sta-nota">${motivo} ${Number(st.indirizzi_sitemap) || 0} indirizzi nella sitemap.</p>
     <div class="sta-tessere" style="grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))">${seoTessera('pagine controllate', pagine.length)}${seoTessera('pagine in ordine', pagine.length - fix.length)}${seoTessera('pagine da sistemare', fix.length)}</div>
     ${linkSc || linkEd ? H`<div class="sta-periodi">${linkSc ? seoLink(linkSc, 'Apri Search Console') : ''}${linkEd ? seoLink(linkEd, 'Apri l\'editor del sito') : ''}</div>` : ''}
     <div class="sta-griglia">

@@ -1,5 +1,5 @@
 /*
- * Service worker dell'app Team Contato - V1.5.0 (build 761276b6)
+ * Service worker dell'app Team Contato - V1.5.0 (build 12eb6bf3)
  * Generato da strumenti/costruisci-app.cjs. Non modificare a mano: modificare sorgenti/shell/sw.template.js.
  *
  * Regole:
@@ -35,7 +35,7 @@
  */
 'use strict';
 const VERSIONE = '1.5.0';
-const BUILD = '761276b6';
+const BUILD = '12eb6bf3';
 const CACHE = 'tc-app-' + BUILD;
 const PRECACHE = [
   "offline.html",
