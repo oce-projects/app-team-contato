@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build f890bb4d)
+  Guscio app Team Contato - V1.5.0 (build 30dcfca5)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.135.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.136.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: 'f890bb4d', blocco: 'V6.135.0' };
+window.TC_APP = { versione: '1.5.0', build: '30dcfca5', blocco: 'V6.136.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -1903,7 +1903,44 @@ html.tc-guscio body{margin:0}
 #tcag .br-scelta{display:flex;flex-direction:column;gap:12px}
 #tcag .br-scelta h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15;color:var(--nv);margin:24px 0 12px}
 #tcag .br-cerca{display:block;width:100%;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--bordo);border-radius:8px;background:#fff;color:var(--testo)}
-#tcag .br-lista{display:flex;flex-direction:column;gap:8px}
+#tcag .br-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}
+@media (min-width:480px){#tcag .br-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){#tcag .br-lista{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1300px){#tcag .br-lista{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1700px){#tcag .br-lista{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+#tcag .br-conta{font:400 14px/1.4 var(--sans);color:var(--tenue)}
+#tcag .br-scelta .chip{min-height:44px}
+#tcag .br-altri{display:flex;justify-content:flex-start}
+#tcag .br-scheda{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;min-height:44px;padding:0;text-align:left;background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);overflow:hidden;cursor:pointer;transition:border-color 200ms}
+@media (max-width:479px){#tcag .br-scheda{grid-template-columns:112px minmax(0,1fr)}
+#tcag .br-scheda-corpo{padding:10px 12px 10px 0}
+}
+#tcag .br-scheda:hover,
+#tcag .br-scheda:active{border-color:var(--oro-s)}
+#tcag .br-scheda:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .br-scheda-img{display:block;position:relative;min-width:0;aspect-ratio:3/2;overflow:hidden;background:var(--avorio)}
+#tcag .br-scheda-foto{display:block;width:100%;height:100%;object-fit:cover;transition:transform 200ms}
+#tcag .br-scheda:hover .br-scheda-foto,
+#tcag .br-scheda:active .br-scheda-foto{transform:scale(1.04)}
+#tcag .br-scheda-vuota{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--mini-foto)}
+#tcag .br-scheda-corpo{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 14px 14px}
+#tcag .br-scheda-t{font:600 15px/1.3 var(--sans);color:var(--testo);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#tcag .br-scheda-l,
+#tcag .br-scheda-d{font:400 13px/1.4 var(--sans);color:var(--tenue);overflow-wrap:anywhere}
+#tcag .br-scheda-prz{font:600 16px/1.3 var(--sans);color:var(--nv)}
+#tcag .br-scheda-riserva{font:400 14px/1.3 var(--sans);color:var(--tenue)}
+#tcag .br-scheda-c{font:600 12px/1.3 var(--sans);color:var(--oro-t);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){#tcag .br-scheda,
+#tcag .br-scheda-foto{transition:none}
+#tcag .br-scheda:hover .br-scheda-foto,
+#tcag .br-scheda:active .br-scheda-foto{transform:none}
+}
+#tcag .br-barra-mini{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:64px;height:43px;margin-right:10px;border-radius:6px;overflow:hidden;background:var(--avorio);vertical-align:middle;color:var(--mini-foto)}
+#tcag .br-barra-mini img{display:block;width:100%;height:100%;object-fit:cover}
 #tcag .br-riga{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline;width:100%;min-height:44px;padding:10px 12px;text-align:left;background:#fff;border:1px solid var(--bordo);border-radius:var(--raggio)}
 #tcag .br-riga:hover{border-color:var(--oro)}
 #tcag .br-riga-c{font:600 13px var(--sans);color:var(--oro-t);letter-spacing:.06em}
@@ -7435,8 +7472,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.135.0';
+  var VERSIONE = 'V6.136.0';
 
+  // V6.136.0: Brochure and Vetrine: the home is chosen by its photo (cards, 24 at a time); on the platform address the data come from the action brochure-dati.
   // V6.133.0: Iride Assistant: the microphone in the chat dictates the question (the text is added to the box, never sent by itself); the chat bar is lighter.
   // V6.132.0: the Agents page accepts MyClass request codes (BUY and digits) in the list, the request card, notifications and diagnostics.
   // V6.131.0: Immobili: the upload button is gone (homes come from Gestim); the empty state says so.
@@ -16534,8 +16572,8 @@ function avviaGuardato(x){
   var BR_CATEGORIE = [['classici','Classici'],['moderni','Moderni'],['fotografici','Fotografici'],['lusso','Lusso']];
   var BR_T_API = 30000;
   var BR_T_STAMPA = 20000;
-  var BR_MAX_LISTA = 50;
-  var BR = { codice:'', dati:ris(), lingua:'it', formato:'v', modello:1, categoria:'', foto:[], fotoSito:[], q:'', msg:'', mod:null, modChiave:'', annulla:[], ripeti:[], edSel:-1, edPrima:null };
+  var BR_PAGINA_LISTA = 24;
+  var BR = { codice:'', dati:ris(), lingua:'it', formato:'v', modello:1, categoria:'', foto:[], fotoSito:[], q:'', msg:'', mod:null, modChiave:'', annulla:[], ripeti:[], edSel:-1, edPrima:null, n:BR_PAGINA_LISTA };
   var brStampando = false;
 
   /* ---------- pure helpers (also run by the bench) ---------- */
@@ -16605,6 +16643,8 @@ function avviaGuardato(x){
     var x;
     try { x = new URL(u); } catch(e){ return ''; }
     if(x.protocol !== 'https:') return '';
+    // V6.136.0: only the Squarespace CDN takes the size parameter; the other photos stay as they are
+    if(x.hostname !== 'images.squarespace-cdn.com') return u;
     return u + (u.indexOf('?') < 0 ? '?' : '&') + 'format=2500w';
   }
   /* V6.38.0: the brochure book: paragraphs, text pages, footer, page size (A4 pages, print of every page) */
@@ -16707,7 +16747,14 @@ function avviaGuardato(x){
     if(st === 403) return 'Non hai il permesso di usare la Brochure.';
     return 'Qualcosa non ha funzionato. Riprova.';
   }
+  // V6.136.0: on the platform address the data come from the action brochure-dati (no AI_URL needed); the errors keep the messages of brTestoStato
+  function brApiPiattaforma(codice, slug){
+    return chiama('brochure-dati', { codice: codice, slug: slug || '' }).catch(function(e){
+      throw { http: (e && e.status) || 0, codice: (e && e.codice) || '', testo: brTestoStato(e && e.status) };
+    });
+  }
   function brApi(codice, slug){
+    if(suIndirizzoProva(location.hostname)) return brApiPiattaforma(codice, slug);
     var base = brBase();
     if(!base) return Promise.reject({ http:0, codice:'', testo:'Lo strumento non è configurato.' });
     var ctl = window.AbortController ? new AbortController() : null, scaduto = false;
@@ -16822,26 +16869,59 @@ function avviaGuardato(x){
   }
   function brDisegnaScelta(host){
     if(!IM.ok && !IM.vol && IM.stato !== 'err') caricaImmobili();
-    put(host, H`<div class="br-pagina"><div class="br-scelta"><h2>Scegli l’immobile</h2><input id="tcag-br-q" class="br-cerca" type="search" placeholder="Cerca per codice, titolo o zona" aria-label="Cerca l’immobile" value="${BR.q}"><div id="tcag-br-lista" class="br-lista"></div></div></div>`);
+    put(host, H`<div class="br-pagina"><div class="br-scelta"><h2>Scegli l’immobile</h2><div class="chips" role="group" aria-label="Ambito">${[['miei', 'I miei'], ['tutti', 'Tutto il team']].map(function(a){ return H`<button class="chip" type="button" data-act="br-ambito" data-k="${a[0]}" aria-pressed="${String(IM.richiesto === a[0])}">${a[1]}</button>`; })}</div><p id="tcag-br-conta" class="br-conta" aria-live="polite"></p><input id="tcag-br-q" class="br-cerca" type="search" placeholder="Codice, comune o prezzo" aria-label="Cerca l’immobile" value="${BR.q}"><div id="tcag-br-lista" class="br-lista"></div><div id="tcag-br-altri" class="br-altri"></div></div></div>`);
     brDisegnaLista();
-    g('br-q').addEventListener('input', function(){ BR.q = this.value; brDisegnaLista(); });
+    g('br-q').addEventListener('input', function(){ BR.q = this.value; BR.n = BR_PAGINA_LISTA; brDisegnaLista(); });
+  }
+  // V6.136.0: the count above the list and the «Mostra altri» button (textContent, no HTML from data)
+  function brNumIm(n){ return n + (n === 1 ? ' immobile' : ' immobili'); }
+  function brConta(t){ var c = g('br-conta'); if(c) c.textContent = t; }
+  function brAltri(resta){
+    var a = g('br-altri');
+    if(!a) return;
+    put(a, resta > 0 ? H`<button class="btn sec" type="button" data-act="br-altri">${'Mostra altri ' + Math.min(BR_PAGINA_LISTA, resta) + ' (' + resta + ' rimasti)'}</button>` : '');
+  }
+  // V6.136.0: the cover photo of a home (copertinaDi, from the listing code); '' when there is none
+  function brCopertina(i){
+    return typeof copertinaDi === 'function' ? (copertinaDi(i) || '') : '';
+  }
+  // V6.136.0: one card of the choice: photo 3/2, title, town, price, square metres and rooms, code; one button
+  function brScheda(i){
+    var cop = brCopertina(i);
+    var luogo = i.citta || i.zona || '';
+    var riservato = !!i.prezzoRiservato;
+    var prezzo = brPrezzo('it', i);
+    var dati = [!brVuoto(i.mq) ? i.mq + ' m²' : '', !brVuoto(i.camere) ? i.camere + ' locali' : ''].filter(Boolean).join(' · ');
+    return H`<button class="br-scheda" type="button" data-act="br-scegli" data-c="${i.codice}"><span class="br-scheda-img">${cop ? H`<img class="br-scheda-foto" src="${cop}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : H`<span class="br-scheda-vuota">${ic('home', 32)}</span>`}</span><span class="br-scheda-corpo"><span class="br-scheda-t">${i.titolo || ''}</span>${luogo ? H`<span class="br-scheda-l">${luogo}</span>` : ''}${prezzo ? H`<span class="${riservato ? 'br-scheda-riserva' : 'br-scheda-prz'}">${prezzo}</span>` : ''}${dati ? H`<span class="br-scheda-d">${dati}</span>` : ''}<span class="br-scheda-c">${i.codice || ''}</span></span></button>`;
+  }
+  // V6.136.0: the miniature of the open home in the top bar (photo or the house icon)
+  function brMiniaturaImm(i){
+    var cop = brCopertina(i);
+    return H`<span class="br-barra-mini" aria-hidden="true">${cop ? H`<img src="${cop}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ic('home', 20)}</span>`;
   }
   function brDisegnaLista(){
     var box = g('br-lista');
     if(!box) return;
     if(IM.stato === 'err'){
+      brConta(''); brAltri(0);
       put(box, H`<div class="err" role="alert"><span>${IM.err || 'Non riesco a caricare gli immobili.'}</span><button class="btn sec sm" type="button" data-act="br-riprova">Riprova</button></div>`);
       return;
     }
-    if(!IM.ok){ put(box, H`<p class="br-nota">Carico gli immobili…</p>`); return; }
+    if(!IM.ok){ brConta(''); brAltri(0); put(box, H`<p class="br-nota">Carico gli immobili…</p>`); return; }
     var q = BR.q.trim().toLowerCase();
-    var pub = IM.lista.filter(function(i){
-      return i.stato === 'pubblicato' && [i.codice, i.titolo, i.zona, i.citta].join(' ').toLowerCase().indexOf(q) >= 0;
-    }).slice(0, BR_MAX_LISTA);
-    if(!pub.length){ put(box, H`<p class="br-nota">Nessun immobile pubblicato con questa ricerca.</p>`); return; }
-    put(box, pub.map(function(i){
-      return H`<button class="br-riga" type="button" data-act="br-scegli" data-c="${i.codice}"><span class="br-riga-c">${i.codice}</span><span class="br-riga-t">${i.titolo || ''}</span><span class="br-riga-z">${i.zona || ''}</span></button>`;
-    }));
+    var pubbl = IM.lista.filter(function(i){ return i.stato === 'pubblicato'; });
+    var trovati = pubbl.filter(function(i){
+      return [i.codice, i.titolo, i.zona, i.citta, i.prezzo, brPrezzo('it', i)].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+    brConta(q ? trovati.length + ' di ' + brNumIm(pubbl.length) : brNumIm(pubbl.length));
+    if(!trovati.length){
+      brAltri(0);
+      put(box, H`<p class="br-nota">${BR.q.trim() ? 'Nessun immobile per "' + BR.q.trim() + '". Prova con il comune o il codice.' : 'Nessun immobile pubblicato.'}</p>`);
+      return;
+    }
+    var n = Math.min(BR.n, trovati.length);
+    put(box, trovati.slice(0, n).map(function(i){ return brScheda(i); }));
+    brAltri(trovati.length - n);
   }
   function brDisegnaBrochure(host, i){
     var D = BR.dati;
@@ -16894,7 +16974,7 @@ function avviaGuardato(x){
     put(host, H`<div class="br-pagina br-doppia">
       <div class="br-barra">
         <button class="btn sec sm" type="button" data-act="br-cambia">‹ Cambia immobile</button>
-        <span class="br-barra-imm"><b>${i.codice}</b> ${i.titolo || ''}</span>
+        <span class="br-barra-imm">${brMiniaturaImm(i)}<span class="br-barra-testo"><b>${i.codice}</b> ${i.titolo || ''}</span></span>
         <div class="br-storia" role="group" aria-label="Modifiche">${brEdBarra()}</div>
         <div class="br-azioni" role="group" aria-label="Stampa e salvataggio"><button class="btn pri" type="button" data-act="br-stampa">Stampa</button><button class="btn sec" type="button" data-act="br-pdf">Salva PDF</button><button class="btn sec" type="button" data-act="br-png">Salva immagine</button></div>
       </div>
@@ -17076,6 +17156,15 @@ function avviaGuardato(x){
       case 'br-png':
         siSalvaAlta({ modo: 'png', bottone: el, radice: g('br-libro'), foglio: g('br-pag-1'), fogli: $$('.br-pag', g('br-libro')), tipo: 'brochure', codice: BR.codice, lingua: BR.lingua, carta: 'A4', orientamento: BR.formato, idAvviso: 'br-avviso', avviso: brAvvisa });
         return;
+      case 'br-ambito':
+        var ka = el.getAttribute('data-k');
+        if(IM.richiesto !== ka || (!IM.vol && IM.err)) caricaImmobili(ka);
+        BR.n = BR_PAGINA_LISTA;
+        break;
+      case 'br-altri':
+        BR.n += BR_PAGINA_LISTA;
+        brDisegnaLista();
+        return;
       case 'br-riprova':
         if(BR.codice){ BR.dati = ris(); brSchedaAzzera(); brZonaAzzera(); fdAzzera(); brCarica(); } else caricaImmobili();
         break;
@@ -17085,6 +17174,7 @@ function avviaGuardato(x){
         brZonaAzzera();
         fdAzzera();
         BR.codice = ''; BR.dati = ris(); BR.foto = []; BR.fotoSito = []; BR.msg = '';
+        BR.n = BR_PAGINA_LISTA;
         BR.categoria = '';
         BR.mod = null; BR.modChiave = '';
         break;
@@ -18673,6 +18763,7 @@ function avviaGuardato(x){
     if(so){ so.textContent = 'Attivo'; so.classList.add('ok'); }
   }
   /* VETRINE (V6.31.0, ticket T-MVZM5L21): cartelli da stampare per la vetrina dell'agenzia.
+     V6.136.0: la barra dell'immobile aperto ha la miniatura della foto, come nella Brochure (brMiniaturaImm).
      V6.32.0: models 3-6 (Notte sul lago, Minimal, Doppia foto, QR grande).
      V6.33.0: Print, Save PDF and Save image.
      V6.45.0: names and categories of the models from MT_MODELLI (04e4k-motore.js).
@@ -18839,7 +18930,7 @@ function avviaGuardato(x){
     put(host, H`<div class="br-pagina br-doppia">
       <div class="br-barra">
         <button class="btn sec sm" type="button" data-act="br-cambia">‹ Cambia immobile</button>
-        <span class="br-barra-imm"><b>${i.codice}</b> ${i.titolo || ''}</span>
+        <span class="br-barra-imm">${brMiniaturaImm(i)}<span class="br-barra-testo"><b>${i.codice}</b> ${i.titolo || ''}</span></span>
         <div class="br-storia" role="group" aria-label="Modifiche">${vtEdBarra()}</div>
         <div class="br-azioni" role="group" aria-label="Stampa e salvataggio"><button class="btn pri" type="button" data-act="vt-stampa">Stampa</button><button class="btn sec" type="button" data-act="vt-pdf">Salva PDF</button><button class="btn sec" type="button" data-act="vt-png">Salva immagine</button></div>
       </div>
@@ -29204,7 +29295,7 @@ function renderSeoAdmin(b){
     if(a.indexOf('dg-') === 0){ if(U && U.ruolo === 'admin') dgClic(a, el); return; }          // V6.7: Gestione Iride Assistant (solo admin; il cancello controlla comunque)
     if(a.indexOf('stu-') === 0){ stAzione(a, el); return; }
     if(a.indexOf('br-ed-') === 0){ brEdSmista(a, el, 'click'); return; }
-    if(a.indexOf('br-') === 0){ brAzione(a, el); return; }
+    if(a.indexOf('br-') === 0){ brAzione(a, el); return; }   // V6.136.0: br-scegli (home card), br-altri («Mostra altri») and br-ambito go to brAzione
     if(a.indexOf('vt-ed-') === 0){ vtEdSmista(a, el, 'click'); return; }
     if(a.indexOf('vt-') === 0){ vtAzione(a, el); return; }
     if(a.indexOf('stua-') === 0){ if(U && U.ruolo === 'admin') stuaAzione(a, el); return; }
