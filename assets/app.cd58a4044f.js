@@ -701,7 +701,10 @@
      Se il Code Block ha gia' il suo logo (nessun <text> nel simbolo) non si tocca niente. */
   function logoVero() {
     var s = q('#tci-logo');
-    if (s && s.querySelector('text')) s.innerHTML = '<image href="icone/logo-chiaro.png" x="0" y="1.7" width="32" height="26.6"/>';
+    if (s && s.querySelector('text')) {
+      s.innerHTML = '<image href="icone/logo-chiaro.png" x="0" y="1.7" width="32" height="26.6"/>';
+      s.insertAdjacentHTML('afterend', '<symbol id="tci-logo-colori" viewBox="0 0 32 32"><image href="icone/logo-colori.png" x="0" y="1.7" width="32" height="26.6"/></symbol>');
+    }
   }
   function avvia() {
     logoVero();
