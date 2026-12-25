@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 12eb6bf3)
+  Guscio app Team Contato - V1.5.0 (build f890bb4d)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.135.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '12eb6bf3', blocco: 'V6.135.0' };
+window.TC_APP = { versione: '1.5.0', build: 'f890bb4d', blocco: 'V6.135.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7384,7 +7384,7 @@ html.tc-guscio body{margin:0}
 #tcag .adm-contenuto input:not([type=checkbox]):not([type=radio]),
 #tcag .adm-contenuto select,
 #tcag .adm-contenuto textarea{width:100%;max-width:720px}
-#tcag .adm-contenuto .sta-tab{width:100%}
+#tcag .adm-contenuto .sta-tab:not(.sr-only){width:100%}
 #tcag #tcag-seo .sta-griglia{margin-top:16px}
 #tcag #tcag-seo .sta-tab th:last-child{width:172px}
 #tcag #tcag-seo .sta-tab td:last-child{text-align:right}
@@ -7394,8 +7394,11 @@ html.tc-guscio body{margin:0}
 #tcag .agt-modulo{column-count:2;column-gap:32px}
 #tcag .agt-modulo p{break-inside:avoid}
 #tcag .agt-modulo .agt-nota{break-before:avoid}
-#tcag .sta-griglia{grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:24px;align-items:start}
-#tcag .sta-griglia>.sta-largo{grid-column:auto;grid-row:1/span 2}
+#tcag #tcag-seo .sta-griglia{grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:24px;align-items:start}
+#tcag #tcag-seo .sta-griglia>.sta-largo{grid-column:auto;grid-row:1/span 2}
+#tcag #tcag-vsi .sta-grafico-box{max-width:960px}
+#tcag #tcag-vsi .sta-passo-testo{max-width:none}
+#tcag #tcag-vsi .sta-tab:not(.sr-only) th:nth-child(2){width:24%}
 }
 </style>
 <style>
@@ -23830,7 +23833,7 @@ function renderStudioAdmin(box){
   if(!GD.imp.ok) cosa = GD.imp.stato === 'err' ? erroreBox('le impostazioni', GD.imp.err) : skel(1);
   else if(!dgImpDati().studio) cosa = H`<p class="mut">Il server non è ancora aggiornato per questa funzione (serve il cancello AI 1.11.0).</p>`;
   else cosa = H`<div class="lrow" id="tcag-stua-int"><span class="g">Interruttore: <b>${dgImpDati().studio.attivo === true ? 'Acceso' : 'Spento'}</b></span><button class="btn sec sm" type="button" data-act="go" data-h="admin/strumenti">Cambia in Strumenti e interruttori ›</button></div>`;
-  put(imp, H`<h2>Study Assistant</h2>${cosa}`);
+  put(imp, cosa);   // the shell of Amministrazione already writes the title
   put(box.querySelector('#tcag-stua-sezioni'), STUA_SEZ.map(function(t){ return H`<button class="chip" type="button" data-act="stua-sez" data-k="${t[0]}" aria-pressed="${String(STUA.sez === t[0])}">${t[1]}</button>`; }));
   if(STUA.sez === 'stato'){ stucRenderStato(corpo); return; }
   if(STUA.sez === 'argomenti'){ stucRenderArgomenti(corpo); return; }
@@ -28560,7 +28563,7 @@ function prmSalva(){
     var tot = d.totals.current, prima = d.totals.previous;
     var ads = d.google_ads || {};
     var fl = d.funnel || {};
-    return H`<div id="tcag-vsi" class="narrow gad-box" role="region" aria-label="Visite del sito"><div class="sta-box"><h1 class="sta-titolo">Visite del sito</h1>${vsiPeriodi()}${d.attivo ? '' : H`<p class="sta-nota">Il conteggio delle visite è spento.</p>`}${d.dal ? H`<p class="sta-riepilogo">Dal ${vsiData(d.dal)} a oggi.</p>` : ''}<div class="sta-griglia">${[
+    return H`<div id="tcag-vsi" class="narrow gad-box" role="region" aria-label="Visite del sito"><div class="sta-box">${vsiPeriodi()}${d.attivo ? '' : H`<p class="sta-nota">Il conteggio delle visite è spento.</p>`}${d.dal ? H`<p class="sta-riepilogo">Dal ${vsiData(d.dal)} a oggi.</p>` : ''}<div class="sta-griglia">${[
       vsiSezione('Riepilogo', vsiTessere(tot, prima)),
       vsiSezione('Visite al giorno', vsiGraficoSezione(d.daily || [])),
       vsiSezione('Immobili', vsiImmobili(d.listings || [])),
@@ -28636,8 +28639,9 @@ function prmSalva(){
 /* =========================================================
    GOOGLE E SEO (solo admin, Annunci e sito): le pagine del sito con i problemi che Google vede (azione seo-controllo)
    ========================================================= */
-// ogni problema ha un nome per il filtro e una frase per chi lavora; una chiave che non si conosce non si mostra
+// ogni problema ha un nome per il filtro e una frase per chi lavora; una chiave che non si conosce si mostra col suo codice (seoSconosciuti)
 var SEO_PROBLEMI = {
+// old Italian keys, sent by the server before seo_controllo.py: kept so older cached answers still show a sentence; the filter uses only SEO_CODICI
   titolo_lungo: { nome: 'Titolo troppo lungo', frase: 'Il titolo è troppo lungo: Google lo taglia. Accorcialo sotto i 65 caratteri' },
   titolo_mancante: { nome: 'Titolo mancante', frase: 'Il titolo manca: Google non sa come chiamare la pagina. Scrivilo' },
   descrizione_lunga: { nome: 'Descrizione troppo lunga', frase: 'La descrizione è troppo lunga: Google la taglia. Accorciala sotto i 155 caratteri' },
@@ -28677,11 +28681,19 @@ function seoPercorso(u){
 function seoDominio(u){
   try { return new URL(u).hostname; } catch(e){ return ''; }
 }
+// a listing: the server sends a path under /find-your-home/; the old answers sent tipo 'scheda'
+function seoScheda(p){ return p.tipo === 'scheda' || /^\/find-your-home\//.test(String(p.indirizzo || '')); }
 // le frasi dei problemi di una pagina; sulle schede immobili si dice dove si corregge il testo
 function seoFrasi(p){
-  var fine = p.tipo === 'scheda' ? '. Correggi il testo in Gestim: il sito lo riprende da lì' : '';
+  var fine = seoScheda(p) ? '. Correggi il testo in Gestim: il sito lo riprende da lì' : '';
   return (p.problemi || []).filter(function(k){ return Object.prototype.hasOwnProperty.call(SEO_PROBLEMI, k); })
     .map(function(k){ return SEO_PROBLEMI[k].frase + fine + '.'; });
+}
+// name and sentence of each known code of a page, in the order the server sends them
+function seoVoci(p){
+  var frasi = seoFrasi(p);
+  return (p.problemi || []).filter(function(k){ return Object.prototype.hasOwnProperty.call(SEO_PROBLEMI, k); })
+    .map(function(k, i){ return { nome: SEO_PROBLEMI[k].nome, frase: frasi[i] }; });
 }
 // solo le pagine con almeno un problema, filtrate per problema e per lingua ('' = tutti)
 function seoFiltra(lista, problema, lingua){
@@ -28726,7 +28738,7 @@ function seoSconosciuti(p){
 }
 function seoRiga(p, sel){
   var att = p === sel;
-  return H`<tr class="${att ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Pagina">${seoPercorso(p.indirizzo)}${raw('<br>')}<span class="sta-lingua">${SEO_LINGUE[p.lingua] || ''}</span></td><td data-etichetta="Problema">${seoFrasi(p).map(function(f){ return H`<span class="sta-suggerimento">${f}</span>`; })}${seoSconosciuti(p).map(function(k){ return H`<span class="sta-suggerimento"><b>${k}</b> Problema non riconosciuto dal pannello</span>`; })}</td><td data-etichetta="Anteprima"><button class="btn sec" type="button" data-act="seo-anteprima" data-u="${p.indirizzo}" aria-pressed="${att ? 'true' : 'false'}">Vedi anteprima</button></td></tr>`;
+  return H`<tr class="${att ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Pagina">${seoPercorso(p.indirizzo)}${raw('<br>')}<span class="sta-lingua">${SEO_LINGUE[p.lingua] || ''}</span></td><td data-etichetta="Problema">${seoVoci(p).map(function(v){ return H`<span class="sta-suggerimento"><b>${v.nome}</b> ${v.frase}</span>`; })}${seoSconosciuti(p).map(function(k){ return H`<span class="sta-suggerimento"><b>${k}</b> Problema non riconosciuto dal pannello</span>`; })}</td><td data-etichetta="Anteprima"><button class="btn sec" type="button" data-act="seo-anteprima" data-u="${p.indirizzo}" aria-pressed="${att ? 'true' : 'false'}">Vedi anteprima</button></td></tr>`;
 }
 
 function renderSeoAdmin(b){
@@ -28737,6 +28749,7 @@ function renderSeoAdmin(b){
     return;
   }
   var d = SEO.dati || {}, pagine = Array.isArray(d.pagine) ? d.pagine : [];
+  pagine = pagine.filter(function(p){ return p && typeof p.indirizzo === 'string' && p.indirizzo !== ''; });
   var fix = seoFiltra(pagine, '', '');
   var lista = seoFiltra(pagine, SEO.fProblema, SEO.fLingua);
   var sel = lista.filter(function(p){ return p.indirizzo === SEO.sel; })[0] || lista[0] || null;
