@@ -1,10 +1,11 @@
 /*
- * Guscio app Team Contato - stili - V1.0.1 (09/10/2026)
+ * Guscio app Team Contato - stili - V1.0.2 (24/12/2026)
  * Stili del GUSCIO (fuori dal Code Block): schermata d'avvio, area sicura del telefono,
  * schede "Installa" e "Notifiche", foglio iPhone, avvisi. Il Code Block ha i suoi.
  * Nessun dato riservato.
  *
  * CHANGELOG
+ * V1.0.2 (24/12/2026) - la scheda delle notifiche ("Notifiche bloccate", "Attiva notifiche") sparisce mentre la chat Iride e' aperta (body:has(.chat-open) .tc-scheda{display:none}): non copre piu' il tasto di invio.
  * V1.0.0 (09/10/2026) - prima versione.
  * V1.0.1 (09/10/2026) - la fascia "Sei offline" sta SOTTO la barra del titolo (prima la copriva); nota piccola nei passi della guida.
  */
@@ -73,6 +74,8 @@ html.tc-guscio #tcag .tcag-login-carta::before{content:"";display:block;width:15
 .tc-btn[disabled]{opacity:.55;cursor:default}
 html.tcag-app-attiva .tc-scheda{bottom:calc(74px + var(--tc-sa-b))}
 @media(min-width:900px){html.tcag-app-attiva .tc-scheda{bottom:calc(18px + var(--tc-sa-b));left:auto;right:18px;transform:translate(0,24px)}html.tcag-app-attiva .tc-scheda.tc-su{transform:none}}
+/* Iride chat open: hide notification cards so they never cover the send button */
+body:has(.chat-open) .tc-scheda{display:none}
 
 /* ===== Foglio (guida iPhone, installazione) ===== */
 .tc-velo{position:fixed;inset:0;z-index:7000;background:rgba(7,20,40,.55);display:flex;align-items:flex-end;justify-content:center;

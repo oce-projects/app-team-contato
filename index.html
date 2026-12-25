@@ -2,11 +2,11 @@
 <html lang="it" class="tc-guscio">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.2 (build a013c13f)
+  Guscio app Team Contato - V1.5.2 (build f49fd7b7)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.132.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.134.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.2', build: 'a013c13f', blocco: 'V6.132.0' };
+window.TC_APP = { versione: '1.5.2', build: 'f49fd7b7', blocco: 'V6.134.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -65,7 +65,7 @@ html.tc-standalone #tc-avvio{display:flex}
 html.tc-guscio,html.tc-guscio body{background:#0a2a5e}
 html.tc-guscio body{margin:0}
 </style>
-<link rel="stylesheet" href="assets/app.f7685afec5.css">
+<link rel="stylesheet" href="assets/app.52e7e3a121.css">
 </head>
 <body>
 <div id="tc-avvio" aria-hidden="true"><img src="icone/logo-chiaro.png" alt="" width="210" height="175"><div class="tc-barra"></div></div>
@@ -409,7 +409,8 @@ html.tc-guscio body{margin:0}
   --rosso:#dc1c2e; --verde:#2e7d5c;
   --avorio:#faf9f6; --bianco:#fff;
   --bordo:#e3e0d8; --as-bordo-campo:#85858f; --testo:#22222a; --tenue:#6b6b75;
-  --barra-h:56px; --barra-bassa-h:60px;
+  --barra-h:56px; --barra-bassa-h:60px; --barra-az-h:52px; --wa-testo:#075e54; --avviso:#e8590c; --esito-blu:#2a6fc9;
+  --msg-fondo:#fff8d6; --fase-nuova:#b84508; --fase-fatta:#dfe6f1; --fase-futura:#eef0f3;
   --raggio:10px; --ombra:0 1px 2px rgba(10,42,94,.06),0 4px 12px rgba(10,42,94,.06);
   --serif:var(--tc-serif,'Playfair Display',Georgia,serif);
   --sans:var(--tc-sans,'Inter',-apple-system,'Segoe UI',Roboto,sans-serif);
@@ -1012,6 +1013,25 @@ html.tc-guscio body{margin:0}
 #tcag .as-invia:hover:not(:disabled){background:var(--nv2)}
 #tcag .as-invia:disabled{background:var(--avorio);color:var(--tenue);box-shadow:inset 0 0 0 1px var(--bordo);cursor:default}
 #tcag .as-invia:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .as-mic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--tenue);transition:background-color 150ms,color 150ms}
+#tcag .as-mic svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tcag .as-mic:hover:not(:disabled){background:var(--avorio);color:var(--nv)}
+#tcag .as-mic:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#tcag .as-mic:disabled{background:var(--avorio);color:var(--tenue);box-shadow:inset 0 0 0 1px var(--bordo);cursor:default}
+#tcag .as-mic.as-mic-stop{background:var(--nv);color:var(--bianco)}
+#tcag .as-mic.as-mic-stop:hover:not(:disabled){background:var(--nv2);color:var(--bianco)}
+#tcag .as-invia.as-annulla,
+#tcag .as-invia.as-annulla:hover:not(:disabled){background:transparent;color:var(--testo);box-shadow:inset 0 0 0 1px var(--bordo)}
+#tcag .as-reg-riga{display:flex;align-items:center;gap:10px;min-height:44px;flex:1 1 auto;min-width:0}
+#tcag .as-reg-punto{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--rosso)}
+#tcag .as-reg-t{flex:0 0 auto;min-width:4ch;font:600 15px/1 var(--sans);color:var(--testo);font-variant-numeric:tabular-nums}
+#tcag .as-reg-barra{flex:1 1 auto;min-width:24px;height:4px;border-radius:2px;background:var(--bordo);overflow:hidden}
+#tcag .as-reg-liv{display:block;width:100%;height:100%;background:var(--nv);transform:scaleX(0);transform-origin:left}
+#tcag .as-reg-pallini{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+#tcag .as-reg-pallini i{display:block;width:6px;height:6px;border-radius:50%;background:var(--tenue)}
+#tcag .as-reg-tra{font:14px/1.4 var(--sans);color:var(--tenue)}
+@media (prefers-reduced-motion:reduce){#tcag .as-reg-liv{transform:scaleX(.3)}
+}
 #tcag .as-nota{margin:0;padding:0 14px 10px;font-size:12px;color:var(--tenue);background:#fff;flex:0 0 auto}
 #tcag .as-lim{margin:0;padding:6px 14px 0;font-size:13px;color:#8f0f1b;background:#fff;flex:0 0 auto}
 #tcag .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1282,20 +1302,23 @@ html.tc-guscio body{margin:0}
 #tcag .only-phone-flex{display:flex}
 #tcag .sc-nome{font-size:22px}
 #tcag .sc-btns .btn{white-space:normal;padding:0 8px;font-size:16px}
-#tcag.detail-open .wrap{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+#tcag.detail-open .wrap{padding-bottom:calc(var(--barra-az-h) + env(safe-area-inset-bottom) + 24px)}
 #tcag.detail-open .bottom{display:none}
 #tcag.detail-open .sec-head,
 #tcag.detail-open .toolbar,
 #tcag.detail-open #tcag-rq-imm-chip{display:none}
 #tcag.detail-open .fab{display:none!important}
 #tcag #tcag-toast{bottom:calc(var(--barra-bassa-h) + env(safe-area-inset-bottom) + 12px)}
-#tcag.detail-open #tcag-toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+#tcag.detail-open #tcag-toast{bottom:calc(var(--barra-az-h) + env(safe-area-inset-bottom) + 12px)}
+#tcag.detail-open .sc-barra{position:fixed;left:0;right:0;bottom:0;z-index:1001;max-width:none;margin:0;height:calc(var(--barra-az-h) + env(safe-area-inset-bottom));padding:0 calc(12px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(12px + env(safe-area-inset-left));background:var(--bianco);border-top:1px solid var(--bordo);box-shadow:none;align-items:center}
+#tcag .sc-b{font-size:14px}
+#tcag .sc-segna{width:100%}
 #tcag .det-t{font-size:22px}
 #tcag .doc-grid{grid-template-columns:minmax(0,1fr)}
 #tcag .doc-tree{display:none}
 #tcag .comp-bar{top:52px}
 #tcag .comp-bar .btn.dl-main{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1000;box-shadow:0 6px 18px rgba(10,42,94,.35)}
-#tcag.detail-open .comp-bar .btn.dl-main{bottom:calc(10px + env(safe-area-inset-bottom))}
+#tcag.detail-open .comp-bar .btn.dl-main{bottom:calc(var(--barra-az-h) + env(safe-area-inset-bottom) + 10px)}
 #tcag .im-grid{grid-template-columns:minmax(0,1fr)}
 #tcag .im-f .btn{min-height:48px}
 #tcag .acc-link{display:block}
@@ -1324,6 +1347,11 @@ html.tc-guscio body{margin:0}
 #tcag .imp-card .fld input{min-height:48px}
 #tcag .imp-salva{max-width:none;position:static;bottom:auto;box-shadow:none;background:none;border:0;padding:0}
 #tcag .imp-salva.attivo{position:sticky;bottom:calc(var(--barra-bassa-h) + env(safe-area-inset-bottom) + 8px);padding:10px;border-radius:12px;background:rgba(250,249,246,.96);border:1px solid var(--bordo);box-shadow:var(--ombra)}
+}
+@media (max-width:419px){#tcag.detail-open .sc-barra{grid-template-columns:auto auto auto;gap:6px}
+#tcag.detail-open .sc-b{gap:4px;padding:0 4px}
+#tcag.detail-open .sc-b .i{width:18px;height:18px}
+#tcag.detail-open .sc-pallino{top:2px;right:2px}
 }
 @media (min-width:900px){#tcag details.acc>summary{pointer-events:none}
 #tcag details.acc>summary .chev{display:none}
@@ -7222,6 +7250,128 @@ html.tc-guscio body{margin:0}
 #tcag .gad-btn{min-height:44px;white-space:normal}
 #tcag .gad-btn:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 #tcag .gad-errore{color:var(--rosso);font-weight:600}
+#tcag .sc-barra{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:8px;margin:0 0 20px;align-items:center}
+#tcag .sc-b{position:relative;height:44px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border-radius:var(--raggio);border:1px solid var(--bordo);background:var(--bianco);color:var(--nv);font:600 15px var(--sans);white-space:nowrap;cursor:pointer}
+#tcag .sc-b:hover{border-color:var(--nv)}
+#tcag .sc-b:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .sc-b .i{width:20px;height:20px;stroke-width:2}
+#tcag .sc-b-chiama{background:var(--nv);border-color:var(--nv);color:var(--bianco)}
+#tcag .sc-b-chiama:hover{background:var(--nv2)}
+#tcag .sc-b-wa{border:1.5px solid var(--wa-testo);color:var(--wa-testo)}
+#tcag .sc-b[disabled]{opacity:.45;cursor:not-allowed}
+#tcag .sc-pallino{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--avviso);border:2px solid var(--bianco)}
+#tcag .sc-sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tcag .sc-esito-att{font:600 16px/1.4 var(--sans);color:var(--testo);margin:0 0 10px}
+#tcag .sc-esito-att b{font-weight:600}
+#tcag .sc-segna{min-height:48px}
+#tcag .esito-testa{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start;margin:0 0 12px}
+#tcag .esito-testa h2,
+#tcag .esito-passo-t{font:600 22px/1.2 var(--serif);color:var(--nv);margin:0}
+#tcag .esito-rif{font-size:14px;color:var(--tenue);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcag .esito-x{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--raggio);color:var(--nv)}
+#tcag .esito-x:hover{background:var(--avorio)}
+#tcag .esito-x:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .esito-righe{display:grid;gap:8px}
+#tcag .esito-riga{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;align-items:center;min-height:64px;padding:10px 12px;border:1px solid var(--bordo);border-radius:12px;background:var(--bianco);color:var(--testo);text-align:left;transition:border-color 150ms}
+#tcag .esito-riga:hover,
+#tcag .esito-riga:focus-visible{border-color:var(--nv)}
+#tcag .esito-riga:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+#tcag .esito-riga>.i{width:20px;height:20px;color:var(--tenue)}
+#tcag .esito-testo{display:grid;min-width:0}
+#tcag .esito-testo b{font:600 17px/1.3 var(--sans);color:var(--testo)}
+#tcag .esito-testo small{font:400 14px/1.4 var(--sans);color:var(--tenue)}
+#tcag .esito-ico{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--bianco)}
+#tcag .esito-ico .i{width:22px;height:22px;stroke-width:2}
+#tcag .esito-ico-verde{background:var(--verde)}
+#tcag .esito-ico-blu{background:var(--esito-blu)}
+#tcag .esito-ico-rosso{background:var(--rosso)}
+#tcag .esito-decido{width:100%;margin-top:12px;color:var(--nv);border:0;background:none}
+#tcag .esito-date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#tcag .esito-data{min-height:48px;height:auto;display:grid;justify-items:start;text-align:left;padding:8px 12px;white-space:normal}
+#tcag .esito-data b{font:600 15px/1.3 var(--sans)}
+#tcag .esito-data small{font:400 13px/1.3 var(--sans);color:var(--tenue)}
+#tcag .esito-data.on{border:2px solid var(--nv);padding:7px 11px}
+#tcag .esito-tutta{grid-column:1/-1}
+#tcag .esito-altra{grid-column:1/-1;display:grid}
+#tcag .esito-altra input{min-height:48px}
+#tcag .esito-cont{font-size:13px;color:var(--tenue);margin:4px 0 12px;text-align:right}
+#tcag .esito-salva{width:100%;min-height:52px;margin-top:8px}
+#tcag .esito-senzadata{display:flex;width:100%;margin:8px auto 0;min-height:44px;color:var(--nv);font-size:14px;justify-content:center;border:0;background:none}
+#tcag .esito-altri{width:100%;margin-top:12px;color:var(--nv);border:0;background:none}
+#tcag .sc-body>.sc-l>*,
+#tcag .sc-body>.sc-r>*{margin:0 0 12px}
+#tcag .sc-testa{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+#tcag .sc-codice{background:var(--bianco);color:var(--nv);border:1px solid var(--bordo);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#tcag .sc-copia{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border-radius:var(--raggio);color:var(--nv)}
+#tcag .sc-copia:hover{background:var(--avorio)}
+#tcag .sc-ico{stroke-width:1.75}
+#tcag .sc-cliente{display:grid;gap:12px}
+#tcag .sc-cli-top{display:flex;align-items:center;gap:12px;min-width:0}
+#tcag .sc-cli-top .sc-av{margin:0}
+#tcag .sc-dett .sc-imm{margin:0;padding:10px 12px}
+#tcag .sc-av{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--nv);color:var(--bianco);font:600 17px var(--sans)}
+#tcag .sc-nome{font:600 22px/1.15 var(--serif);color:var(--nv);letter-spacing:-0.01em;overflow-wrap:anywhere;min-width:0}
+#tcag .sc-tel{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;color:var(--testo);font-variant-numeric:tabular-nums}
+#tcag .sc-tel .btn{min-height:44px}
+#tcag .sc-mail{font-size:15px;color:var(--tenue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tcag .sc-cli-btn,
+#tcag .sc-cli-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tcag .sc-cli-btn .btn{min-height:48px;width:100%;min-width:0;padding:0 6px;gap:6px;font-size:15px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#tcag .sc-cli-sec .btn{min-height:44px;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#tcag .sc-wa{color:var(--wa-testo)!important}
+#tcag .sc-dett{display:grid;gap:10px}
+#tcag .sc-imm{display:flex;align-items:center;gap:10px;min-width:0}
+#tcag .sc-cod-imm{flex:0 0 auto;background:var(--fase-fatta);color:var(--nv)}
+#tcag .sc-prezzo{flex:0 0 auto;font:600 16px var(--sans);color:var(--nv)}
+#tcag .sc-imm-t{flex:1 1 auto;min-width:0;font-size:15px;color:var(--testo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcag .sc-ant{justify-self:start;display:inline-flex;align-items:center;min-height:44px;color:var(--nv);text-decoration:underline}
+#tcag .sc-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+#tcag .sc-dl dt{font-size:13px;color:var(--tenue)}
+#tcag .sc-dl dd{font-size:15px;color:var(--testo);overflow-wrap:anywhere}
+#tcag .sc-meta{font-size:13px;color:var(--tenue);overflow-wrap:anywhere}
+#tcag .sc-msg{background:var(--msg-fondo);border:1px solid rgba(10,42,94,.10);border-radius:var(--raggio);padding:16px;min-width:0}
+#tcag .sc-msg-t{max-width:65ch;font-size:16px;line-height:1.6;color:var(--testo);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#tcag .sc-msg-t.aperto{display:block;overflow:visible}
+#tcag .sc-link{min-height:44px;padding:0 4px;color:var(--nv);font:600 15px var(--sans)}
+#tcag .sc-lav{container-type:inline-size}
+#tcag .sc-fasi{display:flex;padding:4px 0 8px;min-width:0;counter-reset:fase}
+#tcag .sc-assegna{margin-top:4px}
+#tcag .sc-fase{position:relative;flex:1 1 0;min-width:0;height:56px;display:flex;flex-direction:column;justify-content:center;padding:0 12px 0 20px;margin-left:-6px;counter-increment:fase;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+#tcag .sc-fase:first-child{margin-left:0;padding-left:14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+#tcag .sc-fase-ora{flex:0 0 auto}
+#tcag .sc-fase:not(.sc-fase-ora)::before{content:counter(fase);font:600 15px/1 var(--sans);font-variant-numeric:tabular-nums}
+#tcag .sc-fase:not(.sc-fase-ora)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (min-width:660px){#tcag .sc-fase,
+#tcag .sc-fase-ora{flex:1 1 0}
+#tcag .sc-fase:not(.sc-fase-ora)::before{content:none}
+#tcag .sc-fase:not(.sc-fase-ora)>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+#tcag .sc-fase-n{font:600 14px/1.2 var(--sans)}
+#tcag .sc-fase-s{font:400 12px/1.3 var(--sans)}
+#tcag .sc-fase-fatta{background:var(--fase-fatta);color:var(--nv)}
+#tcag .sc-fase-ora{background:var(--nv);color:var(--bianco)}
+#tcag .sc-fase-ora.sc-fase-nuova{background:var(--fase-nuova)}
+#tcag .sc-fase-futura{background:var(--fase-futura);color:var(--tenue)}
+#tcag .sc-fase-frase{margin:8px 0 0;font-size:15px;color:var(--testo);overflow-wrap:anywhere}
+#tcag .sc-tabs{display:flex;gap:4px;border-bottom:1px solid var(--bordo);margin:12px 0 0}
+#tcag .sc-tab{position:relative;min-height:44px;padding:0 14px;font:500 15px var(--sans);color:var(--tenue);transition:background-color 150ms,color 150ms}
+#tcag .sc-tab.on{color:var(--nv);font-weight:600}
+#tcag .sc-tab.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--oro)}
+#tcag .sc-tab:focus-visible{outline:2px solid var(--oro-t);outline-offset:2px}
+#tcag .sc-cron .hist li{padding:12px 0;border-bottom:1px solid var(--bordo)}
+#tcag .sc-cron .hist time{display:block;font-size:13px;color:var(--tenue)}
+#tcag .sc-plus{margin:12px 0 0;border:1px solid var(--bordo);border-radius:var(--raggio);background:var(--bianco)}
+#tcag .sc-plus>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;font:600 16px var(--sans);color:var(--nv);cursor:pointer;list-style:none}
+#tcag .sc-plus>summary::-webkit-details-marker{display:none}
+#tcag .sc-plus>summary::after{content:'';width:8px;height:8px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform 200ms}
+#tcag .sc-plus[open]>summary::after{transform:rotate(-135deg)}
+#tcag .sc-plus>summary:focus-visible{outline:2px solid var(--oro-t);outline-offset:2px}
+#tcag .sc-plus>:not(summary){padding:0 16px 16px}
+@media (min-width:900px){#tcag .sc-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+#tcag .sc-l,
+#tcag .sc-r{display:block}
+}
+#tcag .sc-cli-btn .btn svg{width:18px;height:18px}
 </style>
 <style>
 /* Fuori da #tcag, ma SOLO quando l'app e' attiva (classe messa dal JS dopo l'accesso): il sito cede il posto all'app. */
@@ -7257,8 +7407,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.132.0';
+  var VERSIONE = 'V6.134.0';
 
+  // V6.133.0: Iride Assistant: the microphone in the chat dictates the question (the text is added to the box, never sent by itself); the chat bar is lighter.
   // V6.132.0: the Agents page accepts MyClass request codes (BUY and digits) in the list, the request card, notifications and diagnostics.
   // V6.131.0: Immobili: the upload button is gone (homes come from Gestim); the empty state says so.
   // V6.130.0: Immobili: the «Mostra altri» button wraps on phones and the grid cannot push the page; Gestim switches show a note under the name.
@@ -7978,6 +8129,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(ADM.assegna.dati) out.push(ADM.assegna.dati);
     return out;
   }
+  // the bar of the phone: the name of the client; the code is in the sheet
+  function titoloRichiesta(x){ return (x && String(x.nome || '').trim()) || 'Scheda richiesta'; }
   function trova(id){
     var el = elenchi();
     for(var i = 0; i < el.length; i++)
@@ -8449,7 +8602,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(sec === 'admin') g('gear').setAttribute('aria-current', 'page'); else g('gear').removeAttribute('aria-current');
     var da = staff() ? contatoriVista().daAssegnare : null, ba = g('b-assegna');
     ba.textContent = da || 0; ba.hidden = !da;
-    var titoli = { oggi:'Oggi', richieste: sub ? sub + ' | Scheda richiesta' : 'Richieste', immobili:'Immobili', documenti: sub === 'compila' ? 'Compila modulo' : sub === 'vedi' ? 'Visualizza' : 'Documenti', strumenti: STR_TITOLI[sub] || 'Strumenti AI', marketing: MK_TITOLI[sub] || 'Marketing', altro:'Altro', impostazioni:'Impostazioni', campagne:'Campagne', admin:'Amministrazione', iride:'Gestione Iride' };
+    var titoli = { oggi:'Oggi', richieste: sub ? titoloRichiesta(trova(sub)) : 'Richieste', immobili:'Immobili', documenti: sub === 'compila' ? 'Compila modulo' : sub === 'vedi' ? 'Visualizza' : 'Documenti', strumenti: STR_TITOLI[sub] || 'Strumenti AI', marketing: MK_TITOLI[sub] || 'Marketing', altro:'Altro', impostazioni:'Impostazioni', campagne:'Campagne', admin:'Amministrazione', iride:'Gestione Iride' };
     g('ptitle').textContent = titoli[sec];
     var back = (sec === 'richieste' && !!sub) || (sec === 'documenti' && sub === 'compila') || (sec === 'documenti' && sub === 'vedi') || sec === 'strumenti' || (sec === 'marketing' && !!sub) || sec === 'admin' || sec === 'impostazioni' || sec === 'campagne' || sec === 'iride';
     g('ph-back').hidden = !back; g('ph-logo').hidden = back;
@@ -8785,6 +8938,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
       apriLink('mailto:' + x.email, true);
     }
     registraContatto(x, tipo);
+    if(tipo !== 'email') aspettaRitorno(x.id);                       // T-MY1MKXTB: la domanda «com'è andata?» al ritorno
   }
   function menuStato(id, anchor){
     var x = trova(id); if(!x) return;
@@ -11903,12 +12057,24 @@ function cmpTogli(id){
   /* =========================================================
      SCHEDA RICHIESTA (come MyClass)  —  CONTRATTO-V6.1 par. 8.3, 8.5, 8.6, 6 + CONTRATTO-V6.2 par. 8.2-8.4
      =========================================================
-     Intestazione "<ID> | Scheda richiesta", poi: INFO CONTATTO, INFO RICHIESTA,
-     STATO RICHIESTA, PROMEMORIA (Rimanda), SELEZIONA UN ESITO (4 pulsanti grandi,
-     il secondo e' "Chiudi richiesta" con motivo), AZIONI (questionario, WhatsApp,
+     Intestazione con il nome del cliente, poi: INFO CONTATTO, INFO RICHIESTA,
+     STATO RICHIESTA, PROMEMORIA (Rimanda), ESITO (barra fissa Chiama/WhatsApp/Esito e
+     foglio «Com'è andata?»), AZIONI (questionario, WhatsApp,
      MAXimizer, email), NOTE DEL CLIENTE (diario), questionario, storia.
      Tutti i valori scritti qui dentro passano da H`` (testo, mai HTML). */
   var ESITI = [['appuntamento', 'Appuntamento fissato'], ['chiudi', 'Chiudi richiesta'], ['inAttesa', 'In attesa'], ['nonRisponde', 'Cliente non risponde']];
+  // icone a linee del foglio «Com'è andata?» (stesso stile: classe i, stroke 2, currentColor)
+  function esitoSvg(p, n){ return '<svg class="i" viewBox="0 0 24 24" width="' + n + '" height="' + n + '" aria-hidden="true">' + p + '</svg>'; }
+  var ESITO_ICO_X = esitoSvg('<path d="M6 6l12 12M18 6L6 18"/>', 20);
+  var ESITO_ICO_FRECCIA = esitoSvg('<path d="M9 6l6 6-6 6"/>', 20);
+  var ESITO_ICO_INDIETRO = esitoSvg('<path d="M15 6l-6 6 6 6"/>', 20);
+  var ESITO_ICO_BANDIERA = esitoSvg('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>', 20);
+  var ESITO_RIGHE = [
+    ['appuntamento', 'Appuntamento fissato', 'verde', esitoSvg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', 22), 'Scegli giorno e ora'],
+    ['inAttesa', 'In attesa', 'blu', esitoSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 22), 'Deve pensarci: fissi quando risentirlo'],
+    ['nonRisponde', 'Non risponde', 'rosso', esitoSvg('<path d="M3 3l18 18"/><path d="M6.5 3.5h3l2 4.5-2.2 1.6a11 11 0 0 0 5.1 5.1l1.6-2.2 4.5 2v3A2 2 0 0 1 16.5 20 17 17 0 0 1 4 7.5 2 2 0 0 1 6.5 3.5z"/>', 22), 'Poi fissi quando richiamarlo'],
+    ['nonAdatto', 'Non adatto', 'rosso', esitoSvg('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', 22), 'Immobile o cliente']
+  ];
   var F_APP = fmtDT({ weekday:'short', day:'numeric', month:'short' });
   var PREZZO_ET = { giusto:'giusto', alto:'alto', basso:'basso' };
   var PROSEGUE_ET = { proposta:'fare una proposta', secondaVisita:'seconda visita', nonInteressato:'non interessato' };
@@ -11925,12 +12091,88 @@ function cmpTogli(id){
     if(x.stato === 'daRichiamare') return 'nonRisponde';
     return '';
   }
-  function boxImmobile(x){
-    var im = x.immobile;
-    if(!im) return H`<div class="sc-imm"><b>${x.zona || 'Zona non indicata'}</b></div>`;
-    var prezzo = im.prezzoRiservato ? 'Prezzo riservato' : (im.prezzo != null ? eurP(im.prezzo) : '');
-    var righe = [im.titolo, im.contratto, x.zona].filter(Boolean).join(' · ');
-    return H`<div class="sc-imm"><b>${im.codice}${prezzo ? ' (' + prezzo + ')' : ''}</b>${righe ? H`<span class="t">${righe}</span>` : ''}${im.url ? H`<button class="btn sec sm" type="button" data-act="ext-url" data-u="${im.url}">${ic('ext', 14)}Pagina sito</button>` : ''}</div>`;
+  /* --- SCHEDA COME MYCLASS (T-MY1MKXTC): cliente, dettaglio, messaggio, lavorazione, cronologia a schede. Valori sempre con H`` (testo, mai HTML). --- */
+  var FASI = [['nuova', 'Nuova', 'Da gestire'], ['contattata', 'Contattata', 'Primo contatto'], ['attesa', 'In attesa', 'Da risentire'], ['appuntamento', 'Appuntamento', 'Fissato'], ['chiusa', 'Chiusa', 'Finita']];
+  var FASE_DA_STATO = { nuova:'nuova', daRichiamare:'attesa', inCorso:'contattata', appuntamento:'appuntamento', maximizer:'chiusa', chiusa:'chiusa' };
+  var ICO_COPIA = '<svg class="i sc-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  // la fase: il campo fase del server; se manca o non e' valida si deduce da stato (e la fonte non si mostra)
+  function faseDi(x){
+    var valida = FASI.some(function(f){ return f[0] === x.fase; });
+    return valida ? x.fase : (FASE_DA_STATO[x.stato] || 'nuova');
+  }
+  // sullo schermo si vedono solo le ultime 4 cifre; il numero intero arriva solo dopo «Mostra»
+  function mascheraTel(t){
+    var s = String(t || '').trim(), pre = (/^\+39/.exec(s) || /^\+\d{1,3}(?=[\s.\-(])/.exec(s) || [''])[0];      // the real country code, never an invented +39
+    return (pre ? pre + ' ' : '') + '••• ••• ' + s.replace(/\D/g, '').slice(-4);
+  }
+  function giorniDa(iso){
+    var d = dt(iso); if(!d) return 0;
+    return Math.max(0, Math.floor((nowS().getTime() - d.getTime()) / 864e5));
+  }
+  function faseFrase(x, k){
+    if(k === 'nuova'){ var n = giorniDa(x.arrivata); return 'Da gestire da ' + n + (n === 1 ? ' giorno' : ' giorni'); }
+    if(k === 'attesa') return x.risentire ? 'Da risentire ' + fmtApp(x.risentire) : 'Da risentire: data non indicata';
+    if(k === 'appuntamento') return x.appuntamento ? 'Appuntamento ' + fmtApp(x.appuntamento) : 'Appuntamento: data non indicata';
+    if(k === 'chiusa') return 'Chiusa' + (x.motivo ? ': ' + x.motivo : '');
+    return 'Primo contatto' + (x.ultimoContatto ? ' ' + fmtApp(x.ultimoContatto) : '');
+  }
+  // 1 CLIENTE: iniziali, nome, telefono mascherato con «Mostra», e-mail, Chiama e WhatsApp, poi rubrica ed e-mail
+  function clienteHTML(x, senzaTel, senzaRub){
+    return H`<section class="sc-card sc-cliente" aria-label="Cliente">
+      <div class="sc-cli-top"><span class="sc-av" aria-hidden="true">${iniziali(x.nome)}</span><h2 class="sc-nome">${x.nome || '(senza nome)'}</h2></div>
+      ${x.telefono ? H`<div class="sc-tel"><span class="sc-tel-n">${mascheraTel(x.telefono)}</span><button class="btn sec sm" type="button" data-sc="tel" data-id="${x.id}" aria-pressed="false">Mostra</button></div>` : H`<p class="mut">Telefono non indicato</p>`}
+      ${x.email ? H`<p class="sc-mail">${x.email}</p>` : ''}
+      <div class="sc-cli-btn"><button class="btn pri big" type="button" data-act="call" data-id="${x.id}" ${senzaTel ? 'disabled' : ''}>${ic('phone', 20)}Chiama</button><button class="btn sec big sc-wa" type="button" data-act="wa" data-id="${x.id}" ${x.wa ? '' : 'disabled'}>${ic('chat', 20)}WhatsApp</button></div>
+      <div class="sc-cli-sec"><button class="btn sec sm" type="button" data-act="vcard" data-id="${x.id}" ${senzaRub ? 'disabled' : ''}>${ic('contact', 20)}Salva in rubrica</button><button class="btn sec sm" type="button" data-act="mail" data-id="${x.id}" ${x.email ? '' : 'disabled'}>${ic('mail', 20)}Email</button></div></section>`;
+  }
+  // 2 DETTAGLIO RICHIESTA: codice, prezzo, titolo su una riga, «Anteprima» (nuova scheda), Fonte (solo se c'e'), Tipologia, Arrivata, poi lingua e privacy
+  function dettaglioHTML(x, assegn){
+    var im = x.immobile, fonte = x.fonte ? String(x.fonte) : '';
+    var prezzo = im ? (im.prezzoRiservato ? 'Prezzo riservato' : (im.prezzo != null ? eurP(im.prezzo) : '')) : '';
+    var titolo = im && im.titolo ? im.titolo : (x.zona || '');
+    var privacy = x.privacy === true ? 'Sì' : x.privacy === false ? 'No' : '-';
+    var anteprima = im && im.url && /^https:\/\//i.test(im.url) ? H`<a class="sc-ant" href="${im.url}" target="_blank" rel="noopener noreferrer">Anteprima</a>` : '';
+    return H`<section class="sc-card sc-dett" aria-label="Dettaglio richiesta"><div class="sec-h">Dettaglio richiesta</div>
+      <div class="sc-imm"><span class="pill sc-cod-imm">${im && im.codice ? im.codice : 'Nessun immobile'}</span>${prezzo ? H`<b class="sc-prezzo">${prezzo}</b>` : ''}${titolo ? H`<span class="sc-imm-t">${titolo}</span>` : ''}</div>
+      ${anteprima}
+      <dl class="sc-dl">${fonte ? H`<dt>Fonte</dt><dd>${fonte}</dd>` : ''}<dt>Tipologia</dt><dd>${TIPI_BREVI[x.tipo] || x.tipo}</dd><dt>Arrivata</dt><dd>${fmt(x.arrivata)}</dd></dl>
+      <p class="sc-meta">Lingua ${x.lingua || 'IT'} · Privacy ${privacy}${x.ultimoContatto ? ' · Ultimo contatto ' + fmt(x.ultimoContatto) : ''}</p>
+      <div class="sc-assegna">${assegn}</div></section>`;
+  }
+  // 3 MESSAGGIO: solo se c'e' un messaggio; tagliato a 6 righe con «Mostra tutto» / «Riduci»
+  function messaggioHTML(x){
+    if(!x.messaggio) return '';
+    return H`<section class="sc-msg" aria-label="Messaggio del cliente"><div class="sec-h">Messaggio del cliente</div>
+      <p class="sc-msg-t" id="tcag-sc-msg-t">${x.messaggio}</p>
+      <button class="sc-link" type="button" data-sc="msg" aria-expanded="false" aria-controls="tcag-sc-msg-t">Mostra tutto</button></section>`;
+  }
+  // 4 LAVORAZIONE: passi a freccia, sempre tutti in vista: nello spazio stretto solo il passo attuale ha il nome, gli altri il numero
+  function lavorazioneHTML(x){
+    var k = faseDi(x), idx = 0;
+    FASI.forEach(function(f, i){ if(f[0] === k) idx = i; });
+    var passi = FASI.map(function(f, i){
+      var com = i < idx ? 'fatta' : i === idx ? 'ora' : 'futura';
+      var nuova = f[0] === 'nuova' && com === 'ora' ? ' sc-fase-nuova' : '';
+      return H`<li class="sc-fase sc-fase-${com}${nuova}"${raw(i === idx ? ' aria-current="step"' : '')}><span class="sc-fase-n">${f[1]}</span><span class="sc-fase-s">${f[2]}</span></li>`;
+    });
+    return H`<section class="sc-sec sc-lav" aria-label="Lavorazione"><div class="sec-h">Lavorazione</div>
+      <ol class="sc-fasi">${passi}</ol>
+      <p class="sc-fase-frase">${faseFrase(x, k)}</p></section>`;
+  }
+  // 6 CRONOLOGIA: la casella della nota sopra, poi le schede Tutto (storia e note) e Note (n)
+  function cronologiaHTML(x){
+    var N = noteStato(x.id), vuota = !String(N.bozza).trim() || N.inv;
+    var nNote = N.ok ? N.note.length : (x.nNote || 0);
+    return H`<section class="sc-sec sc-cron" aria-label="Cronologia"><div class="sec-h">Cronologia</div>
+      <label class="fld" style="margin:0"><textarea id="tcag-dn-t" maxlength="1000" rows="3" aria-label="Scrivi una nota sul cliente" placeholder="Es. vuole rivedere la cucina">${N.bozza}</textarea></label>
+      <button class="btn pri dn-add" id="tcag-dn-add" type="button" data-act="nota-aggiungi" data-id="${x.id}" ${vuota ? 'disabled' : ''}>Aggiungi</button>
+      ${altreBox(x)}
+      <div class="sc-tabs" role="tablist" aria-label="Cronologia">
+        <button class="sc-tab on" type="button" role="tab" id="tcag-sc-tab-tutto" aria-selected="true" aria-controls="tcag-sc-pan-tutto" data-sc="tab" data-k="tutto">Tutto</button>
+        <button class="sc-tab" type="button" role="tab" id="tcag-sc-tab-note" aria-selected="false" aria-controls="tcag-sc-pan-note" tabindex="-1" data-sc="tab" data-k="note">Note (${nNote})</button>
+      </div>
+      <div id="tcag-sc-pan-tutto" role="tabpanel" aria-labelledby="tcag-sc-tab-tutto"><ul class="hist" id="tcag-storia">${storiaLi(x)}</ul></div>
+      <div id="tcag-sc-pan-note" role="tabpanel" aria-labelledby="tcag-sc-tab-note" hidden><div id="tcag-dn-lista" class="dn-lista">${noteListaHTML(x.id)}</div></div></section>`;
   }
   function sezQuestionari(x){
     var q = x.questionari || [];
@@ -11943,24 +12185,11 @@ function cmpTogli(id){
   function schedaHTML(x){
     var st = STATI[x.stato] || STATI.nuova, cur = esitoAttuale(x), adm = staff();
     var senzaTel = !x.telefono, senzaRub = !x.telefono && !x.email;
-    var contatto = H`<div class="sc-sec"><div class="sec-h">Info contatto</div>
-      <div class="sc-card sc-contatto">
-        <div class="sc-av" aria-hidden="true">${iniziali(x.nome)}</div>
-        <div class="sc-nome">${x.nome || '(senza nome)'}</div>
-        <div class="sc-righe"><span>TIPO: ${TIPI_BREVI[x.tipo] || x.tipo}</span><span>ID: ${x.id}</span>${x.telefono ? H`<span>${x.telefono}</span>` : ''}${x.email ? H`<button type="button" data-act="mail" data-id="${x.id}">${x.email}</button>` : ''}</div>
-        <div class="sc-btns"><button class="btn pri big" type="button" data-act="call" data-id="${x.id}" ${senzaTel ? 'disabled' : ''}>${ic('phone', 20)}Chiama</button>
-          <button class="btn pri big" type="button" data-act="vcard" data-id="${x.id}" ${senzaRub ? 'disabled' : ''}>${ic('contact', 20)}Salva in rubrica</button></div>
-      </div></div>`;
+    var contatto = clienteHTML(x, senzaTel, senzaRub);
     var assegn = adm
       ? H`<div class="sc-et">Assegnata a</div><div class="det-ass"><b>${x.assegnatoA ? x.assegnatoA.nome : 'Da assegnare'}</b><select id="tcag-ass-sel" aria-label="Assegna a">${agentiOpzioni(x.assegnatoA && x.assegnatoA.email)}</select><button class="btn sec sm" type="button" data-act="assegna-det" data-id="${x.id}">Assegna</button></div>`
       : H`<div class="sc-et">Assegnata a</div><div><b>${x.assegnatoA ? x.assegnatoA.nome : (U ? U.nome : '-')}</b></div>`;
-    var richiesta = H`<div class="sc-sec"><div class="sec-h">Info richiesta</div>
-      <div class="sc-card">
-        <div class="sc-et">${ic('home', 16)}Immobile collegato</div>${boxImmobile(x)}
-        <div class="sc-et">Messaggio</div><p class="msgbox">${x.messaggio || '-'}</p>
-        <div style="margin-top:14px">${assegn}</div>
-        <div class="kv" style="margin-top:14px"><div><b>Lingua</b>${x.lingua || 'IT'}</div><div><b>Privacy</b>${x.privacy === true ? 'Sì' : x.privacy === false ? 'No' : '-'}</div><div><b>Arrivata</b>${fmt(x.arrivata)}</div><div><b>Ultimo contatto</b>${x.ultimoContatto ? fmt(x.ultimoContatto) : '-'}</div></div>
-      </div></div>`;
+    var richiesta = dettaglioHTML(x, assegn);
     var stato = H`<div class="sc-sec"><div class="sec-h">Stato richiesta</div>
       <div class="sc-stato">
         <div><button class="pill state-btn ${st.c}" type="button" data-act="state-menu" data-id="${x.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Stato: ${st.l}. Cambia stato">${st.l}${x.stato === 'chiusa' && x.motivo ? ': ' + maiusc(x.motivo) : ''}${ic('down', 14)}</button></div>
@@ -11970,21 +12199,31 @@ function cmpTogli(id){
         <textarea id="tcag-r-notaesito" maxlength="300" placeholder="Es. vuole rivedere la cucina">${x.notaEsito || ''}</textarea>
         <button class="btn sec" type="button" data-act="save-nota-esito" data-id="${x.id}">Salva nota esito</button>
       </div></div>`;
-    var esiti = H`<div class="sc-sec"><div class="sec-h">Seleziona un esito</div><div class="esiti">${ESITI.map(function(e){
-      return H`<button class="btn esito ${cur === e[0] ? 'on' : ''}" type="button" data-act="esito" data-k="${e[0]}" data-id="${x.id}" aria-pressed="${String(cur === e[0])}">${e[1]}</button>`;
-    })}</div></div>`;
-    var azioni = H`<div class="sc-sec"><div class="sec-h">Azioni</div><div class="azioni">
+    var esiti = H`<div class="sc-sec"><div class="sec-h">Esito</div>
+      <p class="sc-esito-att"><b>${esitoTesto(x)}</b></p>
+      <button class="btn sec sc-segna" type="button" data-act="esito-foglio" data-id="${x.id}">Segna l'esito</button></div>`;
+    var azioni = H`<div class="sc-sec"><div class="azioni">
       <button class="btn azione" type="button" data-act="questionario" data-id="${x.id}">${ic('chat', 20)}Invia questionario post-visita</button>
       <button class="btn azione az-wa" type="button" data-act="wa-sheet" data-id="${x.id}" ${x.wa ? '' : 'disabled'}>${ic('chat', 20)}Invia WhatsApp</button>
       <button class="btn azione az-max" type="button" data-act="maximizer" data-id="${x.id}">${ic('ext', 20)}Invia a MAXimizer</button>
-      <button class="btn azione" type="button" data-act="mail" data-id="${x.id}" ${x.email ? '' : 'disabled'}>${ic('mail', 20)}Email</button></div></div>`;
-    var storia = H`<div class="sc-sec"><div class="sec-h">Storia</div><ul class="hist" id="tcag-storia">${storiaLi(x)}</ul></div>`;
-    return H`<div class="det-head"><h2 class="det-t">${x.id} | Scheda richiesta</h2></div>${bannerScheda(x)}
-      <div class="sc-body"><div class="sc-l">${contatto}${richiesta}${stato}${promemoriaHTML(x)}</div>
-        <div class="sc-r">${esiti}${azioni}${TRACCIA ? H`<details class="trace"><summary>Traccia telefonata</summary><ol>${raw(TRACCIA)}</ol></details>` : ''}${noteSezHTML(x)}${sezQuestionari(x)}${guardatoSezHTML(x)}${storia}</div></div>`;
+      </div></div>`;
+    var cronologia = cronologiaHTML(x);
+    var aperti = isPhone() ? '' : 'open';
+    return H`${barraAzioni(x)}
+      <header class="sc-testa"><span class="pill sc-codice" id="tcag-codice-richiesta">${x.id}</span><button class="sc-copia" type="button" data-act="copy" data-src="codice-richiesta" aria-label="Copia codice">${raw(ICO_COPIA)}</button></header>
+      ${bannerScheda(x)}
+      <div class="sc-body"><div class="sc-l">${contatto}${richiesta}${messaggioHTML(x)}${lavorazioneHTML(x)}${stato}</div>
+        <div class="sc-r">${esiti}${promemoriaHTML(x)}${TRACCIA ? H`<details class="trace"><summary>Traccia telefonata</summary><ol>${raw(TRACCIA)}</ol></details>` : ''}${cronologia}${sezQuestionari(x)}
+        <details class="sc-plus" ${raw(aperti)}><summary>Azioni</summary>${azioni}</details>
+        <details class="sc-plus" ${raw(aperti)}><summary>Cosa ha guardato</summary>${guardatoSezHTML(x)}</details></div></div>`;
   }
+  // Tutto: la storia e le note insieme, la più recente in alto (le note stanno nel diario: non si contano due volte)
   function storiaLi(x){
-    return (x.storia || []).map(function(e){
+    var N = noteStato(x.id);
+    var voci = (x.storia || []).filter(function(e){ return !(N.ok && e.tipo === 'nota'); });
+    if(N.ok) voci = voci.concat(N.note.map(function(n){ return { tipo:'nota', quando:n.quando, chi:n.mia ? 'Tu' : (n.autore || ''), testo:n.testo }; }));
+    voci.sort(function(a, b){ return (Date.parse(b.quando) || 0) - (Date.parse(a.quando) || 0); });
+    return voci.map(function(e){
       var i = STORIA_ICONA[e.tipo];
       return H`<li>${i ? H`<span class="hi">${ic(i, 14)}</span>` : ''}<time>${fmt(e.quando)}</time><span>${e.chi ? e.chi + ': ' : ''}${e.testo}</span></li>`;
     });
@@ -11992,6 +12231,191 @@ function cmpTogli(id){
   function aggiornaStoria(id){
     var u = g('storia'), x = trova(id);
     if(u && x && S.sec === 'richieste' && S.sub === id) put(u, storiaLi(x));
+  }
+
+  /* --- ESITO (T-MY1MKXTB): barra fissa sul telefono, foglio «Com'è andata?», domanda dopo Chiama o WhatsApp --- */
+  var ESITO_PAROLE = { appuntamento:'Appuntamento fissato', inCorso:'In attesa', daRichiamare:'Cliente non risponde', chiusa:'Chiusa', maximizer:'Passato a MAXimizer' };
+  var attesaRitorno = null, RITORNO_MIN_MS = 3000, RITORNO_MAX_MS = 30 * 60 * 1000;   // dopo Chiama o WhatsApp: la domanda torna una sola volta
+  // c'e' un esito dopo l'ultimo contatto (o nessun contatto: basta un esito)
+  function esitoDopoContatto(x){
+    var ult = x.ultimoContatto ? Date.parse(x.ultimoContatto) : 0;
+    return (x.storia || []).some(function(e){ return e.tipo === 'esito' && Date.parse(e.quando) >= ult; });
+  }
+  // il pallino dice «da segnare»: nuova, oppure contattata senza un esito dopo l'ultimo contatto
+  function daSegnare(x){
+    if(x.stato === 'chiusa' || x.stato === 'maximizer') return false;
+    return x.stato === 'nuova' || (!!x.ultimoContatto && !esitoDopoContatto(x));
+  }
+  // la riga «a parole» della scheda: esito, data
+  function esitoTesto(x){
+    if(!esitoDopoContatto(x)) return 'Nessun esito dopo l’ultimo contatto';
+    var ult = (x.storia || []).filter(function(e){ return e.tipo === 'esito'; }).slice(-1)[0];
+    var parole = ESITO_PAROLE[x.stato] || 'Esito';
+    if(x.risentire && (x.stato === 'inCorso' || x.stato === 'daRichiamare')) return parole + ', da risentire ' + fmtApp(x.risentire);
+    if(x.stato === 'appuntamento' && x.appuntamento) return parole + ', ' + fmtApp(x.appuntamento);
+    return ult && fmtApp(ult.quando) ? parole + ', ' + fmtApp(ult.quando) : parole;
+  }
+  // barra Chiama / WhatsApp / Esito: fissa sul telefono (classe detail-open), in cima alla scheda sul computer
+  function barraAzioni(x){
+    var senzaTel = !x.telefono, senzaWa = !x.wa, da = daSegnare(x);
+    return H`<div class="sc-barra">
+      <button class="sc-b sc-b-chiama" type="button" data-act="call" data-id="${x.id}" ${senzaTel ? 'disabled' : ''}>${ic('phone', 20)}Chiama</button>
+      <button class="sc-b sc-b-wa" type="button" data-act="wa" data-id="${x.id}" ${senzaWa ? 'disabled' : ''}>${ic('chat', 20)}WhatsApp</button>
+      <button class="sc-b sc-b-esito" type="button" data-act="esito-foglio" data-id="${x.id}">${raw(ESITO_ICO_BANDIERA)}Esito${da ? H`<span class="sc-pallino" aria-hidden="true"></span><span class="sc-sr">, da segnare</span>` : ''}</button>
+    </div>`;
+  }
+  // primo passo: quattro righe grandi e «Decido dopo»
+  function esitoPrimoHTML(x){
+    var im = x.immobile, rif = im && im.codice ? 'Rif. ' + im.codice + (im.titolo ? ' · ' + im.titolo : '') : '';
+    return H`<div class="esito-testa"><div><h2>Com'è andata con ${x.nome || 'il cliente'}?</h2>${rif ? H`<p class="esito-rif">${rif}</p>` : ''}</div><button class="esito-x" type="button" data-act="close-modal" aria-label="Chiudi">${raw(ESITO_ICO_X)}</button></div>
+      <div class="esito-righe">${ESITO_RIGHE.map(function(r){
+        return H`<button class="esito-riga" type="button" data-es="scelta" data-k="${r[0]}" data-id="${x.id}"><span class="esito-ico esito-ico-${r[2]}" aria-hidden="true">${raw(r[3])}</span><span class="esito-testo"><b>${r[1]}</b><small>${r[4]}</small></span>${raw(ESITO_ICO_FRECCIA)}</button>`;
+      })}</div>
+      <button class="btn esito-decido" type="button" data-act="close-modal">Decido dopo</button>`;
+  }
+  // secondo passo per «In attesa» e «Non risponde»: date rapide, «Scegli giorno e ora», nota, Salva
+  function esitoTempoHTML(x, k){
+    var q = [[1, 'Domani'], [3, 'Tra 3 giorni'], [7, 'Tra una settimana'], [14, 'Tra 2 settimane']];
+    return H`<div class="esito-testa"><div><h2>${k === 'inAttesa' ? 'In attesa' : 'Cliente non risponde'}</h2></div><button class="esito-x" type="button" data-es="indietro" data-id="${x.id}" aria-label="Indietro">${raw(ESITO_ICO_INDIETRO)}</button></div>
+      <div class="esito-date">${q.map(function(d){
+        var iso = esitoGiorno(d[0]).toISOString();
+        return H`<button class="btn sec esito-data" type="button" data-es="data" data-iso="${iso}" aria-pressed="false"><b>${d[1]}</b><small>${fmtApp(iso)}</small></button>`;
+      })}<button class="btn sec esito-data esito-tutta" type="button" data-es="altra" aria-pressed="false">Scegli giorno e ora</button>
+        <label class="fld esito-altra" hidden>Giorno e ora<input type="datetime-local" id="tcag-esito-dt" min="${dtLocale(nowS())}"></label></div>
+      <label class="fld" for="tcag-esito-nota">Nota (facoltativa)</label>
+      <textarea id="tcag-esito-nota" maxlength="300"></textarea>
+      <p class="esito-cont" id="tcag-esito-cont">0 / 300</p>
+      <button class="btn pri esito-salva" type="button" data-es="salva" data-k="${k}" data-id="${x.id}">Salva</button>
+      <button class="btn esito-senzadata" type="button" data-es="senza-data" data-k="${k}" data-id="${x.id}">Senza data</button>`;
+  }
+  // secondo passo per «Non adatto»: le due ragioni e «Altri motivi»
+  function esitoNonAdattoHTML(x){
+    return H`<div class="esito-testa"><div><h2>Non adatto</h2></div><button class="esito-x" type="button" data-es="indietro" data-id="${x.id}" aria-label="Indietro">${raw(ESITO_ICO_INDIETRO)}</button></div>
+      <p class="esito-rif">Che cosa non va?</p>
+      <div class="sheet-btns"><button class="btn sec" type="button" data-es="immobile-no" data-id="${x.id}">L’immobile non va bene</button><button class="btn sec" type="button" data-es="cliente-no" data-id="${x.id}">Il cliente non è adatto</button></div>
+      <button class="btn esito-altri" type="button" data-es="altri" data-id="${x.id}">Altri motivi</button>`;
+  }
+  // 1, 3, 7 e 14 giorni dopo, alle 10:00; una domenica slitta a lunedi'
+  function esitoGiorno(giorni){
+    var d = new Date(nowS().getTime() + giorni * 864e5);
+    d.setHours(10, 0, 0, 0);
+    if(d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function esitoNota(){
+    var ta = g('esito-nota');
+    return ta ? ta.value.trim().slice(0, 300) : '';
+  }
+  function esitoInvia(id, k, extra){
+    closeModals();
+    inviaEsito(id, k, extra);
+  }
+  function esitoScelta(id, k){
+    var x = trova(id); if(!x) return;
+    if(k === 'appuntamento') return esito(id, k);                       // data e ora: il foglio di sempre
+    put(g('sheet'), k === 'nonAdatto' ? esitoNonAdattoHTML(x) : esitoTempoHTML(x, k));
+  }
+  function esitoIndietro(id){
+    var x = trova(id); if(x) put(g('sheet'), esitoPrimoHTML(x));
+  }
+  function esitoSeleziona(el){
+    $$('[data-es="data"]', g('sheet')).forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    el.classList.add('on'); el.setAttribute('aria-pressed', 'true');
+    var altra = $('[data-es="altra"]', g('sheet')), lab = $('.esito-altra', g('sheet'));
+    if(altra) altra.setAttribute('aria-pressed', 'false');
+    if(lab) lab.hidden = true;
+  }
+  function esitoAltra(el){
+    var lab = $('.esito-altra', g('sheet')), aperto = !!lab && lab.hidden;
+    $$('[data-es="data"]', g('sheet')).forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    if(lab) lab.hidden = !aperto;
+    el.setAttribute('aria-pressed', String(aperto));
+  }
+  function esitoSalva(id, k){
+    var on = $('[data-es="data"].on', g('sheet')), dt = g('esito-dt'), iso = on ? on.getAttribute('data-iso') : '';
+    if(!iso && dt && !dt.parentNode.hidden && dt.value){ var d = new Date(dt.value); if(!isNaN(d)) iso = d.toISOString(); }
+    if(!iso){ toast('Scegli una data'); return; }
+    var extra = { risentire: iso }, n = esitoNota();
+    if(n) extra.notaEsito = n;
+    esitoInvia(id, k, extra);
+  }
+  function esitoSenzaData(id, k){
+    var n = esitoNota();
+    esitoInvia(id, k, n ? { notaEsito: n } : null);
+  }
+  function foglioEsito(id){
+    var x = trova(id); if(!x) return;
+    closePops();
+    apriFoglio(esitoPrimoHTML(x), "Com'è andata?");
+  }
+  // domanda dopo Chiama o WhatsApp: quando la pagina torna visibile, una sola volta, dopo 3 s e entro 30 minuti
+  function aspettaRitorno(id){ attesaRitorno = { id: id, t: Date.now() }; }
+  function controllaRitorno(){
+    var r = attesaRitorno; if(!r) return;
+    var passati = Date.now() - r.t;
+    if(passati < RITORNO_MIN_MS) return;                               // il telefono stava aprendo l'app di chiamata
+    attesaRitorno = null;
+    if(passati > RITORNO_MAX_MS) return;
+    if(openPopId || $$('.modal-bg').some(function(m){ return !m.hidden; }) || campoDiTesto(document.activeElement)) return;
+    if(!trova(r.id)) return;
+    foglioEsito(r.id);
+  }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) controllaRitorno(); });
+  window.addEventListener('focus', controllaRitorno);
+  // i pulsanti del foglio e della barra non hanno data-act della lista: li legge questo gestore
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-act="esito-foglio"],[data-es]') : null;
+    if(!t) return;
+    var id = t.getAttribute('data-id') || '', k = t.getAttribute('data-k') || '', a = t.getAttribute('data-es') || 'foglio';
+    if(a === 'foglio') foglioEsito(id);
+    else if(a === 'scelta') esitoScelta(id, k);
+    else if(a === 'indietro') esitoIndietro(id);
+    else if(a === 'data') esitoSeleziona(t);
+    else if(a === 'altra') esitoAltra(t);
+    else if(a === 'salva') esitoSalva(id, k);
+    else if(a === 'senza-data') esitoSenzaData(id, k);
+    else if(a === 'immobile-no') esitoInvia(id, 'chiudi', { motivo: 'non interessato' });
+    else if(a === 'cliente-no') esitoInvia(id, 'nonAdatto');
+    else if(a === 'altri') foglioChiudi(id);
+  });
+  // il contatore dei caratteri della nota
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.id === 'tcag-esito-nota'){ var c = g('esito-cont'); if(c) c.textContent = e.target.value.length + ' / 300'; }
+  });
+
+  // i pulsanti della scheda (telefono, messaggio, schede della cronologia): li legge questo gestore
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-sc]') : null;
+    if(!t) return;
+    var a = t.getAttribute('data-sc');
+    if(a === 'tel') schedaTelefono(t, t.getAttribute('data-id') || '');
+    else if(a === 'msg') schedaMessaggio(t);
+    else if(a === 'tab') schedaTab(t);
+  });
+  // «Mostra» scopre il numero intero solo sullo schermo: non va in nessun attributo e non si salva
+  function schedaTelefono(t, id){
+    var x = trova(id), n = t.parentNode.querySelector('.sc-tel-n');
+    if(!x || !n) return;
+    var mostra = t.getAttribute('aria-pressed') !== 'true';
+    n.textContent = mostra ? String(x.telefono || '') : mascheraTel(x.telefono);
+    t.setAttribute('aria-pressed', String(mostra));
+    t.textContent = mostra ? 'Nascondi' : 'Mostra';
+  }
+  function schedaMessaggio(t){
+    var p = g('sc-msg-t'), aperto = t.getAttribute('aria-expanded') !== 'true';
+    if(p) p.classList.toggle('aperto', aperto);
+    t.setAttribute('aria-expanded', String(aperto));
+    t.textContent = aperto ? 'Riduci' : 'Mostra tutto';
+  }
+  function schedaTab(t){
+    var k = t.getAttribute('data-k') === 'note' ? 'note' : 'tutto';
+    Array.prototype.forEach.call(t.parentNode.querySelectorAll('.sc-tab'), function(b){
+      var on = b.getAttribute('data-k') === k;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    var tutto = g('sc-pan-tutto'), note = g('sc-pan-note');
+    if(tutto) tutto.hidden = k !== 'tutto';
+    if(note) note.hidden = k !== 'note';
   }
 
   /* --- fogli (dal basso su telefono, finestra al centro su computer) --- */
@@ -12770,7 +13194,7 @@ function avviaGuardato(x){
   var AI_PENSA_LENTA_MS = 12000;                   // dopo 12 s l'attesa dice «Ci vuole ancora un attimo» (un solo timer, niente contatore)
   var occupata = function(){ return AI.stato === 'attesa' || AI.stato === 'scrittura'; };
   var inChat = function(){ return S.sec === 'strumenti' && S.sub === 'assistente'; };
-  var chatBloccata = function(){ return occupata() || AI.remoto || AI.lavoro; };
+  var chatBloccata = function(){ return occupata() || AI.remoto || AI.lavoro || voceOcc(); };   // V6.133.0: mentre si detta la chat e' bloccata
 
   /* Tastiera del telefono: su iOS la chat e' "fixed" e la casella finirebbe sotto la tastiera.
      visualViewport dice quanto spazio copre la tastiera: la chat si alza di tanto. Non testato su telefono vero. */
@@ -12864,7 +13288,7 @@ function avviaGuardato(x){
           <div class="as-form">
             <div class="as-campo">
               <textarea id="tcag-as-q" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Scrivi a Iride" aria-label="La tua domanda a Iride Assistant"></textarea>
-              <span class="as-posto-mic" aria-hidden="true"></span>
+              <span class="as-posto-mic"><button class="as-mic" type="button" id="tcag-as-mic" aria-label="Detta la domanda" hidden></button></span>
               <button class="as-invia" type="button" id="tcag-as-send" data-act="ai-invia" aria-label="Invia"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
             </div>
           </div>
@@ -12881,6 +13305,7 @@ function avviaGuardato(x){
         if(e.key === 'Enter' && !e.shiftKey && !e.isComposing && !window.matchMedia('(pointer: coarse)').matches){ e.preventDefault(); inviaDalForm(); }
       });
       q.addEventListener('input', function(){ cresciCasella(q); aggiornaInvio(); });
+      voceLega();                                                    // V6.133.0: microfono e riga di registrazione (04e4c2-voce.js)
       var lg = g('as-log');
       lg.addEventListener('scroll', logScroll, { passive:true });
       ['wheel', 'touchstart', 'touchmove', 'mousedown', 'pointerdown', 'keydown'].forEach(function(ev){ lg.addEventListener(ev, logGesto, { passive:true }); });
@@ -12983,6 +13408,7 @@ function avviaGuardato(x){
   function aggiornaInvio(){
     var q = g('as-q'), b = g('as-send'); if(!q || !b) return;
     b.disabled = chatBloccata() || !assistenteUrl() || irideSpenta() || !q.value.trim();
+    voceForma(q, b);                                               // V6.133.0: microfono, «Ferma e scrivi» e «Annulla» (04e4c2-voce.js)
   }
   function aggiornaFormAi(){
     var q = g('as-q'); if(!q || !g('as-send')) return;
@@ -15040,6 +15466,278 @@ function avviaGuardato(x){
     Promise.resolve(bpCaricaVista(true)).then(function(){
       if(bpServeGiro() && !BP.poll) BP.poll = setTimeout(bpGiro, BP_POLL_MS);
     });
+  }
+  /* ---------- DETTATURA DELLA DOMANDA (V6.133.0, Iride Assistant) ----------
+     Il microfono accanto alla casella: si detta, il server di Iride (POST <origine>/ai/iride/voce, stesso Bearer della chat) scrive il testo,
+     e il testo si AGGIUNGE alla casella. Non si invia da solo. L'audio va solo al server di Iride e non si salva sul dispositivo.
+     Il testo che arriva dal server e' DATO: si scrive con textContent. Il tempo si conta in passi di 100 ms (non con l'orologio),
+     cosi' la prova lo fa scorrere senza aspettare. */
+  var VOCE_MAX_MS = 60000, VOCE_SILENZIO_MS = 2500, VOCE_VOCE_MIN_MS = 1000, VOCE_TICK_MS = 100;
+  var VOCE_SOGLIA_RMS = 0.03, VOCE_BIT = 32000, VOCE_TESTO_MAX = 2000, VOCE_TIMEOUT_MS = 60000;
+  var VOCE_TIPI = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  var VOCE_MSG_NON_SENTO = 'Non ho sentito niente. Riprova.';
+  var VOCE_MSG_NON_DISP = 'La dettatura non è disponibile adesso. Scrivi la domanda.';
+  var VOCE_MSG_BLOCCATO = 'Il microfono è bloccato. Sbloccalo nelle impostazioni del telefono.';
+  var VOCE_MSG_NO_MIC = 'Non trovo il microfono.';
+  var VOCE_NS = 'http://www.w3.org/2000/svg';
+  // icone a linee della chat: nodi SVG creati a mano, mai innerHTML
+  var VOCE_ICONE = {
+    mic: [['rect', { x: 9, y: 3, width: 6, height: 11, rx: 3 }], ['path', { d: 'M5 11a7 7 0 0 0 14 0M12 18v3' }]],
+    stop: [['rect', { x: 7, y: 7, width: 10, height: 10, rx: 2, fill: 'currentColor', stroke: 'none' }]],
+    freccia: [['path', { d: 'M12 19V5M5 12l7-7 7 7' }]],
+    croce: [['path', { d: 'M6 6l12 12M18 6L6 18' }]]
+  };
+  // st: '' = ferma | 'registra' = microfono acceso (anche in attesa del permesso) | 'trascrive' = audio inviato
+  var VOCE = { st: '', n: 0, rec: null, flusso: null, ctx: null, an: null, buf: null, pezzi: [], tipo: '', ms: 0, voceMs: 0, silenzioMs: 0, livello: 0, tick: 0, raf: 0, ctl: null, legato: false, riga: null, parti: null };
+
+  function voceSupportata(){
+    var md = navigator.mediaDevices;
+    return !!IRIDE_URL && !!md && typeof md.getUserMedia === 'function' && typeof MediaRecorder === 'function';
+  }
+  function voceOcc(){ return !!VOCE && VOCE.st !== ''; }
+  function voceRidotto(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function vocePercorso(){ try { return new URL(IRIDE_URL).origin + '/ai/iride/voce'; } catch(e){ return ''; } }
+  function voceTipo(){
+    if(typeof MediaRecorder !== 'function' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+    for(var i = 0; i < VOCE_TIPI.length; i++) if(MediaRecorder.isTypeSupported(VOCE_TIPI[i])) return VOCE_TIPI[i];
+    return '';
+  }
+  function voceIcona(el, tipo, px){
+    if(el.getAttribute('data-icona') === tipo) return;
+    el.setAttribute('data-icona', tipo);
+    el.textContent = '';
+    var svg = document.createElementNS(VOCE_NS, 'svg');
+    svg.setAttribute('width', String(px));
+    svg.setAttribute('height', String(px));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    VOCE_ICONE[tipo].forEach(function(p){
+      var f = document.createElementNS(VOCE_NS, p[0]);
+      Object.keys(p[1]).forEach(function(k){ f.setAttribute(k, String(p[1][k])); });
+      svg.appendChild(f);
+    });
+    el.appendChild(svg);
+  }
+  function voceClicMic(){
+    if(VOCE.st === '') voceAvvia();
+    else if(VOCE.st === 'registra') voceFerma();
+  }
+  function voceAvvia(){
+    if(VOCE.st !== '' || !voceSupportata() || chatBloccata() || !inChat()) return;
+    var n = ++VOCE.n;
+    VOCE.st = 'registra'; VOCE.pezzi = []; VOCE.ms = 0; VOCE.voceMs = 0; VOCE.silenzioMs = 0; VOCE.livello = 0;
+    voceForma(g('as-q'), g('as-send'));
+    navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }).then(function(flusso){
+      if(n !== VOCE.n){ voceFermaTracce(flusso); return; }
+      voceInizia(flusso);
+    }, function(e){
+      if(n !== VOCE.n) return;
+      var manca = !!e && (e.name === 'NotFoundError' || e.name === 'DevicesNotFoundError' || e.name === 'OverconstrainedError');
+      voceFine(manca ? VOCE_MSG_NO_MIC : VOCE_MSG_BLOCCATO);
+    });
+  }
+  function voceInizia(flusso){
+    var opz = { audioBitsPerSecond: VOCE_BIT }, rec = null;
+    VOCE.flusso = flusso;
+    VOCE.tipo = voceTipo();
+    if(VOCE.tipo) opz.mimeType = VOCE.tipo;
+    try { rec = new MediaRecorder(flusso, opz); }
+    catch(e){ console.warn('[Iride voce] registratore: ' + (e && e.name)); voceFine(VOCE_MSG_NON_DISP); return; }
+    VOCE.rec = rec;
+    rec.ondataavailable = function(ev){ if(ev && ev.data && ev.data.size) VOCE.pezzi.push(ev.data); };
+    rec.onstop = voceAlStop;
+    try { rec.start(250); }
+    catch(e){ console.warn('[Iride voce] avvio: ' + (e && e.name)); voceFine(VOCE_MSG_NON_DISP); return; }
+    voceAnalisi(flusso);
+    VOCE.tick = setInterval(voceTick, VOCE_TICK_MS);
+    VOCE.raf = requestAnimationFrame(voceDisegna);
+  }
+  function voceAnalisi(flusso){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try {
+      VOCE.ctx = new AC();
+      if(VOCE.ctx.state === 'suspended' && typeof VOCE.ctx.resume === 'function') VOCE.ctx.resume().catch(function(e){ console.warn('[Iride voce] contesto audio sospeso: ' + (e && e.name)); });
+      VOCE.an = VOCE.ctx.createAnalyser();
+      VOCE.an.fftSize = 1024;
+      VOCE.ctx.createMediaStreamSource(flusso).connect(VOCE.an);
+      VOCE.buf = new Uint8Array(VOCE.an.fftSize);
+    } catch(e){ console.warn('[Iride voce] livello del microfono non disponibile: ' + (e && e.name)); }
+  }
+  function voceRms(){
+    if(!VOCE.an || !VOCE.buf) return 0;
+    VOCE.an.getByteTimeDomainData(VOCE.buf);
+    var s = 0;
+    for(var i = 0; i < VOCE.buf.length; i++){ var x = (VOCE.buf[i] - 128) / 128; s += x * x; }
+    return Math.sqrt(s / VOCE.buf.length);
+  }
+  // un passo di 100 ms: ferma a 60 s, oppure dopo 2,5 s di silenzio con almeno 1 s di voce
+  function voceTick(){
+    if(VOCE.st !== 'registra' || !VOCE.rec) return;
+    var rms = voceRms();
+    VOCE.ms += VOCE_TICK_MS;
+    VOCE.livello = Math.min(1, rms * 4);
+    if(rms >= VOCE_SOGLIA_RMS){ VOCE.voceMs += VOCE_TICK_MS; VOCE.silenzioMs = 0; }
+    else VOCE.silenzioMs += VOCE_TICK_MS;
+    if(VOCE.ms >= VOCE_MAX_MS || (VOCE.voceMs >= VOCE_VOCE_MIN_MS && VOCE.silenzioMs >= VOCE_SILENZIO_MS)) voceFerma();
+  }
+  function voceFerma(){
+    if(VOCE.st !== 'registra') return;
+    if(!VOCE.rec){ voceAnnulla(); return; }
+    if(VOCE.rec.state === 'inactive') return;   // stop already requested: wait for onstop
+    clearInterval(VOCE.tick); VOCE.tick = 0;
+    try { VOCE.rec.stop(); }
+    catch(e){ console.warn('[Iride voce] stop: ' + (e && e.name)); if(VOCE.rec) voceAlStop(); }
+  }
+  function voceAlStop(){
+    if(VOCE.st !== 'registra') return;
+    var rec = VOCE.rec, blob = new Blob(VOCE.pezzi, { type: (rec && rec.mimeType) || VOCE.tipo || 'audio/webm' });
+    voceChiudi();
+    if(!blob.size){ voceFine(VOCE_MSG_NON_SENTO); return; }
+    voceInvia(blob);
+  }
+  // spegne timer, animazione, registratore (senza ascoltatori), tracce del microfono e contesto audio
+  function voceChiudi(){
+    clearInterval(VOCE.tick); VOCE.tick = 0;
+    cancelAnimationFrame(VOCE.raf); VOCE.raf = 0;
+    var rec = VOCE.rec, fl = VOCE.flusso, ctx = VOCE.ctx;
+    VOCE.rec = null; VOCE.flusso = null; VOCE.ctx = null; VOCE.an = null; VOCE.buf = null;
+    if(rec){
+      rec.ondataavailable = null;
+      rec.onstop = null;
+      if(rec.state !== 'inactive'){
+        try { rec.stop(); }
+        catch(e){ console.warn('[Iride voce] chiusura: ' + (e && e.name)); }
+      }
+    }
+    if(fl) voceFermaTracce(fl);
+    if(ctx && ctx.close) ctx.close().catch(function(e){ console.warn('[Iride voce] contesto audio: ' + (e && e.name)); });
+  }
+  function voceFermaTracce(fl){
+    (fl.getTracks ? fl.getTracks() : []).forEach(function(t){
+      try { t.stop(); }
+      catch(e){ console.warn('[Iride voce] traccia: ' + (e && e.name)); }
+    });
+  }
+  function voceAnnulla(){
+    if(VOCE.st !== 'registra') return;
+    VOCE.pezzi = [];
+    voceFine('');
+  }
+  // fine di una dettatura: si torna alla casella; VOCE.n cambia, cosi' una risposta arrivata dopo non conta
+  function voceFine(msg){
+    voceChiudi();
+    VOCE.st = '';
+    VOCE.n++;
+    aggiornaFormAi();
+    if(msg) limAi(msg);
+  }
+  function voceInvia(blob){
+    var url = vocePercorso();
+    if(!url || !sessione){ voceFine(VOCE_MSG_NON_DISP); return; }
+    VOCE.st = 'trascrive';
+    voceForma(g('as-q'), g('as-send'));
+    var n = VOCE.n, ctl = window.AbortController ? new AbortController() : null, timer = 0;
+    VOCE.ctl = ctl;
+    if(ctl) timer = setTimeout(function(){ ctl.abort(); }, VOCE_TIMEOUT_MS);
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + sessione.s, 'Content-Type': blob.type || 'application/octet-stream' },
+      body: blob,
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(risp){
+      clearTimeout(timer);
+      return risp.json().catch(function(){ return null; }).then(function(j){ return { ok: risp.ok, status: risp.status, j: j }; });
+    }, function(){ clearTimeout(timer); return null; })
+      .then(function(x){
+        if(n !== VOCE.n) return;
+        VOCE.ctl = null;
+        if(!x) voceFine(VOCE_MSG_NON_DISP); else voceRisposta(x);
+      });
+  }
+  function voceRisposta(x){
+    if(x.status === 401){ voceFine(''); esci(MSG_SCADUTA); return; }
+    var j = x.j && typeof x.j === 'object' ? x.j : {};
+    if(!x.ok){
+      var err = typeof j.error === 'string' ? j.error : (typeof j.detail === 'string' ? j.detail : '');
+      voceFine(err && err.length <= 200 ? err : VOCE_MSG_NON_DISP);
+      return;
+    }
+    var testo = typeof j.testo === 'string' ? j.testo.replace(/\s+/g, ' ').trim() : '';
+    if(!testo){ voceFine(VOCE_MSG_NON_SENTO); return; }
+    voceFine('');
+    voceAggiungi(testo);
+  }
+  // il testo si aggiunge dopo quello gia' scritto (uno spazio in mezzo); non si invia. Sul telefono la tastiera non si apre.
+  function voceAggiungi(testo){
+    var q = g('as-q'); if(!q) return;
+    var prima = String(q.value || '').replace(/\s+$/, '');
+    q.value = (prima ? prima + ' ' : '') + testo;
+    if(q.value.length > VOCE_TESTO_MAX) q.value = q.value.slice(0, VOCE_TESTO_MAX);
+    cresciCasella(q); aggiornaInvio();
+    if(!isPhone()){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  }
+  function voceAbbandona(){
+    if(VOCE.st === 'registra') voceAnnulla();
+    else if(VOCE.st === 'trascrive'){ if(VOCE.ctl) VOCE.ctl.abort(); voceFine(''); }
+  }
+  // stato della casella: microfono (a riposo, «Ferma e scrivi», spento in trascrizione), invio («Annulla» in registrazione), riga
+  function voceForma(q, b){
+    var mic = g('as-mic'), campo = q && q.parentNode;
+    if(!mic || !b || !campo || !VOCE.riga) return;
+    var reg = VOCE.st === 'registra', tra = VOCE.st === 'trascrive', occ = reg || tra, p = VOCE.parti;
+    mic.hidden = !voceSupportata();
+    mic.disabled = reg ? false : (tra || chatBloccata() || !assistenteUrl() || irideSpenta());
+    mic.classList.toggle('as-mic-stop', reg);
+    mic.setAttribute('aria-label', reg ? 'Ferma e scrivi' : 'Detta la domanda');
+    voceIcona(mic, reg ? 'stop' : 'mic', 22);
+    b.classList.toggle('as-annulla', reg);
+    b.setAttribute('aria-label', reg ? 'Annulla' : 'Invia');
+    voceIcona(b, reg ? 'croce' : 'freccia', 20);
+    if(reg) b.disabled = false;
+    else if(tra) b.disabled = true;
+    q.hidden = occ;
+    campo.classList.toggle('as-reg', occ);
+    VOCE.riga.hidden = !occ;
+    p.punto.hidden = p.tempo.hidden = p.barra.hidden = !reg;
+    p.pallini.hidden = p.tra.hidden = !tra;
+  }
+  // tempo e livello con requestAnimationFrame; con movimento ridotto la barra resta a scaleX(.3) (CSS)
+  function voceDisegna(){
+    VOCE.raf = 0;
+    if(VOCE.st !== 'registra' || !VOCE.parti) return;
+    var p = VOCE.parti, sec = Math.floor(VOCE.ms / 1000), t = Math.floor(sec / 60) + ':' + pad(sec % 60);
+    if(p.tempo.textContent !== t) p.tempo.textContent = t;
+    if(!voceRidotto()) p.liv.style.transform = 'scaleX(' + VOCE.livello.toFixed(2) + ')';
+    VOCE.raf = requestAnimationFrame(voceDisegna);
+  }
+  // riga di registrazione e collegamenti: una volta sola
+  function voceLega(){
+    if(VOCE.legato) return;
+    var q = g('as-q'), mic = g('as-mic'), b = g('as-send'), campo = q && q.parentNode;
+    if(!q || !mic || !b || !campo) return;
+    VOCE.legato = true;
+    var riga = document.createElement('div'); riga.className = 'as-reg-riga'; riga.hidden = true;
+    var punto = document.createElement('span'); punto.className = 'as-reg-punto';
+    var tempo = document.createElement('span'); tempo.className = 'as-reg-t'; tempo.textContent = '0:00';
+    var liv = document.createElement('span'); liv.className = 'as-reg-liv';
+    var barra = document.createElement('span'); barra.className = 'as-reg-barra'; barra.appendChild(liv);
+    var pallini = document.createElement('span'); pallini.className = 'as-reg-pallini';
+    for(var i = 0; i < 3; i++) pallini.appendChild(document.createElement('i'));
+    var tra = document.createElement('span'); tra.className = 'as-reg-tra'; tra.textContent = 'Scrivo quello che hai detto';
+    [punto, tempo, barra, pallini, tra].forEach(function(x){ riga.appendChild(x); });
+    campo.insertBefore(riga, q.nextSibling);
+    VOCE.riga = riga;
+    VOCE.parti = { punto: punto, tempo: tempo, barra: barra, liv: liv, pallini: pallini, tra: tra };
+    mic.addEventListener('click', voceClicMic);
+    // «Annulla» sta al posto dell'invio: il clic non arriva alla chat, che invierebbe la casella
+    b.addEventListener('click', function(e){
+      if(VOCE.st === '') return;
+      e.stopPropagation();
+      if(VOCE.st === 'registra') voceAnnulla();
+    });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) voceAbbandona(); });
+    window.addEventListener('hashchange', function(){ if(!inChat()) voceAbbandona(); });
   }
   /* =========================================================
      STUDY ASSISTANT FOR AGENTS (V6.17.0, epic T-MVXP2UWS, part 1)
@@ -26334,7 +27032,7 @@ function stucAzione(a, el){
       return;
     }
     if(IND.stato === 'carico' && !IND.dati){ put(box, H`<p class="mut">Carico gli indirizzi…</p>`); return; }
-    put(box, H`<div id="tcag-ind" class="narrow ind-box"><h2 class="ind-titolo">Indirizzi del sito</h2><p class="mut">Quando il sito vecchio si spegne, i link vecchi portano alla pagina giusta.</p>${esito}${IND.chiede ? indConfermaHTML() : ''}${indModuloHTML()}${indElencoHTML()}</div>`);
+    put(box, H`<div id="tcag-ind" class="narrow ind-box"><p class="mut">Quando il sito vecchio si spegne, i link vecchi portano alla pagina giusta.</p>${esito}${IND.chiede ? indConfermaHTML() : ''}${indModuloHTML()}${indElencoHTML()}</div>`);
     var el = box.querySelector('#tcag-ind');
     if(el) el.addEventListener('click', indirizziClic);
     var cerca = box.querySelector('#tcag-ind-cerca');
@@ -27015,7 +27713,6 @@ function renderRegoleLeadAdmin(box){
   }
 
   put(box, H`<div class="narrow">
-    <h2>Regole di assegnazione</h2>
     <p>Ogni richiesta va all'agente giusto da sola: prima la zona, poi il tipo, poi il ripiego. Senza regole tutto va in Da assegnare.</p>
     ${corpo}
   </div>`);
@@ -27238,7 +27935,7 @@ function renderTestiEmailAdmin(box){
     corpo = em ? temDettaglioHTML(em) : H`<ul class="tem-elenco">${(TEM.dati.email || []).map(temEmailHTML)}</ul>`;
   }
   var spento = TEM.dati && TEM.dati.attivo === false ? H`<p class="tem-nota" id="tem-spento">Le email usano ancora i testi di base. I testi salvati qui valgono quando si accende «Testi delle email modificati» in Interruttori della piattaforma.</p>` : '';
-  put(box, H`<div class="tem-box" id="tem-box"><h2>Testi delle email</h2><p class="tem-nota">Qui cambi le frasi delle email che arrivano ai clienti. Ogni email ha 7 lingue, una sotto l'altra.</p><p class="tem-nota">Le parole tra graffe, per esempio {nome}, restano uguali in ogni lingua.</p>${spento}${corpo}</div>`);
+  put(box, H`<div class="tem-box" id="tem-box"><p class="tem-nota">Qui cambi le frasi delle email che arrivano ai clienti. Ogni email ha 7 lingue, una sotto l'altra.</p><p class="tem-nota">Le parole tra graffe, per esempio {nome}, restano uguali in ogni lingua.</p>${spento}${corpo}</div>`);
   var c = box.querySelector('#tem-box');
   if(c) c.addEventListener('click', function(ev){ temClic(box, ev); });
 }
