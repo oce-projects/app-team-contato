@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 0091c7e1)
+  Guscio app Team Contato - V1.5.0 (build c238d149)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.133.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '0091c7e1', blocco: 'V6.133.0' };
+window.TC_APP = { versione: '1.5.0', build: 'c238d149', blocco: 'V6.133.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -26847,7 +26847,7 @@ function stucAzione(a, el){
       return;
     }
     if(IND.stato === 'carico' && !IND.dati){ put(box, H`<p class="mut">Carico gli indirizzi…</p>`); return; }
-    put(box, H`<div id="tcag-ind" class="narrow ind-box"><h2 class="ind-titolo">Indirizzi del sito</h2><p class="mut">Quando il sito vecchio si spegne, i link vecchi portano alla pagina giusta.</p>${esito}${IND.chiede ? indConfermaHTML() : ''}${indModuloHTML()}${indElencoHTML()}</div>`);
+    put(box, H`<div id="tcag-ind" class="narrow ind-box"><p class="mut">Quando il sito vecchio si spegne, i link vecchi portano alla pagina giusta.</p>${esito}${IND.chiede ? indConfermaHTML() : ''}${indModuloHTML()}${indElencoHTML()}</div>`);
     var el = box.querySelector('#tcag-ind');
     if(el) el.addEventListener('click', indirizziClic);
     var cerca = box.querySelector('#tcag-ind-cerca');
@@ -27528,7 +27528,6 @@ function renderRegoleLeadAdmin(box){
   }
 
   put(box, H`<div class="narrow">
-    <h2>Regole di assegnazione</h2>
     <p>Ogni richiesta va all'agente giusto da sola: prima la zona, poi il tipo, poi il ripiego. Senza regole tutto va in Da assegnare.</p>
     ${corpo}
   </div>`);
@@ -27751,7 +27750,7 @@ function renderTestiEmailAdmin(box){
     corpo = em ? temDettaglioHTML(em) : H`<ul class="tem-elenco">${(TEM.dati.email || []).map(temEmailHTML)}</ul>`;
   }
   var spento = TEM.dati && TEM.dati.attivo === false ? H`<p class="tem-nota" id="tem-spento">Le email usano ancora i testi di base. I testi salvati qui valgono quando si accende «Testi delle email modificati» in Interruttori della piattaforma.</p>` : '';
-  put(box, H`<div class="tem-box" id="tem-box"><h2>Testi delle email</h2><p class="tem-nota">Qui cambi le frasi delle email che arrivano ai clienti. Ogni email ha 7 lingue, una sotto l'altra.</p><p class="tem-nota">Le parole tra graffe, per esempio {nome}, restano uguali in ogni lingua.</p>${spento}${corpo}</div>`);
+  put(box, H`<div class="tem-box" id="tem-box"><p class="tem-nota">Qui cambi le frasi delle email che arrivano ai clienti. Ogni email ha 7 lingue, una sotto l'altra.</p><p class="tem-nota">Le parole tra graffe, per esempio {nome}, restano uguali in ogni lingua.</p>${spento}${corpo}</div>`);
   var c = box.querySelector('#tem-box');
   if(c) c.addEventListener('click', function(ev){ temClic(box, ev); });
 }
