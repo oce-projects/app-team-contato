@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.2 (build 9a6bac61)
+  Guscio app Team Contato - V1.5.2 (build ac8ed412)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.140.1 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.140.2 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.2', build: '9a6bac61', blocco: 'V6.140.1' };
+window.TC_APP = { versione: '1.5.2', build: 'ac8ed412', blocco: 'V6.140.2' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -4993,7 +4993,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m37.vt-A3o .vt-qr{grid-column:3 / 4;grid-row:3 / span 3;align-self:end;justify-self:start}
 #tcag .vt-m38.vt-A3v{grid-template-columns:minmax(0,1fr);grid-template-rows:66% minmax(0,1fr);padding:0}
 #tcag .vt-m38.vt-A3o{grid-template-columns:minmax(0,1fr) 56%;grid-template-rows:minmax(0,1fr);padding:0}
-#tcag .vt-m38 .vt-foto{grid-column:1;grid-row:1;justify-self:end;align-self:start;box-sizing:border-box;width:85%;height:auto;aspect-ratio:1 / 1;min-height:0;margin:calc(4 * var(--vt-u)) -14% 0 0;border-radius:50%;outline:1.2mm solid var(--mt-accento,var(--oro));outline-offset:calc(2 * var(--vt-u))}
+#tcag .vt-m38 .vt-foto{grid-column:1;grid-row:1;justify-self:end;align-self:start;box-sizing:border-box;width:auto;height:91%;aspect-ratio:1 / 1;min-height:0;margin:calc(4 * var(--vt-u)) -14% 0 0;border-radius:50%;outline:1.2mm solid var(--mt-accento,var(--oro));outline-offset:calc(2 * var(--vt-u))}
 #tcag .vt-m38.vt-A3o .vt-foto{grid-column:2;justify-self:start;align-self:center;width:auto;height:92%;margin:0}
 #tcag .vt-m38 .vt-corpo{grid-row:2;position:relative;z-index:1;box-sizing:border-box;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(3 * var(--vt-u));padding:calc(8 * var(--vt-u))}
 #tcag .vt-m38.vt-A3o .vt-corpo{grid-row:1;grid-column:1;justify-content:center}
@@ -5788,7 +5788,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m74.vt-A3o{grid-template-columns:minmax(0,1fr);grid-template-rows:55% minmax(0,1fr);padding:0}
 #tcag .vt-m74 .vt-foto{grid-row:1;grid-column:1;box-sizing:border-box;min-height:0;min-width:0;overflow:visible}
 #tcag .vt-m74 .vt-img{width:100%;height:100%;object-fit:cover;display:block;-webkit-box-reflect:below 0 linear-gradient(transparent 55%,rgba(0,0,0,.35))}
-#tcag .vt-m74 .vt-corpo{grid-row:2;grid-column:1;z-index:2;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;min-width:0;min-height:0;padding:calc(5 * var(--vt-u)) calc(5 * var(--vt-u)) 0}
+#tcag .vt-m74 .vt-corpo{grid-row:2;grid-column:1;z-index:2;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;min-width:0;min-height:0;padding:calc(5 * var(--vt-u)) calc(5 * var(--vt-u)) calc(4 * var(--vt-u))}
 #tcag .vt-m74 .vt-testa{display:grid;gap:calc(2 * var(--vt-u));text-align:center;min-width:0}
 #tcag .vt-m74 .vt-titolo{display:block;-webkit-line-clamp:none;margin:0;text-align:center;font-size:calc(var(--vt-k) * 34pt);font-weight:600;line-height:1.05;color:var(--mt-titolo,var(--nv));overflow-wrap:anywhere;min-width:0}
 #tcag .vt-m74 .vt-titolo{font-family:var(--mt-font-titolo,var(--br-serif))}
@@ -6842,6 +6842,22 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m46.vt-A3o{align-content:center}
 #tcag .vt-m48.vt-A3o .vt-titolo{max-width:none;padding-right:0}
 #tcag .vt-m48.vt-A3v .vt-titolo{grid-column:1 / -1}
+#tcag .br-pag-copertina .br-m11.br-v .br-corpo,
+#tcag .br-pag-copertina .br-m12.br-v .br-corpo,
+#tcag .br-pag-copertina .br-m17.br-v .br-corpo{display:none}
+#tcag .br-pag-copertina .br-m11.br-v .br-dati,
+#tcag .br-pag-copertina .br-m12.br-v .br-dati,
+#tcag .br-pag-copertina .br-m17.br-v .br-dati{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8mm;align-content:start}
+#tcag .br-pag-copertina .br-m11.br-v .br-dati{grid-column:1 / -1;grid-row:5}
+#tcag .br-pag-copertina .br-m12.br-v .br-dati{grid-column:1 / -1;grid-row:4}
+#tcag .br-pag-copertina .br-m17.br-v .br-dati{grid-area:corpo}
+#tcag .br-pag-copertina .br-m11.br-v{grid-template-rows:16mm 158mm auto auto minmax(0,1fr) 29mm 29mm 46mm}
+#tcag .br-pag-copertina .br-m11.br-v .br-riq:first-child{height:158mm}
+#tcag .br-pag-copertina .br-m11.br-v .br-dato{padding:1.5mm 0}
+#tcag .br-pag-copertina .br-m17.br-v .br-dato{padding:1.5mm 0}
+#tcag .br-foglio.br-m12 .br-qr{padding-right:5mm}
+#tcag .vt-foglio.vt-m36 .vt-contatti{padding:0 calc(2 * var(--vt-u));box-sizing:border-box}
+#tcag .vt-foglio.vt-m50.vt-A3o .vt-cifre{column-gap:calc(1.2 * var(--vt-u));padding:calc(1 * var(--vt-u)) calc(2 * var(--vt-u))}
 #tcag .vt-m61 .vt-corpo{gap:calc(2.5 * var(--vt-u)) calc(6 * var(--vt-u))}
 #tcag .vt-m66.vt-A3o .vt-corpo{padding-top:calc(4 * var(--vt-u));padding-bottom:calc(8 * var(--vt-u))}
 #tcag .vt-m68.vt-A3v .vt-foto{width:auto;height:calc(100% - 6 * var(--vt-u))}
@@ -7585,8 +7601,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.140.1';
+  var VERSIONE = 'V6.140.2';
 
+  // V6.140.2: covers 11, 12 and 17 upright show every row of the data (the last ones ended under the photos); showcase 38: a long title is not over the photo; more margin in 36, 50 and 74
   // V6.140.1: showcase sheets: the white space shrinks with the texts, so the letters stay larger; models 48 and 85 upright cut nothing
   // V6.140.0: Vetrine: the sheet adapts itself when a long title, the QR code or the contact lines do not fit (04e4l); the logo has its place; the tails of the letters are not cut; the right fonts load also when the page is opened first.
   // V6.139.0: Brochure: the logo has its place in every model (it was one more column or row of the sheet) and is coloured on light backgrounds; a long title is smaller instead of cut; the QR code stays square.
