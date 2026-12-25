@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 5c038c5b)
+  Guscio app Team Contato - V1.5.0 (build 0f9c04fe)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.137.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.138.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '5c038c5b', blocco: 'V6.137.0' };
+window.TC_APP = { versione: '1.5.0', build: '0f9c04fe', blocco: 'V6.138.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -480,6 +480,8 @@ html.tc-guscio body{margin:0}
 #tcag.tcag-dentro{max-width:none; background:var(--avorio); min-height:100vh;
   width:var(--tcag-w,100vw); margin-left:var(--tcag-ml,calc(50% - 50vw)); margin-right:0;}
 #tcag.tcag-dentro.tcag-body{margin:0!important; width:100%!important}
+@media print{#tcag.tcag-dentro{width:100%!important; margin-left:0!important}
+}
 #tcag .bar{position:sticky;top:0;z-index:1000;height:var(--barra-h);background:var(--nv);border-bottom:1px solid rgba(201,169,97,.35);display:flex;align-items:center;gap:4px;padding:0 16px;color:#fff}
 #tcag .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-right:8px;background:none;border:0;color:#fff;cursor:pointer;font:600 18px var(--serif);padding:4px;border-radius:6px}
 #tcag .brand svg{height:32px;width:auto;display:block}
@@ -1918,6 +1920,8 @@ html.tc-guscio body{margin:0}
 #tcag .br-scheda{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;min-height:44px;padding:0;text-align:left;background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);overflow:hidden;cursor:pointer;transition:border-color 200ms}
 @media (max-width:479px){#tcag .br-scheda{grid-template-columns:112px minmax(0,1fr)}
 #tcag .br-scheda-corpo{padding:10px 12px 10px 0}
+#tcag .br-scheda .br-scheda-img{aspect-ratio:auto;height:100%}
+#tcag .br-scheda .br-scheda-foto{position:absolute;inset:0}
 }
 #tcag .br-scheda:hover,
 #tcag .br-scheda:active{border-color:var(--oro-s)}
@@ -2173,7 +2177,7 @@ html.tc-guscio body{margin:0}
 #tcag .br-sez-tit:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 #tcag .br-sez .fld{margin:0}
 #tcag .br-sez .fld select{min-height:44px}
-#tcag .br-barra-imm{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;margin:0;line-height:1.4;font:400 15px/1.4 var(--sans);color:var(--testo)}
+#tcag .br-barra-imm{display:flex;align-items:center;flex:1 1 200px;min-width:0;overflow-wrap:anywhere;margin:0;line-height:1.4;font:400 15px/1.4 var(--sans);color:var(--testo)}
 #tcag .br-barra-imm b{font-weight:700;color:var(--nv)}
 #tcag .br-storia{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:stretch;min-width:0;max-width:100%}
 #tcag .br-storia button,
@@ -7502,9 +7506,10 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.137.0';
+  var VERSIONE = 'V6.138.0';
 
-  // V6.137.0: Visits of the site readable on the phone (12 homes at a time, three numbers, one sentence when empty); the dashboard of the Administration works and is in the menu.
+  // V6.138.0: Brochure: printed from a computer it fills the paper; the logo is in the saved image too; zero rooms and baths are not printed; thousands with the dot; on the phone the photo fills the card.
+  // V6.137.0: Visits of the site readable on the phone (12 homes at the start and 24 more at every «Mostra altri», three numbers, one sentence when empty); the dashboard of the Administration works and is in the menu.
   // V6.136.0: Brochure and Vetrine: the home is chosen by its photo (cards, 24 at a time); on the platform address the data come from the action brochure-dati.
   // V6.133.0: Iride Assistant: the microphone in the chat dictates the question (the text is added to the box, never sent by itself); the chat bar is lighter.
   // V6.132.0: the Agents page accepts MyClass request codes (BUY and digits) in the list, the request card, notifications and diagnostics.
@@ -16609,6 +16614,14 @@ function avviaGuardato(x){
 
   /* ---------- pure helpers (also run by the bench) ---------- */
   function brVuoto(x){ return x == null || x === ''; }
+  // V6.138.0: rooms and baths; a zero is «not given» (a warehouse has no bedrooms), so it is not printed
+  function brQuanti(x){ return brVuoto(x) || Number(x) === 0 ? '' : String(x); }
+  // V6.138.0: an area with its unit and the dot of the thousands («13.000 m²»); '' for nothing or zero; a text that is not a plain number stays as it is
+  function brArea(x, unita){
+    if(!brQuanti(x)) return '';
+    var n = typeof x === 'number' && isFinite(x) || /^\d+$/.test(String(x)) ? String(Math.round(Number(x))).replace(/\B(?=(\d{3})+$)/g, '.') : String(x);
+    return n + ' ' + unita;
+  }
   function brTesto(lingua, chiave){
     var t = Object.prototype.hasOwnProperty.call(BR_TESTI, lingua) ? BR_TESTI[lingua] : null;
     if(t && Object.prototype.hasOwnProperty.call(t, chiave) && typeof t[chiave] === 'string' && t[chiave]) return t[chiave];
@@ -16653,9 +16666,9 @@ function avviaGuardato(x){
     }
     if(bl.indexOf('rif') >= 0 && !brVuoto(i.codice)) out.rif = brTesto(l, 'codice') + ' ' + i.codice;
     if(bl.indexOf('cifre') >= 0){
-      if(!brVuoto(i.mq)) out.cifre.push([i.mq + ' m²', brTesto(l, 'superficie')]);
-      if(!brVuoto(i.camere)) out.cifre.push([String(i.camere), brTesto(l, 'camere')]);
-      if(!brVuoto(i.bagni)) out.cifre.push([String(i.bagni), brTesto(l, 'bagni')]);
+      if(brQuanti(i.mq)) out.cifre.push([brArea(i.mq, 'm²'), brTesto(l, 'superficie')]);
+      if(brQuanti(i.camere)) out.cifre.push([String(i.camere), brTesto(l, 'camere')]);
+      if(brQuanti(i.bagni)) out.cifre.push([String(i.bagni), brTesto(l, 'bagni')]);
     }
     var chiave = bl.indexOf('collezione') >= 0 ? 'collezione' : (bl.indexOf('pregio') >= 0 ? 'pregio' : '');
     if(chiave){
@@ -16922,7 +16935,8 @@ function avviaGuardato(x){
     var luogo = i.citta || i.zona || '';
     var riservato = !!i.prezzoRiservato;
     var prezzo = brPrezzo('it', i);
-    var dati = [!brVuoto(i.mq) ? i.mq + ' m²' : '', !brVuoto(i.camere) ? i.camere + ' locali' : ''].filter(Boolean).join(' · ');
+    var camere = brQuanti(i.camere);
+    var dati = [brArea(i.mq, 'm²'), camere ? camere + (camere === '1' ? ' camera' : ' camere') : ''].filter(Boolean).join(' · ');
     return H`<button class="br-scheda" type="button" data-act="br-scegli" data-c="${i.codice}"><span class="br-scheda-img">${cop ? H`<img class="br-scheda-foto" src="${cop}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : H`<span class="br-scheda-vuota">${ic('home', 32)}</span>`}</span><span class="br-scheda-corpo"><span class="br-scheda-t">${i.titolo || ''}</span>${luogo ? H`<span class="br-scheda-l">${luogo}</span>` : ''}${prezzo ? H`<span class="${riservato ? 'br-scheda-riserva' : 'br-scheda-prz'}">${prezzo}</span>` : ''}${dati ? H`<span class="br-scheda-d">${dati}</span>` : ''}<span class="br-scheda-c">${i.codice || ''}</span></span></button>`;
   }
   // V6.136.0: the miniature of the open home in the top bar (photo or the house icon)
@@ -17051,9 +17065,9 @@ function avviaGuardato(x){
     var righe = [
       [brTesto(l, 'tipo'), i.tipo],
       [brTesto(l, 'contratto'), brContratto(l, i.contratto)],
-      [brTesto(l, 'superficie'), brVuoto(i.mq) ? '' : i.mq + ' m²'],
-      [brTesto(l, 'camere'), brVuoto(i.camere) ? '' : String(i.camere)],
-      [brTesto(l, 'bagni'), brVuoto(i.bagni) ? '' : String(i.bagni)],
+      [brTesto(l, 'superficie'), brArea(i.mq, 'm²')],
+      [brTesto(l, 'camere'), brQuanti(i.camere)],
+      [brTesto(l, 'bagni'), brQuanti(i.bagni)],
       [brTesto(l, 'zona'), [i.zona, i.citta && i.citta !== i.zona ? i.citta : ''].filter(Boolean).join(' · ')],
       [brTesto(l, 'codice'), i.codice]
     ].filter(function(x){ return !brVuoto(x[1]); });
@@ -17315,10 +17329,10 @@ function avviaGuardato(x){
     riga('tipo', x.tipo);
     riga('contratto', brContratto(lingua, x.contratto));
     riga('prezzo', brVuoto(x.prezzo) && !x.prezzoRiservato ? '' : brPrezzo(lingua, x));
-    riga('superficie', brVuoto(x.mq) ? '' : x.mq + ' m²');
-    riga('volume', brVuoto(x.m3) ? '' : x.m3 + ' m³');
-    riga('camere', x.camere);
-    riga('bagni', x.bagni);
+    riga('superficie', brArea(x.mq, 'm²'));
+    riga('volume', brArea(x.m3, 'm³'));
+    riga('camere', brQuanti(x.camere));
+    riga('bagni', brQuanti(x.bagni));
     var piano = brPieno(x.piano) ? String(x.piano).trim() : '';
     var tot = brPieno(x.totalePiani) ? String(x.totalePiani).trim() : '';
     riga('piano', piano && tot ? piano + ' / ' + tot : piano);
@@ -19305,7 +19319,7 @@ function avviaGuardato(x){
   }
 
   // the sheet as an SVG with a foreignObject: photos and fonts are already inline
-  function siSvg(foglio, w, h, fontCss, dataUrl) {
+  function siSvg(foglio, w, h, fontCss, dataUrl, logoDati) {
     var clone = foglio.cloneNode(true);
     clone.style.transform = 'none';
     var imgs = clone.querySelectorAll('img');
@@ -19333,7 +19347,12 @@ function avviaGuardato(x){
     var simboli = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     simboli.style.display = 'none';
     var logo = document.getElementById('tci-logo');
-    if (logo) simboli.appendChild(logo.cloneNode(true));
+    if (logo) {
+      var copiaLogo = logo.cloneNode(true);
+      var disegno = logoDati ? copiaLogo.querySelector('image') : null;
+      if (disegno) { disegno.removeAttribute('xlink:href'); disegno.setAttribute('href', logoDati); }
+      simboli.appendChild(copiaLogo);
+    }
     contenitore.appendChild(simboli);
     contenitore.appendChild(clone);
     var xml = new XMLSerializer().serializeToString(contenitore);
@@ -19376,6 +19395,15 @@ function avviaGuardato(x){
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // the logo of the page is a picture inside the symbol tci-logo: an SVG drawn as an image never loads outside files, so the logo goes in as data.
+  // '' when the symbol is only drawn (no picture) or the picture is already data. A logo that does not arrive stops the image, like a photo: never a sheet without it
+  function siLogoDati(segnale) {
+    var im = typeof document.querySelector === 'function' ? document.querySelector('#tci-logo image') : null;
+    var src = im ? (im.getAttribute('href') || im.getAttribute('xlink:href') || '') : '';
+    if (!src || src.indexOf('data:') === 0) return Promise.resolve('');
+    return siLeggiDataUrl(new URL(src, document.baseURI).href, segnale);
   }
 
   // the distinct photo sources of the sheet, in order
@@ -19483,13 +19511,17 @@ function avviaGuardato(x){
   // when the canvas is refused and dimRipiego is given, once more at that smaller size
   // resolves { blob, ridotta }
   function siPaginaPng(foglio, fontCss, dim, dimRipiego, segnale, avviso) {
-    return siFotoDati(siFotoUniche(foglio), avviso, segnale).then(function (dati) {
-      return siPng(siSvg(foglio, dim.w, dim.h, fontCss, dati), dim.w, dim.h).then(function (b) {
+    var logoDati = '';
+    return siLogoDati(segnale).then(function (u) {
+      logoDati = u;
+      return siFotoDati(siFotoUniche(foglio), avviso, segnale);
+    }).then(function (dati) {
+      return siPng(siSvg(foglio, dim.w, dim.h, fontCss, dati, logoDati), dim.w, dim.h).then(function (b) {
         return { blob: b, ridotta: false };
       }, function (e) {
         if (!dimRipiego) throw e;
         console.warn('[Salva immagine] canvas: ' + (e && e.message ? e.message : String(e)));
-        return siPng(siSvg(foglio, dimRipiego.w, dimRipiego.h, fontCss, dati), dimRipiego.w, dimRipiego.h).then(function (b) {
+        return siPng(siSvg(foglio, dimRipiego.w, dimRipiego.h, fontCss, dati, logoDati), dimRipiego.w, dimRipiego.h).then(function (b) {
           return { blob: b, ridotta: true };
         });
       });
@@ -28422,7 +28454,7 @@ function prmSalva(){
      Administration page «Visite del sito», group «Statistiche», id 'visite-sito'. One read-only action: statistiche with vista 'visite'.
      Counters of the site only, never a visitor's data. The numbers arrive already computed from the server: here they only get formatted.
      The text goes only through H`` (escaped). Uses the page classes of 04e9w (sta-*) and of 04e9zd (gad-*). */
-  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30, serie:'impressions', ordine:'impressions', verso:'desc', filtro:false, cerca:'', cursore:null, quanti:12 };   // stato: idle, carico, ok, errore; spenta = 503
+  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30, serie:'impressions', ordine:'impressions', verso:'desc', filtro:false, cerca:'', cursore:null };   // stato: idle, carico, ok, errore; spenta = 503
   var VSI_PERIODI = [30, 90, 365];
   var VSI_SERIE = [['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['visits', 'Visite'], ['contacts', 'Contatti']];
   var VSI_COLONNE = [['code', 'Codice'], ['title', 'Titolo'], ['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['click_rate', 'Percentuale'], ['median_time', 'Tempo'], ['calls', 'Chiamate'], ['whatsapp', 'WhatsApp'], ['requests', 'Richieste']];
@@ -28440,6 +28472,7 @@ function prmSalva(){
   var VSI_GRAFICO = { larghezza:640, altezza:220, sx:48, dx:12, su:12, alto:180 };
   var VSI_GRAFICO_TEL = { larghezza:340, altezza:220, sx:44, dx:12, su:12, alto:180 };      // on the phone the drawing is as wide as the screen: the numbers keep their size
   var VSI_PRIMI = 12, VSI_ALTRI = 24;                                                       // homes in the table at the start, and how many more at every tap
+  VSI.quanti = VSI_PRIMI;
   // numero con il punto delle migliaia e la virgola; vuoto o non numero: zero
   function vsiNum(n){
     return n == null || !isFinite(Number(n)) ? '0' : Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2, useGrouping: 'always' });
@@ -28722,6 +28755,7 @@ function prmSalva(){
         var n = Number(bottone.getAttribute('data-g'));
         if(VSI_PERIODI.indexOf(n) < 0 || n === VSI.giorni) return;
         VSI.giorni = n;
+        VSI.quanti = VSI_PRIMI;
       }
       caricaVisiteSito(); renderCorrente(); return;
     }
@@ -28733,6 +28767,7 @@ function prmSalva(){
     var campo = ev && ev.target;
     if(!campo || campo.id !== 'vsi-cerca') return;          // solo il campo di ricerca
     VSI.cerca = String(campo.value || '');
+    VSI.quanti = VSI_PRIMI;
     VSI.cursore = typeof campo.selectionStart === 'number' ? campo.selectionStart : VSI.cerca.length;
     renderCorrente();
   }
