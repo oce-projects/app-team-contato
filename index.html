@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.2 (build e07425da)
+  Guscio app Team Contato - V1.5.2 (build 9a6bac61)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.140.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.140.1 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.2', build: 'e07425da', blocco: 'V6.140.0' };
+window.TC_APP = { versione: '1.5.2', build: '9a6bac61', blocco: 'V6.140.1' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6841,6 +6841,7 @@ html.tc-guscio body{margin:0}
 #tcag .vt-m42.vt-A3o .vt-titolo{grid-row:1;align-self:center}
 #tcag .vt-m46.vt-A3o{align-content:center}
 #tcag .vt-m48.vt-A3o .vt-titolo{max-width:none;padding-right:0}
+#tcag .vt-m48.vt-A3v .vt-titolo{grid-column:1 / -1}
 #tcag .vt-m61 .vt-corpo{gap:calc(2.5 * var(--vt-u)) calc(6 * var(--vt-u))}
 #tcag .vt-m66.vt-A3o .vt-corpo{padding-top:calc(4 * var(--vt-u));padding-bottom:calc(8 * var(--vt-u))}
 #tcag .vt-m68.vt-A3v .vt-foto{width:auto;height:calc(100% - 6 * var(--vt-u))}
@@ -7584,8 +7585,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.140.0';
+  var VERSIONE = 'V6.140.1';
 
+  // V6.140.1: showcase sheets: the white space shrinks with the texts, so the letters stay larger; models 48 and 85 upright cut nothing
   // V6.140.0: Vetrine: the sheet adapts itself when a long title, the QR code or the contact lines do not fit (04e4l); the logo has its place; the tails of the letters are not cut; the right fonts load also when the page is opened first.
   // V6.139.0: Brochure: the logo has its place in every model (it was one more column or row of the sheet) and is coloured on light backgrounds; a long title is smaller instead of cut; the QR code stays square.
   // V6.138.0: Brochure: printed from a computer it fills the paper; the logo is in the saved image too; zero rooms and baths are not printed; thousands with the dot; on the phone the photo fills the card; the choice card shows «N camere» (bedrooms) instead of «N locali».
@@ -21007,6 +21009,8 @@ function vtEdPannello(i){
    under the photo, over another text or out of the paper. After every drawing vtMisura looks at the sheet as it is drawn and, only when something does not fit,
    tries in order: the QR code under the texts, another place for the logo (when nobody chose it), a smaller photo, smaller texts. The first try that fits stays. */
 var VT_PASSI = 9;                     // tries from the sheet of the model to the smallest one
+var VT_U_MIN = 0.5;                   // the white space between the texts never goes below this part of its size
+var VT_U_PASSO = 0.07;                // the white space loses this part of its size at every try
 var VT_QR_MIN = 0.8;                  // the QR code never goes below this part of its size: it is read from a distance
 var VT_PEZZI = ['titolo', 'frase', 'prezzo', 'cifra', 'zona', 'codice', 'qr', 'contatti', 'logo'];
 
@@ -21054,7 +21058,7 @@ function vtPezzi(f){
         if(b.width < 1) return;
       }
       var scala = e.offsetWidth ? suo.width / e.offsetWidth : 1, corpo = c === 'qr' || c === 'logo' ? 0 : parseFloat(s.fontSize) * scala;
-      out.push({ c: c, l: b.left, r: b.right, t: b.top + corpo * 0.25, b: Math.min(b.bottom, c === 'titolo' ? suo.bottom : b.bottom) - corpo * 0.05,
+      out.push({ c: c, corpo: corpo, l: b.left, r: b.right, t: b.top + corpo * 0.25, b: Math.min(b.bottom, c === 'titolo' ? suo.bottom : b.bottom) - corpo * 0.05,
         girato: vtGirato(e, f), sopra: vtSopra(e, f), rotto: corpo > 0 && c !== 'contatti' && vtSpezzato(e),
         fuori: c === 'logo' || vtSopra(e, box || f), tagliato: c === 'titolo' && (e.scrollHeight - e.clientHeight) * scala > corpo * 0.25 });
     });
@@ -21069,7 +21073,8 @@ function vtDifetti(f){
   var box = f.querySelector('.vt-corpo'), C = box && getComputedStyle(box).display !== 'contents' ? box.getBoundingClientRect() : null;
   var foto = $$('.vt-foto', f).map(function(e){ var b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; });
   P.forEach(function(p, i){
-    if(!p.girato && (p.l < F.left - tol || p.r > F.right + tol || p.t < F.top - tol || p.b > F.bottom + tol)) n += 3;
+    var orlo = p.corpo ? Math.min(tol, p.corpo * 0.15) : tol;       // a small text is cut by less than a large one
+    if(!p.girato && (p.l < F.left - orlo || p.r > F.right + orlo || p.t < F.top - orlo || p.b > F.bottom + orlo)) n += 3;
     else if(!p.girato && p.c !== 'logo' && (p.l < F.left + filo || p.r > F.right - filo || p.t < F.top + filo || p.b > F.bottom - filo)) n += 1;
     if(C && !p.fuori && (p.l < C.left - tol || p.r > C.right + tol || p.t < C.top - tol || p.b > C.bottom + tol)) n += 1;
     if(p.rotto) n += 2;
@@ -21085,6 +21090,7 @@ function vtProva(f, base, passo, sotto, logo){
   f.classList.toggle('vt-qr-sotto', sotto);
   if(logo) f.setAttribute('data-logo', logo);
   f.style.setProperty('--vt-k', passo ? String(Math.round(base.k * k * 10000) / 10000) : '');
+  f.style.setProperty('--vt-u', passo && base.u ? 'calc(' + base.u + ' * ' + Math.max(VT_U_MIN, 1 - passo * VT_U_PASSO) + ')' : '');
   f.style.setProperty('--vt-qr', passo ? 'calc(' + base.qr + ' * ' + Math.max(VT_QR_MIN, k) + ')' : '');
   f.style.gridTemplateRows = passo && base.righe ? base.righe(q) : '';
   f.style.gridTemplateColumns = passo && base.colonne ? base.colonne(q) : '';
@@ -21117,6 +21123,7 @@ function vtAdatta(f, scelto, logo){
   var base = {
     k: parseFloat(s.getPropertyValue('--vt-k')) || 1,
     qr: s.getPropertyValue('--vt-qr').trim() || '50mm',
+    u: s.getPropertyValue('--vt-u').trim(),       // every sheet size sets its own in 03-stile.css: without it the white space is left alone
     righe: vtTracce(s.gridTemplateRows, [A.top, A.bottom], F.top, F.bottom, (T.top + T.bottom) / 2),
     colonne: vtTracce(s.gridTemplateColumns, [A.left, A.right], F.left, F.right, (T.left + T.right) / 2)
   };
