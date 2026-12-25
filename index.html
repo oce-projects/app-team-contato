@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 30dcfca5)
+  Guscio app Team Contato - V1.5.0 (build 5c038c5b)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.136.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.137.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '30dcfca5', blocco: 'V6.136.0' };
+window.TC_APP = { versione: '1.5.0', build: '5c038c5b', blocco: 'V6.137.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -6790,6 +6790,23 @@ html.tc-guscio body{margin:0}
 #tcag .br-pag.mt-font-testo .br-pag-corpo,
 #tcag .br-pag.mt-font-testo .br-sc-corpo,
 #tcag .vt-foglio.mt-font-testo .vt-frase{font-family:var(--mt-font-testo)}
+#tcag .cru-pagina{display:grid;gap:24px}
+#tcag .cru-riquadri{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr))}
+#tcag .cru-riquadro{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:16px;text-align:left;background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio);box-shadow:var(--ombra);color:var(--testo);cursor:pointer}
+#tcag .cru-riquadro:hover{border-color:var(--oro)}
+#tcag .cru-numero{font:600 32px/1.05 var(--serif);color:var(--nv);font-variant-numeric:tabular-nums lining-nums}
+#tcag .cru-nome{font:600 13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .cru-attenzione{border-left:4px solid var(--rosso)}
+#tcag .cru-elenchi{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+#tcag .cru-elenco h3{font:600 18px/1.2 var(--serif);color:var(--nv);margin:0 0 8px}
+#tcag .cru-elenco ul{list-style:none;margin:0;padding:0}
+#tcag .cru-elenco li+li{border-top:1px solid var(--bordo)}
+#tcag .cru-voce{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;background:none;border:0;text-align:left;font:15px/1.4 var(--sans);color:var(--testo);cursor:pointer}
+#tcag .cru-voce:hover b{text-decoration:underline}
+#tcag .cru-voce-testo{display:grid;min-width:0;overflow-wrap:anywhere}
+#tcag .cru-voce-quando{flex:none;color:var(--tenue);font-variant-numeric:tabular-nums}
+@media (min-width:1300px){#tcag .cru-riquadri{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
 #tcag .vps-periodi{margin:0 0 16px}
 #tcag .vps-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 24px}
 #tcag .vps-griglia>*{min-width:0}
@@ -7235,6 +7252,19 @@ html.tc-guscio body{margin:0}
 #tcag .sta-percorsi{list-style:decimal;padding:0 0 0 20px;margin:0 0 16px;max-width:65ch;font:15px/1.5 var(--sans);color:var(--testo)}
 #tcag .sta-percorsi li{padding:4px 0}
 #tcag .sta-percorsi .sta-num{color:var(--nv)}
+#tcag .vsi-solo-tel{display:none}
+@media (max-width:599px){#tcag .vsi-solo-tel{display:block;margin-top:12px}
+#tcag .sta-tab tr.vsi-riga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}
+#tcag .sta-tab tr.vsi-riga td{display:none}
+#tcag .sta-tab tr.vsi-riga td.vsi-titolo{display:block;grid-column:1/-1;order:1;padding:0;min-height:0;font-weight:600}
+#tcag .sta-tab tr.vsi-riga td.vsi-titolo::before{content:none}
+#tcag .sta-tab tr.vsi-riga td.vsi-titolo .sta-suggerimento{font-weight:400}
+#tcag .sta-tab tr.vsi-riga td.vsi-codice{display:block;grid-column:1/-1;order:2;padding:0;min-height:0;font:600 13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .sta-tab tr.vsi-riga td[data-etichetta=Visualizzazioni],
+#tcag .sta-tab tr.vsi-riga td[data-etichetta=Clic],
+#tcag .sta-tab tr.vsi-riga td[data-etichetta=Richieste]{display:block;order:3;padding:4px 0 0;text-align:left;font-size:18px}
+#tcag .sta-tab tr.vsi-riga td.sta-num::before{display:block;font-weight:400}
+}
 #tcag .int-btn{min-height:44px;display:inline-flex;align-items:center;margin:8px 8px 0 0}
 #tcag .int-campo{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;font:16px var(--sans);border:1px solid var(--bordo);border-radius:var(--raggio);background:var(--bianco);color:var(--testo)}
 #tcag .int-campo:focus{border-color:var(--nv);outline:2px solid var(--oro);outline-offset:2px}
@@ -7472,8 +7502,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.136.0';
+  var VERSIONE = 'V6.137.0';
 
+  // V6.137.0: Visits of the site readable on the phone (12 homes at a time, three numbers, one sentence when empty); the dashboard of the Administration works and is in the menu.
   // V6.136.0: Brochure and Vetrine: the home is chosen by its photo (cards, 24 at a time); on the platform address the data come from the action brochure-dati.
   // V6.133.0: Iride Assistant: the microphone in the chat dictates the question (the text is added to the box, never sent by itself); the chat bar is lighter.
   // V6.132.0: the Agents page accepts MyClass request codes (BUY and digits) in the list, the request card, notifications and diagnostics.
@@ -27279,90 +27310,75 @@ function stucAzione(a, el){
     var el = box.querySelector('#tcag-sta');
     if(el) el.addEventListener('click', statisticheClic);
   }
-
   /* =========================================================
      CRUSCOTTO AMMINISTRAZIONE  (solo admin: azione 'cruscotto')
      =========================================================
-     Scheda «Cruscotto» in Amministrazione. Lo script controlla il ruolo a ogni chiamata:
-     qui si nasconde solo la scheda agli altri ruoli. */
-  var CRU = { stato:'idle', dati:null, errore:'', spenta:false };      // stato: idle, carico, ok, errore, spento
+     The first page of the Administration: what is waiting today. Each tile and each row opens the page where the work is done.
+     The server checks the role at every call; here the page is only hidden from the others.
+     Before this version the tiles were joined by hand and the page wrote «[object Object]»: the pieces made with H`` go to put() as they are. */
+  var CRU = { stato:'idle', dati:null, errore:'', spenta:false, letto:0 };      // stato: idle, carico, ok, errore
+  var CRU_FRESCO_MS = 60000;                                                     // older data are read again when the page opens
   function caricaCruscotto(forza){
-    // admin only: the page state for this tab lives in CRU, not in ADM
     if(!(U && U.ruolo === 'admin')) return Promise.resolve();
-    if(!forza && CRU.stato === 'ok') return Promise.resolve();
-    CRU.stato = 'carico'; CRU.spenta = false;
+    if(CRU.stato === 'carico') return Promise.resolve();
+    if(!forza && CRU.stato !== 'idle' && Date.now() - CRU.letto < CRU_FRESCO_MS) return Promise.resolve();   // after an error too: the page draws itself again and must not ask in a loop
+    CRU.stato = 'carico';
     return chiama('cruscotto', {}).then(function(j){
-      if(j.spento){ CRU.spenta = true; CRU.stato = 'ok'; CRU.dati = {}; return; }
-      CRU.dati = j.dati || {}; CRU.stato = 'ok'; CRU.errore = '';
+      CRU.dati = j.dati || {}; CRU.stato = 'ok'; CRU.errore = ''; CRU.spenta = false; CRU.letto = Date.now();
     }).catch(function(e){
       if(e && e.status === 401){ CRU.stato = 'idle'; return; }           // session gone: chiama() handles it, next visit retries
-      if(e && e.status === 503){ CRU.spenta = true; CRU.stato = 'ok'; CRU.dati = {}; return; }
+      CRU.letto = Date.now();
+      if(e && e.status === 503){ CRU.spenta = true; CRU.stato = 'ok'; return; }
       CRU.stato = 'errore'; CRU.errore = (e && e.message) || 'Errore';
     }).then(function(){
       if(S.sec === 'admin' && S.adm === 'cruscotto') renderCorrente();
     });
   }
-  function cruscottoRiquadriHTML(){
-    if(!CRU.dati || CRU.stato === 'errore') return '';
-    var d = CRU.dati, items = [
-      { val: d.richieste_nuove_oggi || 0, lbl: 'Richieste nuove oggi', go: 'richieste' },
-      { val: d.richieste_nuove_7gg || 0, lbl: 'Richieste nuove 7 gg', go: 'richieste' },
-      { val: d.richieste_da_assegnare || 0, lbl: 'Da assegnare', go: 'admin/assegna' },
-      { val: d.errori_dispositivo_24h || 0, lbl: 'Errori dispositivo', go: 'admin/problemi' },
-      { val: d.lavori_falliti || 0, lbl: 'Lavori falliti', go: 'admin/vps' },
-      { val: d.solleciti_scaduti ? d.solleciti_scaduti.length : 0, lbl: 'Solleciti scaduti', go: 'richieste' },
-      { val: d.appuntamenti_prossimi_7gg ? d.appuntamenti_prossimi_7gg.length : 0, lbl: 'Appuntamenti prossimi', go: 'oggi' },
-      { val: d.ultimo_backup || '—', lbl: 'Ultimo backup', go: 'admin/vps' },
-      { val: d.ultimo_gestim || '—', lbl: 'Ultimo Gestim', go: 'admin/gestim' }
+  // [number, label, page that opens, true when a number above zero asks for work]
+  function cruRiquadri(d){
+    return [
+      [d.nuove_oggi, 'Richieste nuove oggi', 'richieste', false],
+      [d.nuove_7_giorni, 'Richieste nuove in 7 giorni', 'richieste', false],
+      [d.da_assegnare, 'Da assegnare', 'admin/assegna', true],
+      [d.da_richiamare, 'Da richiamare', 'richieste', false],
+      [d.in_attesa, 'Aspettano da troppo', 'richieste', true],
+      [d.appuntamenti, 'Appuntamenti nei prossimi 7 giorni', 'richieste', false],
+      [d.errori_24_ore, 'Errori sui dispositivi in 24 ore', 'admin/problemi', true],
+      [d.lavori_falliti, 'Lavori automatici falliti', 'admin/lavori', true]
     ];
-    return items.map(function(it){
-      return H`<a class="cruscotto-rq" role="button" tabindex="0" data-act="go" data-h="${it.go}"><span class="cruscotto-num">${it.val}</span><span class="cruscotto-lbl">${it.lbl}</span></a>`;
-    }).join('');
   }
-  function cruscottoTabellaHTML(){
-    if(!CRU.dati || CRU.stato === 'errore') return '';
-    var d = CRU.dati;
-    var righe = [];
-    if(d.solleciti_scaduti && d.solleciti_scaduti.length){
-      righe = righe.concat(d.solleciti_scaduti.map(function(s, i){
-        return { cls: i % 2 === 0 ? '' : 'av', celle: [s.scadenza || '', s.titolo || '', s.agente || ''] };
-      }));
-    }
-    if(d.appuntamenti_prossimi_7gg && d.appuntamenti_prossimi_7gg.length){
-      righe = righe.concat(d.appuntamenti_prossimi_7gg.map(function(a, i){
-        return { cls: (righe.length + i) % 2 === 0 ? '' : 'av', celle: [a.data || '', a.titolo || '', a.agente || ''] };
-      }));
-    }
-    if(!righe.length) return vuoto('Nessun elemento da mostrare.');
-      return H`<table class="cruscotto-tab"><thead><tr><th>Data</th><th>Elemento</th><th>Agente</th></tr></thead><tbody>${righe.map(function(r){
-      return H`<tr class="${r.cls}"><td>${r.celle[0]}</td><td>${r.celle[1]}</td><td>${r.celle[2]}</td></tr>`;
-    })}</tbody></table>`;
+  function cruRiquadroHTML(q){
+    var n = Number(q[0]) || 0;
+    return H`<button class="cru-riquadro${q[3] && n > 0 ? ' cru-attenzione' : ''}" type="button" data-act="go" data-h="${q[2]}"><span class="cru-numero">${String(n)}</span><span class="cru-nome">${q[1]}</span></button>`;
+  }
+  // the last import of the listings from Gestim, in one sentence
+  function cruGestim(g){
+    if(!g || !g.quando) return 'Nessuna importazione da Gestim ancora.';
+    var quando = fmt(g.quando);
+    if(g.stato === 'fatto') return 'Ultima importazione da Gestim riuscita: ' + quando + '.';
+    if(g.stato === 'errore') return 'Ultima importazione da Gestim non riuscita: ' + quando + '.';
+    return 'Importazione da Gestim in corso, partita: ' + quando + '.';
+  }
+  function cruElenco(titolo, righe, totale, vuotoTesto){
+    var lista = Array.isArray(righe) ? righe : [], altre = (Number(totale) || 0) - lista.length;
+    return H`<section class="card cru-elenco"><h3>${titolo}</h3>${lista.length ? H`<ul>${lista.map(function(r){
+      return H`<li><button class="cru-voce" type="button" data-act="go" data-h="${'richieste/' + r.id}"><span class="cru-voce-testo"><b>${r.nome || r.id}</b><span class="mut">${[r.agente || 'Da assegnare', r.immobile].filter(Boolean).join(' · ')}</span></span><span class="cru-voce-quando">${fmt(r.quando)}</span></button></li>`;
+    })}</ul>${altre > 0 ? H`<p class="mut">${altre === 1 ? 'Ce n’è un’altra in Richieste.' : 'Ce ne sono altre ' + altre + ' in Richieste.'}</p>` : ''}` : H`<p class="mut">${vuotoTesto}</p>`}</section>`;
+  }
+  function cruPaginaHTML(d){
+    return H`<div class="cru-pagina" role="region" aria-label="Cruscotto"><div class="cru-riquadri">${cruRiquadri(d).map(cruRiquadroHTML)}</div><div class="cru-elenchi">${cruElenco('Aspettano da troppo', d.in_attesa_elenco, d.in_attesa, 'Nessuna richiesta aspetta da troppo.')}${cruElenco('Prossimi appuntamenti', d.appuntamenti_elenco, d.appuntamenti, 'Nessun appuntamento nei prossimi 7 giorni.')}</div><p class="mut">${cruGestim(d.gestim)} <button class="btn sec sm" type="button" data-act="go" data-h="admin/gestim">Apri Flusso Gestim</button></p></div>`;
   }
   function renderCruscotto(box){
     if(!(U && U.ruolo === 'admin')){ put(box, ''); return; }
-    if(CRU.stato === 'idle') caricaCruscotto(false);
-    var lista = box.querySelector('#tcag-cru-contenuto');
-    if(!lista){
-      put(box, H`<div class="narrow cru-contenuto-box">
-        <div id="tcag-cru-contenuto" class="cruscotto-grid"></div>
-      </div>`);
-      lista = box.querySelector('#tcag-cru-contenuto');
-    }
-    if(CRU.spenta){
-      put(lista, H`<div class="card"><p class="mut">Il cruscotto è al momento disattivato dall'amministratore della piattaforma.</p></div>`);
-      return;
-    }
+    caricaCruscotto(false);
+    if(CRU.spenta){ put(box, H`<p class="mut">Il cruscotto è spento.</p>`); return; }
     if(CRU.stato === 'errore'){
-      put(lista, H`<div class="card"><p class="mut cruscotto-errore">Errore nel caricamento: ${CRU.errore}</p></div>`);
+      put(box, H`<div class="err" role="alert">${ic('warn', 18)}<span>Non riesco a caricare il cruscotto. ${CRU.errore}</span><button class="btn sec sm" type="button" data-cru="riprova">Riprova</button></div>`);
+      var b = box.querySelector('[data-cru]');
+      if(b) b.addEventListener('click', function(){ caricaCruscotto(true); renderCorrente(); });
       return;
     }
-    if(CRU.stato === 'carico' && !CRU.dati){
-      put(lista, skel(4));
-      return;
-    }
-    put(lista, H`<div class="cruscotto-grid">${cruscottoRiquadriHTML()}</div>
-      <div class="cruscotto-tab-sep"></div>
-      ${cruscottoTabellaHTML()}`);
+    put(box, CRU.dati ? cruPaginaHTML(CRU.dati) : skel(4));
   }
   /* =========================================================
      PRIVACY  (V6.105.0, solo admin)
@@ -28406,7 +28422,7 @@ function prmSalva(){
      Administration page «Visite del sito», group «Statistiche», id 'visite-sito'. One read-only action: statistiche with vista 'visite'.
      Counters of the site only, never a visitor's data. The numbers arrive already computed from the server: here they only get formatted.
      The text goes only through H`` (escaped). Uses the page classes of 04e9w (sta-*) and of 04e9zd (gad-*). */
-  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30, serie:'impressions', ordine:'impressions', verso:'desc', filtro:false, cerca:'', cursore:null };   // stato: idle, carico, ok, errore; spenta = 503
+  var VSI = { stato:'idle', spenta:false, errore:'', dati:null, giorni:30, serie:'impressions', ordine:'impressions', verso:'desc', filtro:false, cerca:'', cursore:null, quanti:12 };   // stato: idle, carico, ok, errore; spenta = 503
   var VSI_PERIODI = [30, 90, 365];
   var VSI_SERIE = [['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['visits', 'Visite'], ['contacts', 'Contatti']];
   var VSI_COLONNE = [['code', 'Codice'], ['title', 'Titolo'], ['impressions', 'Visualizzazioni'], ['clicks', 'Clic'], ['click_rate', 'Percentuale'], ['median_time', 'Tempo'], ['calls', 'Chiamate'], ['whatsapp', 'WhatsApp'], ['requests', 'Richieste']];
@@ -28422,9 +28438,11 @@ function prmSalva(){
   var VSI_DA = { home:'Dalla home', list:"Dall'elenco", town:'Dal comune', listing:'Dalla scheda', top:'Dai top di mercato', other:'Da altre pagine' };
   var VSI_A = { home:'alla home', list:"all'elenco", town:'al comune', listing:'alla scheda', top:'ai top di mercato', other:'ad altre pagine' };
   var VSI_GRAFICO = { larghezza:640, altezza:220, sx:48, dx:12, su:12, alto:180 };
+  var VSI_GRAFICO_TEL = { larghezza:340, altezza:220, sx:44, dx:12, su:12, alto:180 };      // on the phone the drawing is as wide as the screen: the numbers keep their size
+  var VSI_PRIMI = 12, VSI_ALTRI = 24;                                                       // homes in the table at the start, and how many more at every tap
   // numero con il punto delle migliaia e la virgola; vuoto o non numero: zero
   function vsiNum(n){
-    return n == null || !isFinite(Number(n)) ? '0' : Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2 });
+    return n == null || !isFinite(Number(n)) ? '0' : Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2, useGrouping: 'always' });
   }
   // percentuale da un tasso fra 0 e 1; vuoto vale 0
   function vsiPercento(tasso){
@@ -28485,7 +28503,7 @@ function prmSalva(){
     return H`<p class="sta-nota">Ancora nessuna visita in questo periodo. I numeri compaiono dal primo giorno con visite.</p>`;
   }
   function vsiPeriodi(){
-    return H`<div role="group" aria-label="Periodo">${VSI_PERIODI.map(function(n){
+    return H`<div class="sta-periodi" role="group" aria-label="Periodo">${VSI_PERIODI.map(function(n){
       return H`<button type="button" class="sta-periodo" data-vsi="giorni" data-g="${n}" aria-pressed="${n === VSI.giorni ? 'true' : 'false'}">${n} giorni</button>`;
     })}</div>`;
   }
@@ -28496,7 +28514,7 @@ function prmSalva(){
   }
   // il grafico per giorno: area leggera sotto la linea, quattro linee di griglia, il punto dell'ultimo giorno in oro
   function vsiGrafico(giorni){
-    var cfg = VSI_GRAFICO;
+    var telefono = typeof isPhone === 'function' && isPhone(), cfg = telefono ? VSI_GRAFICO_TEL : VSI_GRAFICO;
     var scelta = VSI_SERIE.find(function(voce){ return voce[0] === VSI.serie; }) || VSI_SERIE[0];
     var serie = scelta[0], nome = scelta[1];
     var valori = giorni.map(function(riga){ return Number(riga[serie] || 0); });
@@ -28510,7 +28528,7 @@ function prmSalva(){
     var base = cfg.su + cfg.alto;
     var linea = punti.map(function(pu, i){ return (i ? 'L' : 'M') + pu[0].toFixed(1) + ' ' + pu[1].toFixed(1); }).join(' ');
     var area = linea + ' L' + punti[n - 1][0].toFixed(1) + ' ' + base + ' L' + punti[0][0].toFixed(1) + ' ' + base + ' Z';
-    var passo = Math.max(1, Math.ceil(n / 6));
+    var passo = Math.max(1, Math.ceil(n / (telefono ? 4 : 6)));
     var riepilogo = nome + ' per giorno dal ' + vsiData(giorni[0].day) + ' al ' + vsiData(giorni[n - 1].day) + ': totale ' + vsiNum(totale) + ', massimo ' + vsiNum(massimo) + ' in un giorno.';
     var griglia = [0, 1, 2, 3].map(function(i){
       var y = cfg.su + i * cfg.alto / 3;
@@ -28581,7 +28599,7 @@ function prmSalva(){
   }
   function vsiRigaImmobile(riga){
     var c = riga.current || {}, frasi = vsiFrasi(riga.hints);
-    return H`<tr class="${frasi.length ? 'sta-riga-da-sistemare' : ''}"><td data-etichetta="Codice" class="sta-cod">${riga.code}</td><td data-etichetta="Titolo">${riga.title}${frasi.map(function(frase){ return H`<span class="sta-suggerimento">${frase}</span>`; })}</td><td data-etichetta="Visualizzazioni" class="sta-num">${vsiNum(c.impressions)}</td><td data-etichetta="Clic" class="sta-num">${vsiNum(c.clicks)}</td><td data-etichetta="Percentuale" class="sta-num">${c.click_rate == null ? '—' : vsiPercento(c.click_rate)}</td><td data-etichetta="Tempo" class="sta-num">${vsiTempo(c.median_time)}</td><td data-etichetta="Chiamate" class="sta-num">${vsiNum(c.calls)}</td><td data-etichetta="WhatsApp" class="sta-num">${vsiNum(c.whatsapp)}</td><td data-etichetta="Richieste" class="sta-num">${vsiNum(c.requests)}</td></tr>`;
+    return H`<tr class="vsi-riga${frasi.length ? ' sta-riga-da-sistemare' : ''}"><td data-etichetta="Codice" class="sta-cod vsi-codice">${riga.code}</td><td data-etichetta="Titolo" class="vsi-titolo">${riga.title}${frasi.map(function(frase){ return H`<span class="sta-suggerimento">${frase}</span>`; })}</td><td data-etichetta="Visualizzazioni" class="sta-num">${vsiNum(c.impressions)}</td><td data-etichetta="Clic" class="sta-num">${vsiNum(c.clicks)}</td><td data-etichetta="Percentuale" class="sta-num">${c.click_rate == null ? '—' : vsiPercento(c.click_rate)}</td><td data-etichetta="Tempo" class="sta-num">${vsiTempo(c.median_time)}</td><td data-etichetta="Chiamate" class="sta-num">${vsiNum(c.calls)}</td><td data-etichetta="WhatsApp" class="sta-num">${vsiNum(c.whatsapp)}</td><td data-etichetta="Richieste" class="sta-num">${vsiNum(c.requests)}</td></tr>`;
   }
   function vsiTabella(righe){
     return H`<div class="gad-tabella-box" tabindex="0"><table class="sta-tab"><caption class="sr-only">Immobili pubblicati, con visualizzazioni, clic e richieste</caption><thead><tr>${VSI_COLONNE.map(vsiIntestazione)}</tr></thead><tbody>${righe.map(vsiRigaImmobile)}</tbody></table></div>`;
@@ -28593,7 +28611,7 @@ function prmSalva(){
   function vsiImmobili(righe){
     if(!righe.length) return vsiNota();
     var viste = vsiOrdina(vsiFiltra(righe));
-    return H`${vsiControlli(righe)}${viste.length ? vsiTabella(viste) : H`<p class="sta-nota">${vsiVuotoFiltro()}</p>`}`;
+    return H`${vsiControlli(righe)}${viste.length ? H`${vsiTabella(viste.slice(0, VSI.quanti))}${viste.length > VSI.quanti ? H`<p><button type="button" class="sta-periodo" data-vsi="altri">Mostra altri</button> <span class="mut">${vsiNum(VSI.quanti)} di ${vsiNum(viste.length)} immobili</span></p>` : ''}<p class="sta-nota vsi-solo-tel">Percentuale, tempo, chiamate e WhatsApp si vedono sul computer.</p>` : H`<p class="sta-nota">${vsiVuotoFiltro()}</p>`}`;
   }
   // da dove arrivano i visitatori: solo sotto l'imbuto, con i moduli sotto la soglia di 5 visite
   function vsiFonti(righe){
@@ -28649,11 +28667,20 @@ function prmSalva(){
   function vsiSezione(titolo, corpo){
     return H`<section class="sta-blocco sta-largo"><h2 class="sta-sotto">${titolo}</h2>${corpo}</section>`;
   }
+  // true when the period has no number at all: one sentence instead of seven empty sections and of the list of all the homes with their zeros
+  function vsiTuttoVuoto(d){
+    var t = d.totals.current, w = d.words || {};
+    return !t.impressions && !t.clicks && !t.visits && !t.contacts && !(w.searched || []).length && !(w.zero_results || []).length && !(d.paths || []).length;
+  }
+  function vsiVuotaHTML(d){
+    return H`<section class="sta-blocco"><h2 class="sta-sotto">${d.attivo ? 'Ancora nessuna visita in questo periodo' : 'Il conteggio delle visite è spento'}</h2><p>${d.attivo ? 'Il conteggio è acceso. I numeri compaiono qui dopo le prime visite del sito.' : 'I numeri partono dal giorno in cui si accende: le visite di prima non si possono recuperare.'}</p></section>`;
+  }
   // la pagina con dati: periodo, avviso se il conteggio e' spento, poi le sezioni nell'ordine della scheda
   function vsiPaginaHTML(d){
     var tot = d.totals.current, prima = d.totals.previous;
     var ads = d.google_ads || {};
     var fl = d.funnel || {};
+    if(vsiTuttoVuoto(d)) return H`<div id="tcag-vsi" class="narrow gad-box" role="region" aria-label="Visite del sito"><div class="sta-box">${vsiPeriodi()}${vsiVuotaHTML(d)}</div></div>`;
     return H`<div id="tcag-vsi" class="narrow gad-box" role="region" aria-label="Visite del sito"><div class="sta-box">${vsiPeriodi()}${d.attivo ? '' : H`<p class="sta-nota">Il conteggio delle visite è spento.</p>`}${d.dal ? H`<p class="sta-riepilogo">Dal ${vsiData(d.dal)} a oggi.</p>` : ''}<div class="sta-griglia">${[
       vsiSezione('Riepilogo', vsiTessere(tot, prima)),
       vsiSezione('Visite al giorno', vsiGraficoSezione(d.daily || [])),
@@ -28681,7 +28708,8 @@ function prmSalva(){
     var bottone = ev && ev.target && ev.target.closest ? ev.target.closest('[data-vsi]') : null;
     if(!bottone) return;
     var azione = bottone.getAttribute('data-vsi');
-    if(azione === 'sistemare') VSI.filtro = !VSI.filtro;
+    if(azione === 'sistemare'){ VSI.filtro = !VSI.filtro; VSI.quanti = VSI_PRIMI; }
+    else if(azione === 'altri') VSI.quanti += VSI_ALTRI;
     else if(azione === 'ordina') vsiOrdinaPer(bottone.getAttribute('data-col'));
     else if(azione === 'serie'){
       var voce = bottone.getAttribute('data-s');
@@ -28939,7 +28967,7 @@ function renderSeoAdmin(b){
     /* V6.95.0: il riquadro Iride non sta piu' sopra le schede (la voce Iride Assistant e' nel menu) */
     var da = (RQ.conteggi && RQ.conteggi.daAssegnare) != null ? RQ.conteggi.daAssegnare : (ADM.assegna.dati ? ADM.assegna.dati.length : 0);
     var schede = [['assegna', 'Da assegnare (' + (da || 0) + ')'], ['accessi', 'Accessi Portale'], ['log', 'Log accessi ai lead'], ['problemi', 'Problemi']];
-    if(U && U.ruolo === 'admin'){ schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
+    if(U && U.ruolo === 'admin'){ schede.push(['cruscotto', 'Cruscotto']); schede.push(['strumenti', 'Strumenti e interruttori']); schede.push(['vps', 'Salute VPS']); schede.push(['moduli', 'Moduli compilabili']); schede.push(['precompila', 'Precompila']); schede.push(['avvisi', 'Avvisi']); schede.push(['bp', 'Business plan']); schede.push(['studio', 'Study Assistant']); schede.push(['utenti', 'Gestione accessi']); }                 // V6.8.5: solo l'admin sceglie quali PDF si compilano (lo script lo controlla comunque)
     if(U && U.ruolo === 'admin') schede.push(['interruttori', 'Interruttori della piattaforma']);      // V6.97.0: Sistema > Interruttori della piattaforma (04e9k), admin only
     if(U && U.ruolo === 'admin') schede.push(['agenti', 'Agenti']);      // V6.98.0: Persone e accessi > Agenti (04e9l), admin only
     if(U && U.ruolo === 'admin') schede.push(['annunci', 'Annunci']);      // V6.100.0: Annunci e sito > Annunci (04e9n), admin only
