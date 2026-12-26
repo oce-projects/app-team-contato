@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.2 (build ac8ed412)
+  Guscio app Team Contato - V1.5.2 (build eb7dda6b)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.140.2 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.141.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.2', build: 'ac8ed412', blocco: 'V6.140.2' };
+window.TC_APP = { versione: '1.5.2', build: 'eb7dda6b', blocco: 'V6.141.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -283,6 +283,7 @@ html.tc-guscio body{margin:0}
           <div id="tcag-mk-hub" class="hub"></div>
           <div id="tcag-mk-brochure" class="str-page" hidden></div>
           <div id="tcag-mk-vetrine" class="str-page" hidden></div>
+          <div id="tcag-mk-visite" class="str-page" hidden></div>
         </div>
       </section>
 
@@ -7351,6 +7352,22 @@ html.tc-guscio body{margin:0}
 #tcag .sta-percorsi{list-style:decimal;padding:0 0 0 20px;margin:0 0 16px;max-width:65ch;font:15px/1.5 var(--sans);color:var(--testo)}
 #tcag .sta-percorsi li{padding:4px 0}
 #tcag .sta-percorsi .sta-num{color:var(--nv)}
+#tcag .mkv-tessere{margin:0 0 16px}
+#tcag .mkv-scelte{margin:0 0 16px}
+#tcag .mkv-parole{margin:0 0 24px;padding:0;font:15px/1.5 var(--sans);color:var(--testo);max-width:65ch}
+#tcag .mkv-parole li{padding:4px 0}
+@media (min-width:600px){#tcag .mkv-tab th:first-child{width:36%}
+#tcag .mkv-tab th.sta-num,
+#tcag .mkv-tab td.sta-num{text-align:right}
+}
+@media (max-width:599px){#tcag .mkv-tab td.vsi-codice::before{content:none}
+}
+@media (min-width:768px){#tcag .mkv-tessere{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1000px){#tcag-mkv.sta-box{max-width:none}
+#tcag-mkv .sta-grafico-box{max-width:1000px}
+#tcag-mkv .sta-griglia .sta-griglia{grid-template-columns:minmax(0,1fr);gap:0}
+}
 #tcag .vsi-solo-tel{display:none}
 @media (max-width:599px){#tcag .vsi-solo-tel{display:block;margin-top:12px}
 #tcag .sta-tab tr.vsi-riga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}
@@ -7361,7 +7378,8 @@ html.tc-guscio body{margin:0}
 #tcag .sta-tab tr.vsi-riga td.vsi-codice{display:block;grid-column:1/-1;order:2;padding:0;min-height:0;font:600 13px/1.4 var(--sans);color:var(--tenue)}
 #tcag .sta-tab tr.vsi-riga td[data-etichetta=Visualizzazioni],
 #tcag .sta-tab tr.vsi-riga td[data-etichetta=Clic],
-#tcag .sta-tab tr.vsi-riga td[data-etichetta=Richieste]{display:block;order:3;padding:4px 0 0;text-align:left;font-size:18px}
+#tcag .sta-tab tr.vsi-riga td[data-etichetta=Richieste],
+#tcag .sta-tab tr.vsi-riga td[data-etichetta=Visite]{display:block;order:3;padding:4px 0 0;text-align:left;font-size:18px}
 #tcag .sta-tab tr.vsi-riga td.sta-num::before{display:block;font-weight:400}
 }
 #tcag .int-btn{min-height:44px;display:inline-flex;align-items:center;margin:8px 8px 0 0}
@@ -7601,8 +7619,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.140.2';
+  var VERSIONE = 'V6.141.0';
 
+  // V6.141.0: Marketing > Visite sul sito for every role (statistiche, vista 'team')
   // V6.140.2: covers 11, 12 and 17 upright show every row of the data (the last ones ended under the photos); showcase 38: a long title is not over the photo; more margin in 36, 50 and 74
   // V6.140.1: showcase sheets: the white space shrinks with the texts, so the letters stay larger; models 48 and 85 upright cut nothing
   // V6.140.0: Vetrine: the sheet adapts itself when a long title, the QR code or the contact lines do not fit (04e4l); the logo has its place; the tails of the letters are not cut; the right fonts load also when the page is opened first.
@@ -8665,8 +8684,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   var SECS = ['oggi', 'richieste', 'immobili', 'documenti', 'strumenti', 'marketing', 'altro', 'impostazioni', 'campagne', 'admin', 'iride'];
   var STR_SUB = ['precompila', 'render', 'assistente', 'bp', 'studio'];
   var STR_TITOLI = { '':'Strumenti AI', precompila:'Precompila con AI', render:'Render rustici', assistente:'Iride Assistant', bp:'Business plan', studio:'Study Assistant' };
-  var MK_SUB = ['brochure', 'vetrine', 'campagne'];
-  var MK_TITOLI = { '':'Marketing', brochure:'Brochure', vetrine:'Vetrine', campagne:'Campagne' };
+  var MK_SUB = ['brochure', 'vetrine', 'campagne', 'visite'];
+  var MK_TITOLI = { '':'Marketing', brochure:'Brochure', vetrine:'Vetrine', campagne:'Campagne', visite:'Visite sul sito' };
   // same rule as piattaforma/app/piattaforma/agenti/richieste_base.py (RE_ID)
   var RE_ID = /^(?:(?:RC|OM|CG|VA|TE|MC)-\d{4,6}|W\d{9}|BUY\d{1,20})$/;
   function buildNav(){
@@ -8756,6 +8775,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     else if(sec === 'admin' && ADM[S.adm] && (ADM[S.adm].stato === 'idle' || (S.adm === 'problemi' && ADM.problemi.ok && Date.now() - ADM.problemi.agg > 60000))) caricaAdm(S.adm);
     if(sec === 'impostazioni' && (IMP.stato === 'idle' || (IMP.stato === 'err' && !IMP.ok))) caricaImp();
     if(sec === 'campagne' && !CAMP.vol && (CAMP.stato === 'idle' || (CAMP.stato === 'err' && !CAMP.ok) || Date.now() - CAMP.agg > CAMP_RIAPRI_MS)) caricaCamp();
+    if(sec === 'marketing' && sub === 'visite' && !MKV.vol && (MKV.stato === 'idle' || (MKV.stato === 'err' && !MKV.ok) || Date.now() - MKV.agg > CAMP_RIAPRI_MS)) caricaMkVisite();       // V6.141.0
     if(sec === 'iride') dgApri(sub);
     if(sec === 'strumenti'){ dianaCarica(); irideCarica(); }                // V6.7: nome, testo legale, domande e interruttori di Iride Assistant (una volta ogni 10 minuti al massimo)
     if(sec === 'marketing') dianaCarica();                // V6.26.0: stato della card Brochure
@@ -18881,20 +18901,23 @@ function avviaGuardato(x){
       return false;
     });
   }
-/* MARKETING (V6.26.0): hub with Brochure, Vetrine and Campagne. Routes #marketing, #marketing/brochure, #marketing/vetrine; #marketing/campagne shows the Campagne section (route() in 04b). */
+/* MARKETING (V6.26.0): hub with Brochure, Vetrine, Campagne and Visite sul sito (V6.141.0). Routes #marketing, #marketing/brochure, #marketing/vetrine, #marketing/visite; #marketing/campagne shows the Campagne section (route() in 04b). */
   function renderMarketing(){
     var sub = S.sub;
     g('mk-hub').hidden = !!sub;
     g('mk-brochure').hidden = sub !== 'brochure';
     g('mk-vetrine').hidden = sub !== 'vetrine';
+    g('mk-visite').hidden = sub !== 'visite';
     g('t-mk').textContent = MK_TITOLI[sub] || 'Marketing';
     g('mk-sub').textContent = sub ? 'Marketing' : 'Materiali per far conoscere gli immobili';
     g('mk-back').hidden = !sub;
     ritocchiMkBrochure();
     ritocchiMkVetrine();
     ritocchiMkCampagne();
+    ritocchiMkVisite();
     if(sub === 'brochure') renderBrochure();
     if(sub === 'vetrine') renderVetrine(); else vtSvuota('mk-vetrine');
+    if(sub === 'visite') renderMkVisite();
   }
   // Brochure card: on unless the admin turned it off (same state as the old Strumenti card)
   function ritocchiMkBrochure(){
@@ -18914,6 +18937,111 @@ function avviaGuardato(x){
     if(!t) return;
     var so = $('.soon', t);
     if(so){ so.textContent = 'Attivo'; so.classList.add('ok'); }
+  }
+  function ritocchiMkVisite(){
+    var t = hubTileCodice('marketing/visite', 'Visite sul sito', 'Quante volte le case vengono viste, cliccate e aperte', 'tci-eye', 'hub-visite', 'mk-hub');
+    if(!t) return;
+    var so = $('.soon', t);
+    if(so){ so.textContent = 'Attivo'; so.classList.add('ok'); }
+  }
+
+  /* VISITE SUL SITO (V6.141.0): the site visits for every role. One read-only action: statistiche with vista 'team', whose answer
+     has only views, clicks and visits. Costs, requests and contacts are not hidden here: the server never sends them.
+     Same drawing helpers and classes as Amministrazione > Visite del sito (vsi*, sta-*). Text only through H`` (escaped). */
+  var MKV_PRIMI = 12, MKV_ALTRI = 24;
+  var MKV = { stato:'idle', ok:false, dati:null, err:'', agg:0, vol:null, giorni:30, serie:'visits', ordine:'visits', cerca:'', quanti:MKV_PRIMI, cursore:null };
+  var MKV_NUMERI = [['visits', 'Visite'], ['clicks', 'Clic'], ['impressions', 'Visualizzazioni']];
+  var MKV_DISPOSITIVI = { phone:'Telefono', computer:'Computer', tablet:'Tablet' };
+  function caricaMkVisite(){
+    return conRis(MKV, function(){
+      return chiama('statistiche', { giorni: MKV.giorni, vista: 'team' }).then(function(j){ MKV.dati = j; });
+    });
+  }
+  function mkvScelte(voci, attiva, azione, titolo){
+    return H`<div class="sta-periodi mkv-scelte" role="group" aria-label="${titolo}">${voci.map(function(v){
+      return H`<button type="button" class="sta-periodo" data-mkv="${azione}" data-v="${v[0]}" aria-pressed="${String(v[0] === attiva)}">${v[1]}</button>`;
+    })}</div>`;
+  }
+  // the comparison only when the period before has numbers: the count started on 25/12/2026 and «da zero» would say nothing
+  function mkvTessere(tot, prima){
+    var conf = !!(prima.impressions || prima.clicks || prima.visits);
+    return H`<div class="sta-tessere mkv-tessere">${[['visite', 'visits'], ['clic', 'clicks'], ['visualizzazioni', 'impressions'], ['clic ogni 100 visualizzazioni', 'click_rate']].map(function(r){
+      var tasso = r[1] === 'click_rate', v = vsiVariazione(tot[r[1]], prima[r[1]], tasso ? 'punti' : 'numero', MKV.giorni);
+      return H`<div class="sta-blocco sta-tessera"><p class="sta-tessera-etichetta">${r[0]}</p><p class="sta-tessera-numero">${vsiNum(tasso ? Math.round(Number(tot.click_rate || 0) * 1000) / 10 : tot[r[1]])}</p>${conf ? H`<p class="sta-variazione sta-variazione-${v.dir}">${vsiFreccia(v.dir)}<span>${v.testo}</span></p>` : ''}</div>`;
+    })}</div>`;
+  }
+  function mkvParole(){
+    return H`<ul class="mkv-parole"><li><b>Visualizzazione:</b> la casa è comparsa in un elenco o sulla mappa.</li><li><b>Clic:</b> qualcuno l’ha toccata in quell’elenco.</li><li><b>Visita:</b> qualcuno ha aperto la pagina della casa, anche da Google o da un link.</li></ul>`;
+  }
+  function mkvCase(righe){
+    var cerca = MKV.cerca.trim().toLowerCase();
+    return righe.filter(function(r){ return !cerca || [r.code, r.title, r.town].join(' ').toLowerCase().indexOf(cerca) >= 0; })
+      .sort(function(a, b){ return Number(b[MKV.ordine] || 0) - Number(a[MKV.ordine] || 0) || String(a.code || '').localeCompare(String(b.code || ''), 'it'); });
+  }
+  function mkvImmobili(righe){
+    var viste = mkvCase(righe), num = function(nome, n){ return H`<td data-etichetta="${nome}" class="sta-num">${vsiNum(n)}</td>`; };
+    return H`<div class="sta-filtri"><div class="sta-campo"><label for="mkv-cerca">Cerca per codice, titolo o comune</label><input id="mkv-cerca" type="search" value="${MKV.cerca}"></div></div>
+      ${mkvScelte(MKV_NUMERI, MKV.ordine, 'ordine', 'Metti in ordine per')}
+      ${viste.length ? H`<table class="sta-tab mkv-tab"><caption class="sr-only">Immobili pubblicati, con visite, clic e visualizzazioni</caption><thead><tr><th scope="col">Immobile</th><th scope="col">Codice</th><th scope="col" class="sta-num">Visite</th><th scope="col" class="sta-num">Clic</th><th scope="col" class="sta-num">Visualizzazioni</th></tr></thead><tbody>${viste.slice(0, MKV.quanti).map(function(r){
+        return H`<tr class="vsi-riga"><td data-etichetta="Titolo" class="vsi-titolo">${r.title}</td><td data-etichetta="Codice" class="sta-cod vsi-codice">${r.code}</td>${num('Visite', r.visits)}${num('Clic', r.clicks)}${num('Visualizzazioni', r.impressions)}</tr>`;
+      })}</tbody></table>${viste.length > MKV.quanti ? H`<p><button type="button" class="sta-periodo" data-mkv="altri">Mostra altri</button> <span class="mut">${vsiNum(MKV.quanti)} di ${vsiNum(viste.length)} immobili</span></p>` : ''}` : H`<p class="sta-nota">Nessun immobile con questa ricerca.</p>`}`;
+  }
+  function mkvClassifica(righe, chiave, nome){
+    if(!righe.length) return vsiNota();
+    return H`<ol class="sta-classifica">${righe.map(function(r){ return H`<li><span>${nome(r[chiave])}</span><span class="sta-num">${vsiNum(r.visits)}</span></li>`; })}</ol>`;
+  }
+  // half of the row on the computer, the whole row on the phone
+  function mkvMeta(titolo, corpo){
+    return H`<section class="sta-blocco"><h2 class="sta-sotto">${titolo}</h2>${corpo}</section>`;
+  }
+  function mkvHTML(d){
+    var intesta = H`${mkvScelte(VSI_PERIODI.map(function(n){ return [n, n + ' giorni']; }), MKV.giorni, 'giorni', 'Periodo')}${MKV.vol ? H`<p class="mut" role="status">Aggiorno…</p>` : ''}${MKV.err ? H`<p role="alert" class="sta-errore">Non riesco ad aggiornare: ${MKV.err}</p>` : ''}`;
+    var partito = !!d.since && d.since > d.dal, giorni = (d.daily || []).filter(function(r){ return !partito || r.day >= d.since; });      // before the first day nobody counted: no line of zeros
+    if(vsiTuttoVuoto(d)) return H`<div id="tcag-mkv" class="sta-box">${intesta}${vsiVuotaHTML(d)}</div>`;
+    return H`<div id="tcag-mkv" class="sta-box">${intesta}${d.attivo ? '' : H`<p class="sta-nota">Il conteggio delle visite è spento.</p>`}<p class="sta-riepilogo">Dal ${vsiData(partito ? d.since : d.dal)} a oggi.</p>${partito ? H`<p class="sta-nota">Il conteggio è partito il ${vsiData(d.since)}: prima non ci sono numeri.</p>` : ''}
+      ${mkvTessere(d.totals.current, d.totals.previous)}${mkvParole()}<div class="sta-griglia">${[
+        vsiSezione('Giorno per giorno', H`${mkvScelte(MKV_NUMERI, MKV.serie, 'serie', 'Cosa mostrare nel grafico')}${giorni.length ? vsiGrafico(giorni, MKV.serie) : vsiNota()}`),
+        vsiSezione('Le case più viste', mkvImmobili(d.listings || [])),
+        mkvMeta('Da dove arrivano', mkvClassifica(d.sources || [], 'source', vsiFonte)),
+        mkvMeta('Con cosa guardano il sito', mkvClassifica(d.devices || [], 'device', function(x){ return vsiCon(MKV_DISPOSITIVI, x, String(x || '')); })),
+        mkvMeta('Come si muovono', vsiPercorsi(d.paths || [])),
+        mkvMeta('Cosa cercano', vsiCercano(d.words || {}))
+      ]}</div></div>`;
+  }
+  function renderMkVisite(){
+    var b = g('mk-visite');
+    if(!b.dataset.mkv){ b.dataset.mkv = '1'; b.addEventListener('click', mkvClic); b.addEventListener('input', mkvCerca); }        // one listener: the content changes, the box stays
+    if(!MKV.ok || !MKV.dati){ put(b, MKV.stato === 'err' ? H`<div class="sta-box"><p role="alert" class="sta-errore">Non riesco a leggere le visite: ${MKV.err}</p><p><button type="button" class="btn sec sta-riprova" data-mkv="riprova">Riprova</button></p></div>` : skel(3)); return; }
+    put(b, mkvHTML(MKV.dati));
+    if(MKV.cursore == null) return;
+    var campo = b.querySelector('#mkv-cerca'), pos = MKV.cursore;
+    MKV.cursore = null;
+    if(campo && campo.focus){ campo.focus(); if(campo.setSelectionRange) campo.setSelectionRange(pos, pos); }
+  }
+  function mkvClic(ev){
+    var bt = ev.target && ev.target.closest ? ev.target.closest('[data-mkv]') : null;
+    if(!bt || bt === ev.currentTarget) return;
+    var azione = bt.getAttribute('data-mkv'), v = bt.getAttribute('data-v');
+    var numero = MKV_NUMERI.some(function(x){ return x[0] === v; });
+    if(azione === 'altri') MKV.quanti += MKV_ALTRI;
+    else if(azione === 'serie' && numero) MKV.serie = v;
+    else if(azione === 'ordine' && numero){ MKV.ordine = v; MKV.quanti = MKV_PRIMI; }
+    else if(azione === 'riprova'){ caricaMkVisite(); return; }
+    else if(azione === 'giorni'){
+      if(MKV.vol || VSI_PERIODI.indexOf(Number(v)) < 0 || Number(v) === MKV.giorni) return;
+      MKV.giorni = Number(v); MKV.quanti = MKV_PRIMI;
+      caricaMkVisite(); return;
+    }
+    else return;
+    renderMkVisite();
+  }
+  // the table is drawn again at every letter and the field gets the focus back
+  function mkvCerca(ev){
+    var campo = ev.target;
+    if(!campo || campo.id !== 'mkv-cerca') return;
+    MKV.cerca = String(campo.value || ''); MKV.quanti = MKV_PRIMI;
+    MKV.cursore = typeof campo.selectionStart === 'number' ? campo.selectionStart : MKV.cerca.length;
+    renderMkVisite();
   }
   /* VETRINE (V6.31.0, ticket T-MVZM5L21): cartelli da stampare per la vetrina dell'agenzia.
      V6.136.0: la barra dell'immobile aperto ha la miniatura della foto, come nella Brochure (brMiniaturaImm).
@@ -28814,15 +28942,15 @@ function prmSalva(){
       .map(function(chiave){ return VSI_SUGGERIMENTI[chiave]; });
   }
   // la variazione rispetto al periodo prima: la parola dice la direzione, il colore la sottolinea soltanto
-  function vsiVariazione(ora, prima, come){
-    var o = Number(ora || 0), p = Number(prima || 0);
+  function vsiVariazione(ora, prima, come, giorni){
+    var o = Number(ora || 0), p = Number(prima || 0), gg = giorni || VSI.giorni;      // V6.141.0: Marketing > Visite sul sito has its own period
     var dir = o > p ? 'su' : o < p ? 'giu' : 'pari';
     if(dir === 'pari') return { dir: dir, testo: 'come il periodo prima' };
-    if(!p) return { dir: dir, testo: 'da zero nei ' + VSI.giorni + ' giorni prima' };
+    if(!p) return { dir: dir, testo: 'da zero nei ' + gg + ' giorni prima' };
     var misura = come === 'punti' ? Math.abs(o - p) * 100 : Math.abs(o - p) / p * 100;
     var segno = dir === 'su' ? '+' : '-';
     var unita = come === 'punti' ? ' punti' : '%';
-    return { dir: dir, testo: segno + misura.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + unita + ' rispetto ai ' + VSI.giorni + ' giorni prima' };
+    return { dir: dir, testo: segno + misura.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + unita + ' rispetto ai ' + gg + ' giorni prima' };
   }
   // freccia in linea con la forma che dice la direzione; nascosta ai lettori di schermo
   function vsiFreccia(dir){
@@ -28851,9 +28979,9 @@ function prmSalva(){
     })}</fieldset>`;
   }
   // il grafico per giorno: area leggera sotto la linea, quattro linee di griglia, il punto dell'ultimo giorno in oro
-  function vsiGrafico(giorni){
+  function vsiGrafico(giorni, quale){
     var telefono = typeof isPhone === 'function' && isPhone(), cfg = telefono ? VSI_GRAFICO_TEL : VSI_GRAFICO;
-    var scelta = VSI_SERIE.find(function(voce){ return voce[0] === VSI.serie; }) || VSI_SERIE[0];
+    var scelta = VSI_SERIE.find(function(voce){ return voce[0] === (quale || VSI.serie); }) || VSI_SERIE[0];
     var serie = scelta[0], nome = scelta[1];
     var valori = giorni.map(function(riga){ return Number(riga[serie] || 0); });
     var massimo = Math.max(1, Math.max.apply(null, valori));
