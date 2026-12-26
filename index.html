@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.2 (build eb7dda6b)
+  Guscio app Team Contato - V1.5.2 (build b008f4bd)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.141.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.142.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.2', build: 'eb7dda6b', blocco: 'V6.141.0' };
+window.TC_APP = { versione: '1.5.2', build: 'b008f4bd', blocco: 'V6.142.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -714,6 +714,11 @@ html.tc-guscio body{margin:0}
 #tcag .im-req{margin-top:8px;align-self:flex-start;border:0;background:none;padding:0;font:600 14px var(--sans);color:var(--nv);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #tcag .im-vis{display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
 #tcag .im-vis .i{flex:0 0 16px;color:var(--tenue)}
+#tcag .im-vis-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#tcag .im-vis-t span{font:13px/1.4 var(--sans);color:var(--tenue)}
+#tcag .im-vis-num{margin:0 0 12px}
+#tcag .im-vis-num li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--bordo);font:15px/1.4 var(--sans);color:var(--testo)}
+#tcag .im-vis-num b{color:var(--nv);font-variant-numeric:tabular-nums}
 #tcag .im-vis-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #tcag .im-vis-frase{font:15px/1.5 var(--sans);color:var(--testo);margin:0 0 12px}
 #tcag .im-vis-graf{display:block;width:100%;height:80px;color:var(--nv);margin:0 0 6px;overflow:visible}
@@ -7619,8 +7624,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.141.0';
+  var VERSIONE = 'V6.142.0';
 
+  // V6.142.0: times seen and clicks on the listing cards; Campagne says when Google sent the figures
   // V6.141.0: Marketing > Visite sul sito for every role (statistiche, vista 'team')
   // V6.140.2: covers 11, 12 and 17 upright show every row of the data (the last ones ended under the photos); showcase 38: a long title is not over the photo; more margin in 36, 50 and 74
   // V6.140.1: showcase sheets: the white space shrinks with the texts, so the letters stay larger; models 48 and 85 upright cut nothing
@@ -9444,6 +9450,13 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     if(!n) return 'Nessuna visita finora';
     return n.toLocaleString('it-IT') + (n === 1 ? ' visita' : ' visite') + ', ' + m.toLocaleString('it-IT') + ' negli ultimi 7 giorni';
   }
+  function imNum(n){ return (Number(n) || 0).toLocaleString('it-IT', { useGrouping:'always' }); }      // 1.234, with the dot also under ten thousand
+  // V6.142.0: times seen in a list or on the map, and clicks; empty when the server does not send them
+  function imVistoTesto(v){
+    if(v.seen == null) return '';
+    var volte = function(n){ return imNum(n) + (Number(n) === 1 ? ' volta' : ' volte'); };
+    return 'Visualizzato ' + volte(v.seen) + ', cliccato ' + volte(v.clicks);
+  }
   function immCard(i){
     var st = IMSTATI[i.stato] || IMSTATI.pubblicato, rq = i.richieste || null;        // T-MXYSOWK4: i colleghi non hanno richieste: niente pulsante e niente «0 richieste»
     var prezzo = i.prezzoRiservato ? 'Prezzo riservato' : (i.prezzo != null ? eur(i.prezzo) : '');
@@ -9457,7 +9470,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
         ${meta ? H`<div class="im-z">${meta}</div>` : ''}
         ${i.agente ? H`<div class="im-z">Agente: ${i.agente.nome || i.agente.sigla}</div>` : ''}
         ${rq ? H`<button class="im-req" type="button" data-act="im-req" data-c="${i.codice}">${n} ${n === 1 ? 'richiesta' : 'richieste'}${rq.nuove ? ' (' + rq.nuove + ' nuove)' : ''} &rarr;</button>` : ''}
-        ${i.visits ? H`<button class="im-req im-vis" type="button" data-imvis="${i.codice}">${ic('eye', 16)}${imVisiteTesto(i.visits)}</button>` : ''}</div>
+        ${i.visits ? H`<button class="im-req im-vis" type="button" data-imvis="${i.codice}">${ic('eye', 16)}<span class="im-vis-t">${imVistoTesto(i.visits)}<span>${imVisiteTesto(i.visits)}</span></span></button>` : ''}</div>
       <div class="im-f"><button class="btn sec sm" type="button" data-act="ext-url" data-u="${i.url}" ${i.url ? '' : 'disabled'}>${ic('globe', 16)}Sito</button>
         <button class="btn sec sm" type="button" data-act="qr" data-c="${i.codice}" ${i.url ? '' : 'disabled'}>${ic('qr', 16)}QR</button>
         <button class="btn sec sm" type="button" data-act="wa-imm" data-c="${i.codice}" ${i.url ? '' : 'disabled'}><span class="wa">${ic('chat', 16)}</span>WA</button></div></article>`;
@@ -9532,7 +9545,7 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
     var giorni = v.days || [], fonti = v.sources || [], tot = 0;
     var gm = function(s){ return s.slice(8, 10) + '/' + s.slice(5, 7); };
     giorni.forEach(function(d){ tot += d.visits; });
-    return H`<h2>Visite di ${codice}</h2><p class="im-vis-frase">${imVisiteTesto(v)}</p>
+    return H`<h2>Visite di ${codice}</h2>${v.seen == null ? H`<p class="im-vis-frase">${imVisiteTesto(v)}</p>` : H`<ul class="im-vis-num"><li><span>Visualizzato in un elenco o sulla mappa</span><b>${imNum(v.seen)}</b></li><li><span>Cliccato in quell’elenco</span><b>${imNum(v.clicks)}</b></li><li><span>Pagina della casa aperta, anche da Google o da un link</span><b>${imNum(v.total)}</b></li><li><span>Aperta negli ultimi 7 giorni</span><b>${imNum(v.last_7)}</b></li></ul><p class="mut">Pagina aperta, ultimi 30 giorni</p>`}
       ${giorni.length ? H`<svg class="im-vis-graf" viewBox="0 0 300 80" width="100%" height="80" aria-hidden="true" focusable="false"><line class="im-vis-base" x1="0" y1="79" x2="300" y2="79"/><polyline points="${imVisiteLinea(giorni)}" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="im-vis-sr">Ultimi 30 giorni: ${tot} visite</span><div class="im-vis-date"><span>${gm(giorni[0].day)}</span><span>${gm(giorni[giorni.length - 1].day)}</span></div>` : ''}
       ${fonti.length ? H`<ul class="im-vis-fonti">${fonti.map(function(f){ return H`<li><span>${f.source}</span><b>${f.visits} visite</b></li>`; })}</ul>` : H`<p class="mut">Nessuna fonte con almeno 5 visite.</p>`}
       <div class="sheet-btns"><button class="btn sec" type="button" data-act="close-modal">Chiudi</button></div>`;
@@ -22081,10 +22094,17 @@ function vtMisura(f, scelto){
     return raw(s + '</svg>');
   }
   // numeri in forma di testo sotto ogni grafico (per chi non legge il grafico)
-  function cNumeri(etichette, valori, unita){
+  function cNumeri(etichette, valori, unita, vuoto){
     return H`<ul class="camp-num">${etichette.map(function(e, i){
-      return H`<li><b>${e}</b> ${valori[i] == null ? 'nessuna richiesta' : cInt(valori[i]) + (unita ? ' ' + unita : '')}</li>`;
+      return H`<li><b>${e}</b> ${valori[i] == null ? (vuoto || 'nessuna richiesta') : cInt(valori[i]) + (unita ? ' ' + unita : '')}</li>`;
     })}</ul>`;
+  }
+  // V6.142.0: when Google sent the figures last, in Rome time; empty without a valid date
+  function cQuando(iso){
+    var d = new Date(String(iso || ''));
+    if(!iso || isNaN(d.getTime())) return '';
+    var p = {}; new Intl.DateTimeFormat('it-IT', { timeZone:'Europe/Rome', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+    return p.day + '/' + p.month + ' alle ' + p.hour + ':' + p.minute;
   }
   function cMaxIdx(a){ var m = 0, k = -1; a.forEach(function(v, i){ if(v > m){ m = v; k = i; } }); return k; }
 
@@ -22099,7 +22119,7 @@ function vtMisura(f, scelto){
     var adsFonti = fonti.reduce(function(t, f){ return t + (f && f.fonte === 'Google Ads' ? cNum(f.richieste) : 0); }, 0);
     if(cNum(cop.totale) > 0 && cNum(cop.perCento) < 50) a.push('Solo il ' + cInt(cop.perCento) + '% delle richieste ha la fonte. I numeri sono una parte del totale.');
     if(d.stato === 'ok' && convG === 0 && adsFonti > 0) a.push('Google non conta le conversioni, ma dai nostri moduli risultano ' + cInt(richAds) + ' richieste dalle Ads.');
-    if(richAds === 0 && adsFonti === 0) a.push('Nessuna richiesta riconosciuta come Ads. Controlla il tracciamento dei moduli.');
+    if(richAds === 0 && adsFonti === 0 && cNum(cop.totale) > 0) a.push('Nessuna richiesta riconosciuta come Ads. Controlla il tracciamento dei moduli.');
     return a;
   }
   function cGrandi(d){
@@ -22171,15 +22191,16 @@ function vtMisura(f, scelto){
   function disegnaCamp(d){
     var serie = cLista(d.serie);
     var et = serie.map(function(x){ return cGM(x.da); });
-    var rich = serie.map(function(x){ return cNum(x.richieste); }), clic = serie.map(function(x){ return cNum(x.clic); });
-    var av = cAvvisi(d);
+    var rich = serie.map(function(x){ return cNum(x.richieste); }), clic = serie.map(function(x){ return x.clic === null ? null : cNum(x.clic); });      // null = a week Google has not sent yet
+    var av = cAvvisi(d), quando = cQuando(d.aggiornato);
     var sett = d.settimane && d.settimane.scorsa ? 'Settimana scorsa: dal ' + cGM(d.settimane.scorsa.da) + ' al ' + cGM(d.settimane.scorsa.a) : '';
     return H`${av.length ? H`<div class="camp-avvisi" role="status">${av.map(function(t){ return H`<div class="camp-avv">${ic('warn', 18)}<span>${t}</span></div>`; })}</div>` : ''}
       ${sett ? H`<p class="mut camp-sett">${sett}</p>` : ''}
+      ${quando ? H`<p class="mut camp-sett">Google manda i numeri una volta al giorno. Ultimo invio: ${quando}.</p>` : ''}
       ${cGrandi(d)}
       <div class="camp-col">
         ${cGrafico('Richieste, ultime 8 settimane', 'Dai nostri moduli, con fonte Google Ads', svgBarre(rich, et, { titolo:'Richieste dalle Ads, ultime 8 settimane' }), cNumeri(et, rich))}
-        ${cGrafico('Clic, ultime 8 settimane', 'Dati di Google', svgBarre(clic, et, { titolo:'Clic, ultime 8 settimane', cls:2 }), cNumeri(et, clic))}
+        ${cGrafico('Clic, ultime 8 settimane', 'Dati di Google', svgBarre(clic, et, { titolo:'Clic, ultime 8 settimane', cls:2 }), cNumeri(et, clic, '', 'nessun dato'))}
         ${cCampagne(d)}
         ${cParole(d)}
         ${cGiorniOre(d)}
@@ -22213,10 +22234,10 @@ function vtMisura(f, scelto){
 var ALTRO_GUIDA = [
   ['Oggi', 'cosa fare adesso. I numeri filtrano la lista.'],
   ['Richieste', 'un tocco per chiamare, scrivere su WhatsApp o cambiare stato.'],
-  ['Immobili', 'link, QR e condivisione dei tuoi annunci.'],
+  ['Immobili', 'link, QR e condivisione dei tuoi annunci, con quante volte ogni casa è stata vista e cliccata.'],
   ['Documenti', 'compili e scarichi i moduli. I file scaricati restano sul dispositivo.'],
   ['Strumenti AI', 'Precompila con AI, Render rustici, Iride Assistant, Business plan e Study Assistant.'],
-  ['Marketing', 'Brochure e Vetrine da stampare; Campagne con i risultati delle pubblicità su Google e cosa dicono le ricerche.'],
+  ['Marketing', 'Brochure e Vetrine da stampare; Campagne con i risultati delle pubblicità su Google e cosa dicono le ricerche; Visite sul sito con le case più viste.'],
   ['Altro', 'modelli WhatsApp, link rapidi, app sul telefono, dicitura dei render.'],
   ['Campanella', 'richieste nuove, solleciti, questionari compilati, novità e documenti nuovi. Si legge uguale su telefono e computer.'],
   ['Ricerca veloce', 'Ctrl+K da tastiera.']
