@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://agenti.teamcontatoremax.com https://script.googleusercontent.com https://accounts.google.com https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.2 (build 492fe206)
+  Guscio app Team Contato - V1.5.2 (build 2f82a590)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.143.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.144.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.2', build: '492fe206', blocco: 'V6.143.0' };
+window.TC_APP = { versione: '1.5.2', build: '2f82a590', blocco: 'V6.144.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -7380,6 +7380,23 @@ html.tc-guscio body{margin:0}
 #tcag .fv-barra i{display:block;height:8px;border-radius:999px;background:var(--nv)}
 #tcag .fv-voce .btn{flex:0 0 auto;min-height:44px;text-decoration:none}
 #tcag .fv-fine{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+#tcag .mg-spiega{font:15px/1.5 var(--sans);color:var(--testo);margin:8px 0 0}
+#tcag .mg-nota,
+#tcag .mg-avviso{font:15px/1.5 var(--sans);color:var(--testo);max-width:65ch;margin:0 0 14px;padding:12px 16px;border:1px solid var(--bordo);border-radius:var(--raggio);background:var(--bianco)}
+#tcag .mg-avviso{border-color:var(--rosso);color:var(--rosso)}
+#tcag .mg-voce{flex-wrap:wrap}
+#tcag .mg-voce .fv-testo{flex:1 1 200px}
+#tcag .mg-az{display:flex;gap:8px}
+#tcag #mg-vista{scroll-margin-top:72px}
+#tcag .mg-vista{padding:16px;margin:0 0 20px}
+#tcag .mg-testa{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+#tcag .mg-testa .btn{flex:0 0 auto;min-height:44px}
+#tcag .mg-vista .fv-chips{margin:0 0 10px}
+#tcag .mg-vista .fv-fine{margin:12px 0 0}
+#tcag .mg-cf{--ox:0;--oy:0;--hh:calc(var(--z) * 100%);max-width:min(100%,calc(72vh * 1.5));margin:0 auto}
+#tcag .mg-cf img{width:calc(var(--z) * 100%);height:calc(var(--z) * 100%);max-width:none;left:calc(var(--ox) * var(--z) * -100%);top:calc(var(--oy) * var(--z) * -100%)}
+#tcag .mg-cf .cf-prima{clip-path:inset(0 calc(100% - var(--ox) * 100% - var(--p) / var(--z)) 0 0)}
+#tcag .mg-vicino{cursor:grab;touch-action:none}
 #tcag .mkv-tessere{margin:0 0 16px}
 #tcag .mkv-scelte{margin:0 0 16px}
 #tcag .mkv-parole{margin:0 0 24px;padding:0;font:15px/1.5 var(--sans);color:var(--testo);max-width:65ch}
@@ -7647,8 +7664,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.143.0';
+  var VERSIONE = 'V6.144.0';
 
+  // V6.144.0: Strumenti > Foto e video > Migliora, larger and sharper photos (gateway, /ai/migliora)
   // V6.143.0: Strumenti > Foto e video, files for MAXimizer (converter on the VPS, /agenti/converti)
   // V6.142.0: times seen and clicks on the listing cards; Campagne says when Google sent the figures
   // V6.141.0: Marketing > Visite sul sito for every role (statistiche, vista 'team')
@@ -14934,8 +14952,8 @@ function avviaGuardato(x){
   }
 
   /* ---------- confronto prima / dopo ---------- */
-  function legaConfronto(cf){
-    var rg = g('cf-r');
+  function legaConfronto(cf, barra){
+    var rg = barra || g('cf-r');
     function imposta(p){
       p = Math.max(0, Math.min(100, p));
       cf.style.setProperty('--p', p + '%'); rg.value = Math.round(p);
@@ -16005,9 +16023,10 @@ function avviaGuardato(x){
      The agent picks photos and videos in any format, the converter on the VPS gives back JPG (or PNG) and MP4 for MAXimizer, without the GPS position.
      Same address of the page: POST /agenti/converti/carica (the file is the body, the name in X-Nome), GET /stato, download from /scarica/<id>.
      One upload at a time; what the server writes is DATA, shown only through H`` (escaped). Nothing is kept on the device. */
-  var FV = { voci:[], uscita:'jpg', lato:'1920', n:0, manda:null, timer:0, zip:false };
+  var FV = { vista:'converti', voci:[], uscita:'jpg', lato:'1920', n:0, manda:null, timer:0, zip:false };
   var FV_BYTE = 600 * 1000 * 1000, FV_TOT = 60, FV_GIRO = 1500;
   var FV_FORMATI = [['jpg', 'JPG'], ['png', 'PNG']], FV_LATI = [['1920', 'Per i portali'], ['0', 'Come l’originale']];
+  var FV_VISTE = [['converti', 'Converti'], ['migliora', 'Migliora']];      // Migliora: 04e4c4-migliora.js
   var FV_SPENTO = 'Il convertitore non è disponibile adesso: riprova più tardi.';
   function fvBase(){
     try { return new URL(PORTALE.endpoint, location.href).origin + '/agenti/converti'; } catch(e){ return '/agenti/converti'; }
@@ -16050,10 +16069,16 @@ function avviaGuardato(x){
     var b = g('str-fotovideo');
     if(!b.dataset.fv){
       b.dataset.fv = '1';
-      b.addEventListener('click', fvClic); b.addEventListener('change', fvScelti);
+      b.addEventListener('click', fvClic); b.addEventListener('click', mgClic); b.addEventListener('change', fvScelti);
       ['dragover', 'dragleave', 'drop'].forEach(function(t){ b.addEventListener(t, fvTrascina); });
     }
-    put(b, H`<div class="card fv-box"><p class="fv-intro">Scegli foto e video in qualsiasi formato, anche HEIC dell’iPhone. Tornano in <b>JPG</b> e <b>MP4</b>, pronti per MAXimizer e senza la posizione GPS.</p>
+    var viste = fvScelte(FV_VISTE, FV.vista, 'vista', 'Cosa vuoi fare');
+    // the page asks to draw again whenever some data arrive: with the same choices nothing is touched, or the file being picked would be lost
+    var firma = [FV.vista, FV.uscita, FV.lato, MG.modo].join(), uguale = b.dataset.firma === firma && !!b.firstChild;
+    b.dataset.firma = firma;
+    if(FV.vista === 'migliora'){ if(!uguale){ put(b, H`${viste}${mgHtml()}`); mgConfronto(); } mgMostra(); return; }
+    if(uguale){ fvLista(); return; }
+    put(b, H`${viste}<div class="card fv-box"><p class="fv-intro">Scegli foto e video in qualsiasi formato, anche HEIC dell’iPhone. Tornano in <b>JPG</b> e <b>MP4</b>, pronti per MAXimizer e senza la posizione GPS.</p>
       ${fvScelte(FV_FORMATI, FV.uscita, 'uscita', 'Le foto diventano')}${fvScelte(FV_LATI, FV.lato, 'lato', 'Grandezza delle foto')}
       <label class="fv-zona" id="fv-zona"><input type="file" id="fv-file" multiple accept="image/*,video/*,.heic,.heif,.avif,.tif,.tiff,.mkv,.avi,.mts,.m2ts"><span class="fv-ico">${ic('upload', 32)}</span><b>Scegli foto o video</b><span class="mut hide-phone">oppure trascinali qui</span></label>
       <p class="mut">Al massimo 80 MB per una foto e 600 MB per un video di 20 minuti.</p></div><div id="fv-lista"></div>`);
@@ -16138,27 +16163,201 @@ function avviaGuardato(x){
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-fv]') : null;
     if(!b || b === ev.currentTarget) return;
     var a = b.getAttribute('data-fv'), v = b.getAttribute('data-v'), noto = function(l){ return l.some(function(x){ return x[0] === v; }); };
-    if(a === 'uscita' && noto(FV_FORMATI)){ FV.uscita = v; renderFotoVideo(); }
+    if(a === 'vista' && noto(FV_VISTE)){ if(v !== FV.vista){ mgChiudi(); FV.vista = v; renderFotoVideo(); } }
+    else if(a === 'uscita' && noto(FV_FORMATI)){ FV.uscita = v; renderFotoVideo(); }
     else if(a === 'lato' && noto(FV_LATI)){ FV.lato = v; renderFotoVideo(); }
     else if(a === 'togli'){ var x = fvVoce(b.getAttribute('data-k')); if(x && (x.stato === 'errore' || x.stato === 'attesa')) FV.voci.splice(FV.voci.indexOf(x), 1); fvLista(); }
     else if(a === 'svuota'){ FV.voci = FV.voci.filter(function(y){ return y.stato !== 'fatto' && y.stato !== 'errore'; }); fvLista(); }
     else if(a === 'zip') fvZip();
   }
   function fvScelti(ev){
-    var i = ev.target; if(!i || i.id !== 'fv-file') return;
-    fvAggiungi(i.files); i.value = '';
+    var i = ev.target; if(!i || (i.id !== 'fv-file' && i.id !== 'mg-file')) return;
+    (i.id === 'mg-file' ? mgAggiungi : fvAggiungi)(i.files); i.value = '';
   }
   function fvTrascina(ev){
-    var z = document.getElementById('fv-zona'); if(!z || !ev.dataTransfer) return;
+    var z = document.getElementById(FV.vista === 'migliora' ? 'mg-zona' : 'fv-zona'); if(!z || !ev.dataTransfer) return;
     ev.preventDefault();
     z.classList.toggle('fv-sopra', ev.type === 'dragover');
-    if(ev.type === 'drop') fvAggiungi(ev.dataTransfer.files);
+    if(ev.type === 'drop') (FV.vista === 'migliora' ? mgAggiungi : fvAggiungi)(ev.dataTransfer.files);
   }
   function ritocchiHubFotoVideo(){
-    var t = hubTileCodice('strumenti/fotovideo', 'Foto e video', 'Trasforma foto e video nel formato giusto per MAXimizer', 'tci-camera', 'hub-fotovideo');
+    var t = hubTileCodice('strumenti/fotovideo', 'Foto e video', 'Il formato giusto per MAXimizer, e foto più nitide', 'tci-camera', 'hub-fotovideo');
     if(!t) return;
     var so = $('.soon', t);
     if(so){ so.textContent = 'Attivo'; so.classList.add('ok'); }
+  }
+  /* =========================================================
+     MIGLIORA (V6.144.0): second half of #strumenti/fotovideo
+     =========================================================
+     The agent sends a photo, the graphics card of the office gives it back larger (up to 3840 pixels) and sharper, in minutes.
+     Same gateway of the Render: POST /ai/migliora/invia (the file is the body, the name in X-Nome), GET /lavori (the agent's own photos of the
+     last 24 hours: closing the page loses nothing), GET /immagine/<id>, POST /togli/<id>. What the server writes is DATA, shown only through H``. */
+  var MG = { chi:'', modo:'fedele', coda:[], n:0, foto:[], manda:false, timer:0, errori:0, avviso:'', aperta:'', vista:null, vicino:false, seq:0, giro:0, scarico:'' };
+  var MG_BYTE = 15e6, MG_POSTI = 10, MG_GIRO = 5000, MG_ZOOM = 4;
+  var MG_MODI = [['fedele', 'Fedele'], ['nitida', 'Più nitida']];
+  var MG_SPIEGA = {
+    fedele: 'La più vicina alla foto vera. È la scelta normale.',
+    nitida: 'Tetti, foglie e mattoni più netti. Può disegnare una trama che non c’è: controllala bene.'
+  };
+  var MG_SPENTO = '«Migliora» non è disponibile adesso: riprova più tardi.';
+  function mgChiama(percorso, opz, come){
+    var base = ''; try { base = new URL(AI_URL).origin + '/ai/migliora'; } catch(e){}
+    if(!base || !sessione) return Promise.reject(new Error(MG_SPENTO));
+    opz = opz || {};
+    return fetch(base + percorso, { method: opz.metodo || 'GET', headers: Object.assign({ Authorization: 'Bearer ' + sessione.s }, opz.testate || {}), body: opz.corpo, cache:'no-store' })
+      .catch(function(){ throw new Error('La connessione si è interrotta: riprova.'); })
+      .then(function(r){
+        if(r.ok) return come === 'blob' ? r.blob() : r.json();
+        return r.json().catch(function(){ return null; }).then(function(j){
+          if(r.status === 401) esci(motivo401('migliora', j));
+          var e = new Error(j && typeof j.error === 'string' && j.error.length <= 200 ? j.error : MG_SPENTO); e.http = r.status; throw e;
+        });
+      });
+  }
+  function mgAperta(f){ return f.stato === 'in_coda' || f.stato === 'attesa' || f.stato === 'in_corso'; }
+  function mgVisibile(){ var l = document.getElementById('mg-lista'); return !!(l && l.offsetParent); }
+  function mgTrova(id){ return MG.foto.filter(function(f){ return f.id === id; })[0] || null; }
+  function mgNumero(n){ return Number(n || 0).toLocaleString('it-IT', { useGrouping: 'always' }); }
+  // the sentence of each photo
+  function mgFrase(f){
+    if(f.stato === 'attendi') return 'In attesa';
+    if(f.stato === 'invio') return 'Invio in corso';
+    if(f.stato === 'in_coda') return f.posizione > 1 ? 'In coda, al posto ' + f.posizione : 'In coda, è la prossima';
+    if(f.stato === 'attesa') return f.messaggio || 'In attesa';
+    if(f.stato === 'in_corso'){
+      var m = Math.round((Number(f.restano_s) || 0) / 60);
+      return 'In lavorazione, ' + (m < 1 ? 'manca meno di un minuto' : m === 1 ? 'manca circa 1 minuto' : 'mancano circa ' + m + ' minuti');
+    }
+    if(f.stato === 'fatto') return 'Pronta: ' + mgNumero(f.largo) + ' x ' + mgNumero(f.alto) + ' pixel';
+    return f.messaggio || 'Non è riuscita: riprova.';
+  }
+  function mgRiga(f){
+    var errore = f.stato === 'errore', nome = MG_MODI.filter(function(m){ return m[0] === f.modo; })[0], su = MG.aperta === f.id && f.id;
+    return H`<li class="fv-voce mg-voce${errore ? ' fv-errore' : ''}"><div class="fv-testo"><b class="fv-nome">${f.nome}</b><span class="fv-stato"${errore ? raw(' role="alert"') : ''}>${nome && !errore ? nome[1] + '. ' : ''}${mgFrase(f)}</span>${f.stato === 'in_corso' ? H`<span class="fv-barra" aria-hidden="true"><i style="width:${Math.max(2, Number(f.percento) || 0)}%"></i></span>` : ''}</div>
+      <div class="mg-az">${f.stato === 'fatto' ? H`<button class="btn pri sm" type="button" data-mg="guarda" data-id="${f.id}" aria-expanded="${String(!!su)}">${su ? 'Chiudi' : 'Guarda'}</button>` : ''}${f.stato !== 'invio' && f.stato !== 'in_corso' ? H`<button class="btn sec sm" type="button" data-mg="togli" data-id="${f.id || ''}" data-k="${f.k || ''}" aria-label="${mgAperta(f) || f.stato === 'attendi' ? 'Annulla' : 'Togli'} ${f.nome}">${mgAperta(f) || f.stato === 'attendi' ? 'Annulla' : 'Togli'}</button>` : ''}</div></li>`;
+  }
+  // the comparison has a box of its own: the list is drawn again every few seconds and must not move what the agent is looking at
+  function mgConfronto(){
+    var box = document.getElementById('mg-vista'), f = mgTrova(MG.aperta), V = MG.vista; if(!box) return;
+    if(!f){ put(box, ''); return; }
+    put(box, H`<div class="card mg-vista"><div class="mg-testa"><b class="fv-nome">${f.nome}</b><button class="btn sec sm" type="button" data-mg="guarda" data-id="${f.id}">Chiudi</button></div>${!V ? H`<p class="fv-stato" role="status">Carico la foto…</p>` : H`<div class="fv-chips" role="group" aria-label="Come guardarla"><button class="chip" type="button" data-mg="zoom" data-v="0" aria-pressed="${String(!MG.vicino)}">Intera</button><button class="chip" type="button" data-mg="zoom" data-v="1" aria-pressed="${String(MG.vicino)}">Da vicino</button></div>
+      <div class="cf mg-cf${MG.vicino ? ' mg-vicino' : ''}" id="mg-cf" style="--p:50%;--z:${MG.vicino ? MG_ZOOM : 1};aspect-ratio:${Number(f.largo) || 4} / ${Number(f.alto) || 3}">
+        <img class="cf-dopo" src="${V.dopo}" alt="Dopo: foto migliorata"><img class="cf-prima" src="${V.prima}" alt="Prima: la tua foto"><span class="cf-et cf-et-p">Prima</span><span class="cf-et cf-et-d">Dopo</span><span class="cf-man" aria-hidden="true"></span></div>
+      <label class="cf-lab" for="mg-r">${MG.vicino ? 'Trascina la foto per spostarti, la barra per confrontare' : 'Trascina per confrontare prima e dopo'}</label>
+      <input type="range" class="cf-r" id="mg-r" min="0" max="100" value="50" step="1" aria-label="Confronto prima e dopo: da 0 a 100">
+      <div class="fv-fine"><button class="btn pri big" type="button" data-mg="scarica" data-v="1920">${ic('download', 18)}Scarica per i portali</button><button class="btn sec big" type="button" data-mg="scarica" data-v="0">${ic('download', 18)}Scarica grande</button></div>`}</div>`);
+    var cf = document.getElementById('mg-cf');
+    if(cf) mgLega(cf);
+  }
+  function mgLista(){
+    var box = document.getElementById('mg-lista'); if(!box) return;
+    var tutte = MG.coda.concat(MG.foto);
+    put(box, H`${MG.avviso ? H`<p class="mg-avviso" role="alert">${MG.avviso}</p>` : ''}${tutte.length ? H`<ul class="fv-voci">${tutte.map(mgRiga)}</ul><p class="mut">Le foto si cancellano dal server dopo 24 ore.</p>` : ''}`);
+  }
+  // whole photo: the finger moves the line; close up: the finger moves the photo, the bar moves the line
+  function mgLega(cf){
+    var barra = document.getElementById('mg-r');
+    if(!MG.vicino){ legaConfronto(cf, barra); return; }
+    var x = 0.5, y = 0.5, da = null, muovi = function(){ cf.style.setProperty('--ox', x * (1 - 1 / MG_ZOOM)); cf.style.setProperty('--oy', y * (1 - 1 / MG_ZOOM)); };
+    var limita = function(n){ return Math.max(0, Math.min(1, n)); };
+    muovi();
+    barra.addEventListener('input', function(){ cf.style.setProperty('--p', barra.value + '%'); });
+    cf.addEventListener('pointerdown', function(ev){ da = { px:ev.clientX, py:ev.clientY, x:x, y:y }; try { cf.setPointerCapture(ev.pointerId); } catch(e){} });
+    cf.addEventListener('pointermove', function(ev){
+      var r = cf.getBoundingClientRect(); if(!da || !r.width) return;
+      x = limita(da.x - (ev.clientX - da.px) / (r.width * (MG_ZOOM - 1))); y = limita(da.y - (ev.clientY - da.py) / (r.height * (MG_ZOOM - 1))); muovi();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){ cf.addEventListener(n, function(){ da = null; }); });
+  }
+  function mgHtml(){
+    return H`<div class="card fv-box"><p class="fv-intro">La foto diventa più grande e più nitida, fino a <b>3.840 pixel</b>. Servono circa 5 minuti per foto, fino a 17 con «Più nitida». Puoi chiudere la pagina e tornare dopo.</p>
+      <div class="fv-gruppo" role="group" aria-label="Come migliorarla"><span class="fv-titolo">Come migliorarla</span><div class="fv-chips">${MG_MODI.map(function(m){
+        return H`<button class="chip" type="button" data-mg="modo" data-v="${m[0]}" aria-pressed="${String(m[0] === MG.modo)}">${m[1]}</button>`;
+      })}</div><p class="mg-spiega">${MG_SPIEGA[MG.modo]}</p></div>
+      <p class="mg-nota"><b>Controlla sempre le scritte piccole</b>, come targhe e cartelli: l’intelligenza artificiale può inventarle.</p>
+      <label class="fv-zona" id="mg-zona"><input type="file" id="mg-file" multiple accept="image/jpeg,image/png,image/webp"><span class="fv-ico">${ic('upload', 32)}</span><b>Scegli le foto</b><span class="mut hide-phone">oppure trascinale qui</span></label>
+      <p class="mut">Al massimo 10 foto alla volta, 15 MB l’una.</p></div><div id="mg-vista"></div><div id="mg-lista"></div>`;
+  }
+  // called by renderFotoVideo; another agent on the same device starts from an empty list
+  function mgMostra(){
+    var chi = sessione ? String(sessione.nome || '') : '';
+    if(MG.chi !== chi){ mgChiudi(); MG.chi = chi; MG.coda = []; MG.foto = []; MG.avviso = ''; }
+    mgLista(); mgLeggi();
+  }
+  function mgLeggi(){
+    clearTimeout(MG.timer); MG.timer = 0;
+    var chi = MG.chi, giro = ++MG.giro;      // one round of questions at a time, whoever asks
+    mgChiama('/lavori').then(function(j){
+      if(chi !== MG.chi || giro !== MG.giro) return;
+      var prima = JSON.stringify(MG.foto) + MG.avviso;
+      MG.errori = 0; MG.avviso = ''; MG.foto = (Array.isArray(j.foto) ? j.foto : []).filter(function(f){ return f && /^[0-9a-f]{32}$/.test(String(f.id)); });
+      if(MG.aperta && !mgTrova(MG.aperta)) mgChiudi();
+      if(prima !== JSON.stringify(MG.foto)) mgLista();
+    }).catch(function(e){
+      MG.errori++;
+      if(MG.errori === 1 && !MG.foto.length || MG.errori === 3){ MG.avviso = e.message; mgLista(); }
+    }).then(function(){
+      if(giro === MG.giro && MG.foto.some(mgAperta) && MG.errori < 3 && mgVisibile()) MG.timer = setTimeout(mgLeggi, MG_GIRO);
+    });
+  }
+  function mgAggiungi(files){
+    var lista = Array.prototype.slice.call(files || []), posto = MG_POSTI - MG.coda.filter(function(x){ return x.stato !== 'errore'; }).length - MG.foto.filter(mgAperta).length;
+    if(lista.length > posto) toast('Al massimo ' + MG_POSTI + ' foto alla volta.');
+    lista.slice(0, Math.max(0, posto)).forEach(function(f){
+      var no = !f.size ? 'Il file è vuoto.' : f.size > MG_BYTE ? 'La foto è troppo grande (al massimo 15 MB).' : /\.(heic|heif)$/i.test(f.name) ? 'È una foto HEIC: prima trasformala in JPG con «Converti».' : '';
+      MG.coda.push({ k: ++MG.n, file: no ? null : f, nome: String(f.name || 'foto'), modo: MG.modo, stato: no ? 'errore' : 'attendi', messaggio: no });
+    });
+    mgLista(); mgManda();
+  }
+  // one upload at a time
+  function mgManda(){
+    var v = MG.coda.filter(function(x){ return x.stato === 'attendi'; })[0];
+    if(MG.manda || !v || !sessione) return;
+    var nome;
+    try { nome = encodeURIComponent(Array.from(v.nome).slice(-80).join('')); } catch(e){ nome = 'foto'; }
+    MG.manda = true; v.stato = 'invio'; mgLista();
+    mgChiama('/invia?modo=' + v.modo, { metodo:'POST', corpo: v.file, testate: { 'Content-Type':'application/octet-stream', 'X-Nome': nome } })
+      .then(function(){ MG.coda = MG.coda.filter(function(x){ return x !== v; }); }, function(e){ v.stato = 'errore'; v.messaggio = e.message; v.file = null; })
+      .then(function(){ MG.manda = false; mgLista(); mgLeggi(); mgManda(); });
+  }
+  function mgChiudi(){
+    if(MG.vista) [MG.vista.prima, MG.vista.dopo].forEach(function(u){ URL.revokeObjectURL(u); });
+    MG.aperta = ''; MG.vista = null; MG.vicino = false; MG.seq++; mgConfronto();
+  }
+  function mgGuarda(id){
+    var era = MG.aperta; mgChiudi();
+    if(era === id || !mgTrova(id)){ mgLista(); return; }
+    MG.aperta = id; var seq = MG.seq, box = document.getElementById('mg-vista'); mgLista(); mgConfronto();
+    if(box && box.scrollIntoView) box.scrollIntoView({ block:'start' });
+    Promise.all([mgChiama('/immagine/' + id + '?lato=prima', null, 'blob'), mgChiama('/immagine/' + id + '?lato=0', null, 'blob')]).then(function(b){
+      if(seq !== MG.seq) return;
+      MG.vista = { prima: URL.createObjectURL(b[0]), dopo: URL.createObjectURL(b[1]), intera: b[1] }; mgConfronto();
+    }).catch(function(e){ if(seq === MG.seq){ mgChiudi(); mgLista(); toast(e.message); } });
+  }
+  function mgSalva(blob, nome){
+    var u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u; a.download = nome; a.rel = 'noopener'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
+  }
+  function mgScarica(lato){
+    var f = mgTrova(MG.aperta); if(!f || !MG.vista || MG.scarico) return;
+    var nome = f.nome.replace(/\.[a-z0-9]{2,5}$/i, '') + (lato === '0' ? '-migliorata-grande.jpg' : '-migliorata.jpg');
+    if(lato === '0'){ mgSalva(MG.vista.intera, nome); return; }
+    MG.scarico = f.id;
+    mgChiama('/immagine/' + f.id + '?lato=1920', null, 'blob').then(function(b){ mgSalva(b, nome); }).catch(function(e){ toast(e.message); }).then(function(){ MG.scarico = ''; });
+  }
+  function mgTogli(id, k){
+    if(!id){ MG.coda = MG.coda.filter(function(v){ return String(v.k) !== k || v.stato === 'invio'; }); mgLista(); return; }
+    mgChiama('/togli/' + id, { metodo:'POST' }).then(function(){ if(MG.aperta === id) mgChiudi(); MG.foto = MG.foto.filter(function(f){ return f.id !== id; }); mgLista(); }).catch(function(e){ toast(e.message); mgLeggi(); });
+  }
+  function mgClic(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-mg]') : null; if(!b) return;
+    var a = b.getAttribute('data-mg'), v = b.getAttribute('data-v'), id = b.getAttribute('data-id') || '';
+    if(a === 'modo' && MG_SPIEGA.hasOwnProperty(v)){ MG.modo = v; renderFotoVideo(); }
+    else if(a === 'guarda') mgGuarda(id);
+    else if(a === 'zoom'){ MG.vicino = v === '1'; mgConfronto(); }
+    else if(a === 'scarica') mgScarica(v);
+    else if(a === 'togli') mgTogli(id, b.getAttribute('data-k'));
   }
   /* =========================================================
      STUDY ASSISTANT FOR AGENTS (V6.17.0, epic T-MVXP2UWS, part 1)
