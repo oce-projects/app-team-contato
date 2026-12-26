@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 602803a1)
+  Guscio app Team Contato - V1.5.0 (build 0b2e07db)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
-  Contiene il Code Block "Area Agenti" V6.142.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
+  Contiene il Code Block "Area Agenti" V6.143.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
 -->
 <title>Team Contato · Area Agenti</title>
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '602803a1', blocco: 'V6.142.0' };
+window.TC_APP = { versione: '1.5.0', build: '0b2e07db', blocco: 'V6.143.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -270,6 +270,7 @@ html.tc-guscio body{margin:0}
           <div id="tcag-str-render" class="str-page" hidden></div>
           <div id="tcag-str-bp" class="str-page" hidden></div>
           <div id="tcag-str-studio" class="str-page" hidden></div>
+          <div id="tcag-str-fotovideo" class="str-page" hidden></div>
           <div id="tcag-str-assistente" class="str-page" hidden></div>
         </div>
       </section>
@@ -7357,6 +7358,28 @@ html.tc-guscio body{margin:0}
 #tcag .sta-percorsi{list-style:decimal;padding:0 0 0 20px;margin:0 0 16px;max-width:65ch;font:15px/1.5 var(--sans);color:var(--testo)}
 #tcag .sta-percorsi li{padding:4px 0}
 #tcag .sta-percorsi .sta-num{color:var(--nv)}
+#tcag .fv-box{padding:20px;margin:0 0 20px}
+#tcag .fv-intro{font:16px/1.5 var(--sans);color:var(--testo);max-width:65ch;margin:0 0 16px}
+#tcag .fv-gruppo{margin:0 0 14px}
+#tcag .fv-titolo{display:block;font:600 14px/1.4 var(--sans);color:var(--tenue);margin:0 0 6px}
+#tcag .fv-chips{display:flex;flex-wrap:wrap;gap:8px}
+#tcag .fv-zona{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:148px;margin:18px 0 10px;padding:16px;border:2px dashed var(--nv);border-radius:var(--raggio);background:var(--bianco);color:var(--nv);font:16px/1.4 var(--sans);text-align:center;cursor:pointer}
+#tcag .fv-zona b{font-size:18px}
+#tcag .fv-zona input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#tcag .fv-zona:focus-within,
+#tcag .fv-zona.fv-sopra{outline:3px solid var(--oro);outline-offset:2px}
+#tcag .fv-conto{font:600 18px/1.3 var(--serif);color:var(--nv);margin:0 0 8px}
+#tcag .fv-voci{list-style:none;margin:0 0 16px;padding:0}
+#tcag .fv-voce{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 8px;background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--raggio)}
+#tcag .fv-testo{flex:1 1 auto;min-width:0}
+#tcag .fv-nome{display:block;font:600 15px/1.35 var(--sans);color:var(--testo);overflow-wrap:anywhere}
+#tcag .fv-stato{display:block;font:14px/1.4 var(--sans);color:var(--tenue)}
+#tcag .fv-errore{border-color:var(--rosso)}
+#tcag .fv-errore .fv-stato{color:var(--rosso)}
+#tcag .fv-barra{display:block;height:8px;margin-top:6px;border-radius:999px;background:var(--bordo);overflow:hidden}
+#tcag .fv-barra i{display:block;height:8px;border-radius:999px;background:var(--nv)}
+#tcag .fv-voce .btn{flex:0 0 auto;min-height:44px;text-decoration:none}
+#tcag .fv-fine{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
 #tcag .mkv-tessere{margin:0 0 16px}
 #tcag .mkv-scelte{margin:0 0 16px}
 #tcag .mkv-parole{margin:0 0 24px;padding:0;font:15px/1.5 var(--sans);color:var(--testo);max-width:65ch}
@@ -7624,8 +7647,9 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
   // dispositivo: serve alla scheda "App sul telefono" della pagina riservata (Altro)
   r.setAttribute('data-dev', (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : (/Android/.test(navigator.userAgent) ? 'android' : 'pc'));
 
-  var VERSIONE = 'V6.142.0';
+  var VERSIONE = 'V6.143.0';
 
+  // V6.143.0: Strumenti > Foto e video, files for MAXimizer (converter on the VPS, /agenti/converti)
   // V6.142.0: times seen and clicks on the listing cards; Campagne says when Google sent the figures
   // V6.141.0: Marketing > Visite sul sito for every role (statistiche, vista 'team')
   // V6.140.2: covers 11, 12 and 17 upright show every row of the data (the last ones ended under the photos); showcase 38: a long title is not over the photo; more margin in 36, 50 and 74
@@ -8688,8 +8712,8 @@ html.tcag-app-attiva .manage-cookies-bar{display:none!important}
              ['documenti', 'Documenti', 'folder'], ['strumenti', 'Strumenti AI', 'sparkles'], ['marketing', 'Marketing', 'megaphone'],
              ['altro', 'Altro', 'more']];
   var SECS = ['oggi', 'richieste', 'immobili', 'documenti', 'strumenti', 'marketing', 'altro', 'impostazioni', 'campagne', 'admin', 'iride'];
-  var STR_SUB = ['precompila', 'render', 'assistente', 'bp', 'studio'];
-  var STR_TITOLI = { '':'Strumenti AI', precompila:'Precompila con AI', render:'Render rustici', assistente:'Iride Assistant', bp:'Business plan', studio:'Study Assistant' };
+  var STR_SUB = ['precompila', 'render', 'assistente', 'bp', 'studio', 'fotovideo'];
+  var STR_TITOLI = { '':'Strumenti AI', precompila:'Precompila con AI', render:'Render rustici', assistente:'Iride Assistant', bp:'Business plan', studio:'Study Assistant', fotovideo:'Foto e video' };
   var MK_SUB = ['brochure', 'vetrine', 'campagne', 'visite'];
   var MK_TITOLI = { '':'Marketing', brochure:'Brochure', vetrine:'Vetrine', campagne:'Campagne', visite:'Visite sul sito' };
   // same rule as piattaforma/app/piattaforma/agenti/richieste_base.py (RE_ID)
@@ -13059,11 +13083,13 @@ function avviaGuardato(x){
     ritocchiHubIride();
     ritocchiHubBp();
     ritocchiHubStudio();
+    ritocchiHubFotoVideo();
     preStrumenti();                       // V6.8: il riquadro Precompila dice «Attivo» quando l'admin accende lo strumento
     if(sub === 'assistente') renderAssistente();
     if(sub === 'render') renderRender();
     if(sub === 'bp') renderBp();
     if(sub === 'studio') renderStudio();
+    if(sub === 'fotovideo') renderFotoVideo();
   }
 
   /* ---------- IRIDE ASSISTANT: nome, testo legale, guida, benvenuto, domande, interruttori (V6.7, CONTRATTO-V6.7 par. 6.2 e 9.1) ----------
@@ -15972,6 +15998,167 @@ function avviaGuardato(x){
     });
     document.addEventListener('visibilitychange', function(){ if(document.hidden) voceAbbandona(); });
     window.addEventListener('hashchange', function(){ if(!inChat()) voceAbbandona(); });
+  }
+  /* =========================================================
+     FOTO E VIDEO (V6.143.0): #strumenti/fotovideo
+     =========================================================
+     The agent picks photos and videos in any format, the converter on the VPS gives back JPG (or PNG) and MP4 for MAXimizer, without the GPS position.
+     Same address of the page: POST /agenti/converti/carica (the file is the body, the name in X-Nome), GET /stato, download from /scarica/<id>.
+     One upload at a time; what the server writes is DATA, shown only through H`` (escaped). Nothing is kept on the device. */
+  var FV = { voci:[], uscita:'jpg', lato:'1920', n:0, manda:null, timer:0, zip:false };
+  var FV_BYTE = 600 * 1000 * 1000, FV_TOT = 60, FV_GIRO = 1500;
+  var FV_FORMATI = [['jpg', 'JPG'], ['png', 'PNG']], FV_LATI = [['1920', 'Per i portali'], ['0', 'Come l’originale']];
+  var FV_SPENTO = 'Il convertitore non è disponibile adesso: riprova più tardi.';
+  function fvBase(){
+    try { return new URL(PORTALE.endpoint, location.href).origin + '/agenti/converti'; } catch(e){ return '/agenti/converti'; }
+  }
+  // 1234567 -> «1,2 MB»; under one million «640 KB»
+  function fvPeso(n){
+    n = Number(n) || 0;
+    return n >= 1e6 ? (n / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1000)) + ' KB';
+  }
+  function fvVoce(k){ return FV.voci.filter(function(v){ return String(v.k) === String(k); })[0] || null; }
+  function fvPronte(){ return FV.voci.filter(function(v){ return v.stato === 'fatto'; }); }
+  // the sentence of each file: the word says the state, the colour only repeats it
+  function fvFrase(v){
+    if(v.stato === 'attesa') return 'In attesa';
+    if(v.stato === 'invio') return 'Invio: ' + v.percento + '%';
+    if(v.stato === 'arrivo' || v.stato === 'in_coda') return 'In coda';
+    if(v.stato === 'in_corso') return v.tipo === 'video' ? 'Conversione: ' + v.percento + '%' : 'Conversione in corso';
+    if(v.stato === 'fatto') return 'Pronto: da ' + fvPeso(v.prima) + ' a ' + fvPeso(v.dopo);
+    return v.messaggio || 'Conversione non riuscita: riprova.';
+  }
+  function fvRiga(v){
+    var lavora = v.stato === 'invio' || (v.stato === 'in_corso' && v.tipo === 'video');
+    return H`<li class="fv-voce${v.stato === 'errore' ? ' fv-errore' : ''}"><div class="fv-testo"><b class="fv-nome">${v.stato === 'fatto' && v.nomeNuovo ? v.nomeNuovo : v.nome}</b><span class="fv-stato"${v.stato === 'errore' ? raw(' role="alert"') : ''}>${fvFrase(v)}</span>${lavora ? H`<span class="fv-barra" role="progressbar" aria-label="${fvFrase(v)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v.percento}"><i style="width:${Math.max(2, v.percento)}%"></i></span>` : ''}</div>
+      ${v.stato === 'fatto' ? H`<a class="btn pri sm fv-scarica" href="${v.url}" download="${v.nomeNuovo}">${ic('download', 16)}Scarica</a>` : v.stato === 'errore' || v.stato === 'attesa' ? H`<button class="btn sec sm" type="button" data-fv="togli" data-k="${v.k}" aria-label="Togli ${v.nome}">Togli</button>` : ''}</li>`;
+  }
+  function fvLista(){
+    var box = document.getElementById('fv-lista'); if(!box) return;
+    if(!FV.voci.length){ put(box, ''); return; }
+    var pronte = fvPronte(), foto = pronte.filter(function(v){ return v.tipo === 'foto'; }), ferme = FV.voci.every(function(v){ return v.stato === 'fatto' || v.stato === 'errore'; });
+    put(box, H`<p class="fv-conto" role="status">${pronte.length} di ${FV.voci.length} pronti</p><ul class="fv-voci">${FV.voci.map(fvRiga)}</ul>
+      <div class="fv-fine">${foto.length > 1 ? H`<button class="btn pri big" type="button" data-fv="zip" ${FV.zip ? 'disabled' : ''}>${ic('download', 18)}${FV.zip ? 'Preparo il file…' : 'Scarica tutte le foto'}</button>` : ''}${ferme ? H`<button class="btn sec big" type="button" data-fv="svuota">Svuota l’elenco</button>` : ''}</div>
+      <p class="mut">I file si cancellano dal server dopo 2 ore.</p>`);
+  }
+  function fvScelte(voci, attiva, azione, titolo){
+    return H`<div class="fv-gruppo" role="group" aria-label="${titolo}"><span class="fv-titolo">${titolo}</span><div class="fv-chips">${voci.map(function(v){
+      return H`<button class="chip" type="button" data-fv="${azione}" data-v="${v[0]}" aria-pressed="${String(v[0] === attiva)}">${v[1]}</button>`;
+    })}</div></div>`;
+  }
+  function renderFotoVideo(){
+    var b = g('str-fotovideo');
+    if(!b.dataset.fv){
+      b.dataset.fv = '1';
+      b.addEventListener('click', fvClic); b.addEventListener('change', fvScelti);
+      ['dragover', 'dragleave', 'drop'].forEach(function(t){ b.addEventListener(t, fvTrascina); });
+    }
+    put(b, H`<div class="card fv-box"><p class="fv-intro">Scegli foto e video in qualsiasi formato, anche HEIC dell’iPhone. Tornano in <b>JPG</b> e <b>MP4</b>, pronti per MAXimizer e senza la posizione GPS.</p>
+      ${fvScelte(FV_FORMATI, FV.uscita, 'uscita', 'Le foto diventano')}${fvScelte(FV_LATI, FV.lato, 'lato', 'Grandezza delle foto')}
+      <label class="fv-zona" id="fv-zona"><input type="file" id="fv-file" multiple accept="image/*,video/*,.heic,.heif,.avif,.tif,.tiff,.mkv,.avi,.mts,.m2ts"><span class="fv-ico">${ic('upload', 32)}</span><b>Scegli foto o video</b><span class="mut hide-phone">oppure trascinali qui</span></label>
+      <p class="mut">Al massimo 80 MB per una foto e 600 MB per un video di 20 minuti.</p></div><div id="fv-lista"></div>`);
+    fvLista();
+  }
+  function fvAggiungi(files){
+    var lista = Array.prototype.slice.call(files || []), posto = FV_TOT - FV.voci.length;
+    if(lista.length > posto) toast('Al massimo ' + FV_TOT + ' file alla volta.');
+    lista.slice(0, Math.max(0, posto)).forEach(function(f){
+      var no = !f.size ? 'Il file è vuoto.' : f.size > FV_BYTE ? 'Il file è troppo grande (al massimo 600 MB).' : '';
+      FV.voci.push({ k: ++FV.n, file: no ? null : f, nome: String(f.name || 'file'), prima: f.size, dopo: 0, percento: 0, tipo: /^video\//.test(f.type) ? 'video' : 'foto', stato: no ? 'errore' : 'attesa', messaggio: no, id: '', url: '', nomeNuovo: '', uscita: FV.uscita, lato: FV.lato });
+    });
+    fvLista(); fvManda();
+  }
+  // one upload at a time, in order; the phone line is one
+  function fvManda(){
+    if(FV.manda) return;
+    var v = FV.voci.filter(function(x){ return x.stato === 'attesa'; })[0];
+    if(!v || !sessione) return;
+    var x = new XMLHttpRequest(); FV.manda = x; v.stato = 'invio'; v.percento = 0;
+    var fine = function(messaggio){
+      FV.manda = null; v.file = null;
+      if(messaggio){ v.stato = 'errore'; v.messaggio = messaggio; }
+      fvLista(); fvManda(); fvGuarda();
+    };
+    x.open('POST', fvBase() + '/carica?uscita=' + v.uscita + '&lato=' + v.lato);
+    x.setRequestHeader('Authorization', 'Bearer ' + sessione.s);
+    x.setRequestHeader('X-Nome', encodeURIComponent(v.nome.slice(-120)));
+    x.setRequestHeader('Content-Type', 'application/octet-stream');
+    x.upload.onprogress = function(e){ if(e.lengthComputable){ var p = Math.min(99, Math.floor(e.loaded / e.total * 100)); if(p !== v.percento){ v.percento = p; fvLista(); } } };
+    x.onerror = x.onabort = function(){ fine('La connessione si è interrotta: riprova.'); };
+    x.onload = function(){
+      var j = null; try { j = JSON.parse(x.responseText); } catch(e){}
+      if(x.status === 202 && j && /^[0-9a-f]{32}$/.test(String(j.id))){ v.id = j.id; v.tipo = j.tipo === 'video' ? 'video' : 'foto'; v.stato = 'in_coda'; v.percento = 0; fine(''); return; }
+      if(x.status === 401){ fine('Accedi di nuovo.'); esci(motivo401('converti', j)); return; }
+      fine(j && j.error ? String(j.error) : FV_SPENTO);
+    };
+    fvLista(); x.send(v.file);
+  }
+  function fvAperte(){ return FV.voci.filter(function(v){ return v.id && (v.stato === 'in_coda' || v.stato === 'in_corso' || v.stato === 'arrivo'); }); }
+  // asks the state only while something is being converted; three failures in a row close the files with a sentence
+  function fvGuarda(){
+    if(FV.timer || !fvAperte().length) return;
+    FV.timer = setTimeout(function(){
+      var aperte = fvAperte();
+      if(!aperte.length || !sessione){ FV.timer = 0; return; }
+      fetch(fvBase() + '/stato?ids=' + aperte.map(function(v){ return v.id; }).join(','), { headers:{ Authorization: 'Bearer ' + sessione.s }, cache:'no-store' })
+        .then(function(r){ if(!r.ok) throw new Error('stato'); return r.json(); })
+        .then(function(j){
+          FV.errori = 0;
+          aperte.forEach(function(v){
+            var n = (j.file || []).filter(function(y){ return y.id === v.id; })[0];
+            if(!n){ v.stato = 'errore'; v.messaggio = 'Il file non c’è più sul server: riprova.'; return; }
+            v.stato = ['in_coda', 'in_corso', 'fatto', 'errore'].indexOf(n.stato) >= 0 ? n.stato : 'in_coda';
+            v.percento = Number(n.percento) || 0; v.dopo = Number(n.dopo) || 0; v.messaggio = String(n.messaggio || '');
+            if(v.stato === 'fatto'){ v.nomeNuovo = String(n.nome || 'file'); v.url = fvBase() + '/scarica/' + v.id; }
+          });
+        })
+        .catch(function(){ FV.errori = (FV.errori || 0) + 1; if(FV.errori >= 3){ FV.errori = 0; aperte.forEach(function(v){ v.stato = 'errore'; v.messaggio = FV_SPENTO; }); } })
+        .then(function(){ FV.timer = 0; fvLista(); fvGuarda(); });
+    }, FV_GIRO);
+  }
+  // all the ready photos in one zip made here in the browser (same function of the Render batch); two files with the same name get a number
+  function fvZip(){
+    var foto = fvPronte().filter(function(v){ return v.tipo === 'foto'; }), usati = {};
+    if(FV.zip || foto.length < 2) return;
+    FV.zip = true; fvLista();
+    foto.reduce(function(p, v){
+      return p.then(function(files){
+        return fetch(v.url, { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error('scarica'); return r.arrayBuffer(); }).then(function(b){
+          var nome = v.nomeNuovo, i = 1; while(usati[nome]) nome = v.nomeNuovo.replace(/(\.[^.]+)$/, ' (' + (++i) + ')$1');
+          usati[nome] = true; files.push({ nome: nome, dati: new Uint8Array(b) }); return files;
+        });
+      });
+    }, Promise.resolve([])).then(function(files){
+      var u = URL.createObjectURL(new Blob([renZipBytes(files)], { type:'application/zip' })), a = document.createElement('a');
+      a.href = u; a.download = 'foto-convertite.zip'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
+    }).catch(function(){ toast('Non riesco a preparare il file zip: scarica le foto una per una.'); }).then(function(){ FV.zip = false; fvLista(); });
+  }
+  function fvClic(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-fv]') : null;
+    if(!b || b === ev.currentTarget) return;
+    var a = b.getAttribute('data-fv'), v = b.getAttribute('data-v'), noto = function(l){ return l.some(function(x){ return x[0] === v; }); };
+    if(a === 'uscita' && noto(FV_FORMATI)){ FV.uscita = v; renderFotoVideo(); }
+    else if(a === 'lato' && noto(FV_LATI)){ FV.lato = v; renderFotoVideo(); }
+    else if(a === 'togli'){ var x = fvVoce(b.getAttribute('data-k')); if(x && (x.stato === 'errore' || x.stato === 'attesa')) FV.voci.splice(FV.voci.indexOf(x), 1); fvLista(); }
+    else if(a === 'svuota'){ FV.voci = FV.voci.filter(function(y){ return y.stato !== 'fatto' && y.stato !== 'errore'; }); fvLista(); }
+    else if(a === 'zip') fvZip();
+  }
+  function fvScelti(ev){
+    var i = ev.target; if(!i || i.id !== 'fv-file') return;
+    fvAggiungi(i.files); i.value = '';
+  }
+  function fvTrascina(ev){
+    var z = document.getElementById('fv-zona'); if(!z || !ev.dataTransfer) return;
+    ev.preventDefault();
+    z.classList.toggle('fv-sopra', ev.type === 'dragover');
+    if(ev.type === 'drop') fvAggiungi(ev.dataTransfer.files);
+  }
+  function ritocchiHubFotoVideo(){
+    var t = hubTileCodice('strumenti/fotovideo', 'Foto e video', 'Trasforma foto e video nel formato giusto per MAXimizer', 'tci-camera', 'hub-fotovideo');
+    if(!t) return;
+    var so = $('.soon', t);
+    if(so){ so.textContent = 'Attivo'; so.classList.add('ok'); }
   }
   /* =========================================================
      STUDY ASSISTANT FOR AGENTS (V6.17.0, epic T-MVXP2UWS, part 1)
