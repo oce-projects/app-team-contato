@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.bunny.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com https://ai.teamcontatoremax.com:8443 https://cdnjs.cloudflare.com https://www.teamcontatoremax.com https://fonts.bunny.net blob: data:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <!--
-  Guscio app Team Contato - V1.5.0 (build 6822e764)
+  Guscio app Team Contato - V1.5.0 (build d6dfc89e)
   GENERATO da strumenti/costruisci-app.cjs: non modificare a mano.
   Contiene il Code Block "Area Agenti" V6.144.0 (stesso codice gia' pubblico sul sito) + il guscio dell'app.
   Nessun dato e nessun segreto: chi non e' entrato vede solo la schermata di accesso.
@@ -56,7 +56,7 @@
     if (v && /^[a-z0-9\/_-]{1,60}$/i.test(v) && !location.hash) history.replaceState(null, '', location.pathname + '#' + v);
   } catch (e) {}
 })(document);
-window.TC_APP = { versione: '1.5.0', build: '6822e764', blocco: 'V6.144.0' };
+window.TC_APP = { versione: '1.5.0', build: 'd6dfc89e', blocco: 'V6.144.0' };
 </script>
 <style>
 /* critico: la schermata d'avvio si vede subito, solo nell'app installata */
@@ -16223,7 +16223,7 @@ function avviaGuardato(x){
     if(f.stato === 'attendi') return 'In attesa';
     if(f.stato === 'invio') return 'Invio in corso';
     if(f.stato === 'in_coda') return f.posizione > 1 ? 'In coda, al posto ' + f.posizione : 'In coda, è la prossima';
-    if(f.stato === 'attesa') return f.messaggio;
+    if(f.stato === 'attesa') return f.messaggio || 'In attesa';
     if(f.stato === 'in_corso'){
       var m = Math.round((Number(f.restano_s) || 0) / 60);
       return 'In lavorazione, ' + (m < 1 ? 'manca meno di un minuto' : m === 1 ? 'manca circa 1 minuto' : 'mancano circa ' + m + ' minuti');
@@ -16301,7 +16301,7 @@ function avviaGuardato(x){
     });
   }
   function mgAggiungi(files){
-    var lista = Array.prototype.slice.call(files || []), posto = MG_POSTI - MG.coda.length - MG.foto.filter(mgAperta).length;
+    var lista = Array.prototype.slice.call(files || []), posto = MG_POSTI - MG.coda.filter(function(x){ return x.stato !== 'errore'; }).length - MG.foto.filter(mgAperta).length;
     if(lista.length > posto) toast('Al massimo ' + MG_POSTI + ' foto alla volta.');
     lista.slice(0, Math.max(0, posto)).forEach(function(f){
       var no = !f.size ? 'Il file è vuoto.' : f.size > MG_BYTE ? 'La foto è troppo grande (al massimo 15 MB).' : /\.(heic|heif)$/i.test(f.name) ? 'È una foto HEIC: prima trasformala in JPG con «Converti».' : '';
@@ -16313,8 +16313,10 @@ function avviaGuardato(x){
   function mgManda(){
     var v = MG.coda.filter(function(x){ return x.stato === 'attendi'; })[0];
     if(MG.manda || !v || !sessione) return;
+    var nome;
+    try { nome = encodeURIComponent(Array.from(v.nome).slice(-80).join('')); } catch(e){ nome = 'foto'; }
     MG.manda = true; v.stato = 'invio'; mgLista();
-    mgChiama('/invia?modo=' + v.modo, { metodo:'POST', corpo: v.file, testate: { 'Content-Type':'application/octet-stream', 'X-Nome': encodeURIComponent(v.nome.slice(-80)) } })
+    mgChiama('/invia?modo=' + v.modo, { metodo:'POST', corpo: v.file, testate: { 'Content-Type':'application/octet-stream', 'X-Nome': nome } })
       .then(function(){ MG.coda = MG.coda.filter(function(x){ return x !== v; }); }, function(e){ v.stato = 'errore'; v.messaggio = e.message; v.file = null; })
       .then(function(){ MG.manda = false; mgLista(); mgLeggi(); mgManda(); });
   }
